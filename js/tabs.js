@@ -1,0 +1,407 @@
+/* MathBridge tabs: the Class challenge and starting-point check, and the Practice, Family and Me tabs.
+   Loaded by js/app.js only when one of them opens (keeps the first load small). Uses the shared parts in js/shell.js. */
+(function () {
+  'use strict';
+  var MB = window.MB, A = MB.app, h = MB.h, L = MB.L, V = A.VIEWS, S = MB.shell, P = S.parts;
+  function T(en, hi) { return { en: en, hi: hi }; }
+  var t = P.t, st = P.st, R = P.R, shuffle = P.shuffle, sfx = P.sfx, speak = P.speak, stars = P.stars, jr = P.jr, md = P.md;
+  var topicsOf = S.topicsOf, find = S.find, weakMap = P.weakMap, foundations = P.foundations, passed = P.passed, progress = P.progress, minutes = P.minutes, daysThisWeek = P.daysThisWeek;
+
+  var W = {
+    pSetTitle: T('Set a grown-ups’ PIN', 'बड़ों का पिन बनाओ'), pNote: T('This area is for parents and guardians. Choose 4 digits and remember them.', 'यह जगह माता-पिता और अभिभावकों के लिए है। 4 अंक चुनो और याद रखो।'),
+    pNew: T('Choose 4 digits', '4 अंक चुनो'), pAgain: T('Type them again', 'फिर से डालो'), pMismatch: T('They did not match. Start again.', 'मेल नहीं खाए। फिर से शुरू करो।'),
+    pEnter: T('Grown-ups only', 'सिर्फ़ बड़ों के लिए'), pEnterSub: T('Enter your 4-digit PIN.', 'अपना 4 अंकों का पिन डालो।'), pWrong: T('Not right. Try again.', 'सही नहीं। फिर कोशिश करो।'),
+    pWait: T('Too many tries. Wait a minute.', 'बहुत कोशिशें हो गईं। एक मिनट रुको।'), pForgot: T('Forgot the PIN?', 'पिन भूल गए?'),
+    pForgotNote: T('Until sign-in arrives, the PIN can only be cleared on this phone. Type RESET to clear it.', 'साइन-इन आने तक पिन सिर्फ़ इसी फ़ोन पर हटाया जा सकता है। हटाने के लिए RESET लिखो।'),
+    pClear: T('Clear PIN', 'पिन हटाओ'), pDel: T('Delete', 'मिटाओ'),
+    kids: T('Children on this phone', 'इस फ़ोन पर बच्चे'), kidN: T('Child {n}', 'बच्चा {n}'), open: T('Open', 'खोलो'), here: T('Using now', 'अभी चल रहा'), remove: T('Remove', 'हटाओ'),
+    removeQ: T('Remove {name} and all their progress from this phone?', '{name} और उसकी सारी प्रगति इस फ़ोन से हटाएँ?'),
+    addName: T('Nickname', 'उपनाम'), addGo: T('Add a child', 'बच्चा जोड़ो'), addNote: T('Only a nickname. They pick their class next.', 'सिर्फ़ उपनाम। कक्षा वे आगे चुनेंगे।'),
+    changePin: T('Change PIN', 'पिन बदलो'), lockNow: T('Lock now', 'अभी बंद करो'), whoTitle: T('Who’s learning?', 'आज कौन सीख रहा है?'), switchKid: T('Switch child', 'बच्चा बदलो'),
+    tenQ: T('10 questions', '10 सवाल'), fWeak1: T('🧱 1 idea to strengthen', '🧱 1 विचार मज़बूत करना है'), replay: T('Make an idea stronger', 'एक विचार मज़बूत करो'),
+    takeChal: T('🏆 Take the Class {n} challenge', '🏆 कक्षा {n} की चुनौती दो'),
+    chalTitle: T('Class {n} challenge', 'कक्षा {n} की चुनौती'),
+    chalIntro: T('10 questions from all of Class {n}. Get 8 right to open Class {m}. No time limit.', 'पूरी कक्षा {n} से 10 सवाल। 8 सही करो और कक्षा {m} खोलो। कोई समय सीमा नहीं।'),
+    startTitle: T('Find your starting point', 'अपनी शुरुआत ढूँढो'),
+    startIntro: T('{k} quick questions from Class {n}. It only shows which ideas to fix first: no marks.', 'कक्षा {n} से {k} छोटे सवाल। यह बस बताएगा कि पहले क्या मज़बूत करें: कोई अंक नहीं।'),
+    go: T('Let’s go ▶', 'चलो ▶'),
+    qOf: T('Question {i} of {n}', 'सवाल {i} / {n}'),
+    right: T('Right!', 'सही!'),
+    wrong: T('Not this time. The answer is {a}.', 'इस बार नहीं। उत्तर है {a}।'),
+    next2: T('Next ▶', 'आगे ▶'),
+    finish: T('See result ▶', 'नतीजा देखो ▶'),
+    score: T('{a} of {b} right', '{b} में से {a} सही'),
+    pass: T('🎉 You passed! Class {m} is now open.', '🎉 तुम पास हो गए! कक्षा {m} अब खुल गई।'),
+    fail: T('Good try! Get 8 right to pass. Practise the ideas below, then try again.', 'अच्छी कोशिश! पास होने के लिए 8 सही चाहिए। नीचे के विचार अभ्यास करो, फिर दोबारा कोशिश करो।'),
+    strong: T('Strong ✓', 'मज़बूत ✓'),
+    fixFirst: T('Fix first 🧱', 'पहले मज़बूत करो 🧱'),
+    startLearn: T('Start learning ▶', 'सीखना शुरू करो ▶'),
+    again: T('Try again', 'फिर से कोशिश करो'),
+    home: T('Home', 'होम'),
+    noQ: T('This class has no questions here yet.', 'इस कक्षा के सवाल अभी यहाँ नहीं हैं।'),
+    pTitle: T('Practice', 'अभ्यास'),
+    pSub: T('Games and labs never run out. Play as much as you like.', 'खेल और लैब कभी ख़त्म नहीं होते। जितना चाहो खेलो।'),
+    pGames: T('Games for Class {n}', 'कक्षा {n} के खेल'),
+    pQuiz: T('Chapter quizzes', 'अध्याय क्विज़'),
+    pLabs: T('👆 Maths Labs', '👆 गणित लैब'),
+    pStories: T('📖 Stories', '📖 कहानियाँ'),
+    pGap: T('🔎 Find my gap', '🔎 मेरी कमी ढूँढो'),
+    pMistake: T('🕵️ Spot the mistake', '🕵️ ग़लती पकड़ो'),
+    pBig: T('Bigger lessons', 'बड़े पाठ'),
+    fTitle: T('Family', 'परिवार'),
+    fSub: T('How {name} is doing, on this phone.', '{name} इस फ़ोन पर कैसा कर रहा/रही है।'),
+    fChild: T('your child', 'आपका बच्चा'),
+    fStars: T('⭐ {n} stars', '⭐ {n} तारे'),
+    fDone: T('📗 {a} of {b} Class {c} chapters with 2+ stars', '📗 कक्षा {c} के {b} में से {a} अध्यायों में 2+ तारे'),
+    fWeek: T('This week', 'इस हफ़्ते'),
+    fWeak: T('🧱 {n} ideas to strengthen', '🧱 {n} विचार मज़बूत करने हैं'),
+    fAcc: T('👪 Parent account: coming soon', '👪 अभिभावक खाता: जल्द आ रहा है'),
+    fAccSub: T('Soon a parent can sign in with Google or email to keep progress safe across phones and add more children. Today everything stays only on this phone.', 'जल्द ही अभिभावक Google या ईमेल से साइन इन करके प्रगति हर फ़ोन पर सुरक्षित रख सकेंगे और और बच्चे जोड़ सकेंगे। अभी सब कुछ सिर्फ़ इसी फ़ोन पर रहता है।'),
+    fPriv: T('No ads, no trackers, no ranks. We never sell or share a child’s data.', 'कोई विज्ञापन नहीं, कोई ट्रैकर नहीं, कोई रैंक नहीं। हम बच्चे का डेटा कभी बेचते या साझा नहीं करते।'),
+    meName: T('My name (optional)', 'मेरा नाम (वैकल्पिक)'),
+    meAvatar: T('Pick your buddy', 'अपना साथी चुनो'),
+    meClass: T('Change class', 'कक्षा बदलो'),
+    meStars: T('Stars', 'तारे'),
+    meDays: T('Days this week', 'इस हफ़्ते के दिन'),
+    meChap: T('Chapters', 'अध्याय'),
+    meSticker: T('🏅 My stickers', '🏅 मेरे स्टिकर'),
+    meMap: T('🗺️ My star map', '🗺️ मेरा तारा-नक्शा'),
+    meCareer: T('🎯 My dream career', '🎯 मेरा सपनों का करियर'),
+    meSettings: T('⚙️ Settings', '⚙️ सेटिंग्स'),
+    explorer: T('Maths explorer', 'गणित खोजी')
+  };
+
+  function makeQ(tp) {
+    for (var k = 0; k < 12; k++) {
+      var q = null;
+      try {
+        if (tp.kind === 'j') { var g = Array.isArray(tp.raw.g) ? tp.raw.g[R(tp.raw.g.length)] : tp.raw.g; q = jr().gen[g](tp.raw.lv); }
+        else if (md().gen[tp.id]) q = md().gen[tp.id]();
+      } catch (e) { q = null; }
+      if (q && q.opts && q.opts.length > 1) return q;   // a test needs answer choices (build-style questions are for the games)
+    }
+    return null;
+  }
+
+  /* ---------- the Class challenge and the starting-point check (one quiz runner for every stage) ---------- */
+  V.challenge = function (el, args) {
+    var c = parseInt(args && args[0], 10), mode = args && args[1] === 'start' ? 'start' : 'chal';
+    if (!(c >= 1 && c <= 12)) { A.go('home'); return; }
+    var pool = topicsOf(c);
+    var N = mode === 'start' ? Math.min(8, pool.length) : Math.min(10, Math.max(pool.length, 0) ? 10 : 0);
+    if (!pool.length || !N) { el.appendChild(h('div', { class: 'card note' }, t(W.noQ))); el.appendChild(h('a', { class: 'btn pri block', href: '#/home' }, t(W.home))); return; }
+    var order = shuffle(pool), plan = [];
+    for (var i = 0; i < N; i++) plan.push(order[i % order.length]);
+    var top = h('div', { class: 'jtop' }), body = h('div', { class: 'jbody' }), k = 0, right = 0, res = {};
+    el.appendChild(top); el.appendChild(body);
+    function bar() {
+      top.innerHTML = '';
+      top.appendChild(h('a', { class: 'iconbtn', href: '#/home', 'aria-label': t(W.home) }, '✕'));
+      top.appendChild(h('span', { class: 'jtitle' }, mode === 'start' ? t(W.startTitle) : t(W.chalTitle, { n: c })));
+      var d = h('div', { class: 'tprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': k, 'aria-label': t(W.qOf, { i: Math.min(k + 1, N), n: N }) }, h('i', { style: 'width:' + Math.round(k / N * 100) + '%' }));
+      top.appendChild(d);
+    }
+    function intro() {
+      bar(); body.innerHTML = '';
+      var msg = mode === 'start' ? t(W.startIntro, { k: N, n: c }) : t(W.chalIntro, { n: c, m: c + 1 });
+      body.appendChild(h('div', { class: 'card jend' }, h('div', { class: 'tbig', 'aria-hidden': 'true' }, mode === 'start' ? '🧭' : '🏆'), h('h1', null, mode === 'start' ? t(W.startTitle) : t(W.chalTitle, { n: c })), h('p', null, msg)));
+      body.appendChild(h('button', { class: 'btn pri block', type: 'button', onclick: ask }, t(W.go)));
+      speak(msg, 300);
+    }
+    function ask() {
+      bar(); body.innerHTML = '';
+      var tp = plan[k], q = makeQ(tp), done = false;
+      if (!q) { res[tp.id] = res[tp.id] || 0; k++; if (k >= N) end(); else ask(); return; }
+      body.className = 'jbody' + (q.pic ? ' haspic' : '');
+      body.appendChild(h('p', { class: 'muted small tfrom' }, tp.e + ' ' + L(tp.t)));
+      body.appendChild(h('div', { class: 'jqcard' }, MB.hx('p', { class: 'jsay' }, L(q.say))));
+      if (q.pic && q.pic.nodeType) body.appendChild(h('div', { class: 'jpic' }, q.pic));
+      var opts = h('div', { class: 'jopts' + (q.wide ? ' wide' : '') + (q.opts.length === 3 ? ' three' : '') }), feed = h('p', { class: 'jfeed', role: 'status', 'aria-live': 'polite' }), btns = [], wrap = h('div', { class: 'jnextwrap' }), chk = S.checker(wrap, judge, feed);
+      q.opts.forEach(function (v) {
+        var shown = q.show ? q.show(v) : String(v), b = h('button', { class: 'jopt', type: 'button' });
+        if (typeof shown === 'string') MB.html(b, shown); else b.appendChild(shown);
+        if (q.label) b.setAttribute('aria-label', q.label(v));
+        b.addEventListener('click', function () { if (!done) chk.tap(b, v); });
+        btns.push([b, v]); opts.appendChild(b);
+      });
+      function judge(b, v) {
+          done = true; chk.done();
+          var ok = String(v) === String(q.ans);
+          if (ok) { right++; b.classList.add('right'); feed.className = 'jfeed good'; feed.textContent = t(W.right); sfx('good'); }
+          else {
+            b.classList.add('wrong'); feed.className = 'jfeed try'; sfx('bad');
+            btns.forEach(function (x) { if (String(x[1]) === String(q.ans)) x[0].classList.add('right', 'reveal'); });
+            var a = q.show ? q.show(q.ans) : String(q.ans); feed.textContent = t(W.wrong, { a: typeof a === 'string' ? a.replace(/<[^>]+>/g, '') : String(q.ans) });
+          }
+          res[tp.id] = (res[tp.id] || 0) + (ok ? 1 : 0) - (ok ? 0 : 10);
+          btns.forEach(function (x) { x[0].disabled = true; });
+          var last = k >= N - 1;
+          setTimeout(function () { wrap.appendChild(h('button', { class: 'btn pri block jnext', type: 'button', onclick: function () { k++; if (k >= N) end(); else ask(); } }, t(last ? W.finish : W.next2))); }, 320);   // an impatient second tap on Check must not skip the feedback
+      }
+      body.appendChild(opts); body.appendChild(S.dock(feed, wrap));
+      sfx('whoosh');
+    }
+    function end() {
+      k = N; bar(); body.innerHTML = ''; body.className = 'jbody';
+      var s = st(), strongL = [], weakL = [];
+      Object.keys(res).forEach(function (id) { var x = find(id); if (!x) return; (res[id] > 0 ? strongL : weakL).push(x); });
+      if (mode === 'start') {
+        var w = weakMap(); weakL.forEach(function (x) { w[x.id] = 1; }); strongL.forEach(function (x) { delete w[x.id]; });
+      } else if (right >= 8) { if (!s.passed || typeof s.passed !== 'object') s.passed = {}; s.passed[c] = 1; }
+      if (A.addMinutes) A.addMinutes(3);
+      A.save();
+      var won = mode === 'chal' && right >= 8;
+      body.appendChild(h('div', { class: 'card jend' }, h('div', { class: 'tbig', 'aria-hidden': 'true' }, won ? '🔓' : mode === 'start' ? '🧭' : '💪'),
+        h('h1', null, t(W.score, { a: right, b: N })),
+        h('p', null, mode === 'start' ? '' : won ? t(W.pass, { m: c + 1 }) : t(W.fail))));
+      function listOf(title, arr) {
+        if (!arr.length) return;
+        var box = h('div', { class: 'card' }, h('h2', null, title)), row = h('div', { class: 'tfrow' });
+        arr.forEach(function (x) { row.appendChild(h('a', { class: 'tfnode', href: '#/' + x.learn }, h('span', { class: 'e', 'aria-hidden': 'true' }, x.e), h('span', { class: 't' }, L(x.t)), stars(x.best))); });
+        box.appendChild(row); body.appendChild(box);
+      }
+      listOf(t(W.fixFirst), weakL); listOf(t(W.strong), strongL);
+      if (won || mode === 'start') { sfx('win'); }
+      body.appendChild(h('a', { class: 'btn pri block', href: '#/home' }, mode === 'start' ? t(W.startLearn) : t(W.home)));
+      if (mode === 'chal' && !won) body.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { A.route(); } }, '↻ ' + t(W.again)));
+    }
+    intro();
+  };
+
+  /* ---------- Practice tab ---------- */
+  var LAB_CH = { m6_ch6: '🏠', m7_p1_ch4: '⚖️', m8_p2_ch2: '🪜', s9_p2_ch13: '🛺', s9_p2_ch14: '🛢️', s9_p1_ch7: '🎲', s10_ch9: '🗼', s10_ch14: '🎲', s10_ch12: '📦' };
+  V.practice = function (el) {
+    var c = st().cls || 1, ts = topicsOf(c);
+    el.appendChild(h('h1', null, '🧪 ' + t(W.pTitle)));
+    el.appendChild(h('p', { class: 'muted' }, t(W.pSub)));
+    var weak = foundations(c).concat(ts.filter(function (x) { return x.best > 0 && x.best < 3; }))[0];
+    var due = S.dueReviews ? S.dueReviews(c) : [];
+    if (due.length) {
+      var dCard = h('div', { class: 'card due-card' },
+        h('h2', { style: 'margin:0 0 4px' }, MB.lang === 'hi' ? '🧠 दोहराने का समय (' + due.length + ')' : '🧠 Due for 5-min review (' + due.length + ')'),
+        h('p', { class: 'muted small', style: 'margin:0 0 10px' }, MB.lang === 'hi' ? 'दिमाग़ में पक्का रखने के लिए इन्हें एक बार फिर आज़माओ।' : 'Quick spaced review to lock these into long-term memory.'));
+      var dRow = h('div', { class: 'tfrow' });
+      due.slice(0, 4).forEach(function (x) {
+        dRow.appendChild(h('a', { class: 'tfnode', href: '#/' + x.quiz }, h('span', { class: 'e', 'aria-hidden': 'true' }, x.e), h('span', { class: 't' }, L(x.t)), stars(x.best)));
+      });
+      dCard.appendChild(dRow);
+      el.appendChild(dCard);
+    }
+    var quick = h('div', { class: 'pquick' });
+    if (weak) quick.appendChild(h('a', { class: 'pcard', href: '#/' + weak.quiz }, h('span', { class: 'pico c3', 'aria-hidden': 'true' }, '🔁'), h('b', null, t(W.replay)), h('span', { class: 'muted small' }, weak.e + ' ' + L(weak.t))));
+    if (c < 12 && ts.length) quick.appendChild(h('a', { class: 'pcard', href: '#/challenge/' + c }, h('span', { class: 'pico c2', 'aria-hidden': 'true' }, '🏆'), h('b', null, t(W.takeChal, { n: c }).replace('🏆 ', '')), h('span', { class: 'muted small' }, passed(c) ? '✓' : t(W.tenQ))));
+    if (c <= 5) quick.appendChild(h('a', { class: 'pcard', href: '#/learn' }, h('span', { class: 'pico c1', 'aria-hidden': 'true' }, '📖'), h('b', null, t(W.pStories).replace('📖 ', ''))));
+    else {
+      quick.appendChild(h('a', { class: 'pcard', href: '#/mistake' }, h('span', { class: 'pico c6', 'aria-hidden': 'true' }, '🕵️'), h('b', null, t(W.pMistake).replace('🕵️ ', ''))));
+      quick.appendChild(h('a', { class: 'pcard', href: '#/stuck' }, h('span', { class: 'pico c4', 'aria-hidden': 'true' }, '🔎'), h('b', null, t(W.pGap).replace('🔎 ', ''))));
+    }
+    el.appendChild(quick);
+    if (c >= 6) {
+      var labs = Object.keys(LAB_CH).map(find).filter(function (x) { return x && x.cls <= c + 1; });
+      if (labs.length) {
+        el.appendChild(h('h2', { class: 'mgroup' }, t(W.pLabs)));
+        var lg = h('div', { class: 'pgrid' });
+        labs.forEach(function (x) { lg.appendChild(h('a', { class: 'pgame', href: '#/' + x.learn }, h('span', { class: 'e', 'aria-hidden': 'true' }, LAB_CH[x.id]), h('span', { class: 't' }, L(x.t)), h('span', { class: 'muted small' }, A.clsText(x.cls)))); });
+        el.appendChild(lg);
+      }
+    }
+    if (ts.length) {
+      el.appendChild(h('h2', { class: 'mgroup' }, c <= 5 ? t(W.pGames, { n: c }) : t(W.pQuiz)));
+      var g = h('div', { class: 'pgrid' });
+      ts.forEach(function (x) { g.appendChild(h('a', { class: 'pgame', href: '#/' + x.quiz }, h('span', { class: 'e', 'aria-hidden': 'true' }, x.e), h('span', { class: 't' }, L(x.t)), stars(x.best))); });
+      el.appendChild(g);
+    }
+    if (c >= 4 && c <= 5 && A.lessonList && A.D.lessons && Object.keys(A.D.lessons).length) A.lessonList(el, t(W.pBig));
+  };
+
+  /* ---------- Family: the grown-ups' area, behind a 4-digit PIN (a speed bump for children, not strong security) ---------- */
+  function unlocked() { try { var t0 = +sessionStorage.getItem('mb.parent'); return t0 > 0 && Date.now() - t0 < 600000; } catch (e) { return false; } }
+  function unlock() { try { sessionStorage.setItem('mb.parent', String(Date.now())); } catch (e) {} }
+  function lock() { try { sessionStorage.removeItem('mb.parent'); } catch (e) {} }
+  function pinHash(salt, pin) { return MB.hash('mbpin:' + salt + ':' + pin); }
+  var bad = 0, until = 0;
+  function keypad(onDone) {
+    var val = '', dots = h('div', { class: 'pindots', role: 'img' }), msg = h('p', { class: 'pinmsg', role: 'status', 'aria-live': 'polite' }), pad = h('div', { class: 'pinpad' });
+    function paint() { dots.innerHTML = ''; for (var i = 0; i < 4; i++) dots.appendChild(h('i', { class: i < val.length ? 'on' : '' })); dots.setAttribute('aria-label', val.length + ' / 4'); }
+    function reset(m) { val = ''; paint(); msg.textContent = m || ''; }
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].forEach(function (k) {
+      if (!k) { pad.appendChild(h('span')); return; }
+      pad.appendChild(h('button', { class: 'pinkey', type: 'button', 'aria-label': k === '⌫' ? t(W.pDel) : k, onclick: function () {
+        if (k === '⌫') val = val.slice(0, -1); else if (val.length < 4) val += k;
+        msg.textContent = ''; paint();
+        if (val.length === 4) { var v = val; setTimeout(function () { onDone(v, reset); }, 120); }
+      } }, k));
+    });
+    paint();
+    return h('div', { class: 'pinbox' }, dots, msg, pad);
+  }
+  function pinSet(el) {
+    var pr = A.prof(), first = null, holder = h('div');
+    el.appendChild(h('h1', null, '🔒 ' + t(W.pSetTitle))); el.appendChild(h('p', { class: 'muted' }, t(W.pNote))); el.appendChild(holder);
+    function ask(note) {
+      holder.innerHTML = '';
+      holder.appendChild(h('p', { class: 'pinask' }, t(first ? W.pAgain : W.pNew)));
+      var kp = keypad(function (v, reset) {
+        if (!first) { first = v; ask(); return; }
+        if (v !== first) { first = null; ask(t(W.pMismatch)); return; }
+        var salt = ''; for (var i = 0; i < 6; i++) salt += '0123456789abcdef'.charAt(R(16));
+        pr.salt = salt; pr.pin = pinHash(salt, v); A.saveProf(); unlock(); sfx('good'); A.route();
+      });
+      holder.appendChild(kp);
+      if (note) kp.querySelector('.pinmsg').textContent = note;
+    }
+    ask();
+  }
+  function pinEnter(el) {
+    var pr = A.prof();
+    el.appendChild(h('h1', null, '🔒 ' + t(W.pEnter))); el.appendChild(h('p', { class: 'muted' }, t(W.pEnterSub)));
+    el.appendChild(keypad(function (v, reset) {
+      if (Date.now() < until) { reset(t(W.pWait)); return; }
+      if (pinHash(pr.salt, v) === pr.pin) { bad = 0; unlock(); A.route(); return; }
+      sfx('bad');
+      if (++bad >= 5) { bad = 0; until = Date.now() + 60000; reset(t(W.pWait)); } else reset(t(W.pWrong));
+    }));
+    var box = h('div', { class: 'card pinforgot', hidden: 'hidden' }), inp = h('input', { type: 'text', maxlength: 5, autocomplete: 'off', 'aria-label': 'RESET', placeholder: 'RESET' });
+    box.appendChild(h('p', { class: 'muted small' }, t(W.pForgotNote))); box.appendChild(inp);
+    box.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { if (inp.value.trim().toUpperCase() === 'RESET') { pr.pin = ''; pr.salt = ''; A.saveProf(); A.route(); } } }, t(W.pClear)));
+    el.appendChild(h('button', { class: 'linkbtn', type: 'button', onclick: function () { box.hidden = !box.hidden; if (!box.hidden) inp.focus(); } }, t(W.pForgot)));
+    el.appendChild(box);
+  }
+  function kidName(x, i) { return x.name || t(W.kidN, { n: i + 1 }); }
+  function familyBody(el) {
+    var s = st(), c = s.cls || 1, p = progress(c), total = 0, pr = A.prof();
+    topicsOf(c).forEach(function (x) { total += x.best; });
+    el.appendChild(h('h1', null, '👪 ' + t(W.fTitle)));
+    el.appendChild(h('p', { class: 'muted' }, t(W.fSub, { name: s.name || t(W.fChild) })));
+    var week = h('div', { class: 'fweek', 'aria-label': t(W.fWeek) });
+    for (var i = 6; i >= 0; i--) { var m = minutes(i), d = new Date(); d.setDate(d.getDate() - i); week.appendChild(h('div', { class: 'fday' }, h('i', { class: m ? '' : 'none', style: 'height:' + Math.min(100, m * 6) + '%' }), h('small', null, d.toLocaleDateString(MB.lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'narrow' })))); }
+    el.appendChild(h('div', { class: 'card fsum' },
+      h('p', null, A.clsText(c) + ' · ' + t(W.fStars, { n: total })),
+      h('p', null, t(W.fDone, { a: p.done, b: p.total, c: c })),
+      foundations(c).length ? h('p', null, foundations(c).length === 1 ? t(W.fWeak1) : t(W.fWeak, { n: foundations(c).length })) : null,
+      h('b', null, t(W.fWeek)), week));
+
+    /* Restored Weekly WhatsApp Parent Report + 2-Minute Paper/Home Activity */
+    if (A.buildReport) {
+      var repLang = MB.lang;
+      var repBox = h('div', { class: 'card' });
+      function drawRep() {
+        repBox.innerHTML = '';
+        var rep = A.buildReport(repLang), mine = A.buildReport(MB.lang);
+        repBox.appendChild(h('h2', { style: 'margin:0 0 6px' }, '💬 ' + MB.t('par.title')));
+        repBox.appendChild(h('p', { style: 'margin:0 0 10px' }, mine.summary));
+        repBox.appendChild(h('div', { class: 'row', style: 'margin-top:0' },
+          h('button', { class: 'btn pri', type: 'button', onclick: function () { A.shareText(rep.text); } }, MB.t('par.share')),
+          h('button', { class: 'btn', type: 'button', onclick: function (e) { A.copyText(rep.text, e.target); } }, MB.t('par.copy'))));
+        var seg = h('div', { class: 'seg', style: 'margin-top:10px', role: 'group', 'aria-label': MB.t('par.sendIn') });
+        MB.LANGS.forEach(function (l) { seg.appendChild(A.chip(l.name, repLang === l.id, function () { repLang = l.id; drawRep(); })); });
+        repBox.appendChild(seg);
+        repBox.appendChild(h('button', { class: 'linkbtn', type: 'button', onclick: function () { A.shareText(A.buildReport(repLang, true).text); } }, MB.t('par.shareAnon')));
+        var time = new Date().toLocaleTimeString(repLang === 'hi' ? 'hi-IN' : 'en-IN', { hour: '2-digit', minute: '2-digit' });
+        var bubble = h('div', { class: 'bubble', html: A.msgHTML(rep.text) + '<span class="time">' + A.esc(time) + ' ✓✓</span>' });
+        repBox.appendChild(h('details', { class: 'faq', style: 'margin-top:8px' }, h('summary', null, MB.t('par.full')),
+          h('div', { class: 'phone', style: 'margin-top:8px' }, h('div', { class: 'who' }, 'MathBridge · ' + MB.t('par.weekly')), bubble)));
+      }
+      drawRep();
+      el.appendChild(repBox);
+    }
+
+    /* One-tap Backup / Restore Progress Code (protects against Safari 7-day wipe or phone switch) */
+    if (A.exportCode && A.importCode) {
+      var bkCard = h('div', { class: 'card' },
+        h('h2', { style: 'margin:0 0 4px' }, MB.lang === 'hi' ? '💾 प्रगति बैकअप / रीस्टोर' : '💾 Backup & Restore Progress'),
+        h('p', { class: 'muted small', style: 'margin:0 0 10px' }, MB.lang === 'hi'
+          ? 'अपने बच्चे के तारे सुरक्षित रखने के लिए कोड कॉपी करके WhatsApp या Notes में सेव करें। नए फ़ोन पर यही कोड पेस्ट करें।'
+          : 'Copy a backup code to WhatsApp or Notes so stars are never lost if browser data clears or you switch phones.'));
+      var bkMsg = h('p', { class: 'muted small', role: 'status', style: 'margin:8px 0 0;font-weight:700' });
+      var copyBtn = h('button', { class: 'btn pri block', type: 'button', onclick: function (e) {
+        var code = A.exportCode();
+        A.copyText(code, e.target);
+        bkMsg.textContent = MB.lang === 'hi' ? 'कोड कॉपी हो गया! इसे WhatsApp या Notes में सेव कर लें।' : 'Backup code copied! Save it in WhatsApp or Notes.';
+      } }, MB.lang === 'hi' ? '📋 बैकअप कोड कॉपी करें' : '📋 Copy backup code');
+      var restoreIn = h('input', { type: 'text', class: 'backup-inp', placeholder: 'MB1-...', 'aria-label': 'Backup code' });
+      var restoreBtn = h('button', { class: 'btn', type: 'button', onclick: function () {
+        if (A.importCode(restoreIn.value)) {
+          bkMsg.textContent = MB.lang === 'hi' ? '✓ प्रगति वापस आ गई!' : '✓ Progress restored!';
+          setTimeout(function () { A.route(); }, 500);
+        } else {
+          bkMsg.textContent = MB.lang === 'hi' ? 'यह कोड सही नहीं है। पूरा MB1-... कोड पेस्ट करें।' : 'Invalid code. Paste the full MB1-... code.';
+        }
+      } }, MB.lang === 'hi' ? 'रीस्टोर करें' : 'Restore');
+      bkCard.appendChild(copyBtn);
+      bkCard.appendChild(h('div', { class: 'faddrow', style: 'margin-top:10px' }, restoreIn, restoreBtn));
+      bkCard.appendChild(bkMsg);
+      el.appendChild(bkCard);
+    }
+    var kids = h('div', { class: 'card fkids' }, h('h2', null, t(W.kids))), list = h('div', { class: 'list' });
+    pr.list.forEach(function (x, i) {
+      var on = x.id === pr.active;
+      list.appendChild(h('div', { class: 'item fkid' + (on ? ' on' : '') },
+        h('span', { class: 'meav small', 'aria-hidden': 'true' }, x.avatar || '⭐'),
+        h('div', { class: 'grow' }, h('div', { class: 't' }, kidName(x, i)), h('div', { class: 'muted small' }, (x.cls ? A.clsText(x.cls) + ' · ' : '') + (on ? t(W.here) : ''))),
+        on ? null : h('button', { class: 'btn sm', type: 'button', onclick: function () { A.switchTo(x.id); } }, t(W.open)),
+        pr.list.length > 1 ? h('button', { class: 'btn sm danger', type: 'button', style: 'margin-top:0', onclick: function () { if (confirm(t(W.removeQ, { name: kidName(x, i) }))) A.removeChild(x.id); } }, t(W.remove)) : null));
+    });
+    kids.appendChild(list);
+    if (pr.list.length < 8) {
+      var nm = h('input', { type: 'text', maxlength: 20, 'aria-label': t(W.addName), placeholder: t(W.addName) });
+      kids.appendChild(h('div', { class: 'faddrow' }, nm, h('button', { class: 'btn pri', type: 'button', onclick: function () { A.addChild(nm.value); } }, '+ ' + t(W.addGo))));
+      kids.appendChild(h('p', { class: 'muted small' }, t(W.addNote)));
+    }
+    el.appendChild(kids);
+    el.appendChild(h('div', { class: 'card note' }, h('h3', null, t(W.fAcc)), h('p', { style: 'margin:0' }, t(W.fAccSub))));
+    el.appendChild(h('p', { class: 'muted small' }, '🔒 ' + t(W.fPriv)));
+    el.appendChild(A.dataBox());
+    el.appendChild(h('div', { class: 'row' },
+      h('button', { class: 'btn', type: 'button', onclick: function () { pr.pin = ''; pr.salt = ''; el.innerHTML = ''; pinSet(el); } }, t(W.changePin)),
+      h('button', { class: 'btn pri', type: 'button', onclick: function () { lock(); A.go('home'); } }, '🔒 ' + t(W.lockNow))));
+  }
+  V.family = function (el) {
+    var pr = A.prof();
+    if (unlocked()) { unlock(); familyBody(el); return; }
+    if (!pr.pin) pinSet(el); else pinEnter(el);
+  };
+
+  /* ---------- Who's learning? (shown once per visit when two or more children share the phone) ---------- */
+  V.who = function (el) {
+    var pr = A.prof();
+    if (pr.list.length < 2) { A.go('home'); return; }
+    el.appendChild(h('h1', null, t(W.whoTitle)));
+    var grid = h('div', { class: 'whogrid' });
+    pr.list.forEach(function (x, i) {
+      grid.appendChild(h('button', { class: 'whocard' + (x.id === pr.active ? ' on' : ''), type: 'button', onclick: function () { A.switchTo(x.id); } },
+        h('span', { class: 'meav', 'aria-hidden': 'true' }, x.avatar || '⭐'), h('b', null, kidName(x, i)), h('span', { class: 'muted small' }, x.cls ? A.clsText(x.cls) : ' ')));
+    });
+    el.appendChild(grid);
+    el.appendChild(h('a', { class: 'btn block', href: '#/family' }, '👪 ' + t(W.fTitle)));
+  };
+
+  /* ---------- Me tab ---------- */
+  var AVATARS = ['⭐', '🦁', '🐯', '🐼', '🦊', '🐸', '🐵', '🦉', '🐢', '🐬', '🚀', '🌻'];
+  V.me = function (el) {
+    var s = st(), c = s.cls || 1, total = 0, done = 0;
+    topicsOf(c).forEach(function (x) { total += x.best; if (x.best >= 2) done++; });
+    var av = AVATARS.indexOf(s.avatar) >= 0 ? s.avatar : '⭐';
+    el.appendChild(h('div', { class: 'card mehero' }, h('span', { class: 'meav', 'aria-hidden': 'true' }, av),
+      h('div', { class: 'grow' }, h('h1', null, s.name || t(W.explorer)), h('span', { class: 'muted' }, A.clsText(c))),
+      h('button', { class: 'chip', type: 'button', onclick: function () { if (MB.stages && MB.stages.openSheet) MB.stages.openSheet(); } }, t(W.meClass) + ' ✎')));
+    el.appendChild(h('div', { class: 'mestats' },
+      h('div', null, h('b', null, String(total)), h('small', null, t(W.meStars))),
+      h('div', null, h('b', null, String(daysThisWeek())), h('small', null, t(W.meDays))),
+      h('div', null, h('b', null, done + '/' + topicsOf(c).length), h('small', null, t(W.meChap)))));
+    var nameIn = h('input', { type: 'text', maxlength: 20, value: s.name || '', 'aria-label': t(W.meName), placeholder: t(W.meName),
+      oninput: function () { s.name = nameIn.value.replace(/[<>&]/g, '').trim(); A.save(); } });
+    el.appendChild(h('label', { class: 'mefield' }, h('b', null, t(W.meName)), nameIn));
+    var avRow = h('div', { class: 'meavs', role: 'group', 'aria-label': t(W.meAvatar) });
+    AVATARS.forEach(function (a) { avRow.appendChild(h('button', { class: 'meavbtn' + (a === av ? ' on' : ''), type: 'button', 'aria-pressed': a === av ? 'true' : 'false', 'aria-label': a, onclick: function () { s.avatar = a; A.save(); sfx('pop'); A.route(); } }, a)); });
+    el.appendChild(h('div', { class: 'mefield' }, h('b', null, t(W.meAvatar)), avRow));
+    var links = h('div', { class: 'list melinks' });
+    function link(href, label) { links.appendChild(h('a', { class: 'item', href: href }, h('div', { class: 'grow' }, h('div', { class: 't' }, label)), h('span', { 'aria-hidden': 'true' }, '›'))); }
+    if (A.prof().list.length > 1) link('#/who', '👪 ' + t(W.switchKid));
+    if (c <= 5) { link('#/stickers', t(W.meSticker)); link('#/learn', t(W.pStories)); }
+    else { link('#/map', t(W.meMap)); link('#/careers', t(W.meCareer)); }
+    el.appendChild(links);
+    el.appendChild(h('button', { class: 'btn block', type: 'button', style: 'margin-top:10px', onclick: function () { var g = document.querySelector('#hdr button.iconbtn'); if (g) g.click(); } }, t(W.meSettings)));
+    if (MB.install && MB.install.available && MB.install.available()) el.appendChild(h('button', { class: 'btn block', type: 'button', style: 'margin-top:10px', onclick: MB.install.open }, '📲 ' + L(T('Add to home screen', 'होम स्क्रीन पर जोड़ें'))));
+  };
+})();

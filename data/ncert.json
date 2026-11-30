@@ -1,0 +1,939 @@
+{
+ "_readme": "Official NCERT mathematics textbooks, Classes 1-10, 2026-27 reprint. Titles, chapter numbers and book names come from the Contents pages of the PDFs on ncert.nic.in. 'concepts' links chapters to our concept graph and is our own curation: a teacher should review it. Chapter PDFs: https://ncert.nic.in/textbook/pdf/<pdf>.pdf 'evidence' is a plain sentence a teacher can read: what the chapter really contains. 'unsure': true marks a link that has not been fully checked or fits only partly; a teacher should look at those first.",
+ "source": "https://ncert.nic.in/textbook.php",
+ "retrieved": "2026-11-26",
+ "edition": "2026-27 reprint",
+ "notes": {
+  "class6": "Class 6 is one book of 10 chapters (no Part II).",
+  "class9": "Class 9 Part II numbers its chapters 9 to 14.",
+  "class10": "Class 10 is the rationalised Mathematics book; reports suggest a new book from 2027-28 (unconfirmed).",
+  "class2": "Class 2 title is inferred from the file code 'jm' (Joyful Mathematics); its cover page had no text.",
+  "hindi": "Hindi titles not added yet."
+ },
+ "books": [
+  {
+   "id": "c1",
+   "cls": 1,
+   "series": "Joyful Mathematics",
+   "title": "Joyful Mathematics, Class 1",
+   "part": null,
+   "code": "aejm1",
+   "isbn": "978-93-5292-505-6",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Finding the Furry Cat!",
+     "pdf": "aejm101",
+     "strand": "Pre-number concepts"
+    },
+    {
+     "n": 2,
+     "title": "What is Long? What is Round?",
+     "pdf": "aejm102",
+     "strand": "Shapes"
+    },
+    {
+     "n": 3,
+     "title": "Mango Treat",
+     "pdf": "aejm103",
+     "strand": "Numbers 1 to 9"
+    },
+    {
+     "n": 4,
+     "title": "Making 10",
+     "pdf": "aejm104",
+     "strand": "Numbers 10 to 20"
+    },
+    {
+     "n": 5,
+     "title": "How Many?",
+     "pdf": "aejm105",
+     "strand": "Addition and subtraction of single-digit numbers"
+    },
+    {
+     "n": 6,
+     "title": "Vegetable Farm",
+     "pdf": "aejm106",
+     "strand": "Addition and subtraction up to 20"
+    },
+    {
+     "n": 7,
+     "title": "Lina’s Family",
+     "pdf": "aejm107",
+     "strand": "Measurement"
+    },
+    {
+     "n": 8,
+     "title": "Fun with Numbers",
+     "pdf": "aejm108",
+     "strand": "Numbers 21 to 99"
+    },
+    {
+     "n": 9,
+     "title": "Utsav",
+     "pdf": "aejm109",
+     "strand": "Patterns"
+    },
+    {
+     "n": 10,
+     "title": "How do I Spend my Day?",
+     "pdf": "aejm110",
+     "strand": "Time"
+    },
+    {
+     "n": 11,
+     "title": "How Many Times?",
+     "pdf": "aejm111",
+     "strand": "Multiplication"
+    },
+    {
+     "n": 12,
+     "title": "How Much Can We Spend?",
+     "pdf": "aejm112",
+     "strand": "Money"
+    },
+    {
+     "n": 13,
+     "title": "So Many Toys",
+     "pdf": "aejm113",
+     "strand": "Data handling"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "cls": 2,
+   "series": "Joyful Mathematics",
+   "title": "Joyful Mathematics, Class 2",
+   "part": null,
+   "code": "bejm1",
+   "isbn": "978-93-5292-426-4",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "A Day at the Beach",
+     "pdf": "bejm101",
+     "strand": "Counting in groups"
+    },
+    {
+     "n": 2,
+     "title": "Shapes Around Us",
+     "pdf": "bejm102",
+     "strand": "3D shapes"
+    },
+    {
+     "n": 3,
+     "title": "Fun with Numbers",
+     "pdf": "bejm103",
+     "strand": "Numbers 1 to 100"
+    },
+    {
+     "n": 4,
+     "title": "Shadow Story (Togalu)",
+     "pdf": "bejm104",
+     "strand": "2D shapes"
+    },
+    {
+     "n": 5,
+     "title": "Playing with Lines",
+     "pdf": "bejm105",
+     "strand": "Orientations of a line"
+    },
+    {
+     "n": 6,
+     "title": "Decoration for Festival",
+     "pdf": "bejm106",
+     "strand": "Addition and subtraction"
+    },
+    {
+     "n": 7,
+     "title": "Rani’s Gift",
+     "pdf": "bejm107",
+     "strand": "Measurement"
+    },
+    {
+     "n": 8,
+     "title": "Grouping and Sharing",
+     "pdf": "bejm108",
+     "strand": "Multiplication and division",
+     "concepts": [
+      "equal_share",
+      "mult_tables",
+      "division"
+     ],
+     "evidence": "The Contents page names this chapter 'Multiplication and Division'. Pages we could read: tables of 2, 3, 5 and 10, the table of 6 made from the table of 3, 'Let us Share' (gulab jamuns shared one by one, '1 for you, 1 for me') and word problems such as '27 candles equally in 3 boxes'. A few pages of our copy of the PDF are damaged and were not read."
+    },
+    {
+     "n": 9,
+     "title": "Which Season is it?",
+     "pdf": "bejm109",
+     "strand": "Measurement of time"
+    },
+    {
+     "n": 10,
+     "title": "Fun at the Fair",
+     "pdf": "bejm110",
+     "strand": "Money"
+    },
+    {
+     "n": 11,
+     "title": "Data Handling",
+     "pdf": "bejm111",
+     "strand": "Data handling"
+    }
+   ],
+   "title_inferred": true
+  },
+  {
+   "id": "c3",
+   "cls": 3,
+   "series": "Textbook of Mathematics",
+   "title": "Textbook of Mathematics, Class 3",
+   "part": null,
+   "code": "cemm1",
+   "isbn": "978-93-5292-816-3",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "What’s in a Name?",
+     "pdf": "cemm101"
+    },
+    {
+     "n": 2,
+     "title": "Toy Joy",
+     "pdf": "cemm102"
+    },
+    {
+     "n": 3,
+     "title": "Double Century",
+     "pdf": "cemm103"
+    },
+    {
+     "n": 4,
+     "title": "Vacation with My Nani Maa",
+     "pdf": "cemm104"
+    },
+    {
+     "n": 5,
+     "title": "Fun with Shapes",
+     "pdf": "cemm105"
+    },
+    {
+     "n": 6,
+     "title": "House of Hundreds – I",
+     "pdf": "cemm106"
+    },
+    {
+     "n": 7,
+     "title": "Raksha Bandhan",
+     "pdf": "cemm107"
+    },
+    {
+     "n": 8,
+     "title": "Fair Share",
+     "pdf": "cemm108",
+     "concepts": [
+      "equal_share"
+     ],
+     "evidence": "Not checked. Our copy of this chapter's PDF is damaged and the NCERT site would not give it to us again on 26 Nov 2026. Only the title, 'Fair Share', suggests sharing equally. A teacher should open the chapter and confirm.",
+     "unsure": true
+    },
+    {
+     "n": 9,
+     "title": "House of Hundreds – II",
+     "pdf": "cemm109"
+    },
+    {
+     "n": 10,
+     "title": "Fun at Class Party!",
+     "pdf": "cemm110"
+    },
+    {
+     "n": 11,
+     "title": "Filling and Lifting",
+     "pdf": "cemm111"
+    },
+    {
+     "n": 12,
+     "title": "Give and Take",
+     "pdf": "cemm112"
+    },
+    {
+     "n": 13,
+     "title": "Time Goes On",
+     "pdf": "cemm113"
+    },
+    {
+     "n": 14,
+     "title": "The Surajkund Fair",
+     "pdf": "cemm114"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "cls": 4,
+   "series": "Maths Mela",
+   "title": "Maths Mela, Grade 4",
+   "part": null,
+   "code": "demm1",
+   "isbn": "978-93-5729-703-5",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Shapes Around Us",
+     "pdf": "demm101"
+    },
+    {
+     "n": 2,
+     "title": "Hide and Seek",
+     "pdf": "demm102"
+    },
+    {
+     "n": 3,
+     "title": "Pattern Around Us",
+     "pdf": "demm103"
+    },
+    {
+     "n": 4,
+     "title": "Thousands Around Us",
+     "pdf": "demm104"
+    },
+    {
+     "n": 5,
+     "title": "Sharing and Measuring",
+     "pdf": "demm105",
+     "concepts": [
+      "equal_share",
+      "fraction_meaning"
+     ],
+     "evidence": "The chapter starts with sharing a sheet of paper equally and folding it into halves and quarters. A dhokla is shared among 2, 3, 4 and more people, which shows that more people means a smaller share. It also covers fractions of a collection, such as 1/4 of a box of barfis."
+    },
+    {
+     "n": 6,
+     "title": "Measuring Length",
+     "pdf": "demm106"
+    },
+    {
+     "n": 7,
+     "title": "The Cleanest Village",
+     "pdf": "demm107"
+    },
+    {
+     "n": 8,
+     "title": "Weigh it, Pour it",
+     "pdf": "demm108"
+    },
+    {
+     "n": 9,
+     "title": "Equal Groups",
+     "pdf": "demm109",
+     "concepts": [
+      "mult_tables",
+      "division",
+      "factors_multiples"
+     ],
+     "evidence": "Multiplication tables and charts. A section called 'Common Multiples' (a frog jumps in 3s, a squirrel in 4s: which numbers do both touch?). Division by sharing and by partial quotients; a note for teachers explains 'share' and 'measure' division problems."
+    },
+    {
+     "n": 10,
+     "title": "Elephants, Tigers, and Leopards",
+     "pdf": "demm110"
+    },
+    {
+     "n": 11,
+     "title": "Fun with Symmetry",
+     "pdf": "demm111"
+    },
+    {
+     "n": 12,
+     "title": "Ticking Clocks and Turning Calendar",
+     "pdf": "demm112"
+    },
+    {
+     "n": 13,
+     "title": "The Transport Museum",
+     "pdf": "demm113"
+    },
+    {
+     "n": 14,
+     "title": "Data Handling",
+     "pdf": "demm114"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "cls": 5,
+   "series": "Maths Mela",
+   "title": "Maths Mela, Grade 5",
+   "part": null,
+   "code": "eemm1",
+   "isbn": "978-93-5729-818-6",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "We the Travellers — I",
+     "pdf": "eemm101"
+    },
+    {
+     "n": 2,
+     "title": "Fractions",
+     "pdf": "eemm102",
+     "concepts": [
+      "fraction_meaning",
+      "number_line_frac",
+      "equiv_frac",
+      "compare_frac",
+      "mixed_improper"
+     ],
+     "evidence": "Fraction kit and equivalent fractions (1/3 = 2/6 = 3/9 = 4/12). Comparing fractions with the same bottom, with the same top and using 1 as a reference. Fractions on a number line. A section 'Fractions Greater Than 1': 5 pieces of 1/2 paratha = 5/2 = 2 1/2."
+    },
+    {
+     "n": 3,
+     "title": "Angles as Turns",
+     "pdf": "eemm103"
+    },
+    {
+     "n": 4,
+     "title": "We the Travellers — II",
+     "pdf": "eemm104"
+    },
+    {
+     "n": 5,
+     "title": "Far and Near",
+     "pdf": "eemm105"
+    },
+    {
+     "n": 6,
+     "title": "The Dairy Farm",
+     "pdf": "eemm106",
+     "concepts": [
+      "mult_tables"
+     ],
+     "evidence": "Weak link. The chapter is about ways of multiplying (doubling and halving, place-value tables, a product close to 100). It does not teach the tables themselves.",
+     "unsure": true
+    },
+    {
+     "n": 7,
+     "title": "Shapes and Patterns",
+     "pdf": "eemm107"
+    },
+    {
+     "n": 8,
+     "title": "Weight and Capacity",
+     "pdf": "eemm108"
+    },
+    {
+     "n": 9,
+     "title": "Coconut Farm",
+     "pdf": "eemm109",
+     "concepts": [
+      "division"
+     ],
+     "evidence": "Division of bigger numbers: '324 / 3: divide 324 into 3 equal parts', dividing using place value, and the partial quotients method. The first pages of our copy of the PDF are damaged, so only the later pages were read."
+    },
+    {
+     "n": 10,
+     "title": "Symmetrical Designs",
+     "pdf": "eemm110"
+    },
+    {
+     "n": 11,
+     "title": "Grandmother’s Quilt",
+     "pdf": "eemm111"
+    },
+    {
+     "n": 12,
+     "title": "Racing Seconds",
+     "pdf": "eemm112"
+    },
+    {
+     "n": 13,
+     "title": "Animal Jumps",
+     "pdf": "eemm113",
+     "concepts": [
+      "mult_tables",
+      "factors_multiples"
+     ],
+     "evidence": "Multiples and factors: '12 is the first common multiple of 3 and 4', 'the product of two factors gives a multiple', and common factors of two numbers."
+    },
+    {
+     "n": 14,
+     "title": "Maps and Locations",
+     "pdf": "eemm114"
+    },
+    {
+     "n": 15,
+     "title": "Data Through Pictures",
+     "pdf": "eemm115"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "cls": 6,
+   "series": "Ganita Prakash",
+   "title": "Ganita Prakash, Grade 6",
+   "part": null,
+   "code": "fegp1",
+   "isbn": "978-93-5292-717-3",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Patterns in Mathematics",
+     "pdf": "fegp101"
+    },
+    {
+     "n": 2,
+     "title": "Lines and Angles",
+     "pdf": "fegp102"
+    },
+    {
+     "n": 3,
+     "title": "Number Play",
+     "pdf": "fegp103"
+    },
+    {
+     "n": 4,
+     "title": "Data Handling and Presentation",
+     "pdf": "fegp104"
+    },
+    {
+     "n": 5,
+     "title": "Prime Time",
+     "pdf": "fegp105",
+     "concepts": [
+      "factors_multiples"
+     ],
+     "evidence": "Section 5.1 'Common Multiples and Common Factors' (the idli-vada game), then prime numbers, co-primes, prime factorisation and divisibility tests. The second half goes beyond our idea."
+    },
+    {
+     "n": 6,
+     "title": "Perimeter and Area",
+     "pdf": "fegp106"
+    },
+    {
+     "n": 7,
+     "title": "Fractions",
+     "pdf": "fegp107",
+     "concepts": [
+      "fraction_meaning",
+      "number_line_frac",
+      "equiv_frac",
+      "compare_frac",
+      "simplify_frac",
+      "mixed_improper",
+      "add_like",
+      "add_unlike"
+     ],
+     "evidence": "Sections: 7.1 Fractional Units and Equal Shares, 7.2 Parts of a Whole, 7.4 Number Line, 7.5 Mixed Fractions, 7.6 Equivalent Fractions (including expressing a fraction in lowest terms), 7.7 Comparing Fractions, 7.8 Addition and Subtraction of Fractions. Section 7.8 adds fractions with the same fractional unit and with different ones (Brahmagupta's method)."
+    },
+    {
+     "n": 8,
+     "title": "Playing with Constructions",
+     "pdf": "fegp108"
+    },
+    {
+     "n": 9,
+     "title": "Symmetry",
+     "pdf": "fegp109"
+    },
+    {
+     "n": 10,
+     "title": "The Other Side of Zero",
+     "pdf": "fegp110"
+    }
+   ]
+  },
+  {
+   "id": "c7p1",
+   "cls": 7,
+   "series": "Ganita Prakash",
+   "title": "Ganita Prakash, Grade 7, Part I",
+   "part": 1,
+   "code": "gegp1",
+   "isbn": "978-93-5729-983-1",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Large Numbers Around Us",
+     "pdf": "gegp101"
+    },
+    {
+     "n": 2,
+     "title": "Arithmetic Expressions",
+     "pdf": "gegp102"
+    },
+    {
+     "n": 3,
+     "title": "A Peek Beyond the Point",
+     "pdf": "gegp103"
+    },
+    {
+     "n": 4,
+     "title": "Expressions using Letter-Numbers",
+     "pdf": "gegp104"
+    },
+    {
+     "n": 5,
+     "title": "Parallel and Intersecting Lines",
+     "pdf": "gegp105"
+    },
+    {
+     "n": 6,
+     "title": "Number Play",
+     "pdf": "gegp106"
+    },
+    {
+     "n": 7,
+     "title": "A Tale of Three Intersecting Lines",
+     "pdf": "gegp107"
+    },
+    {
+     "n": 8,
+     "title": "Working with Fractions",
+     "pdf": "gegp108",
+     "concepts": [
+      "mult_frac",
+      "div_frac"
+     ],
+     "evidence": "Sections: 8.1 Multiplication of Fractions (including 'express the product in its lowest form' and 'convert it into a mixed fraction'), 8.2 Division of Fractions, 8.3 Some Problems Involving Fractions."
+    }
+   ]
+  },
+  {
+   "id": "c7p2",
+   "cls": 7,
+   "series": "Ganita Prakash",
+   "title": "Ganita Prakash, Grade 7, Part II",
+   "part": 2,
+   "code": "gegp2",
+   "isbn": "978-93-5729-156-9",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Geometric Twins",
+     "pdf": "gegp201"
+    },
+    {
+     "n": 2,
+     "title": "Operations with Integers",
+     "pdf": "gegp202"
+    },
+    {
+     "n": 3,
+     "title": "Finding Common Ground",
+     "pdf": "gegp203",
+     "concepts": [
+      "factors_multiples"
+     ],
+     "evidence": "Section 3.1 'The Greatest of All': common factors and the Highest Common Factor (HCF). Section 3.2 'Least, but not Last!': common multiples and the Lowest Common Multiple (LCM). Goes further than our idea (prime factorisation)."
+    },
+    {
+     "n": 4,
+     "title": "Another Peek Beyond the Point",
+     "pdf": "gegp204"
+    },
+    {
+     "n": 5,
+     "title": "Connecting the Dots...",
+     "pdf": "gegp205"
+    },
+    {
+     "n": 6,
+     "title": "Constructions and Tilings",
+     "pdf": "gegp206"
+    },
+    {
+     "n": 7,
+     "title": "Finding the Unknown",
+     "pdf": "gegp207",
+     "concepts": [
+      "lin_eq_frac"
+     ],
+     "evidence": "Not a full match. The chapter teaches basic equations: finding unknowns, solving step by step, 'Mind the Mistake, Mend the Mistake'. It is the step before equations with fractions, but fractions appear in it only once. Kept as a weak link until we add an idea for basic equations.",
+     "unsure": true
+    }
+   ]
+  },
+  {
+   "id": "c8p1",
+   "cls": 8,
+   "series": "Ganita Prakash",
+   "title": "Ganita Prakash, Grade 8, Part I",
+   "part": 1,
+   "code": "hegp1",
+   "isbn": "978-93-5729-642-7",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "A Square and A Cube",
+     "pdf": "hegp101"
+    },
+    {
+     "n": 2,
+     "title": "Power Play",
+     "pdf": "hegp102"
+    },
+    {
+     "n": 3,
+     "title": "A Story of Numbers",
+     "pdf": "hegp103"
+    },
+    {
+     "n": 4,
+     "title": "Quadrilaterals",
+     "pdf": "hegp104"
+    },
+    {
+     "n": 5,
+     "title": "Number Play",
+     "pdf": "hegp105"
+    },
+    {
+     "n": 6,
+     "title": "We Distribute, Yet Things Multiply",
+     "pdf": "hegp106"
+    },
+    {
+     "n": 7,
+     "title": "Proportional Reasoning-1",
+     "pdf": "hegp107",
+     "concepts": [
+      "ratio_intro"
+     ],
+     "evidence": "Sections: 7.2 Ratios, 7.3 Ratios in their Simplest Form (divide both terms by a common factor), 7.4 Problem Solving with Proportional Reasoning, 7.5 Sharing, but Not Equally!, 7.6 Unit Conversions."
+    }
+   ]
+  },
+  {
+   "id": "c8p2",
+   "cls": 8,
+   "series": "Ganita Prakash",
+   "title": "Ganita Prakash, Grade 8, Part II",
+   "part": 2,
+   "code": "hegp2",
+   "isbn": "978-93-5729-106-4",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Fractions in Disguise",
+     "pdf": "hegp201",
+     "concepts": [
+      "percentage"
+     ],
+     "evidence": "Based only on NCERT's own 'About the Book' page, which says Chapter 1 'introduces percentages and several applications'. Our copy of the chapter PDF is damaged and could not be downloaded again, so the chapter itself has not been read.",
+     "unsure": true
+    },
+    {
+     "n": 2,
+     "title": "The Baudhayana-Pythagoras Theorem",
+     "pdf": "hegp202"
+    },
+    {
+     "n": 3,
+     "title": "Proportional Reasoning-2",
+     "pdf": "hegp203",
+     "concepts": [
+      "ratio_intro"
+     ],
+     "evidence": "Sections: 3.2 Ratios in Maps, 3.3 Ratios with More than 2 Terms, 3.4 Dividing a Whole in a Given Ratio, 3.5 A Slice of the Pie (pie charts), 3.6 Inverse Proportions. One pie chart exercise uses percentages, but the chapter does not teach percentage."
+    },
+    {
+     "n": 4,
+     "title": "Exploring Some Geometric Themes",
+     "pdf": "hegp204"
+    },
+    {
+     "n": 5,
+     "title": "Tales by Dots and Lines",
+     "pdf": "hegp205"
+    },
+    {
+     "n": 6,
+     "title": "Algebra Play",
+     "pdf": "hegp206"
+    },
+    {
+     "n": 7,
+     "title": "Area",
+     "pdf": "hegp207"
+    }
+   ]
+  },
+  {
+   "id": "c9p1",
+   "cls": 9,
+   "series": "Ganita Manjari",
+   "title": "Ganita Manjari, Grade 9, Part I",
+   "part": 1,
+   "code": "iemh1",
+   "isbn": "978-93-5729-603-8",
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Orienting Yourself: The Use of Coordinates",
+     "pdf": "iemh101"
+    },
+    {
+     "n": 2,
+     "title": "Introduction to Linear Polynomials",
+     "pdf": "iemh102"
+    },
+    {
+     "n": 3,
+     "title": "The World of Numbers",
+     "pdf": "iemh103"
+    },
+    {
+     "n": 4,
+     "title": "Exploring Algebraic Identities",
+     "pdf": "iemh104"
+    },
+    {
+     "n": 5,
+     "title": "I’m Up and Down, and Round and Round",
+     "pdf": "iemh105"
+    },
+    {
+     "n": 6,
+     "title": "Measuring Space: Perimeter and Area",
+     "pdf": "iemh106"
+    },
+    {
+     "n": 7,
+     "title": "The Mathematics of Maybe: Introduction to Probability",
+     "pdf": "iemh107"
+    },
+    {
+     "n": 8,
+     "title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+     "pdf": "iemh108"
+    }
+   ]
+  },
+  {
+   "id": "c9p2",
+   "cls": 9,
+   "series": "Ganita Manjari",
+   "title": "Ganita Manjari, Grade 9, Part II",
+   "part": 2,
+   "code": "iemh2",
+   "isbn": "978-93-5729-236-8",
+   "chapters": [
+    {
+     "n": 9,
+     "title": "Propositions and their Converses",
+     "pdf": "iemh201"
+    },
+    {
+     "n": 10,
+     "title": "How Quantities Combine: Understanding Data",
+     "pdf": "iemh202"
+    },
+    {
+     "n": 11,
+     "title": "The World of Algorithms",
+     "pdf": "iemh203"
+    },
+    {
+     "n": 12,
+     "title": "Quadrilaterals",
+     "pdf": "iemh204"
+    },
+    {
+     "n": 13,
+     "title": "Two Variables, One Line",
+     "pdf": "iemh205"
+    },
+    {
+     "n": 14,
+     "title": "Math of Space: Surface Area and Volume",
+     "pdf": "iemh206"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "cls": 10,
+   "series": "Mathematics",
+   "title": "Mathematics, Class X",
+   "part": null,
+   "code": "jemh1",
+   "isbn": null,
+   "chapters": [
+    {
+     "n": 1,
+     "title": "Real Numbers",
+     "pdf": "jemh101"
+    },
+    {
+     "n": 2,
+     "title": "Polynomials",
+     "pdf": "jemh102"
+    },
+    {
+     "n": 3,
+     "title": "Pair of Linear Equations in Two Variables",
+     "pdf": "jemh103"
+    },
+    {
+     "n": 4,
+     "title": "Quadratic Equations",
+     "pdf": "jemh104"
+    },
+    {
+     "n": 5,
+     "title": "Arithmetic Progressions",
+     "pdf": "jemh105"
+    },
+    {
+     "n": 6,
+     "title": "Triangles",
+     "pdf": "jemh106"
+    },
+    {
+     "n": 7,
+     "title": "Coordinate Geometry",
+     "pdf": "jemh107"
+    },
+    {
+     "n": 8,
+     "title": "Introduction to Trigonometry",
+     "pdf": "jemh108"
+    },
+    {
+     "n": 9,
+     "title": "Some Applications of Trigonometry",
+     "pdf": "jemh109"
+    },
+    {
+     "n": 10,
+     "title": "Circles",
+     "pdf": "jemh110"
+    },
+    {
+     "n": 11,
+     "title": "Areas Related to Circles",
+     "pdf": "jemh111"
+    },
+    {
+     "n": 12,
+     "title": "Surface Areas and Volumes",
+     "pdf": "jemh112"
+    },
+    {
+     "n": 13,
+     "title": "Statistics",
+     "pdf": "jemh113"
+    },
+    {
+     "n": 14,
+     "title": "Probability",
+     "pdf": "jemh114"
+    }
+   ]
+  }
+ ]
+}

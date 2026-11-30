@@ -1,0 +1,420 @@
+{
+ "_note": "Career paths (Classes 6-12). General, well-established routes only; rules and dates change, so the page tells students to check the official site. maths = chapter ids in middle.js / secondary.js.",
+ "note": [
+  "Exam rules change every year. Always check the official website (UPSC, NTA, ICAI, DGCA, IBPS) for the latest details.",
+  "परीक्षा के नियम हर साल बदल सकते हैं। ताज़ा जानकारी के लिए हमेशा आधिकारिक वेबसाइट (UPSC, NTA, ICAI, DGCA, IBPS) देखें।"
+ ],
+ "list": [
+  {
+   "id": "ias",
+   "e": "🏛️",
+   "t": [
+    "IAS / IPS officer",
+    "IAS / IPS अधिकारी"
+   ],
+   "path": [
+    [
+     "After Class 10: any stream",
+     "कक्षा 10 के बाद: कोई भी विषय"
+    ],
+    [
+     "Any graduation degree",
+     "कोई भी स्नातक डिग्री"
+    ],
+    [
+     "UPSC Civil Services exam: Prelims, Mains, Interview",
+     "UPSC सिविल सेवा परीक्षा: प्रारंभिक, मुख्य, साक्षात्कार"
+    ]
+   ],
+   "why": [
+    "The Prelims CSAT paper tests Class 6-10 maths: percentages, ratios and reading data. On the job, a collector plans budgets and reads crop, rain and census numbers.",
+    "प्रारंभिक परीक्षा का CSAT पेपर कक्षा 6-10 का गणित जाँचता है: प्रतिशत, अनुपात और आँकड़े पढ़ना। नौकरी में कलेक्टर बजट बनाते हैं और फ़सल, बारिश व जनगणना के आँकड़े पढ़ते हैं।"
+   ],
+   "maths": [
+    "m7_p1_ch1",
+    "m8_p2_ch1",
+    "m8_p1_ch7",
+    "m6_ch4",
+    "m7_p2_ch5",
+    "s9_p2_ch10",
+    "s10_ch13"
+   ]
+  },
+  {
+   "id": "doctor",
+   "e": "🩺",
+   "t": [
+    "Doctor",
+    "डॉक्टर"
+   ],
+   "path": [
+    [
+     "After Class 10: Science with Biology (PCB)",
+     "कक्षा 10 के बाद: जीवविज्ञान के साथ विज्ञान (PCB)"
+    ],
+    [
+     "NEET-UG entrance exam",
+     "NEET-UG प्रवेश परीक्षा"
+    ],
+    [
+     "MBBS (about 5.5 years with internship)",
+     "MBBS (इंटर्नशिप सहित लगभग 5.5 वर्ष)"
+    ]
+   ],
+   "why": [
+    "NEET physics needs algebra, graphs and ratios. Doctors work out medicine doses by body weight, read lab reports and growth charts, and judge risk with probability.",
+    "NEET भौतिकी में बीजगणित, ग्राफ़ और अनुपात चाहिए। डॉक्टर शरीर के भार से दवा की मात्रा निकालते हैं, रिपोर्ट और ग्रोथ चार्ट पढ़ते हैं, और प्रायिकता से जोखिम समझते हैं।"
+   ],
+   "maths": [
+    "m7_p2_ch4",
+    "m8_p1_ch7",
+    "m8_p2_ch3",
+    "s9_p2_ch13",
+    "s10_ch13",
+    "s10_ch14"
+   ]
+  },
+  {
+   "id": "engineer",
+   "e": "⚙️",
+   "t": [
+    "Engineer",
+    "इंजीनियर"
+   ],
+   "path": [
+    [
+     "After Class 10: Science with Maths (PCM)",
+     "कक्षा 10 के बाद: गणित के साथ विज्ञान (PCM)"
+    ],
+    [
+     "JEE Main (and JEE Advanced for IITs) or state exams",
+     "JEE Main (IIT के लिए JEE Advanced) या राज्य परीक्षाएँ"
+    ],
+    [
+     "B.Tech / B.E. (4 years)",
+     "B.Tech / B.E. (4 वर्ष)"
+    ]
+   ],
+   "why": [
+    "Engineers use maths every day: equations for loads on a bridge, trigonometry for slopes and signals, volume for tanks and concrete, graphs for testing machines.",
+    "इंजीनियर रोज़ गणित लगाते हैं: पुल के भार के समीकरण, ढलान और सिग्नल के लिए त्रिकोणमिति, टंकी व कंक्रीट का आयतन, मशीन जाँचने के ग्राफ़।"
+   ],
+   "maths": [
+    "m8_p2_ch2",
+    "s9_p2_ch13",
+    "s10_ch3",
+    "s10_ch4",
+    "s10_ch7",
+    "s10_ch8",
+    "s10_ch12"
+   ]
+  },
+  {
+   "id": "architect",
+   "e": "📐",
+   "t": [
+    "Architect",
+    "वास्तुकार (आर्किटेक्ट)"
+   ],
+   "path": [
+    [
+     "After Class 10: Maths is required in Class 11-12",
+     "कक्षा 10 के बाद: 11-12 में गणित ज़रूरी"
+    ],
+    [
+     "NATA or JEE Main Paper 2",
+     "NATA या JEE Main पेपर 2"
+    ],
+    [
+     "B.Arch (5 years)",
+     "B.Arch (5 वर्ष)"
+    ]
+   ],
+   "why": [
+    "Architects draw plans to scale, work out floor area and material, use symmetry and tilings in design, and check that walls and roofs meet at the right angles.",
+    "आर्किटेक्ट पैमाने पर नक्शे बनाते हैं, फ़र्श का क्षेत्रफल और सामग्री निकालते हैं, डिज़ाइन में सममिति और टाइलिंग लगाते हैं, और कोण जाँचते हैं।"
+   ],
+   "maths": [
+    "m6_ch6",
+    "m6_ch9",
+    "m7_p2_ch6",
+    "m8_p2_ch2",
+    "m8_p2_ch7",
+    "s9_p2_ch14",
+    "s10_ch12"
+   ]
+  },
+  {
+   "id": "ca",
+   "e": "📒",
+   "t": [
+    "Chartered Accountant (CA)",
+    "चार्टर्ड अकाउंटेंट (CA)"
+   ],
+   "path": [
+    [
+     "After Class 10: Commerce (Maths helps a lot)",
+     "कक्षा 10 के बाद: कॉमर्स (गणित बहुत मदद करता है)"
+    ],
+    [
+     "CA Foundation after Class 12 (ICAI)",
+     "कक्षा 12 के बाद CA फ़ाउंडेशन (ICAI)"
+    ],
+    [
+     "CA Intermediate, articleship, CA Final",
+     "CA इंटरमीडिएट, आर्टिकलशिप, CA फ़ाइनल"
+    ]
+   ],
+   "why": [
+    "CA Foundation has a Quantitative Aptitude paper: maths, logic and statistics. A CA works with percentages, interest, profit and loss, and company data.",
+    "CA फ़ाउंडेशन में मात्रात्मक योग्यता का पेपर है: गणित, तर्क और सांख्यिकी। CA प्रतिशत, ब्याज, लाभ-हानि और कंपनी के आँकड़ों के साथ काम करते हैं।"
+   ],
+   "maths": [
+    "m7_p1_ch1",
+    "m7_p1_ch3",
+    "m8_p2_ch1",
+    "m8_p1_ch7",
+    "s10_ch5",
+    "s10_ch13"
+   ]
+  },
+  {
+   "id": "pilot",
+   "e": "✈️",
+   "t": [
+    "Pilot",
+    "पायलट"
+   ],
+   "path": [
+    [
+     "After Class 10: Physics and Maths in Class 11-12",
+     "कक्षा 10 के बाद: 11-12 में भौतिकी और गणित"
+    ],
+    [
+     "Flying school and DGCA exams for a Commercial Pilot Licence",
+     "फ़्लाइंग स्कूल और कमर्शियल पायलट लाइसेंस के लिए DGCA परीक्षाएँ"
+    ],
+    [
+     "Medical fitness check",
+     "मेडिकल फ़िटनेस जाँच"
+    ]
+   ],
+   "why": [
+    "Pilots work out speed, distance and time, fuel per hour, headings in degrees, and climb and descent angles: proportional reasoning and trigonometry in the sky.",
+    "पायलट गति, दूरी और समय, प्रति घंटा ईंधन, डिग्री में दिशा, और चढ़ने-उतरने के कोण निकालते हैं: आसमान में अनुपात और त्रिकोणमिति।"
+   ],
+   "maths": [
+    "m6_ch2",
+    "m8_p1_ch7",
+    "s9_p1_ch1",
+    "s10_ch8",
+    "s10_ch9"
+   ]
+  },
+  {
+   "id": "defence",
+   "e": "🎖️",
+   "t": [
+    "Army, Navy or Air Force officer",
+    "थल सेना, नौसेना या वायु सेना अधिकारी"
+   ],
+   "path": [
+    [
+     "After Class 10: Maths and Physics keep every wing open",
+     "कक्षा 10 के बाद: गणित और भौतिकी से हर शाखा खुली रहती है"
+    ],
+    [
+     "NDA exam by UPSC (has a full Maths paper)",
+     "UPSC की NDA परीक्षा (पूरा गणित का पेपर)"
+    ],
+    [
+     "SSB interview and training at NDA",
+     "SSB साक्षात्कार और NDA में प्रशिक्षण"
+    ]
+   ],
+   "why": [
+    "The NDA Maths paper covers algebra, trigonometry, coordinates and probability. Officers read maps with coordinates and bearings and judge distances and heights.",
+    "NDA गणित पेपर में बीजगणित, त्रिकोणमिति, निर्देशांक और प्रायिकता आते हैं। अधिकारी निर्देशांक और दिशा से नक्शे पढ़ते हैं और दूरी-ऊँचाई का अनुमान लगाते हैं।"
+   ],
+   "maths": [
+    "s9_p1_ch1",
+    "s10_ch4",
+    "s10_ch7",
+    "s10_ch8",
+    "s10_ch9",
+    "s10_ch14"
+   ]
+  },
+  {
+   "id": "data",
+   "e": "🤖",
+   "t": [
+    "Data scientist / AI engineer",
+    "डेटा साइंटिस्ट / AI इंजीनियर"
+   ],
+   "path": [
+    [
+     "After Class 10: Maths in Class 11-12",
+     "कक्षा 10 के बाद: 11-12 में गणित"
+    ],
+    [
+     "Degree in computer science, statistics, maths or engineering",
+     "कंप्यूटर साइंस, सांख्यिकी, गणित या इंजीनियरिंग में डिग्री"
+    ],
+    [
+     "Projects, internships and a strong portfolio",
+     "प्रोजेक्ट, इंटर्नशिप और अच्छा पोर्टफ़ोलियो"
+    ]
+   ],
+   "why": [
+    "AI learns from data. Data scientists use averages, graphs, probability and step-by-step algorithms to find patterns: like which crops will grow best or which songs you will like.",
+    "AI आँकड़ों से सीखता है। डेटा साइंटिस्ट औसत, ग्राफ़, प्रायिकता और एल्गोरिद्म से पैटर्न ढूँढते हैं: जैसे कौन-सी फ़सल अच्छी उगेगी या तुम्हें कौन-से गाने पसंद आएँगे।"
+   ],
+   "maths": [
+    "m6_ch1",
+    "m6_ch4",
+    "m7_p2_ch5",
+    "s9_p1_ch7",
+    "s9_p2_ch10",
+    "s9_p2_ch11",
+    "s10_ch13"
+   ]
+  },
+  {
+   "id": "banker",
+   "e": "🏦",
+   "t": [
+    "Bank officer",
+    "बैंक अधिकारी"
+   ],
+   "path": [
+    [
+     "After Class 10: any stream",
+     "कक्षा 10 के बाद: कोई भी विषय"
+    ],
+    [
+     "Any graduation degree",
+     "कोई भी स्नातक डिग्री"
+    ],
+    [
+     "IBPS / SBI PO or Clerk exams",
+     "IBPS / SBI PO या क्लर्क परीक्षाएँ"
+    ]
+   ],
+   "why": [
+    "Bank exams have Quantitative Aptitude and Data Interpretation: percentages, ratios, averages and interest. At work, bankers calculate loans, EMIs and savings growth.",
+    "बैंक परीक्षाओं में मात्रात्मक योग्यता और आँकड़ा विश्लेषण होता है: प्रतिशत, अनुपात, औसत और ब्याज। नौकरी में ऋण, EMI और बचत की बढ़त निकालते हैं।"
+   ],
+   "maths": [
+    "m7_p1_ch1",
+    "m7_p1_ch3",
+    "m8_p2_ch1",
+    "m8_p1_ch7",
+    "m7_p2_ch5",
+    "s10_ch5"
+   ]
+  },
+  {
+   "id": "gamedev",
+   "e": "🎮",
+   "t": [
+    "Game / app developer",
+    "गेम / ऐप डेवलपर"
+   ],
+   "path": [
+    [
+     "After Class 10: Maths helps (any stream can learn coding)",
+     "कक्षा 10 के बाद: गणित मदद करता है (कोडिंग कोई भी सीख सकता है)"
+    ],
+    [
+     "Degree or diploma in computer science, or self-learning",
+     "कंप्यूटर साइंस में डिग्री/डिप्लोमा, या ख़ुद सीखना"
+    ],
+    [
+     "Build and publish your own games and apps",
+     "अपने गेम और ऐप बनाकर प्रकाशित करो"
+    ]
+   ],
+   "why": [
+    "Every game screen is a coordinate grid. Angles and trigonometry move characters, probability decides random rewards, and algorithms make the game think.",
+    "हर गेम स्क्रीन एक निर्देशांक ग्रिड है। कोण और त्रिकोणमिति से पात्र चलते हैं, प्रायिकता से इनाम तय होते हैं, और एल्गोरिद्म गेम को सोचने देते हैं।"
+   ],
+   "maths": [
+    "m6_ch2",
+    "s9_p1_ch1",
+    "s9_p2_ch11",
+    "s10_ch7",
+    "s10_ch8",
+    "s10_ch14"
+   ]
+  },
+  {
+   "id": "business",
+   "e": "🛍️",
+   "t": [
+    "Entrepreneur / shop owner",
+    "उद्यमी / दुकान मालिक"
+   ],
+   "path": [
+    [
+     "Any stream: Commerce helps",
+     "कोई भी विषय: कॉमर्स मदद करता है"
+    ],
+    [
+     "Learn by doing: start small, keep accounts",
+     "करके सीखो: छोटे से शुरू करो, हिसाब रखो"
+    ],
+    [
+     "Optional: BBA / MBA",
+     "चाहो तो: BBA / MBA"
+    ]
+   ],
+   "why": [
+    "Shop owners set prices with percentages, work out profit and discounts, track sales with graphs, and plan stock with ratios.",
+    "दुकान मालिक प्रतिशत से दाम तय करते हैं, लाभ और छूट निकालते हैं, ग्राफ़ से बिक्री देखते हैं, और अनुपात से माल की योजना बनाते हैं।"
+   ],
+   "maths": [
+    "m7_p1_ch3",
+    "m8_p2_ch1",
+    "m8_p1_ch7",
+    "m8_p2_ch3",
+    "m6_ch4",
+    "s10_ch5"
+   ]
+  },
+  {
+   "id": "teacher",
+   "e": "👩‍🏫",
+   "t": [
+    "Maths teacher",
+    "गणित शिक्षक"
+   ],
+   "path": [
+    [
+     "After Class 10: Maths in Class 11-12",
+     "कक्षा 10 के बाद: 11-12 में गणित"
+    ],
+    [
+     "Graduation with Maths, then B.Ed",
+     "गणित के साथ स्नातक, फिर B.Ed"
+    ],
+    [
+     "CTET / State TET for school jobs",
+     "स्कूल नौकरी के लिए CTET / राज्य TET"
+    ]
+   ],
+   "why": [
+    "A maths teacher needs every chapter, and also the bridges between them: knowing exactly which earlier idea a child is missing.",
+    "गणित शिक्षक को हर अध्याय चाहिए, और उनके बीच के पुल भी: यह जानना कि बच्चे से कौन-सा पिछला विचार छूट गया है।"
+   ],
+   "maths": [
+    "m6_ch1",
+    "m6_ch7",
+    "m7_p2_ch3",
+    "m8_p1_ch1",
+    "s10_ch1",
+    "s10_ch4"
+   ]
+  }
+ ]
+}

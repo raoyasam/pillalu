@@ -1,0 +1,1635 @@
+{
+ "_note": "Secondary stage (Classes 9-10) NCERT chapter explainers in English and Hindi. Follows Ganita Manjari (Class 9 Parts I & II) and Mathematics (Class 10).",
+ "s9_p1_ch1": {
+  "big": [
+   "The Cartesian plane uses two perpendicular axes to give every point a unique address (x, y) across four quadrants.",
+   "कार्तीय तल दो लंबवत अक्षों की मदद से चारों चतुर्थांशों में हर बिंदु को एक अनोखा पता (x, y) देता है।"
+  ],
+  "steps": [
+   [
+    "Quadrant I: (+, +)  |  Quadrant II: (−, +)\nQuadrant III: (−, −) | Quadrant IV: (+, −)",
+    "The x-axis (horizontal) and y-axis (vertical) divide the plane into 4 quadrants numbered counter-clockwise from top-right. Just look at the signs of x and y!",
+    "x-अक्ष और y-अक्ष तल को 4 चतुर्थांशों में बाँटते हैं (ऊपर-दाएँ से वामावर्त)। केवल x और y के चिह्न देखकर चतुर्थांश पहचानो!"
+   ],
+   [
+    "Abscissa = x-coordinate (distance from y-axis)\nOrdinate = y-coordinate (distance from x-axis)",
+    "For P(−3, 5): the abscissa is −3 and the ordinate is 5. Because x < 0 and y > 0, P lies in Quadrant II!",
+    "P(−3, 5) में भुज (x-निर्देशांक) = −3 और कोटि (y-निर्देशांक) = 5 है। चूँकि x < 0 और y > 0, P दूसरे चतुर्थांश में है!"
+   ],
+   [
+    "Origin: (0, 0)\nOn x-axis: (a, 0)  |  On y-axis: (0, b)",
+    "Points on an axis do NOT belong to any quadrant! Any point (a, 0) sits on the x-axis; any point (0, b) sits on the y-axis.",
+    "अक्ष पर स्थित बिंदु किसी चतुर्थांश में नहीं होते! (a, 0) x-अक्ष पर और (0, b) y-अक्ष पर स्थित होता है।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "In which quadrant does the point (−4, −7) lie, and what is its distance from the x-axis?",
+    "बिंदु (−4, −7) किस चतुर्थांश में है, और x-अक्ष से इसकी दूरी कितनी है?"
+   ],
+   "steps": [
+    [
+     "Both x = −4 and y = −7 are negative → (−, −) is Quadrant III.",
+     "x = −4 और y = −7 दोनों ऋणात्मक हैं → (−, −) तीसरा चतुर्थांश है।"
+    ],
+    [
+     "Distance from the x-axis is |y| = |−7| = 7 units (distance is always positive!).",
+     "x-अक्ष से दूरी = |y| = |−7| = 7 इकाई (दूरी हमेशा धनात्मक होती है!)।"
+    ]
+   ],
+   "ans": [
+    "Quadrant III; 7 units",
+    "तीसरा चतुर्थांश; 7 इकाई"
+   ]
+  },
+  "life": [
+   "GPS latitude & longitude, radar screens, computer-game pixel grids and architectural CAD drawings.",
+   "GPS अक्षांश-देशांतर, रडार स्क्रीन, वीडियो-गेम ग्रिड और इंजीनियरिंग नक़्शे।"
+  ],
+  "tip": [
+   "Watch the classic swap: distance from the x-axis is |y|, and distance from the y-axis is |x|!",
+   "आम ग़लती से बचो: x-अक्ष से दूरी |y| होती है, और y-अक्ष से दूरी |x|!"
+  ]
+ },
+ "s9_p1_ch2": {
+  "big": [
+   "A linear polynomial has the form p(x) = ax + b (degree 1, a ≠ 0). Its unique zero is x = −b/a, where its straight-line graph crosses the x-axis.",
+   "रैखिक बहुपद का रूप p(x) = ax + b (घात 1, a ≠ 0) होता है। इसका एकमात्र शून्यक x = −b/a है, जहाँ इसका ग्राफ़ x-अक्ष को काटता है।"
+  ],
+  "steps": [
+   [
+    "Linear polynomial: p(x) = ax + b  (a ≠ 0)\nHighest power of x is 1 (degree = 1)",
+    "Examples: 3x − 6, −2x + 5, or 7x. A plain number like 5 is a constant polynomial (degree 0), while x² + 1 is quadratic (degree 2).",
+    "उदाहरण: 3x − 6, −2x + 5, या 7x। अकेली संख्या 5 अचर बहुपद (घात 0) है, जबकि x² + 1 द्विघात (घात 2) है।"
+   ],
+   [
+    "Zero of p(x) = ax + b:\nSet ax + b = 0  →  x = −{b/a}",
+    "A zero (root) of a polynomial is the value of x that makes p(x) = 0! For p(x) = 2x − 8: set 2x − 8 = 0 → x = 4.",
+    "बहुपद का शून्यक x का वह मान है जिससे p(x) = 0 हो जाए! p(x) = 2x − 8 के लिए: 2x − 8 = 0 → x = 4।"
+   ],
+   [
+    "Graph of y = ax + b is ALWAYS a straight line!",
+    "It crosses the y-axis at (0, b) and the x-axis at (−b/a, 0). A linear polynomial has at most ONE zero!",
+    "y = ax + b का ग्राफ़ हमेशा एक सीधी रेखा होता है! रैखिक बहुपद का ठीक एक ही शून्यक होता है।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the zero of the linear polynomial p(x) = 3x + 12.",
+    "रैखिक बहुपद p(x) = 3x + 12 का शून्यक ज्ञात करो।"
+   ],
+   "steps": [
+    [
+     "Set p(x) = 0 → 3x + 12 = 0.",
+     "p(x) = 0 रखो → 3x + 12 = 0।"
+    ],
+    [
+     "Subtract 12 from both sides: 3x = −12.",
+     "दोनों ओर 12 घटाओ: 3x = −12।"
+    ],
+    [
+     "Divide by 3: x = −4.",
+     "3 से भाग दो: x = −4।"
+    ]
+   ],
+   "ans": [
+    "x = −4",
+    "x = −4"
+   ]
+  },
+  "life": [
+   "Converting Celsius to Fahrenheit (F = 1.8C + 32), mobile data billing plans and uniform-speed travel.",
+   "सेल्सियस को फ़ारेनहाइट में बदलना (F = 1.8C + 32), बिजली बिल और एकसमान चाल की यात्रा।"
+  ],
+  "tip": [
+   "Always check your zero by plugging it back into p(x) — you should get exactly 0!",
+   "शून्यक को वापस p(x) में रखकर ज़रूर जाँचो — उत्तर ठीक 0 आना चाहिए!"
+  ]
+ },
+ "s9_p1_ch3": {
+  "big": [
+   "Real numbers combine rational numbers (fractions p/q) and irrational numbers (like √2 and π whose decimals never end or repeat).",
+   "वास्तविक संख्याएँ परिमेय संख्याओं (भिन्न p/q) और अपरिमेय संख्याओं (जैसे √2 और π जिनके दशमलव कभी समाप्त या दोहराते नहीं) से मिलकर बनती हैं।"
+  ],
+  "steps": [
+   [
+    "Rational: {p/q} (q ≠ 0) → terminating or repeating decimal\nIrrational: √2, √3, π → non-terminating, non-repeating",
+    "Every integer and fraction is rational (like 0.333… = {1/3}). Square roots of non-perfect squares (√2, √5) are irrational!",
+    "हर पूर्णांक और भिन्न परिमेय है (जैसे 0.333… = {1/3})। जो पूर्ण वर्ग नहीं हैं उनका वर्गमूल (√2, √5) अपरिमेय होता है!"
+   ],
+   [
+    "Rationalising the Denominator:\n{1/√a} × {√a/√a} = {√a/a}",
+    "To remove a square root from the bottom, multiply top and bottom by √a (or by the conjugate a − √b for {1/(a+√b)})!",
+    "हर से वर्गमूल हटाने के लिए अंश और हर को √a से गुणा करो (या a + √b के लिए संयुग्मी a − √b से)!"
+   ],
+   [
+    "Real Exponent Laws:\na^(1/n) = ⁿ√a   |   (a^m)^n = a^(mn)",
+    "Fractional powers mean roots! 16^(1/2) = √16 = 4, and 27^(1/3) = ∛27 = 3. All Class 8 exponent laws still work!",
+    "भिन्न वाली घात का मतलब मूल है! 16^(1/2) = √16 = 4, और 27^(1/3) = ∛27 = 3। घातांक के सारे नियम यहाँ भी चलते हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Evaluate 8^(2/3) and rationalise {1/√5}.",
+    "8^(2/3) का मान निकालो और {1/√5} के हर का परिमेयकरण करो।"
+   ],
+   "steps": [
+    [
+     "8 = 2³, so 8^(2/3) = (2³)^(2/3) = 2² = 4.",
+     "8 = 2³, इसलिए 8^(2/3) = (2³)^(2/3) = 2² = 4।"
+    ],
+    [
+     "Multiply top & bottom by √5: {1/√5} × {√5/√5} = {√5/5}.",
+     "अंश व हर को √5 से गुणा करो: {√5/5}।"
+    ]
+   ],
+   "ans": [
+    "4 and {√5/5}",
+    "4 और {√5/5}"
+   ]
+  },
+  "life": [
+   "Diagonal of a 1 m square tile is √2 m, A4 paper ratio is 1 : √2, and circle measurements use π.",
+   "1 मी वर्ग टाइल का विकर्ण √2 मी, A4 कागज़ का अनुपात 1 : √2, और वृत्त के नाप में π।"
+  ],
+  "tip": [
+   "Remember: √(a + b) is NOT √a + √b! (Check: √(9 + 16) = √25 = 5, NOT 3 + 4 = 7!)",
+   "याद रखो: √(a + b) बराबर √a + √b नहीं होता! (√(9 + 16) = 5 है, 3 + 4 = 7 नहीं!)"
+  ]
+ },
+ "s9_p1_ch4": {
+  "big": [
+   "Algebraic identities extend beyond squares to cubes and three-term sums, making fast expansion and factorisation effortless.",
+   "बीजीय सर्वसमिकाएँ वर्गों से आगे बढ़कर घनों और तीन पदों तक जाती हैं, जिससे प्रसार और गुणनखंडन बहुत आसान हो जाता है।"
+  ],
+  "steps": [
+   [
+    "(x + a)(x + b) = x² + (a + b)x + ab\n(a + b + c)² = a² + b² + c² + 2ab + 2bc + 2ca",
+    "To factorise x² + 7x + 12, find two numbers that ADD to 7 and MULTIPLY to 12 → 3 and 4 → (x + 3)(x + 4)!",
+    "x² + 7x + 12 के गुणनखंड के लिए दो संख्याएँ ढूँढो जिनका योग 7 और गुणनफल 12 हो → 3 और 4 → (x + 3)(x + 4)!"
+   ],
+   [
+    "(a + b)³ = a³ + b³ + 3ab(a + b)\n(a − b)³ = a³ − b³ − 3ab(a − b)",
+    "Great for mental cubes! 101³ = (100 + 1)³ = 1000000 + 1 + 300(101) = 10,30,301!",
+    "मानसिक घन के लिए बेहतरीन! 101³ = (100 + 1)³ = 1000000 + 1 + 300(101) = 10,30,301!"
+   ],
+   [
+    "a³ + b³ = (a + b)(a² − ab + b²)\na³ − b³ = (a − b)(a² + ab + b²)",
+    "Notice the middle sign in the second bracket is always OPPOSITE to the first bracket! And if a + b + c = 0, then a³ + b³ + c³ = 3abc!",
+    "ध्यान दो: दूसरे कोष्ठक के बीच का चिह्न हमेशा पहले कोष्ठक का उल्टा होता है! और यदि a + b + c = 0 हो, तो a³ + b³ + c³ = 3abc!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Factorise x² + 8x + 15.",
+    "x² + 8x + 15 का गुणनखंड करो।"
+   ],
+   "steps": [
+    [
+     "Find two numbers a, b with a + b = 8 and a × b = 15.",
+     "दो संख्याएँ a, b ढूँढो जहाँ a + b = 8 और a × b = 15।"
+    ],
+    [
+     "3 + 5 = 8 and 3 × 5 = 15.",
+     "3 + 5 = 8 और 3 × 5 = 15।"
+    ],
+    [
+     "Write as (x + 3)(x + 5).",
+     "उत्तर: (x + 3)(x + 5)।"
+    ]
+   ],
+   "ans": [
+    "(x + 3)(x + 5)",
+    "(x + 3)(x + 5)"
+   ]
+  },
+  "life": [
+   "Volume changes in 3D packaging, simplifying engineering formulas and fast mental arithmetic.",
+   "3D पैकेजिंग के आयतन में बदलाव, इंजीनियरिंग सूत्रों को सरल करना और तेज़ मानसिक गणना।"
+  ],
+  "tip": [
+   "If a + b + c = 0, skip cubing altogether: a³ + b³ + c³ = 3abc! (e.g., (−12)³ + 7³ + 5³ = 3(−12)(7)(5) = −1260).",
+   "यदि a + b + c = 0 हो, तो सीधे सूत्र लगाओ: a³ + b³ + c³ = 3abc!"
+  ]
+ },
+ "s9_p1_ch5": {
+  "big": [
+   "Circles obey remarkably clean angle laws: the central angle is twice the angle at the circumference, an angle in a semicircle is 90°, and opposite angles of a cyclic quadrilateral sum to 180°.",
+   "वृत्त में कोणों के सुंदर नियम चलते हैं: केंद्र पर बना कोण परिधि के कोण का दोगुना होता है, अर्धवृत्त का कोण 90° होता है, और चक्रीय चतुर्भुज के सम्मुख कोणों का योग 180° होता है।"
+  ],
+  "steps": [
+   [
+    "Angle at Centre = 2 × Angle at Circumference\n(subtended by the same arc)",
+    "If an arc makes a 100° angle at the centre O, then any angle it makes on the remaining circle is half of that: 50°!",
+    "यदि कोई चाप केंद्र O पर 100° का कोण बनाता है, तो परिधि पर बना कोण उसका आधा यानी 50° होगा!"
+   ],
+   [
+    "Angle in a Semicircle = 90°!\nPerpendicular from centre bisects a chord.",
+    "Since a diameter makes 180° at the centre, any triangle on a diameter has a 90° corner on the circle! Also, equal chords are equidistant from the centre.",
+    "व्यास केंद्र पर 180° बनाता है, इसलिए अर्धवृत्त में बना हर कोण 90° होता है! केंद्र से जीवा पर लंब उसे दो बराबर भागों में बाँटता है।"
+   ],
+   [
+    "Cyclic Quadrilateral (all 4 corners on a circle):\nOpposite angles add to 180°!",
+    "In a cyclic quadrilateral ABCD, ∠A + ∠C = 180° and ∠B + ∠D = 180°. If ∠A = 75°, then ∠C = 105°!",
+    "चक्रीय चतुर्भुज ABCD में ∠A + ∠C = 180° और ∠B + ∠D = 180°। यदि ∠A = 75°, तो ∠C = 105°!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "An arc subtends 130° at the centre of a circle. What angle does it subtend at a point on the remaining circle?",
+    "एक चाप वृत्त के केंद्र पर 130° का कोण बनाता है। शेष परिधि के किसी बिंदु पर यह कितना कोण बनाएगा?"
+   ],
+   "steps": [
+    [
+     "Angle at circumference = ½ × Angle at centre.",
+     "परिधि पर कोण = ½ × केंद्र पर कोण।"
+    ],
+    [
+     "Angle = ½ × 130° = 65°.",
+     "कोण = ½ × 130° = 65°।"
+    ]
+   ],
+   "ans": [
+    "65°",
+    "65°"
+   ]
+  },
+  "life": [
+   "Ferris wheels, camera lenses, arched bridges, clock gears and satellite dishes.",
+   "झूले (फ़ेरिस व्हील), कैमरे के लेंस, मेहराबदार पुल और घड़ी के गियर।"
+  ],
+  "tip": [
+   "See a diameter inside a circle? Immediately look for a hidden 90° right angle on the circumference!",
+   "वृत्त में व्यास दिखे तो तुरंत परिधि पर छिपा हुआ 90° का समकोण ढूँढो!"
+  ]
+ },
+ "s9_p1_ch6": {
+  "big": [
+   "Heron's formula finds the area of ANY triangle using only its three side lengths a, b, c — no height needed!",
+   "हीरोन का सूत्र बिना ऊँचाई के, केवल तीनों भुजाओं a, b, c की लंबाई से किसी भी त्रिभुज का क्षेत्रफल निकाल देता है!"
+  ],
+  "steps": [
+   [
+    "Semi-perimeter: s = {a + b + c / 2}",
+    "Step 1: Add the three sides (perimeter) and divide by 2 to get the semi-perimeter s.",
+    "पहला कदम: तीनों भुजाओं का योग (परिमाप) निकालकर 2 से भाग दो — यही अर्ध-परिमाप s है।"
+   ],
+   [
+    "Heron's Formula:\nArea = √[ s(s − a)(s − b)(s − c) ]",
+    "Step 2: Multiply s by (s − a), (s − b) and (s − c), then take the square root! Pair prime factors to avoid huge multiplications.",
+    "दूसरा कदम: s, (s − a), (s − b) और (s − c) का गुणा करके वर्गमूल लो! बड़े गुणा से बचने के लिए गुणनखंडों के जोड़े बनाओ।"
+   ],
+   [
+    "Equilateral triangle of side a:\nArea = {√3 / 4} × a²",
+    "For a triangle with sides 3, 4, 5: s = 6 → Area = √(6 × 3 × 2 × 1) = √36 = 6 sq units (matches ½ × 3 × 4!).",
+    "3, 4, 5 भुजाओं वाले त्रिभुज में: s = 6 → क्षेत्रफल = √(6 × 3 × 2 × 1) = √36 = 6 वर्ग इकाई!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the area of a triangle with sides 5 cm, 12 cm and 13 cm using Heron's formula.",
+    "हीरोन के सूत्र से 5 सेमी, 12 सेमी और 13 सेमी भुजाओं वाले त्रिभुज का क्षेत्रफल निकालो।"
+   ],
+   "steps": [
+    [
+     "Semi-perimeter s = (5 + 12 + 13) ÷ 2 = 30 ÷ 2 = 15 cm.",
+     "अर्ध-परिमाप s = (5 + 12 + 13) ÷ 2 = 15 सेमी।"
+    ],
+    [
+     "s − a = 10, s − b = 3, s − c = 2.",
+     "s − a = 10, s − b = 3, s − c = 2।"
+    ],
+    [
+     "Area = √(15 × 10 × 3 × 2) = √900 = 30 sq cm.",
+     "क्षेत्रफल = √(15 × 10 × 3 × 2) = √900 = 30 वर्ग सेमी।"
+    ]
+   ],
+   "ans": [
+    "30 sq cm",
+    "30 वर्ग सेमी"
+   ]
+  },
+  "life": [
+   "Land surveyors measuring triangular farm plots with a tape measure when finding perpendicular height is impossible.",
+   "ज़मीन नापने वाले पटवारी द्वारा केवल भुजाएँ नापकर त्रिभुजाकार खेत का क्षेत्रफल निकालना।"
+  ],
+  "tip": [
+   "Check if a² + b² = c² first! If it's a right triangle, ½ × a × b gives the exact same answer in 2 seconds!",
+   "पहले जाँचो क्या a² + b² = c² है! अगर समकोण त्रिभुज है, तो ½ × a × b से 2 सेकंड में उत्तर मिल जाएगा!"
+  ]
+ },
+ "s9_p1_ch7": {
+  "big": [
+   "Probability measures how likely an event is on a scale from 0 (impossible) to 1 (certain): P(E) = favourable outcomes ÷ total equally likely outcomes.",
+   "प्रायिकता किसी घटना के होने की संभावना को 0 (असंभव) से 1 (निश्चित) के बीच नापती है: P(E) = अनुकूल परिणाम ÷ कुल समप्रायिक परिणाम।"
+  ],
+  "steps": [
+   [
+    "P(E) = {Favourable outcomes / Total outcomes}\n0 ≤ P(E) ≤ 1  (ALWAYS!)",
+    "Probability can NEVER be negative and NEVER greater than 1! 0 means impossible (rolling a 7 on a standard die); 1 means certain.",
+    "प्रायिकता कभी ऋणात्मक नहीं होती और कभी 1 से ज़्यादा नहीं होती! 0 मतलब असंभव; 1 मतलब निश्चित।"
+   ],
+   [
+    "Complementary Event:\nP(not E) = 1 − P(E)",
+    "The probability of something happening plus the probability of it NOT happening always equals 1! If P(rain) = 0.35, then P(no rain) = 0.65.",
+    "किसी घटना के होने और न होने की प्रायिकताओं का योग हमेशा 1 होता है! यदि P(बारिश) = 0.35, तो P(बारिश नहीं) = 0.65।"
+   ],
+   [
+    "Standard Die: {1, 2, 3, 4, 5, 6}\nP(even) = {3/6} = {1/2}  |  P(> 4) = {2/6} = {1/3}",
+    "Always list ALL equally likely outcomes first (sample space), then count the ones that match your event!",
+    "हमेशा पहले सभी संभावित परिणाम लिखो, फिर घटना से मेल खाने वाले परिणाम गिनो!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "A bag has 3 red, 5 blue and 2 green balls. One ball is drawn at random. Find P(blue) and P(not blue).",
+    "एक थैले में 3 लाल, 5 नीली और 2 हरी गेंदें हैं। एक गेंद निकाली जाती है। P(नीली) और P(नीली नहीं) निकालो।"
+   ],
+   "steps": [
+    [
+     "Total balls = 3 + 5 + 2 = 10.",
+     "कुल गेंदें = 3 + 5 + 2 = 10।"
+    ],
+    [
+     "P(blue) = {5/10} = {1/2} = 0.5.",
+     "P(नीली) = {5/10} = {1/2} = 0.5।"
+    ],
+    [
+     "P(not blue) = 1 − 0.5 = 0.5.",
+     "P(नीली नहीं) = 1 − 0.5 = 0.5।"
+    ]
+   ],
+   "ans": [
+    "0.5 and 0.5",
+    "0.5 और 0.5"
+   ]
+  },
+  "life": [
+   "Weather forecasts (70% chance of rain), cricket coin tosses, board games (Ludo dice) and medical test reliability.",
+   "मौसम का पूर्वानुमान (70% बारिश), क्रिकेट का टॉस, लूडो का पासा और मेडिकल जाँच।"
+  ],
+  "tip": [
+   "If your probability answer is > 1 or < 0, stop — you swapped numerator and denominator or made a sign slip!",
+   "अगर उत्तर 1 से बड़ा या 0 से छोटा आए, तो तुरंत रुककर जाँचो — प्रायिकता हमेशा 0 और 1 के बीच होती है!"
+  ],
+  "lab": "dice",
+  "why": [
+   "🎲🏏",
+   "Before a match, the captain calls heads or tails. Is the toss really fair? What happens if you toss a coin or roll a die many, many times?",
+   "मैच से पहले कप्तान चित या पट बोलता है। क्या टॉस सच में निष्पक्ष है? सिक्का या पासा बहुत बार फेंकने पर क्या होता है?"
+  ],
+  "uses": [
+   [
+    "🌧️",
+    "Weather forecasts: 70% chance of rain",
+    "मौसम पूर्वानुमान: 70% बारिश की संभावना"
+   ],
+   [
+    "🩺",
+    "Doctors judging the risk of an illness",
+    "डॉक्टर बीमारी का जोखिम आँकते हैं"
+   ],
+   [
+    "🎮",
+    "Random rewards in games",
+    "गेम में रैंडम इनाम"
+   ]
+  ],
+  "careers": [
+   "data",
+   "doctor",
+   "gamedev"
+  ]
+ },
+ "s9_p1_ch8": {
+  "big": [
+   "In an arithmetic sequence, we add the same fixed step d each time. The n-th term formula aₙ = a + (n − 1)d lets us jump straight to the 100th term!",
+   "समांतर अनुक्रम में हर बार एक ही निश्चित अंतर d जुड़ता है। n-वाँ पद सूत्र aₙ = a + (n − 1)d से हम सीधे 100वाँ पद निकाल सकते हैं!"
+  ],
+  "steps": [
+   [
+    "Arithmetic Progression (AP): a, a+d, a+2d, …\nCommon difference d = a₂ − a₁",
+    "Check 4, 7, 10, 13… Here first term a = 4 and common difference d = 7 − 4 = 3. Note: d can be negative too (like 20, 17, 14… has d = −3)!",
+    "4, 7, 10, 13… में पहला पद a = 4 और सार्व अंतर d = 7 − 4 = 3 है। d ऋणात्मक भी हो सकता है (जैसे 20, 17, 14… में d = −3)!"
+   ],
+   [
+    "The n-th Term Formula:\naₙ = a + (n − 1)d",
+    "Why (n − 1)? Because to reach the 5th term from the 1st term, you take 4 steps of size d, not 5!",
+    "(n − 1) क्यों? क्योंकि पहले पद से 5वें पद तक जाने के लिए d के 4 कदम चलते हैं, 5 नहीं!"
+   ],
+   [
+    "Geometric sequences multiply by a fixed ratio r:\n2, 6, 18, 54… (× 3 each time)",
+    "Arithmetic sequences grow by ADDING d; geometric sequences grow by MULTIPLYING by r!",
+    "समांतर अनुक्रम d जोड़ने से बढ़ते हैं; गुणोत्तर अनुक्रम r से गुणा करने पर बढ़ते हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the 10th term of the arithmetic sequence: 5, 9, 13, 17…",
+    "समांतर अनुक्रम 5, 9, 13, 17… का 10वाँ पद निकालो।"
+   ],
+   "steps": [
+    [
+     "First term a = 5, common difference d = 9 − 5 = 4, and n = 10.",
+     "पहला पद a = 5, सार्व अंतर d = 9 − 5 = 4, और n = 10।"
+    ],
+    [
+     "a₁₀ = 5 + (10 − 1) × 4 = 5 + 9 × 4 = 5 + 36 = 41.",
+     "a₁₀ = 5 + (10 − 1) × 4 = 5 + 36 = 41।"
+    ]
+   ],
+   "ans": [
+    "41",
+    "41"
+   ]
+  },
+  "life": [
+   "Monthly pocket-money savings, auditorium seat rows increasing by 4 each row, and taxi fare steps.",
+   "मासिक बचत, सिनेमा हॉल की पंक्तियों में बढ़ती सीटें और टैक्सी किराये के चरण।"
+  ],
+  "tip": [
+   "Don't forget the −1 in a + (n − 1)d! For the 1st term (n = 1), (1 − 1)d = 0, giving a.",
+   "a + (n − 1)d में −1 कभी मत भूलो!"
+  ]
+ },
+ "s9_p2_ch9": {
+  "big": [
+   "In logic, 'If P then Q' and its converse 'If Q then P' are NOT automatically both true — one single counterexample is enough to disprove a false claim!",
+   "तर्कशास्त्र में 'यदि P तो Q' और उसका विलोम 'यदि Q तो P' दोनों का एक साथ सत्य होना ज़रूरी नहीं — एक अकेला प्रतिउदाहरण ग़लत कथन को खारिज कर देता है!"
+  ],
+  "steps": [
+   [
+    "Statement: If P, then Q (P ⇒ Q)\nConverse: If Q, then P (Q ⇒ P)",
+    "Example: 'If a shape is a square, then it has 4 right angles' (TRUE). Converse: 'If a shape has 4 right angles, then it is a square' (FALSE — a rectangle is a counterexample!).",
+    "कथन: 'यदि आकृति वर्ग है, तो उसके 4 समकोण हैं' (सत्य)। विलोम: 'यदि 4 समकोण हैं, तो वह वर्ग है' (असत्य — आयत इसका प्रतिउदाहरण है!)।"
+   ],
+   [
+    "One counterexample disproves 'ALL'!",
+    "To prove 'All prime numbers are odd' is FALSE, you only need ONE counterexample: 2 is prime and even!",
+    "'सभी अभाज्य संख्याएँ विषम हैं' को ग़लत साबित करने के लिए केवल एक प्रतिउदाहरण काफ़ी है: 2 अभाज्य है और सम है!"
+   ],
+   [
+    "When BOTH P ⇒ Q and Q ⇒ P are true:\nWe say 'P if and only if Q' (P ⇔ Q)",
+    "Baudhayana-Pythagoras works BOTH ways: right triangle ⇔ a² + b² = c²!",
+    "जब कथन और विलोम दोनों सत्य हों, तो कहते हैं 'P यदि और केवल यदि Q' — जैसे समकोण त्रिभुज ⇔ a² + b² = c²!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "State the converse of: 'If a number ends in 0, it is divisible by 5.' Is the converse true?",
+    "'यदि किसी संख्या के अंत में 0 है, तो वह 5 से विभाज्य है' का विलोम लिखो। क्या विलोम सत्य है?"
+   ],
+   "steps": [
+    [
+     "Converse: 'If a number is divisible by 5, then it ends in 0.'",
+     "विलोम: 'यदि कोई संख्या 5 से विभाज्य है, तो उसके अंत में 0 होगा।'"
+    ],
+    [
+     "Test a counterexample: 15 is divisible by 5, but ends in 5, not 0!",
+     "प्रतिउदाहरण: 15, 5 से विभाज्य है पर अंत में 5 है, 0 नहीं!"
+    ]
+   ],
+   "ans": [
+    "Converse is FALSE (counterexample: 15).",
+    "विलोम असत्य है (प्रतिउदाहरण: 15)।"
+   ]
+  },
+  "life": [
+   "Spot-checking arguments in debates, coding if-else logic, medical diagnosis and legal reasoning.",
+   "बहस में तर्क जाँचना, कंप्यूटर प्रोग्रामिंग के if-else नियम और वैज्ञानिक निष्कर्ष।"
+  ],
+  "tip": [
+   "To disprove a 'for all' statement, hunt for edge cases: 0, 1, 2, negative numbers, or a non-square rectangle!",
+   "किसी सामान्य दावे को जाँचने के लिए हमेशा विशेष उदाहरण (0, 1, 2, ऋणात्मक संख्या, आयत) आज़माओ!"
+  ]
+ },
+ "s9_p2_ch10": {
+  "big": [
+   "Grouped data uses class intervals, class marks (midpoints), histograms (touching bars with no gaps!) and frequency polygons to reveal distributions clearly.",
+   "वर्गीकृत आँकड़े वर्ग-अंतराल, वर्ग-चिह्न (मध्यबिंदु), आयतचित्र (बिना गैप वाले सटे दंड!) और बारंबारता बहुभुज से डेटा का वितरण साफ़ दिखाते हैं।"
+  ],
+  "steps": [
+   [
+    "Class Interval: 10–20\nClass Size = 20 − 10 = 10  |  Class Mark = {10 + 20 / 2} = 15",
+    "In continuous intervals like 10–20, 20–30, the boundary value 20 goes into the UPPER interval (20–30). The class mark is simply the midpoint!",
+    "10–20, 20–30 जैसे अंतराल में सीमा 20 अगले वर्ग (20–30) में गिनी जाती है। वर्ग-चिह्न बस ऊपरी और निचली सीमा का औसत है!"
+   ],
+   [
+    "Histogram vs Bar Graph:\nHistogram = continuous data, NO gaps between bars!",
+    "In a histogram with equal class widths, the height of each touching rectangle equals the frequency of that interval.",
+    "आयतचित्र (हिस्टोग्राम) में दंड एक-दूसरे से सटे होते हैं (कोई खाली जगह नहीं) क्योंकि आँकड़े सतत होते हैं!"
+   ],
+   [
+    "Frequency Polygon:\nJoin the midpoints of the top of each histogram bar!",
+    "A frequency polygon makes comparing two distributions (like Class 9A vs Class 9B marks) super easy on the same graph.",
+    "आयतचित्र के हर दंड के ऊपरी मध्यबिंदुओं को जोड़ने से बारंबारता बहुभुज बनता है।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the class size and class mark of the interval 30–45.",
+    "वर्ग-अंतराल 30–45 का वर्ग-माप और वर्ग-चिह्न निकालो।"
+   ],
+   "steps": [
+    [
+     "Class size = Upper limit − Lower limit = 45 − 30 = 15.",
+     "वर्ग-माप = ऊपरी सीमा − निचली सीमा = 45 − 30 = 15।"
+    ],
+    [
+     "Class mark = (30 + 45) ÷ 2 = 75 ÷ 2 = 37.5.",
+     "वर्ग-चिह्न = (30 + 45) ÷ 2 = 37.5।"
+    ]
+   ],
+   "ans": [
+    "Class size = 15, Class mark = 37.5",
+    "वर्ग-माप = 15, वर्ग-चिह्न = 37.5"
+   ]
+  },
+  "life": [
+   "Exam score distributions, age-group population pyramids, rainfall histograms and website traffic charts.",
+   "परीक्षा अंकों का वितरण, आयु-समूह जनसंख्या चार्ट और वर्षा के आयतचित्र।"
+  ],
+  "tip": [
+   "Class Mark = (Lower + Upper) ÷ 2. Class Size = Upper − Lower.",
+   "वर्ग-चिह्न = (निचली + ऊपरी) ÷ 2। वर्ग-माप = ऊपरी − निचली।"
+  ]
+ },
+ "s9_p2_ch11": {
+  "big": [
+   "An algorithm is a clear, finite step-by-step recipe that solves a whole family of problems — like Euclid's lightning-fast HCF algorithm!",
+   "एल्गोरिद्म एक साफ़, सीमित चरण-दर-चरण विधि है जो किसी समस्या के पूरे समूह को हल करती है — जैसे यूक्लिड की तेज़ HCF विधि!"
+  ],
+  "steps": [
+   [
+    "Euclid's HCF Algorithm:\nHCF(a, b) = HCF(b, a mod b)  until remainder = 0!",
+    "To find HCF(48, 18): 48 = 18×2 + 12 → now HCF(18, 12): 18 = 12×1 + 6 → now HCF(12, 6): 12 = 6×2 + 0. Last non-zero divisor = 6!",
+    "HCF(48, 18) के लिए: 48 = 18×2 + 12 → फिर 18 = 12×1 + 6 → फिर 12 = 6×2 + 0। अंतिम अशून्य भाजक = 6!"
+   ],
+   [
+    "Tracing a Loop:\nKeep a neat variable table step by step!",
+    "Every good algorithm has: Input, clear Steps (with conditions/loops), Termination (must stop!), and Output.",
+    "हर अच्छे एल्गोरिद्म में होता है: इनपुट, साफ़ चरण (शर्त/लूप), समाप्ति (रुकना ज़रूरी है!) और आउटपुट।"
+   ],
+   [
+    "Binary Search vs Linear Search:\nHalving the list finds 1 item in 1,000 in just 10 steps!",
+    "Smart algorithms save massive time! Looking up a word in a sorted dictionary by opening the middle each time is Binary Search.",
+    "स्मार्ट एल्गोरिद्म बहुत समय बचाते हैं! शब्दकोश में बीच से खोलकर शब्द ढूँढना बाइनरी सर्च है।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Use Euclid's algorithm to find HCF(56, 21).",
+    "यूक्लिड एल्गोरिद्म से HCF(56, 21) निकालो।"
+   ],
+   "steps": [
+    [
+     "56 = 21 × 2 + 14 (remainder 14).",
+     "56 = 21 × 2 + 14 (शेष 14)।"
+    ],
+    [
+     "21 = 14 × 1 + 7 (remainder 7).",
+     "21 = 14 × 1 + 7 (शेष 7)।"
+    ],
+    [
+     "14 = 7 × 2 + 0 → remainder is 0, so HCF = 7!",
+     "14 = 7 × 2 + 0 → शेष 0, इसलिए HCF = 7!"
+    ]
+   ],
+   "ans": [
+    "7",
+    "7"
+   ]
+  },
+  "life": [
+   "Google Maps shortest-route finder, ATM cash dispensing, sorting contacts on your phone and cryptography.",
+   "गूगल मैप्स का सबसे छोटा रास्ता, एटीएम से नोट निकालना और फ़ोन में नाम छांटना।"
+  ],
+  "tip": [
+   "In Euclid's algorithm, the HCF is ALWAYS the last divisor that gave remainder 0!",
+   "यूक्लिड विधि में HCF हमेशा वह अंतिम भाजक होता है जिससे शेषफल 0 आए!"
+  ]
+ },
+ "s9_p2_ch12": {
+  "big": [
+   "A diagonal splits a parallelogram into two congruent triangles, and the Mid-point Theorem links triangle midpoints cleanly to parallel half-length segments.",
+   "विकर्ण समांतर चतुर्भुज को दो सर्वांगसम त्रिभुजों में बाँटता है, और मध्य-बिंदु प्रमेय त्रिभुज के मध्यबिंदुओं को तीसरी भुजा के समांतर व आधा सिद्ध करती है।"
+  ],
+  "steps": [
+   [
+    "Parallelogram Properties:\nOpposite sides = & ∥ · Opposite angles = · Diagonals bisect each other",
+    "Proving ANY one of these (e.g. one pair of opposite sides both equal AND parallel) is enough to prove a quadrilateral is a parallelogram!",
+    "इनमें से कोई एक गुण (जैसे सम्मुख भुजाओं का एक जोड़ा बराबर और समांतर होना) चतुर्भुज को समांतर चतुर्भुज सिद्ध करने के लिए काफ़ी है!"
+   ],
+   [
+    "Mid-point Theorem:\nLine joining midpoints of 2 sides of △ is ∥ to 3rd side and = ½ of it!",
+    "If D and E are midpoints of AB and AC in △ABC, then DE ∥ BC and DE = ½ BC! So if BC = 14 cm, DE = 7 cm!",
+    "यदि △ABC में D और E, AB व AC के मध्यबिंदु हैं, तो DE ∥ BC और DE = ½ BC! अगर BC = 14 सेमी, तो DE = 7 सेमी!"
+   ],
+   [
+    "Join the midpoints of ANY quadrilateral:\nYou ALWAYS get a parallelogram!",
+    "Amazing consequence of the Mid-point Theorem: no matter how crooked a quadrilateral is, joining the midpoints of its 4 sides always forms a parallelogram!",
+    "मध्य-बिंदु प्रमेय का चमत्कार: किसी भी टेढ़े-मेढ़े चतुर्भुज की भुजाओं के मध्यबिंदुओं को मिलाने पर हमेशा समांतर चतुर्भुज बनता है!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "In △ABC, P and Q are midpoints of AB and AC. If PQ = 6.5 cm, find BC.",
+    "△ABC में P और Q, AB व AC के मध्यबिंदु हैं। यदि PQ = 6.5 सेमी, तो BC निकालो।"
+   ],
+   "steps": [
+    [
+     "By the Mid-point Theorem, PQ = ½ BC.",
+     "मध्य-बिंदु प्रमेय से, PQ = ½ BC।"
+    ],
+    [
+     "Therefore BC = 2 × PQ = 2 × 6.5 = 13 cm.",
+     "इसलिए BC = 2 × 6.5 = 13 सेमी।"
+    ]
+   ],
+   "ans": [
+    "13 cm",
+    "13 सेमी"
+   ]
+  },
+  "life": [
+   "Folding roof trusses, pantograph drawing tools, scissor gates and bridge bracing.",
+   "फ़ोल्डिंग गेट, छत के ढाँचे और पुल के सहारे।"
+  ],
+  "tip": [
+   "Mid-point segment = HALF the third side; third side = TWICE the mid-point segment!",
+   "मध्य-बिंदु खंड = तीसरी भुजा का आधा; तीसरी भुजा = मध्य-बिंदु खंड का दोगुना!"
+  ]
+ },
+ "s9_p2_ch13": {
+  "big": [
+   "A linear equation in two variables (ax + by + c = 0) has infinitely many (x, y) solutions, and together they form a straight line on the graph.",
+   "दो चरों वाले रैखिक समीकरण (ax + by + c = 0) के अपरिमित रूप से अनेक (x, y) हल होते हैं, जो ग्राफ़ पर एक सीधी रेखा बनाते हैं।"
+  ],
+  "steps": [
+   [
+    "Standard Form: ax + by + c = 0\nEvery point (x, y) on the line satisfies the equation!",
+    "For x + y = 6: (0, 6), (2, 4), (6, 0), (−1, 7) are ALL solutions — infinitely many! Two points are enough to draw the entire straight line.",
+    "x + y = 6 के लिए (0, 6), (2, 4), (6, 0), (−1, 7) सभी हल हैं — अनगिनत! पूरी सीधी रेखा खींचने के लिए कोई 2 बिंदु काफ़ी हैं।"
+   ],
+   [
+    "Fastest way to graph: find the 2 intercepts!\nPut x = 0 → y-intercept  |  Put y = 0 → x-intercept",
+    "For 2x + 3y = 12: x = 0 gives y = 4 → (0, 4); y = 0 gives x = 6 → (6, 0). Plot both and draw the line!",
+    "2x + 3y = 12 के लिए: x = 0 रखो → (0, 4); y = 0 रखो → (6, 0)। दोनों बिंदु मिलाकर रेखा खींच दो!"
+   ],
+   [
+    "Special Lines:\ny = k → horizontal (∥ x-axis)  |  x = k → vertical (∥ y-axis)",
+    "The equation of the x-axis is y = 0, and the equation of the y-axis is x = 0!",
+    "x-अक्ष का समीकरण y = 0 है, और y-अक्ष का समीकरण x = 0 है!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "If (3, k) is a solution of 2x + y = 11, find k.",
+    "यदि (3, k) समीकरण 2x + y = 11 का एक हल है, तो k का मान निकालो।"
+   ],
+   "steps": [
+    [
+     "Substitute x = 3 and y = k into 2x + y = 11.",
+     "2x + y = 11 में x = 3 और y = k रखो।"
+    ],
+    [
+     "2(3) + k = 11 → 6 + k = 11 → k = 5.",
+     "2(3) + k = 11 → 6 + k = 11 → k = 5।"
+    ]
+   ],
+   "ans": [
+    "k = 5",
+    "k = 5"
+   ]
+  },
+  "life": [
+   "Budget splits (apples + bananas = ₹100), distance-time graphs and currency conversion lines.",
+   "बजट बाँटना (सेब + केले = ₹100), दूरी-समय ग्राफ़ और मुद्रा रूपांतरण।"
+  ],
+  "tip": [
+   "To check if (p, q) lies on a line, plug x = p and y = q into the equation — if LHS = RHS, it's on the line!",
+   "जाँचने के लिए कि (p, q) रेखा पर है या नहीं, समीकरण में x = p और y = q रखो — LHS = RHS तो बिंदु रेखा पर है!"
+  ],
+  "lab": "fare",
+  "why": [
+   "🛺🚕",
+   "An auto charges ₹30 to start and ₹15 per km. A taxi charges ₹60 to start and ₹10 per km. For your trip, which is cheaper?",
+   "ऑटो ₹30 शुरुआती और ₹15 प्रति किमी लेता है। टैक्सी ₹60 शुरुआती और ₹10 प्रति किमी लेती है। तुम्हारी यात्रा में कौन-सा सस्ता है?"
+  ],
+  "uses": [
+   [
+    "📱",
+    "Comparing mobile and electricity plans",
+    "मोबाइल और बिजली के प्लान की तुलना"
+   ],
+   [
+    "🚗",
+    "Fuel used per km on a trip",
+    "यात्रा में प्रति किमी ईंधन"
+   ],
+   [
+    "📈",
+    "Any steady rate: salary per day, water per minute",
+    "कोई भी स्थिर दर: रोज़ की मज़दूरी, प्रति मिनट पानी"
+   ]
+  ],
+  "careers": [
+   "engineer",
+   "business",
+   "data"
+  ]
+ },
+ "s9_p2_ch14": {
+  "big": [
+   "Cones, spheres and hemispheres have crisp surface area and volume formulas built from π, radius r, height h and slant height l = √(r² + h²).",
+   "शंकु, गोले और अर्धगोले के पृष्ठीय क्षेत्रफल व आयतन के सूत्र π, त्रिज्या r, ऊँचाई h और तिर्यक ऊँचाई l = √(r² + h²) से बनते हैं।"
+  ],
+  "steps": [
+   [
+    "Right Circular Cone (l = √(r² + h²)):\nCSA = πrl  |  TSA = πr(l + r)  |  Volume = {1/3}πr²h",
+    "A cone holds exactly ONE-THIRD the volume of a cylinder with the same radius and height!",
+    "शंकु का आयतन समान त्रिज्या और ऊँचाई वाले बेलन के आयतन का ठीक एक-तिहाई होता है!"
+   ],
+   [
+    "Sphere (radius r):\nSurface Area = 4πr²  |  Volume = {4/3}πr³",
+    "A sphere's surface area equals the area of FOUR flat circles of the same radius!",
+    "गोले का पृष्ठीय क्षेत्रफल उसी त्रिज्या के चार वृत्तों के क्षेत्रफल (4πr²) के बराबर होता है!"
+   ],
+   [
+    "Hemisphere (half sphere):\nCSA = 2πr²  |  TSA = 3πr²  |  Volume = {2/3}πr³",
+    "Careful with a SOLID hemisphere: its Total Surface Area is 2πr² (curved) + πr² (flat circular base) = 3πr²!",
+    "ठोस अर्धगोले में ध्यान दो: कुल पृष्ठीय क्षेत्रफल = 2πr² (वक्र) + πr² (सपाट आधार) = 3πr²!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the slant height and curved surface area of a cone with r = 7 cm and h = 24 cm (π = {22/7}).",
+    "r = 7 सेमी और h = 24 सेमी वाले शंकु की तिर्यक ऊँचाई और वक्र पृष्ठीय क्षेत्रफल निकालो।"
+   ],
+   "steps": [
+    [
+     "l = √(7² + 24²) = √(49 + 576) = √625 = 25 cm.",
+     "l = √(7² + 24²) = √625 = 25 सेमी।"
+    ],
+    [
+     "CSA = πrl = {22/7} × 7 × 25 = 550 sq cm.",
+     "CSA = πrl = {22/7} × 7 × 25 = 550 वर्ग सेमी।"
+    ]
+   ],
+   "ans": [
+    "l = 25 cm, CSA = 550 sq cm",
+    "l = 25 सेमी, CSA = 550 वर्ग सेमी"
+   ]
+  },
+  "life": [
+   "Ice-cream cones, conical tents, footballs, domes of monuments and hemispherical bowls.",
+   "आइसक्रीम कोन, शंक्वाकार तंबू, फ़ुटबॉल, गुंबद और कटोरे।"
+  ],
+  "tip": [
+   "Hollow bowl → CSA = 2πr². Solid hemisphere → TSA = 3πr². Never mix up vertical height h and slant height l!",
+   "खोखला कटोरा → 2πr²। ठोस अर्धगोला → 3πr²। ऊँचाई h और तिर्यक ऊँचाई l में कभी गड़बड़ मत करो!"
+  ],
+  "lab": "solid",
+  "why": [
+   "🛢️🎨",
+   "Your building is getting a new cylindrical water tank. The painter asks how much area to paint, and Mummy asks how many litres it will hold.",
+   "तुम्हारी इमारत में नई बेलनाकार पानी की टंकी लग रही है। रंगने वाला पूछता है कितना क्षेत्रफल रंगना है, और मम्मी पूछती हैं इसमें कितने लीटर आएँगे।"
+  ],
+  "uses": [
+   [
+    "💧",
+    "Water tanks, buckets and bottles",
+    "पानी की टंकी, बाल्टी और बोतल"
+   ],
+   [
+    "🎁",
+    "Packing boxes and gift wrapping",
+    "पैकिंग के डिब्बे और गिफ़्ट रैपिंग"
+   ],
+   [
+    "🏗️",
+    "Concrete for pillars, steel for pipes",
+    "खंभों के लिए कंक्रीट, पाइप के लिए स्टील"
+   ]
+  ],
+  "careers": [
+   "engineer",
+   "architect",
+   "business"
+  ]
+ },
+ "s10_ch1": {
+  "big": [
+   "The Fundamental Theorem of Arithmetic says every composite number factors into primes in ONE unique way — powering HCF, LCM and proofs of irrationality.",
+   "अंकगणित की आधारभूत प्रमेय कहती है कि हर भाज्य संख्या का अभाज्य गुणनखंडन अद्वितीय होता है — यही HCF, LCM और अपरिमेयता सिद्ध करने का आधार है।"
+  ],
+  "steps": [
+   [
+    "Fundamental Theorem of Arithmetic:\nEvery composite number = unique product of primes!",
+    "Use prime powers: HCF = product of smallest powers of COMMON primes; LCM = product of greatest powers of ALL primes involved.",
+    "अभाज्य घातों से: HCF = साझा अभाज्य गुणनखंडों की सबसे छोटी घात; LCM = सभी अभाज्य गुणनखंडों की सबसे बड़ी घात।"
+   ],
+   [
+    "Key Relation (for 2 numbers a, b):\nHCF(a, b) × LCM(a, b) = a × b",
+    "If HCF(18, 24) = 6, then LCM = (18 × 24) ÷ 6 = 72! (Note: this formula works for TWO numbers, not three.)",
+    "यदि HCF(18, 24) = 6, तो LCM = (18 × 24) ÷ 6 = 72! (यह सूत्र केवल दो संख्याओं के लिए है।)"
+   ],
+   [
+    "Irrationality Proof (Contradiction):\n√2, √3, √5 and 3 + 2√5 are irrational!",
+    "If a prime p divides a², then p divides a. Assuming √2 = p/q in lowest terms leads to both p and q being even — contradiction!",
+    "यदि अभाज्य p, a² को विभाजित करता है, तो p, a को भी विभाजित करता है। इसी से √2, √3 अपरिमेय सिद्ध होते हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Given HCF(306, 657) = 9, find LCM(306, 657).",
+    "दिया है HCF(306, 657) = 9, तो LCM(306, 657) ज्ञात करो।"
+   ],
+   "steps": [
+    [
+     "Use HCF × LCM = a × b.",
+     "सूत्र: HCF × LCM = a × b।"
+    ],
+    [
+     "LCM = (306 × 657) ÷ 9 = 34 × 657 = 22,338.",
+     "LCM = (306 × 657) ÷ 9 = 34 × 657 = 22,338।"
+    ]
+   ],
+   "ans": [
+    "22,338",
+    "22,338"
+   ]
+  },
+  "life": [
+   "Synchronising circular-track runners (LCM), packing equal boxes (HCF) and modern RSA encryption.",
+   "वृत्ताकार ट्रैक पर धावकों का फिर मिलना (LCM), बराबर पैकिंग (HCF) और डेटा सुरक्षा।"
+  ],
+  "tip": [
+   "For a number 6ⁿ to end in 0, its prime factors must contain BOTH 2 and 5 — 6ⁿ = (2×3)ⁿ has no 5, so it NEVER ends in 0!",
+   "किसी संख्या के अंत में 0 आने के लिए गुणनखंडों में 2 और 5 दोनों होने चाहिए — 6ⁿ में 5 नहीं है, इसलिए कभी 0 पर समाप्त नहीं होता!"
+  ]
+ },
+ "s10_ch2": {
+  "big": [
+   "The zeros of a polynomial are where its graph crosses the x-axis. For a quadratic ax² + bx + c, sum of zeros α + β = −b/a and product αβ = c/a.",
+   "बहुपद के शून्यक वे बिंदु हैं जहाँ ग्राफ़ x-अक्ष को काटता है। द्विघात ax² + bx + c में शून्यकों का योग α + β = −b/a और गुणनफल αβ = c/a होता है।"
+  ],
+  "steps": [
+   [
+    "Geometric Meaning of Zeros:\nNumber of x-intercepts = number of real zeros!",
+    "A polynomial of degree n has AT MOST n zeros. A quadratic (degree 2) makes a U-shaped parabola with 0, 1 or 2 x-intercepts.",
+    "n घात के बहुपद के अधिकतम n शून्यक होते हैं। द्विघात का ग्राफ़ परवलय (U आकार) होता है जो x-अक्ष को 0, 1 या 2 बार काटता है।"
+   ],
+   [
+    "For p(x) = ax² + bx + c with zeros α, β:\nα + β = −{b/a}   |   αβ = {c/a}",
+    "For x² − 5x + 6: a = 1, b = −5, c = 6 → α + β = 5 and αβ = 6 (zeros are 2 and 3: 2+3=5, 2×3=6 ✓!).",
+    "x² − 5x + 6 में a = 1, b = −5, c = 6 → α + β = 5 और αβ = 6 (शून्यक 2 और 3 हैं!)।"
+   ],
+   [
+    "Build a quadratic from sum S and product P:\nx² − Sx + P",
+    "Given sum of zeros = 4 and product = 3 → quadratic is x² − 4x + 3!",
+    "शून्यकों का योग S = 4 और गुणनफल P = 3 हो, तो बहुपद: x² − 4x + 3!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the sum and product of zeros of p(x) = 2x² − 7x + 3.",
+    "p(x) = 2x² − 7x + 3 के शून्यकों का योग और गुणनफल निकालो।"
+   ],
+   "steps": [
+    [
+     "Here a = 2, b = −7, c = 3.",
+     "यहाँ a = 2, b = −7, c = 3।"
+    ],
+    [
+     "Sum α + β = −b/a = −(−7)/2 = {7/2}.",
+     "योग α + β = −(−7)/2 = {7/2}।"
+    ],
+    [
+     "Product αβ = c/a = {3/2}.",
+     "गुणनफल αβ = c/a = {3/2}।"
+    ]
+   ],
+   "ans": [
+    "Sum = {7/2}, Product = {3/2}",
+    "योग = {7/2}, गुणनफल = {3/2}"
+   ]
+  },
+  "life": [
+   "Path of a thrown cricket ball (parabola!), suspension bridge cables and satellite reflectors.",
+   "फ़ेंकी गई क्रिकेट गेंद का रास्ता (परवलय!), पुल के केबल और सैटेलाइट डिश।"
+  ],
+  "tip": [
+   "Watch the minus sign in α + β = −b/a and in x² − Sx + P!",
+   "α + β = −b/a और x² − Sx + P में ऋण चिह्न (−) का पूरा ध्यान रखो!"
+  ]
+ },
+ "s10_ch3": {
+  "big": [
+   "Two linear equations in x and y represent two lines: they either intersect (1 unique solution), run parallel (no solution), or coincide (infinitely many solutions).",
+   "x और y में दो रैखिक समीकरण दो रेखाएँ दर्शाते हैं: वे या तो काटती हैं (1 अद्वितीय हल), समांतर होती हैं (कोई हल नहीं), या संपाती होती हैं (अनगिनत हल)।"
+  ],
+  "steps": [
+   [
+    "Compare ratios {a₁/a₂}, {b₁/b₂}, {c₁/c₂}:\n{a₁/a₂} ≠ {b₁/b₂} → Intersecting (1 unique solution)",
+    "If {a₁/a₂} = {b₁/b₂} ≠ {c₁/c₂} → Parallel lines (NO solution, inconsistent). If all three ratios are equal → Coincident lines (infinitely many solutions)!",
+    "यदि {a₁/a₂} = {b₁/b₂} ≠ {c₁/c₂} → समांतर (कोई हल नहीं)। तीनों अनुपात बराबर हों → संपाती (अनगिनत हल)!"
+   ],
+   [
+    "Elimination Method:\nMatch a coefficient, then + or − the two equations!",
+    "Example: x + y = 10 and x − y = 4. Add them: 2x = 14 → x = 7, then y = 3! Clean and fast!",
+    "उदाहरण: x + y = 10 और x − y = 4। जोड़ो: 2x = 14 → x = 7, फिर y = 3!"
+   ],
+   [
+    "Substitution Method:\nExpress y in terms of x from eq 1, plug into eq 2!",
+    "Both methods always give the exact same intersection point (x, y) — plug it into BOTH equations to double-check!",
+    "प्रतिस्थापन और विलोपन दोनों से एक ही हल (x, y) मिलता है — दोनों समीकरणों में रखकर जाँचो!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Solve: x + y = 12 and x − y = 2.",
+    "हल करो: x + y = 12 और x − y = 2।"
+   ],
+   "steps": [
+    [
+     "Add both equations to eliminate y: (x + y) + (x − y) = 14 → 2x = 14.",
+     "दोनों समीकरण जोड़ो: 2x = 14।"
+    ],
+    [
+     "Divide by 2: x = 7.",
+     "x = 7।"
+    ],
+    [
+     "Substitute x = 7 into x + y = 12 → y = 5.",
+     "x + y = 12 में x = 7 रखो → y = 5।"
+    ]
+   ],
+   "ans": [
+    "x = 7, y = 5",
+    "x = 7, y = 5"
+   ]
+  },
+  "life": [
+   "Comparing two phone plans to find the break-even point, boat upstream/downstream speed, and age word problems.",
+   "दो रिचार्ज प्लान की तुलना, नाव की धारा के साथ/विपरीत चाल, और आयु के सवाल।"
+  ],
+  "tip": [
+   "Always write both equations in the same order (ax + by = c) before comparing a₁/a₂, b₁/b₂, c₁/c₂!",
+   "अनुपात तुलना से पहले दोनों समीकरणों को एक ही क्रम (ax + by = c) में लिखो!"
+  ]
+ },
+ "s10_ch4": {
+  "big": [
+   "Every quadratic equation ax² + bx + c = 0 can be solved by factorisation or the quadratic formula — and the discriminant D = b² − 4ac tells instantly how many real roots exist!",
+   "हर द्विघात समीकरण ax² + bx + c = 0 गुणनखंडन या द्विघात सूत्र से हल होता है — और विविक्तकर D = b² − 4ac तुरंत बताता है कि कितने वास्तविक मूल हैं!"
+  ],
+  "steps": [
+   [
+    "Quadratic Formula (Sridharacharya's Formula):\nx = {−b ± √(b² − 4ac) / 2a}",
+    "Works for EVERY quadratic equation ax² + bx + c = 0 (a ≠ 0), even when splitting the middle term is tricky!",
+    "यह सूत्र हर द्विघात समीकरण ax² + bx + c = 0 (a ≠ 0) के लिए काम करता है!"
+   ],
+   [
+    "Discriminant D = b² − 4ac:\nD > 0: 2 distinct real roots  |  D = 0: 2 equal roots\nD < 0: No real roots",
+    "Just compute b² − 4ac! For x² − 4x + 4 = 0: D = 16 − 16 = 0 → two equal real roots (x = 2, 2).",
+    "बस b² − 4ac निकालो! D > 0 तो 2 भिन्न वास्तविक मूल; D = 0 तो 2 बराबर मूल; D < 0 तो कोई वास्तविक मूल नहीं।"
+   ],
+   [
+    "Factorisation (Split the middle term):\nx² − 7x + 12 = 0 → (x − 3)(x − 4) = 0 → x = 3, 4",
+    "If (x − 3)(x − 4) = 0, then either x − 3 = 0 or x − 4 = 0!",
+    "यदि (x − 3)(x − 4) = 0, तो x − 3 = 0 या x − 4 = 0 → x = 3 या 4!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the discriminant and nature of roots of 2x² − 4x + 3 = 0.",
+    "2x² − 4x + 3 = 0 का विविक्तकर और मूलों की प्रकृति बताओ।"
+   ],
+   "steps": [
+    [
+     "Here a = 2, b = −4, c = 3.",
+     "यहाँ a = 2, b = −4, c = 3।"
+    ],
+    [
+     "D = b² − 4ac = (−4)² − 4(2)(3) = 16 − 24 = −8.",
+     "D = (−4)² − 4(2)(3) = 16 − 24 = −8।"
+    ],
+    [
+     "Since D < 0, the equation has NO real roots.",
+     "चूँकि D < 0, इसके कोई वास्तविक मूल नहीं हैं।"
+    ]
+   ],
+   "ans": [
+    "D = −8; No real roots",
+    "D = −8; कोई वास्तविक मूल नहीं"
+   ]
+  },
+  "life": [
+   "Finding when a rocket hits the ground, designing rectangular parks of given area, and optimising profit.",
+   "रॉकेट के ज़मीन पर गिरने का समय, निश्चित क्षेत्रफल के पार्क का डिज़ाइन और गति-समय सवाल।"
+  ],
+  "tip": [
+   "Remember (−4)² = +16, NOT −16! Squaring a negative b always gives a positive number in D = b² − 4ac.",
+   "याद रखो (−4)² = +16 होता है, −16 नहीं!"
+  ]
+ },
+ "s10_ch5": {
+  "big": [
+   "An Arithmetic Progression (AP) has a constant difference d: jump to any term with aₙ = a + (n − 1)d, or add n terms at once with Sₙ = {n/2}[2a + (n − 1)d].",
+   "समांतर श्रेढ़ी (AP) में सार्व अंतर d समान रहता है: कोई भी पद aₙ = a + (n − 1)d से और n पदों का योग Sₙ = {n/2}[2a + (n − 1)d] से तुरंत निकलता है।"
+  ],
+  "steps": [
+   [
+    "n-th term: aₙ = a + (n − 1)d\nCommon difference: d = a₂ − a₁",
+    "To check if a list is an AP, verify that a₂ − a₁ = a₃ − a₂ = a₄ − a₃!",
+    "AP जाँचने के लिए देखो कि लगातार पदों का अंतर बराबर है या नहीं!"
+   ],
+   [
+    "Sum of first n terms:\nSₙ = {n/2}[2a + (n − 1)d]  =  {n/2}(a + l)",
+    "Gauss's famous shortcut for 1 + 2 + … + n: pair first + last = (n + 1), giving Sₙ = {n(n + 1) / 2}!",
+    "गॉस की प्रसिद्ध ट्रिक: 1 + 2 + … + n = {n(n + 1) / 2}! अंतिम पद l पता हो तो Sₙ = {n/2}(a + l) सबसे तेज़ है!"
+   ],
+   [
+    "Finding aₙ from Sₙ:\naₙ = Sₙ − Sₙ₋₁",
+    "Handy exam shortcut: the n-th term is always the sum of n terms minus the sum of (n − 1) terms!",
+    "परीक्षा शॉर्टकट: n-वाँ पद हमेशा n पदों के योग में से (n − 1) पदों का योग घटाने पर मिलता है!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the sum of the first 10 terms of the AP: 2, 5, 8, 11…",
+    "AP: 2, 5, 8, 11… के पहले 10 पदों का योग निकालो।"
+   ],
+   "steps": [
+    [
+     "a = 2, d = 5 − 2 = 3, n = 10.",
+     "a = 2, d = 3, n = 10।"
+    ],
+    [
+     "S₁₀ = {10/2}[2(2) + (10 − 1)(3)] = 5[4 + 27] = 5 × 31 = 155.",
+     "S₁₀ = 5[4 + 27] = 5 × 31 = 155।"
+    ]
+   ],
+   "ans": [
+    "155",
+    "155"
+   ]
+  },
+  "life": [
+   "Stacked logs in rows, staircase steps, recurring bank deposits and instalment repayments.",
+   "कतार में रखे लट्ठे, सीढ़ियों की लंबाई और किश्तों का कुल भुगतान।"
+  ],
+  "tip": [
+   "When you already know the first term a and last term l, use Sₙ = {n/2}(a + l) — half the arithmetic!",
+   "पहला पद a और अंतिम पद l पता हो, तो Sₙ = {n/2}(a + l) लगाओ!"
+  ]
+ },
+ "s10_ch6": {
+  "big": [
+   "Similar triangles have the exact same shape (equal angles) and proportional sides. A line parallel to one side of a triangle divides the other two sides in the same ratio (BPT).",
+   "समरूप त्रिभुजों का आकार एक जैसा (बराबर कोण) और भुजाएँ समानुपाती होती हैं। त्रिभुज की एक भुजा के समांतर रेखा अन्य दो भुजाओं को समान अनुपात में बाँटती है (BPT)।"
+  ],
+  "steps": [
+   [
+    "Similar Triangles (△ABC ~ △PQR):\nCorresponding angles EQUAL · Corresponding sides in SAME RATIO",
+    "Unlike congruence (same size), similar triangles are scaled copies — like zooming a photo! Tests: AA (just 2 equal angles!), SSS (proportional), SAS.",
+    "सर्वांगसमता के विपरीत, समरूप त्रिभुज ज़ूम की गई प्रतियाँ हैं! कसौटियाँ: AA (केवल 2 बराबर कोण!), SSS, SAS।"
+   ],
+   [
+    "Basic Proportionality Theorem (Thales' Theorem):\nIf DE ∥ BC in △ABC, then {AD/DB} = {AE/EC}",
+    "If AD = 3, DB = 6 and AE = 4, then {3/6} = {4/EC} → EC = 8! Works in reverse too (converse proves DE ∥ BC).",
+    "यदि △ABC में DE ∥ BC, तो {AD/DB} = {AE/EC}! यदि AD = 3, DB = 6, AE = 4, तो EC = 8!"
+   ],
+   [
+    "Shadow & Scale Problems:\n{Height₁ / Shadow₁} = {Height₂ / Shadow₂}",
+    "At the same time of day, sunlight hits everything at the same angle — creating similar right triangles!",
+    "एक ही समय पर सूरज की किरणें समान कोण बनाती हैं, जिससे समरूप समकोण त्रिभुज बनते हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "In △ABC, DE ∥ BC. If AD = 2 cm, DB = 3 cm and AE = 4 cm, find EC.",
+    "△ABC में DE ∥ BC है। यदि AD = 2 सेमी, DB = 3 सेमी और AE = 4 सेमी, तो EC निकालो।"
+   ],
+   "steps": [
+    [
+     "By BPT (Thales' theorem): {AD/DB} = {AE/EC}.",
+     "आधारभूत समानुपातिकता प्रमेय (BPT) से: {AD/DB} = {AE/EC}।"
+    ],
+    [
+     "{2/3} = {4/EC} → 2 × EC = 12 → EC = 6 cm.",
+     "{2/3} = {4/EC} → EC = 6 सेमी।"
+    ]
+   ],
+   "ans": [
+    "6 cm",
+    "6 सेमी"
+   ]
+  },
+  "life": [
+   "Measuring tall trees or buildings using their shadows, camera zoom, maps and architectural scale models.",
+   "परछाईं से ऊँचे पेड़ या इमारत की ऊँचाई नापना, कैमरा ज़ूम और भवन के मॉडल।"
+  ],
+  "tip": [
+   "AA is the fastest similarity test — find just TWO pairs of equal angles and the triangles are guaranteed similar!",
+   "AA सबसे तेज़ समरूपता कसौटी है — केवल 2 बराबर कोण ढूँढो, त्रिभुज समरूप सिद्ध हो जाते हैं!"
+  ]
+ },
+ "s10_ch7": {
+  "big": [
+   "Coordinate geometry turns geometry into crisp algebra: Distance Formula uses Pythagoras on (x₂ − x₁) and (y₂ − y₁), and Section Formula finds any dividing point.",
+   "निर्देशांक ज्यामिति रेखागणित को आसान बीजगणित बनाती है: दूरी सूत्र पाइथागोरस पर आधारित है और विभाजन सूत्र किसी भी बिंदु के निर्देशांक निकालता है।"
+  ],
+  "steps": [
+   [
+    "Distance Formula:\nd = √[ (x₂ − x₁)² + (y₂ − y₁)² ]",
+    "Distance from the origin (0, 0) to (x, y) is simply √(x² + y²)! For (3, 4), distance from origin = √(9 + 16) = 5.",
+    "मूलबिंदु (0, 0) से (x, y) की दूरी = √(x² + y²)! (3, 4) की मूलबिंदु से दूरी = √(9 + 16) = 5।"
+   ],
+   [
+    "Midpoint Formula:\nM = ( {x₁ + x₂ / 2},  {y₁ + y₂ / 2} )",
+    "Just average the x's and average the y's! Midpoint of (2, 6) and (8, 10) is (5, 8).",
+    "बस x का औसत और y का औसत निकालो! (2, 6) और (8, 10) का मध्यबिंदु (5, 8) है।"
+   ],
+   [
+    "Section Formula (ratio m₁ : m₂):\n( {m₁x₂ + m₂x₁ / m₁ + m₂},  {m₁y₂ + m₂y₁ / m₁ + m₂} )",
+    "Notice the crisscross: m₁ multiplies the SECOND point (x₂, y₂) and m₂ multiplies the FIRST point (x₁, y₁)!",
+    "क्रॉस गुणा याद रखो: m₁ का गुणा दूसरे बिंदु से और m₂ का गुणा पहले बिंदु से होता है!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the distance between A(1, 2) and B(4, 6).",
+    "A(1, 2) और B(4, 6) के बीच की दूरी निकालो।"
+   ],
+   "steps": [
+    [
+     "x₂ − x₁ = 4 − 1 = 3, and y₂ − y₁ = 6 − 2 = 4.",
+     "x₂ − x₁ = 3 और y₂ − y₁ = 4।"
+    ],
+    [
+     "d = √(3² + 4²) = √(9 + 16) = √25 = 5 units.",
+     "d = √(3² + 4²) = √25 = 5 इकाई।"
+    ]
+   ],
+   "ans": [
+    "5 units",
+    "5 इकाई"
+   ]
+  },
+  "life": [
+   "Calculating straight-line delivery distances on maps, game collision detection and drone navigation.",
+   "नक़्शे पर सीधी दूरी निकालना, वीडियो गेम और ड्रोन नेविगेशन।"
+  ],
+  "tip": [
+   "Be careful with negative coordinates: 5 − (−2) = 5 + 2 = 7, NOT 3!",
+   "ऋणात्मक निर्देशांक में सावधान रहो: 5 − (−2) = 7 होता है, 3 नहीं!"
+  ]
+ },
+ "s10_ch8": {
+  "big": [
+   "Trigonometry links the angles of a right triangle to ratios of its sides (sin, cos, tan) — and all three obey the master identity sin²θ + cos²θ = 1.",
+   "त्रिकोणमिति समकोण त्रिभुज के कोणों को उसकी भुजाओं के अनुपात (sin, cos, tan) से जोड़ती है — और मुख्य सर्वसमिका sin²θ + cos²θ = 1 हमेशा सत्य है।"
+  ],
+  "steps": [
+   [
+    "sin θ = {Opp / Hyp}  |  cos θ = {Adj / Hyp}  |  tan θ = {Opp / Adj}",
+    "Also know the reciprocals: cosec θ = 1/sin θ, sec θ = 1/cos θ, cot θ = 1/tan θ, and tan θ = sin θ / cos θ!",
+    "व्युत्क्रम भी याद रखो: cosec θ = 1/sin θ, sec θ = 1/cos θ, cot θ = 1/tan θ, और tan θ = sin θ / cos θ!"
+   ],
+   [
+    "Standard Angles (0°, 30°, 45°, 60°, 90°):\nsin: 0, {1/2}, {1/√2}, {√3/2}, 1\ncos: 1, {√3/2}, {1/√2}, {1/2}, 0",
+    "Table trick! Write √0/2, √1/2, √2/2, √3/2, √4/2 for sin 0°–90°, reverse the row for cos, and divide sin ÷ cos for tan!",
+    "सारणी ट्रिक! sin के लिए √0/2, √1/2, √2/2, √3/2, √4/2 लिखो, cos के लिए उल्टा कर दो, और tan = sin ÷ cos!"
+   ],
+   [
+    "Three Core Identities:\nsin²θ + cos²θ = 1\n1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ",
+    "They come straight from Pythagoras (Opp² + Adj² = Hyp²) divided by Hyp², Adj², or Opp²!",
+    "ये तीनों सर्वसमिकाएँ सीधे पाइथागोरस प्रमेय (लंब² + आधार² = कर्ण²) से बनती हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Evaluate: sin 30° + cos 60° + tan 45°.",
+    "मान निकालो: sin 30° + cos 60° + tan 45°।"
+   ],
+   "steps": [
+    [
+     "From the standard table: sin 30° = {1/2}, cos 60° = {1/2}, tan 45° = 1.",
+     "सारणी से: sin 30° = {1/2}, cos 60° = {1/2}, tan 45° = 1।"
+    ],
+    [
+     "Add them: {1/2} + {1/2} + 1 = 1 + 1 = 2.",
+     "जोड़ो: {1/2} + {1/2} + 1 = 2।"
+    ]
+   ],
+   "ans": [
+    "2",
+    "2"
+   ]
+  },
+  "life": [
+   "Measuring mountain heights (Mount Everest was first measured by trigonometry in India!), navigation and sound waves.",
+   "पर्वतों की ऊँचाई (माउंट एवरेस्ट की पहली माप भारत में त्रिकोणमिति से हुई!), नेविगेशन और ध्वनि तरंगें।"
+  ],
+  "tip": [
+   "tan 45° = 1 means in a 45° right triangle, Height ALWAYS equals Base!",
+   "tan 45° = 1 का मतलब 45° समकोण त्रिभुज में ऊँचाई हमेशा आधार के बराबर होती है!"
+  ]
+ },
+ "s10_ch9": {
+  "big": [
+   "Looking up gives an angle of elevation; looking down gives an angle of depression. One right-triangle sketch + tan/sin/cos solves any height or distance problem!",
+   "ऊपर देखने पर उन्नयन कोण और नीचे देखने पर अवनमन कोण बनता है। एक समकोण त्रिभुज चित्र + tan/sin/cos से हर ऊँचाई-दूरी का सवाल हल हो जाता है!"
+  ],
+  "steps": [
+   [
+    "Angle of Elevation: looking UP from horizontal\nAngle of Depression: looking DOWN from horizontal",
+    "Because horizontal lines are parallel, the angle of depression from the top of a tower EQUALS the angle of elevation from the ground (alternate interior angles)!",
+    "क्षैतिज रेखाएँ समांतर होती हैं, इसलिए ऊपर से अवनमन कोण और नीचे से उन्नयन कोण हमेशा बराबर होते हैं!"
+   ],
+   [
+    "tan 30° = {1/√3}  |  tan 45° = 1  |  tan 60° = √3",
+    "90% of heights-and-distances problems use tan θ = Height ÷ Ground Distance! If angle = 45°, Height = Distance instantly!",
+    "अधिकांश सवालों में tan θ = ऊँचाई ÷ दूरी लगता है! 45° कोण होने पर ऊँचाई = दूरी तुरंत मिल जाती है!"
+   ],
+   [
+    "Always draw a clean right triangle first!",
+    "Label the known side and the unknown side (Opp, Adj, or Hyp), then pick sin, cos or tan!",
+    "हमेशा पहले साफ़ समकोण त्रिभुज बनाओ, ज्ञात व अज्ञात भुजा लिखो, फिर सही अनुपात चुनो!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "A tower casts a 20 m shadow when the sun's angle of elevation is 45°. Find the height of the tower.",
+    "सूर्य का उन्नयन कोण 45° होने पर एक मीनार की छाया 20 मी है। मीनार की ऊँचाई निकालो।"
+   ],
+   "steps": [
+    [
+     "tan 45° = {Height / Shadow} = {h / 20}.",
+     "tan 45° = {ऊँचाई / छाया} = {h / 20}।"
+    ],
+    [
+     "Since tan 45° = 1 → h = 20 m.",
+     "चूँकि tan 45° = 1 → h = 20 मी।"
+    ]
+   ],
+   "ans": [
+    "20 m",
+    "20 मी"
+   ]
+  },
+  "life": [
+   "Lighthouses spotting ships, pilots calculating landing glides, builders measuring tower heights and kite string lengths.",
+   "लाइटहाउस से जहाज़ की दूरी, हवाई जहाज़ की लैंडिंग, मीनार की ऊँचाई और पतंग की डोर।"
+  ],
+  "tip": [
+   "Never measure elevation/depression from the vertical wall — it is ALWAYS measured from the HORIZONTAL eye line!",
+   "उन्नयन या अवनमन कोण हमेशा क्षैतिज (सीधी आड़ी) रेखा से नापा जाता है, खड़ी दीवार से नहीं!"
+  ],
+  "lab": "height",
+  "why": [
+   "🗼🧍",
+   "Your school wants to know how tall the water tower is, but nobody can climb it. You only have a measuring tape and a protractor. How?",
+   "स्कूल पानी की मीनार की ऊँचाई जानना चाहता है, पर कोई उस पर चढ़ नहीं सकता। तुम्हारे पास बस फ़ीता और चाँदा है। कैसे?"
+  ],
+  "uses": [
+   [
+    "🗺️",
+    "Surveyors measuring hills and buildings",
+    "सर्वेक्षक पहाड़ियों और इमारतों को नापते हैं"
+   ],
+   [
+    "✈️",
+    "Pilots judging climb and descent",
+    "पायलट चढ़ाई और उतराई का अनुमान"
+   ],
+   [
+    "🛰️",
+    "Satellites, GPS and mobile towers",
+    "उपग्रह, GPS और मोबाइल टावर"
+   ]
+  ],
+  "careers": [
+   "engineer",
+   "pilot",
+   "defence"
+  ]
+ },
+ "s10_ch10": {
+  "big": [
+   "A tangent touches a circle at just ONE point, stands perpendicular (90°) to the radius there, and any two tangents drawn from an external point are equal in length.",
+   "स्पर्श रेखा वृत्त को केवल एक बिंदु पर छूती है, वहाँ त्रिज्या पर लंब (90°) होती है, और बाहरी बिंदु से खींची गई दोनों स्पर्श रेखाएँ बराबर लंबी होती हैं।"
+  ],
+  "steps": [
+   [
+    "Theorem 1: Tangent ⊥ Radius at the point of contact (90°!)",
+    "Because ∠OTP = 90°, the centre O, contact point T and external point P form a RIGHT TRIANGLE: OT² + PT² = OP²!",
+    "∠OTP = 90° होने से केंद्र O, स्पर्श बिंदु T और बाहरी बिंदु P समकोण त्रिभुज बनाते हैं: OT² + PT² = OP²!"
+   ],
+   [
+    "Theorem 2: Two tangents from an external point P are EQUAL!\nPA = PB",
+    "Also, the line OP bisects the angle between the tangents, and ∠APB + ∠AOB = 180°!",
+    "बाहरी बिंदु P से दोनों स्पर्श रेखाएँ PA = PB होती हैं, और ∠APB + ∠AOB = 180° होता है!"
+   ],
+   [
+    "Secant vs Tangent:\nSecant cuts a circle at 2 points · Tangent touches at 1 point",
+    "A circle can have at most TWO parallel tangents (at opposite ends of a diameter)!",
+    "छेदक रेखा वृत्त को 2 बिंदुओं पर काटती है; स्पर्श रेखा 1 बिंदु पर छूती है। एक वृत्त में अधिकतम 2 समांतर स्पर्श रेखाएँ हो सकती हैं।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "From point P, 13 cm from centre O of a circle of radius 5 cm, a tangent PT is drawn. Find PT.",
+    "केंद्र O से 13 सेमी दूर बिंदु P से 5 सेमी त्रिज्या के वृत्त पर स्पर्श रेखा PT खींची गई। PT की लंबाई निकालो।"
+   ],
+   "steps": [
+    [
+     "Tangent ⊥ radius → △OTP is right-angled at T, with OP = 13 (hypotenuse) and OT = 5.",
+     "स्पर्श रेखा ⊥ त्रिज्या → △OTP में ∠T = 90°, OP = 13 (कर्ण), OT = 5।"
+    ],
+    [
+     "PT² = OP² − OT² = 13² − 5² = 169 − 25 = 144 → PT = 12 cm.",
+     "PT² = 169 − 25 = 144 → PT = 12 सेमी।"
+    ]
+   ],
+   "ans": [
+    "12 cm",
+    "12 सेमी"
+   ]
+  },
+  "life": [
+   "A bicycle wheel touching a flat road, a pulley belt wrapping around gears, and a stone released from a circular sling.",
+   "सड़क को छूता साइकिल का पहिया, पुली पर चढ़ी बेल्ट और गोले से छूटा पत्थर।"
+  ],
+  "tip": [
+   "In tangent problems, OP (centre to outside point) is ALWAYS the hypotenuse — never the tangent!",
+   "स्पर्श रेखा के सवालों में OP (केंद्र से बाहरी बिंदु) हमेशा कर्ण होता है!"
+  ]
+ },
+ "s10_ch11": {
+  "big": [
+   "A sector is simply a pizza slice of a circle! Both its arc length and area are just the fraction (θ / 360°) of the full circle.",
+   "त्रिज्यखंड वृत्त का एक पिज़्ज़ा-टुकड़ा है! इसके चाप की लंबाई और क्षेत्रफल दोनों पूरे वृत्त का (θ / 360°) भाग होते हैं।"
+  ],
+  "steps": [
+   [
+    "Arc Length = {θ / 360°} × 2πr\nArea of Sector = {θ / 360°} × πr²",
+    "Just take the fraction of the full 360° turn! For θ = 90° (quarter circle), area = {1/4}πr² and arc = {1/4}(2πr).",
+    "बस पूरे 360° का हिस्सा निकालो! θ = 90° के लिए क्षेत्रफल = {1/4}πr² और चाप = {1/4}(2πr)।"
+   ],
+   [
+    "Area of Segment = Area of Sector − Area of Triangle",
+    "A minor segment is the cap cut off by a chord. Subtract the triangle area from the sector area!",
+    "लघु वृत्तखंड का क्षेत्रफल = त्रिज्यखंड का क्षेत्रफल − त्रिभुज का क्षेत्रफल!"
+   ],
+   [
+    "Clock-hand Shortcut:\nMinute hand sweeps 6° every minute (360° ÷ 60)!",
+    "In 5 minutes, the minute hand moves 30°; in 15 minutes, 90°!",
+    "घड़ी शॉर्टकट: मिनट की सुई हर मिनट 6° घूमती है — 5 मिनट में 30°, 15 मिनट में 90°!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the area of a sector of radius 7 cm and angle 90° (π = {22/7}).",
+    "7 सेमी त्रिज्या और 90° कोण वाले त्रिज्यखंड का क्षेत्रफल निकालो (π = {22/7})।"
+   ],
+   "steps": [
+    [
+     "Area = {θ / 360°} × πr² = {90 / 360} × {22/7} × 7 × 7.",
+     "क्षेत्रफल = {90 / 360} × {22/7} × 7 × 7।"
+    ],
+    [
+     "= {1/4} × 154 = 38.5 sq cm.",
+     "= {1/4} × 154 = 38.5 वर्ग सेमी।"
+    ]
+   ],
+   "ans": [
+    "38.5 sq cm",
+    "38.5 वर्ग सेमी"
+   ]
+  },
+  "life": [
+   "Windshield wipers sweeping a car glass, pizza slices, sprinkler coverage arcs and hand-held fans.",
+   "कार के वाइपर का क्षेत्रफल, पिज़्ज़ा के टुकड़े, फव्वारे का पानी और हाथ का पंखा।"
+  ],
+  "tip": [
+   "Major sector angle = 360° − minor angle θ. Always check whether the question asks for minor or major!",
+   "दीर्घ त्रिज्यखंड का कोण = 360° − θ। हमेशा पढ़ो कि लघु पूछा है या दीर्घ!"
+  ]
+ },
+ "s10_ch12": {
+  "big": [
+   "Real-world objects combine basic solids (like a capsule = cylinder + 2 hemispheres). Volumes simply ADD, while surface area counts ONLY the visible outer faces!",
+   "असली वस्तुएँ मूल ठोसों के मेल से बनती हैं (जैसे कैप्सूल = बेलन + 2 अर्धगोले)। आयतन सीधे जुड़ते हैं, पर पृष्ठीय क्षेत्रफल में केवल बाहर से दिखने वाली सतहें गिनी जाती हैं!"
+  ],
+  "steps": [
+   [
+    "Volume of Combined Solid = Volume₁ + Volume₂",
+    "If a toy is a cone on top of a hemisphere, its total volume is simply {1/3}πr²h + {2/3}πr³. (If a cavity is scooped out, SUBTRACT its volume!)",
+    "शंकु + अर्धगोला खिलौने का कुल आयतन = {1/3}πr²h + {2/3}πr³। (अंदर से खोखला काटा गया हो, तो आयतन घटाओ!)"
+   ],
+   [
+    "Surface Area = ONLY what you can paint!",
+    "When two solids are glued together, their hidden glued base disappears! So toy surface area = CSA(cone) + CSA(hemisphere) = πrl + 2πr².",
+    "जब दो ठोस चिपकते हैं, तो बीच का छुपा हुआ आधार बाहर से नहीं दिखता! इसलिए केवल बाहरी वक्र सतहें जोड़ो।"
+   ],
+   [
+    "Factor out common terms (πr) FIRST!",
+    "Writing πr(l + 2r) instead of calculating πrl and 2πr² separately cuts calculation errors in half!",
+    "पहले πr साझा (कॉमन) निकालो — गणना आधी और बिलकुल सटीक हो जाती है!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Two cubes each of side 4 cm are joined end to end to form a cuboid. Find its surface area.",
+    "4 सेमी भुजा वाले दो घनों को जोड़कर एक घनाभ बनाया गया। इसका पृष्ठीय क्षेत्रफल निकालो।"
+   ],
+   "steps": [
+    [
+     "The new cuboid has l = 8 cm, b = 4 cm, h = 4 cm.",
+     "नए घनाभ की l = 8 सेमी, b = 4 सेमी, h = 4 सेमी।"
+    ],
+    [
+     "TSA = 2(lb + bh + hl) = 2(32 + 16 + 32) = 2 × 80 = 160 sq cm.",
+     "TSA = 2(32 + 16 + 32) = 160 वर्ग सेमी।"
+    ]
+   ],
+   "ans": [
+    "160 sq cm",
+    "160 वर्ग सेमी"
+   ]
+  },
+  "life": [
+   "Medicine capsules, water tankers, ice-cream cones with a scoop, circus tents and pencil tips.",
+   "दवा के कैप्सूल, पानी के टैंकर, आइसक्रीम कोन, सर्कस के तंबू और पेंसिल की नोक।"
+  ],
+  "tip": [
+   "Never add two TSAs when solids are glued! Always ask: 'Which surfaces can my paintbrush touch?'",
+   "जुड़े ठोसों में दोनों के TSA कभी मत जोड़ो — केवल वे सतहें जोड़ो जिन्हें बाहर से रंगा जा सके!"
+  ],
+  "lab": "solid",
+  "why": [
+   "🛢️📦",
+   "A company sells juice in cans and in boxes. Which shape needs less sheet for the same amount of juice?",
+   "एक कंपनी जूस कैन और डिब्बों में बेचती है। उतने ही जूस के लिए किस आकार में कम चादर लगेगी?"
+  ],
+  "uses": [
+   [
+    "🥫",
+    "Designing cans, boxes and bottles",
+    "कैन, डिब्बे और बोतल डिज़ाइन करना"
+   ],
+   [
+    "⛽",
+    "How much fuel a tanker carries",
+    "टैंकर में कितना ईंधन आता है"
+   ],
+   [
+    "🏠",
+    "Material for domes, pillars and roofs",
+    "गुंबद, खंभों और छत की सामग्री"
+   ]
+  ],
+  "careers": [
+   "engineer",
+   "architect",
+   "business"
+  ]
+ },
+ "s10_ch13": {
+  "big": [
+   "For grouped data, we compute Mean using class marks xᵢ, identify the Modal class (highest frequency) and Median class (cumulative frequency ≥ N/2), linked by 3 Median = Mode + 2 Mean.",
+   "वर्गीकृत आँकड़ों में वर्ग-चिह्न xᵢ से माध्य, अधिकतम बारंबारता से बहुलक वर्ग, और संचयी बारंबारता ≥ N/2 से माध्यक वर्ग निकलता है — और 3 माध्यक = बहुलक + 2 माध्य!"
+  ],
+  "steps": [
+   [
+    "Grouped Mean:\nMean x̄ = {Σ fᵢxᵢ / Σ fᵢ}   (xᵢ = class mark)",
+    "Multiply each interval's frequency fᵢ by its midpoint xᵢ, add them up, and divide by total frequency N = Σfᵢ!",
+    "हर वर्ग की बारंबारता fᵢ को उसके मध्यबिंदु xᵢ से गुणा करके जोड़ो और कुल बारंबारता से भाग दो!"
+   ],
+   [
+    "Modal Class = class with HIGHEST frequency\nMedian Class = first class where cf ≥ N/2",
+    "Cumulative frequency (cf) is simply the running total of frequencies from top to bottom!",
+    "संचयी बारंबारता (cf) ऊपर से नीचे तक बारंबारताओं का लगातार जोड़ है!"
+   ],
+   [
+    "Empirical Relationship:\n3 Median = Mode + 2 Mean",
+    "Super-useful board-exam formula! Given any two of Mean, Median, Mode, you can find the third in one line!",
+    "बोर्ड परीक्षा का ज़रूरी सूत्र: 3 माध्यक = बहुलक + 2 माध्य! कोई दो पता हों तो तीसरा तुरंत मिल जाता है!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "If the Mean of a data set is 20 and the Median is 22, find the Mode using the empirical relation.",
+    "यदि आँकड़ों का माध्य 20 और माध्यक 22 है, तो आनुभविक संबंध से बहुलक निकालो।"
+   ],
+   "steps": [
+    [
+     "Use 3 Median = Mode + 2 Mean.",
+     "सूत्र: 3 माध्यक = बहुलक + 2 माध्य।"
+    ],
+    [
+     "3(22) = Mode + 2(20) → 66 = Mode + 40.",
+     "66 = बहुलक + 40।"
+    ],
+    [
+     "Mode = 66 − 40 = 26.",
+     "बहुलक = 66 − 40 = 26।"
+    ]
+   ],
+   "ans": [
+    "26",
+    "26"
+   ]
+  },
+  "life": [
+   "School board result summaries, average household income reports and hospital patient-age studies.",
+   "बोर्ड परीक्षा के परिणाम विश्लेषण, औसत आय रिपोर्ट और जनगणना आँकड़े।"
+  ],
+  "tip": [
+   "Remember the empirical formula order: '3 Median = Mode + 2 Mean' (3 = 1 + 2!).",
+   "याद रखने का तरीका: 3 माध्यक = 1 बहुलक + 2 माध्य (3 = 1 + 2!)।"
+  ]
+ },
+ "s10_ch14": {
+  "big": [
+   "Classical probability counts favourable outcomes out of all equally likely outcomes — mastering coins, two dice (36 outcomes), and a 52-card deck.",
+   "सैद्धांतिक प्रायिकता सभी समप्रायिक परिणामों में से अनुकूल परिणाम गिनती है — सिक्के, दो पासे (36 परिणाम) और 52 पत्तों की गड्डी इसमें प्रमुख हैं।"
+  ],
+  "steps": [
+   [
+    "52-Card Deck Breakdown:\n26 Red (13 Hearts, 13 Diamonds) · 26 Black (13 Spades, 13 Clubs)\n12 Face Cards (4 J, 4 Q, 4 K) · 4 Aces",
+    "Watch out: Aces are NOT face cards! There are 12 face cards (Jack, Queen, King in each of 4 suits) → P(face card) = {12/52} = {3/13}.",
+    "ध्यान दो: इक्का (Ace) तस्वीर वाला पत्ता नहीं है! कुल 12 तस्वीर वाले पत्ते (J, Q, K) होते हैं → P(तस्वीर वाला) = {12/52} = {3/13}।"
+   ],
+   [
+    "Two Dice: 6 × 6 = 36 outcomes!\nSum = 7 is most likely (6 ways → {6/36} = {1/6})",
+    "Two coins: 4 outcomes (HH, HT, TH, TT). Always check 'at least one' using 1 − P(none)!",
+    "दो पासे: कुल 36 परिणाम! दो सिक्के: 4 परिणाम (HH, HT, TH, TT)। 'कम से कम एक' के लिए 1 − P(कोई नहीं) सबसे आसान है!"
+   ],
+   [
+    "Sum of probabilities of ALL elementary events = 1\nP(E) + P(not E) = 1",
+    "If P(winning) = 0.72, then P(not winning) = 1 − 0.72 = 0.28!",
+    "यदि P(जीत) = 0.72, तो P(हार) = 1 − 0.72 = 0.28!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "One card is drawn from a well-shuffled deck of 52 cards. Find the probability of getting a red king.",
+    "52 पत्तों की गड्डी से एक पत्ता निकाला जाता है। लाल बादशाह मिलने की प्रायिकता निकालो।"
+   ],
+   "steps": [
+    [
+     "There are 2 red kings (King of Hearts and King of Diamonds).",
+     "कुल 2 लाल बादशाह होते हैं (पान और ईंट का बादशाह)।"
+    ],
+    [
+     "P(red king) = {2/52} = {1/26}.",
+     "P(लाल बादशाह) = {2/52} = {1/26}।"
+    ]
+   ],
+   "ans": [
+    "{1/26}",
+    "{1/26}"
+   ]
+  },
+  "life": [
+   "Board games, quality control in factories (defective items), weather forecasts and sports analytics.",
+   "बोर्ड गेम, फ़ैक्टरी में ख़राब वस्तुओं की जाँच, मौसम पूर्वानुमान और खेल विश्लेषण।"
+  ],
+  "tip": [
+   "Always simplify the final fraction! {2/52} → {1/26}, {12/52} → {3/13}, {6/36} → {1/6}.",
+   "अंतिम भिन्न को हमेशा सरलतम रूप में लिखो! {2/52} → {1/26}, {12/52} → {3/13}।"
+  ],
+  "lab": "dice",
+  "why": [
+   "🎲🎲",
+   "In Ludo or Monopoly you roll two dice. Why does a total of 7 come up so often, and 2 or 12 so rarely?",
+   "लूडो या मोनोपोली में दो पासे फेंकते हैं। योग 7 इतनी बार क्यों आता है, और 2 या 12 इतना कम क्यों?"
+  ],
+  "uses": [
+   [
+    "🏏",
+    "Cricket win predictions on TV",
+    "टीवी पर क्रिकेट जीत का अनुमान"
+   ],
+   [
+    "🛡️",
+    "Insurance companies setting premiums",
+    "बीमा कंपनियाँ प्रीमियम तय करती हैं"
+   ],
+   [
+    "🤖",
+    "AI choosing the most likely answer",
+    "AI सबसे संभावित उत्तर चुनता है"
+   ]
+  ],
+  "careers": [
+   "data",
+   "defence",
+   "gamedev"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+.DS_Store
+audio/
+voice-samples/
+tour/
+tools/__pycache__/
+*.pyc

@@ -1,0 +1,79 @@
+{
+  "_readme": "One quick diagnostic question per concept. 'a' is the index of the correct option. Options may be plain strings (use {n/d} for stacked fractions) or {pic:{...}}. A concept with no probe is treated as 'assumed gap' if the walk reaches it.",
+  "equal_share": {
+    "q": { "en": "Which chikki is cut into two EQUAL halves?", "hi": "कौन-सी चिक्की दो बराबर आधे भागों में कटी है?" },
+    "opts": [
+      { "pic": { "kind": "cutbar", "cuts": [0.3] } },
+      { "pic": { "kind": "cutbar", "cuts": [0.5] } },
+      { "pic": { "kind": "cutbar", "cuts": [0.2, 0.7] } }
+    ],
+    "a": 1
+  },
+  "mult_tables": {
+    "q": { "en": "7 × 6 = ?", "hi": "7 × 6 = ?" },
+    "opts": ["36", "42", "48", "49"],
+    "a": 1
+  },
+  "division": {
+    "q": { "en": "48 sweets are shared equally among 6 children. How many sweets does each child get?", "hi": "48 मिठाइयाँ 6 बच्चों में बराबर बाँटी गईं। हर बच्चे को कितनी मिलीं?" },
+    "opts": ["6", "7", "8", "9"],
+    "a": 2
+  },
+  "fraction_meaning": {
+    "q": { "en": "What fraction of the bar is coloured?", "hi": "पट्टी का कितना भाग रंगा है?" },
+    "pic": { "kind": "bar", "d": 8, "n": 3 },
+    "opts": ["{3/8}", "{3/5}", "{5/8}", "{8/3}"],
+    "a": 0
+  },
+  "number_line_frac": {
+    "q": { "en": "Which fraction is the dot on the number line?", "hi": "संख्या रेखा पर यह बिंदु कौन-सी भिन्न दिखाता है?" },
+    "pic": { "kind": "numberline", "d": 4, "dot": 3 },
+    "opts": ["{3/4}", "{3/5}", "{1/4}", "{4/3}"],
+    "a": 0
+  },
+  "equiv_frac": {
+    "q": { "en": "Which fraction is equal to {2/3}?", "hi": "कौन-सी भिन्न {2/3} के बराबर है?" },
+    "opts": ["{3/4}", "{4/6}", "{2/6}", "{4/9}"],
+    "a": 1
+  },
+  "add_like": {
+    "q": { "en": "{2/7} + {3/7} = ?", "hi": "{2/7} + {3/7} = ?" },
+    "opts": ["{5/14}", "{6/7}", "{5/7}", "{1/7}"],
+    "a": 2
+  },
+  "factors_multiples": {
+    "q": { "en": "For 4 and 6, pick two numbers. First: the smallest number in both the 4 table and the 6 table. Second: the biggest number that divides both 4 and 6.", "hi": "4 और 6 के लिए दो संख्याएँ चुनो। पहली: 4 और 6 दोनों के पहाड़ों में आने वाली सबसे छोटी संख्या। दूसरी: 4 और 6 दोनों को पूरा-पूरा भाग देने वाली सबसे बड़ी संख्या।" },
+    "opts": [
+      { "en": "24 and 2", "hi": "24 और 2" },
+      { "en": "12 and 2", "hi": "12 और 2" },
+      { "en": "2 and 12", "hi": "2 और 12" },
+      { "en": "12 and 4", "hi": "12 और 4" }
+    ],
+    "a": 1
+  },
+  "compare_frac": {
+    "q": { "en": "Which is bigger: {3/5} or {2/3}?", "hi": "कौन-सी भिन्न बड़ी है: {3/5} या {2/3}?" },
+    "opts": ["{3/5}", "{2/3}", { "en": "They are equal", "hi": "दोनों बराबर हैं" }],
+    "a": 1
+  },
+  "simplify_frac": {
+    "q": { "en": "Write {12/18} in its simplest form.", "hi": "{12/18} को सरलतम रूप में लिखो।" },
+    "opts": ["{6/9}", "{2/3}", "{4/6}", "{3/2}"],
+    "a": 1
+  },
+  "mixed_improper": {
+    "q": { "en": "{7/3} written as a mixed number is …", "hi": "{7/3} को मिश्रित भिन्न में लिखो तो …" },
+    "opts": ["2{1/3}", "3{1/2}", "2{2/3}", "1{4/3}"],
+    "a": 0
+  },
+  "add_unlike": {
+    "q": { "en": "{1/2} + {1/3} = ?", "hi": "{1/2} + {1/3} = ?" },
+    "opts": ["{2/5}", "{5/6}", "{2/6}", "{1/5}"],
+    "a": 1
+  },
+  "mult_frac": {
+    "q": { "en": "{1/2} × {3/4} = ?", "hi": "{1/2} × {3/4} = ?" },
+    "opts": ["{3/8}", "{4/6}", "{5/4}", "{3/4}"],
+    "a": 0
+  }
+}

@@ -1,0 +1,2146 @@
+{
+ "_note": "Middle stage (Classes 6-8) NCERT Ganita Prakash chapter explainers in English and Hindi. Our own clear words following each NCERT chapter.",
+ "m6_ch1": {
+  "big": [
+   "Mathematics is the search for patterns. Find the rule behind numbers or shapes to predict what comes next.",
+   "गणित पैटर्न की खोज है। संख्याओं या आकारों के पीछे का नियम ढूँढो, तो आगे क्या आएगा यह पता चल जाता है।"
+  ],
+  "steps": [
+   [
+    "1, 3, 5, 7, 9 …\n1, 4, 9, 16, 25 …",
+    "Look at how numbers grow: odd numbers add 2 each time, while square numbers (1×1, 2×2, 3×3…) form neat squares of dots!",
+    "देखो संख्याएँ कैसे बढ़ती हैं: विषम संख्याओं में हर बार 2 जुड़ता है, जबकि वर्ग संख्याएँ (1×1, 2×2, 3×3…) बिंदुओं के सुंदर वर्ग बनाती हैं!"
+   ],
+   [
+    "1 = 1\n1 + 3 = 4\n1 + 3 + 5 = 9",
+    "A wonderful NCERT discovery: adding odd numbers from 1 always gives a square number! First 4 odd numbers: 1 + 3 + 5 + 7 = 16 = 4².",
+    "NCERT की एक अद्भुत खोज: 1 से लगातार विषम संख्याएँ जोड़ने पर हमेशा वर्ग संख्या मिलती है! पहली 4 विषम संख्याएँ: 1 + 3 + 5 + 7 = 16 = 4²।"
+   ],
+   [
+    "1, 3, 6, 10, 15 …\n1, 2, 3, 5, 8, 13 …",
+    "Triangular numbers (1, 3, 6, 10…) stack like bowling pins: add +2, +3, +4, +5. Virahanka (Fibonacci) numbers add the previous two!",
+    "त्रिभुजाकार संख्याएँ (1, 3, 6, 10…) त्रिकोण बनाती हैं: +2, +3, +4, +5 जोड़ो। विरहांक (फ़िबोनाची) संख्याओं में पिछली दो संख्याएँ जुड़ती हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "What is the sum of the first 5 odd numbers: 1 + 3 + 5 + 7 + 9?",
+    "पहली 5 विषम संख्याओं का योग क्या है: 1 + 3 + 5 + 7 + 9?"
+   ],
+   "steps": [
+    [
+     "Count how many odd numbers are added: 5.",
+     "गिनो कितनी विषम संख्याएँ जोड़ी हैं: 5।"
+    ],
+    [
+     "Sum of first n odd numbers = n × n = 5 × 5.",
+     "पहली n विषम संख्याओं का योग = n × n = 5 × 5।"
+    ]
+   ],
+   "ans": [
+    "25",
+    "25"
+   ]
+  },
+  "life": [
+   "Petal counts in flowers (3, 5, 8, 13), honeycomb hexagons, floor tile patterns and musical rhythms.",
+   "फूलों की पंखुड़ियाँ (3, 5, 8, 13), मधुमक्खी के छत्ते के षट्भुज, फ़र्श की टाइलें और संगीत की ताल।"
+  ],
+  "tip": [
+   "Always check the difference between neighbours first. If differences grow by 1, look for triangular or square numbers!",
+   "हमेशा पास-पास की संख्याओं का अंतर देखो। अगर अंतर 1-1 बढ़ रहा है, तो त्रिभुजाकार या वर्ग संख्या हो सकती है!"
+  ]
+ },
+ "m6_ch2": {
+  "big": [
+   "A line goes on forever, a ray starts at one point, and two rays meeting at a vertex form an angle measured in degrees (°).",
+   "रेखा दोनों ओर अनंत तक जाती है, किरण एक बिंदु से शुरू होती है, और एक शीर्ष पर मिलने वाली दो किरणें कोण बनाती हैं जिसे डिग्री (°) में नापते हैं।"
+  ],
+  "steps": [
+   [
+    "• Point   •—• Segment\n•—→ Ray   ←—→ Line",
+    "A point marks an exact spot. A line segment has 2 endpoints. A ray has 1 start point and goes forever one way. A line goes forever both ways.",
+    "बिंदु एक निश्चित स्थान दिखाता है। रेखाखंड के 2 सिरे होते हैं। किरण 1 बिंदु से शुरू होकर एक ओर अनंत जाती है। रेखा दोनों ओर अनंत जाती है।",
+    "• बिंदु   •—• रेखाखंड\n•—→ किरण   ←—→ रेखा"
+   ],
+   [
+    "Acute < 90°  |  Right = 90°\nObtuse: 90°–180°  |  Straight = 180°",
+    "An angle measures the amount of turn. A square corner is a right angle (90°). Less than 90° is acute; between 90° and 180° is obtuse; a flat line is 180°.",
+    "कोण घुमाव का नाप है। चौकोर कोना समकोण (90°) है। 90° से कम न्यून कोण; 90° से 180° के बीच अधिक कोण; सीधी रेखा 180° (ऋजु कोण) होती है।",
+    "न्यून < 90° | समकोण = 90°\nअधिक: 90°–180° | ऋजु = 180°"
+   ],
+   [
+    "Full turn = 360°\nHalf turn = 180° · Quarter = 90°",
+    "A full circle is 360°. An angle larger than 180° but less than 360° is called a reflex angle. Use a protractor from 0° to measure accurately.",
+    "पूरा चक्कर 360° का होता है। 180° से बड़ा और 360° से छोटा कोण प्रतिवर्ती कोण कहलाता है। सही नाप के लिए चाँदे (प्रोट्रैक्टर) पर 0° से गिनो।",
+    "पूरा चक्कर = 360°\nआधा = 180° · चौथाई = 90°"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "What type of angle is 125°?",
+    "125° किस प्रकार का कोण है?"
+   ],
+   "steps": [
+    [
+     "Compare 125° with 90° (right angle) and 180° (straight angle).",
+     "125° की तुलना 90° (समकोण) और 180° (ऋजु कोण) से करो।"
+    ],
+    [
+     "Since 90° < 125° < 180°, it is wider than a right angle but less than a straight line.",
+     "चूँकि 90° < 125° < 180°, यह समकोण से बड़ा और सीधी रेखा से छोटा है।"
+    ]
+   ],
+   "ans": [
+    "Obtuse angle",
+    "अधिक कोण"
+   ]
+  },
+  "life": [
+   "Hands of a clock, open scissors, corners of a notebook (90°), roof slopes and ramp angles.",
+   "घड़ी की सुइयाँ, खुली कैंची, कॉपी के कोने (90°), छत का ढलान और रैंप के कोण।"
+  ],
+  "tip": [
+   "Remember: Acute is 'a-cute' small angle (< 90°). Right angle = 90° (L-shape). Straight = 180°.",
+   "याद रखो: न्यून कोण 90° से छोटा, समकोण ठीक 90° (L आकार), अधिक कोण 90° से 180° के बीच।"
+  ]
+ },
+ "m6_ch3": {
+  "big": [
+   "Numbers are full of surprises: palindromes, supercells, Kaprekar's magic 6174, and smart estimation help us think like mathematicians.",
+   "संख्याएँ आश्चर्य से भरी हैं: पैलिंड्रोम, सुपरसेल, कापरेकर का जादुई 6174 और समझदारी भरा अनुमान हमें गणितज्ञ जैसा सोचने में मदद करते हैं।"
+  ],
+  "steps": [
+   [
+    "121 · 353 · 4884",
+    "A palindrome reads the same forwards and backwards! You can make one from almost any number by reversing its digits and adding.",
+    "पैलिंड्रोम आगे और पीछे दोनों तरफ़ से एक जैसा पढ़ा जाता है! लगभग किसी भी संख्या के अंक पलटकर जोड़ने से पैलिंड्रोम बन जाता है।"
+   ],
+   [
+    "Kaprekar's Constant: 6174\n7641 − 1467 = 6174",
+    "Indian mathematician D. R. Kaprekar found that for any 4-digit number (not all digits same), repeatedly doing (largest − smallest arrangement) always reaches 6174!",
+    "भारतीय गणितज्ञ द. रा. कापरेकर ने खोजा कि किसी भी 4-अंकीय संख्या (सभी अंक एक जैसे न हों) में (सबसे बड़ी − सबसे छोटी संख्या) दोहराने पर हमेशा 6174 आता है!"
+   ],
+   [
+    "Supercell & Estimation\n498 + 305 ≈ 500 + 300 = 800",
+    "A supercell in a table is bigger than all its neighbours. And before exact calculation, rounding gives a fast check so big mistakes never slip by.",
+    "तालिका में सुपरसेल अपने सभी पड़ोसियों से बड़ा होता है। और सटीक गणना से पहले सन्निकटन (अनुमान) करने से बड़ी ग़लती तुरंत पकड़ी जाती है।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Take 47. Reverse its digits and add. Do you get a palindrome?",
+    "47 लो। इसके अंक पलटकर जोड़ो। क्या पैलिंड्रोम मिलता है?"
+   ],
+   "steps": [
+    [
+     "Reverse of 47 is 74.",
+     "47 को पलटने पर 74 मिलता है।"
+    ],
+    [
+     "47 + 74 = 121.",
+     "47 + 74 = 121।"
+    ],
+    [
+     "121 reads the same backwards and forwards!",
+     "121 आगे और पीछे से एक जैसा है!"
+    ]
+   ],
+   "ans": [
+    "121 (Yes, a palindrome!)",
+    "121 (हाँ, पैलिंड्रोम है!)"
+   ]
+  },
+  "life": [
+   "Checking grocery bills quickly by rounding, spotting patterns on digital clocks (12:21) and car number plates.",
+   "राशन के बिल का जल्दी अनुमान लगाना, डिजिटल घड़ी (12:21) और गाड़ियों के नंबर में पैटर्न देखना।"
+  ],
+  "tip": [
+   "Sum of digits stays useful everywhere: 121 is a palindrome, 6174 is Kaprekar's 4-digit constant.",
+   "याद रखो: 121 पैलिंड्रोम है, और 6174 कापरेकर का 4-अंकीय स्थिरांक है।"
+  ]
+ },
+ "m6_ch4": {
+  "big": [
+   "Tally marks, pictographs and bar graphs turn raw data into clear pictures so we can compare values at a glance.",
+   "मिलान चिह्न (टैली), चित्रालेख और दंड आलेख कच्चे आँकड़ों को साफ़ चित्रों में बदल देते हैं ताकि तुलना एक नज़र में हो सके।"
+  ],
+  "steps": [
+   [
+    "||||  = 4    ||||/  = 5",
+    "Tally marks group counts in bundles of 5 (four vertical lines and one diagonal cross). Counting in 5s is fast and avoids losing track.",
+    "मिलान चिह्न गिनती को 5-5 के समूहों में बाँटते हैं (चार खड़ी रेखाएँ और एक तिरछी रेखा)। 5 के समूह में गिनना तेज़ और सटीक होता है।"
+   ],
+   [
+    "Pictograph Key: 🍎 = 10 students",
+    "In a pictograph, one picture can stand for 5, 10 or 100 items. Always read the KEY first! Half a symbol means half the key value.",
+    "चित्रालेख में एक चित्र 5, 10 या 100 चीज़ों को दिखा सकता है। हमेशा पहले कुंजी (संकेत) पढ़ो! आधा चित्र मतलब कुंजी का आधा।",
+    "संकेत: 🍎 = 10 विद्यार्थी"
+   ],
+   [
+    "Bar Graph: equal widths, uniform scale",
+    "In a bar graph, all bars have equal width and equal gaps. The height (or length) of each bar shows the frequency on the chosen scale.",
+    "दंड आलेख में सभी दंडों की चौड़ाई और बीच की दूरी बराबर होती है। हर दंड की ऊँचाई चुने गए पैमाने पर संख्या दिखाती है।",
+    "दंड आलेख: बराबर चौड़ाई, समान पैमाना"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "In a pictograph, 1 ⭐ = 5 books. If Ananya has 4 ⭐, how many books did she read?",
+    "एक चित्रालेख में 1 ⭐ = 5 किताबें हैं। अगर अनन्या के पास 4 ⭐ हैं, तो उसने कितनी किताबें पढ़ीं?"
+   ],
+   "steps": [
+    [
+     "Each symbol ⭐ stands for 5 books.",
+     "हर ⭐ का मतलब 5 किताबें है।"
+    ],
+    [
+     "4 symbols = 4 × 5 = 20 books.",
+     "4 चिह्न = 4 × 5 = 20 किताबें।"
+    ]
+   ],
+   "ans": [
+    "20 books",
+    "20 किताबें"
+   ]
+  },
+  "life": [
+   "Cricket run-rate bar graphs, rainfall charts in newspapers, school attendance tables and election results.",
+   "क्रिकेट में रन-रेट ग्राफ़, अख़बार में बारिश के चार्ट, स्कूल की उपस्थिति तालिका और चुनाव के आँकड़े।"
+  ],
+  "tip": [
+   "Always check the scale or key before reading a graph! 3 icons with key = 10 means 30, not 3.",
+   "ग्राफ़ पढ़ने से पहले हमेशा पैमाना या संकेत ज़रूर देखो! संकेत = 10 हो तो 3 चित्र का मतलब 30 है, 3 नहीं।"
+  ]
+ },
+ "m6_ch5": {
+  "big": [
+   "Every whole number greater than 1 is either prime or can be broken down into a unique product of prime numbers.",
+   "1 से बड़ी हर पूर्ण संख्या या तो अभाज्य होती है या अभाज्य संख्याओं के एक अनोखे गुणनफल के रूप में लिखी जा सकती है।"
+  ],
+  "steps": [
+   [
+    "Factors of 12: 1, 2, 3, 4, 6, 12\nMultiples of 4: 4, 8, 12, 16 …",
+    "A factor divides a number exactly with 0 remainder. A multiple comes from multiplying the number by 1, 2, 3… (like the Idli-Vada game!).",
+    "गुणनखंड वह संख्या है जो पूरा-पूरा भाग दे (शेष 0)। गुणज किसी संख्या को 1, 2, 3… से गुणा करने पर मिलते हैं (इडली-वड़ा खेल जैसा!)।",
+    "12 के गुणनखंड: 1, 2, 3, 4, 6, 12\n4 के गुणज: 4, 8, 12, 16 …"
+   ],
+   [
+    "Primes: 2, 3, 5, 7, 11, 13, 17, 19…",
+    "A prime number has exactly 2 factors: 1 and itself. 2 is the only even prime. 1 is neither prime nor composite!",
+    "अभाज्य संख्या के ठीक 2 गुणनखंड होते हैं: 1 और वह स्वयं। 2 अकेली सम अभाज्य संख्या है। 1 न अभाज्य है न भाज्य!",
+    "अभाज्य: 2, 3, 5, 7, 11, 13, 17, 19…"
+   ],
+   [
+    "36 = 2 × 2 × 3 × 3\nCo-primes: common factor only 1",
+    "Prime factorisation breaks any number into prime building blocks. Two numbers are co-prime if their only common factor is 1 (like 8 and 15).",
+    "अभाज्य गुणनखंडन किसी भी संख्या को अभाज्य टुकड़ों में तोड़ता है। दो संख्याएँ सह-अभाज्य होती हैं जब उनका अकेला साझा गुणनखंड 1 हो (जैसे 8 और 15)।",
+    "36 = 2 × 2 × 3 × 3\nसह-अभाज्य: साझा गुणनखंड केवल 1"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Write the prime factorisation of 24.",
+    "24 का अभाज्य गुणनखंडन लिखो।"
+   ],
+   "steps": [
+    [
+     "Split 24 into two factors: 24 = 2 × 12.",
+     "24 को दो गुणनखंडों में तोड़ो: 24 = 2 × 12।"
+    ],
+    [
+     "Keep splitting until all factors are prime: 12 = 2 × 6 = 2 × 2 × 3.",
+     "तब तक तोड़ते रहो जब तक सभी अभाज्य न हों: 12 = 2 × 6 = 2 × 2 × 3।"
+    ]
+   ],
+   "ans": [
+    "2 × 2 × 2 × 3",
+    "2 × 2 × 2 × 3"
+   ]
+  },
+  "life": [
+   "Splitting items into equal packets, finding when two buses arrive together, and internet encryption (using huge primes!).",
+   "चीज़ों को बराबर पैकेटों में बाँटना, दो बसों के एक साथ मिलने का समय निकालना और इंटरनेट सुरक्षा (बड़ी अभाज्य संख्याओं से)।"
+  ],
+  "tip": [
+   "Divisibility shortcuts: by 2 (ends in 0,2,4,6,8), by 5 (ends in 0 or 5), by 10 (ends in 0), by 3 (sum of digits divisible by 3).",
+   "विभाज्यता ट्रिक: 2 से (अंतिम अंक सम), 5 से (अंत में 0 या 5), 10 से (अंत में 0), 3 से (अंकों का योग 3 से कटे)।"
+  ]
+ },
+ "m6_ch6": {
+  "big": [
+   "Perimeter is the distance around the boundary; area is the space covered inside the shape.",
+   "परिमाप बाहरी किनारे की कुल लंबाई है; क्षेत्रफल आकार के अंदर घिरी हुई जगह है।"
+  ],
+  "steps": [
+   [
+    "Perimeter of rectangle = 2 × (l + b)\nPerimeter of square = 4 × side",
+    "Walk all the way around a shape and add every side — that is its perimeter! Measured in cm, m, or km.",
+    "किसी आकार के चारों ओर चक्कर लगाकर सभी भुजाएँ जोड़ो — यही परिमाप है! इसे सेमी, मी या किमी में नापते हैं।",
+    "आयत का परिमाप = 2 × (लं + चौ)\nवर्ग का परिमाप = 4 × भुजा"
+   ],
+   [
+    "Area of rectangle = l × b\nArea of square = side × side",
+    "Count how many 1×1 unit squares fit inside — that is area! Measured in square units (sq cm, sq m).",
+    "अंदर कितने 1×1 इकाई वर्ग समाते हैं — यही क्षेत्रफल है! इसे वर्ग इकाई (वर्ग सेमी, वर्ग मी) में नापते हैं।",
+    "आयत का क्षेत्रफल = लं × चौ\nवर्ग का क्षेत्रफल = भुजा × भुजा"
+   ],
+   [
+    "Triangle = half of a rectangle\nArea = ½ × base × height",
+    "Cut a rectangle diagonally in half and you get two equal triangles! So a triangle's area is half of its enclosing rectangle.",
+    "आयत को विकर्ण से आधा काटो तो दो बराबर त्रिभुज मिलते हैं! इसलिए त्रिभुज का क्षेत्रफल उस आयत का आधा होता है।",
+    "त्रिभुज = आयत का आधा\nक्षेत्रफल = ½ × आधार × ऊँचाई"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "A garden is 8 m long and 5 m wide. Find its perimeter and area.",
+    "एक बगीचा 8 मी लंबा और 5 मी चौड़ा है। इसका परिमाप और क्षेत्रफल निकालो।"
+   ],
+   "steps": [
+    [
+     "Perimeter = 2 × (8 + 5) = 2 × 13 = 26 m.",
+     "परिमाप = 2 × (8 + 5) = 2 × 13 = 26 मी।"
+    ],
+    [
+     "Area = 8 × 5 = 40 sq m.",
+     "क्षेत्रफल = 8 × 5 = 40 वर्ग मी।"
+    ]
+   ],
+   "ans": [
+    "Perimeter = 26 m, Area = 40 sq m",
+    "परिमाप = 26 मी, क्षेत्रफल = 40 वर्ग मी"
+   ]
+  },
+  "life": [
+   "Fencing a field uses perimeter; tiling a floor or painting a wall uses area.",
+   "खेत में बाड़ लगाने के लिए परिमाप; फ़र्श पर टाइल लगाने या दीवार रंगने के लिए क्षेत्रफल चाहिए।"
+  ],
+  "tip": [
+   "Same perimeter does NOT mean same area! A 4×4 square and a 6×2 rectangle both have perimeter 16, but areas 16 and 12.",
+   "समान परिमाप का मतलब समान क्षेत्रफल नहीं! 4×4 वर्ग और 6×2 आयत दोनों का परिमाप 16 है, पर क्षेत्रफल 16 और 12 हैं।"
+  ],
+  "lab": "room",
+  "why": [
+   "🏠🧱",
+   "Your family is putting new tiles on the kitchen floor and a wooden border along the walls. How many tiles should you buy, and how long must the border be?",
+   "तुम्हारा परिवार रसोई के फ़र्श पर नई टाइलें और दीवारों के साथ लकड़ी का बॉर्डर लगवा रहा है। कितनी टाइलें ख़रीदें, और बॉर्डर कितना लंबा हो?"
+  ],
+  "uses": [
+   [
+    "🧱",
+    "Tiling, painting and carpeting a room",
+    "कमरे में टाइल, रंग और कालीन"
+   ],
+   [
+    "🌾",
+    "Fencing a farm field",
+    "खेत की बाड़"
+   ],
+   [
+    "🏗️",
+    "Plot area on a property paper",
+    "ज़मीन के काग़ज़ पर प्लॉट का क्षेत्रफल"
+   ]
+  ],
+  "careers": [
+   "architect",
+   "engineer",
+   "business"
+  ]
+ },
+ "m6_ch7": {
+  "big": [
+   "A fraction counts equal parts of a whole. Equivalent fractions name the same amount; to add fractions, make their denominators match first.",
+   "भिन्न पूरे के बराबर भागों को गिनती है। समतुल्य भिन्न एक ही मात्रा बताती हैं; भिन्न जोड़ने के लिए पहले हर बराबर करो।"
+  ],
+  "steps": [
+   [
+    "{3/4} = 3 parts of size {1/4}",
+    "The bottom number (denominator) tells how many equal parts make 1 whole. The top number (numerator) tells how many parts we take.",
+    "नीचे की संख्या (हर) बताती है कि 1 पूरे के कितने बराबर हिस्से हैं। ऊपर की संख्या (अंश) बताती है कि कितने हिस्से लिए।",
+    "{3/4} = {1/4} आकार के 3 हिस्से"
+   ],
+   [
+    "{1/2} = {2/4} = {3/6} = {4/8}",
+    "Multiplying or dividing both top and bottom by the same number gives an equivalent fraction. Dividing by the biggest common factor gives the simplest form.",
+    "अंश और हर दोनों को एक ही संख्या से गुणा या भाग करने पर समतुल्य भिन्न मिलती है। सबसे बड़े साझा गुणनखंड से भाग देने पर सरलतम रूप मिलता है।"
+   ],
+   [
+    "{1/2} + {1/3} = {3/6} + {2/6} = {5/6}",
+    "Brahmagupta's method for adding unlike fractions: convert both to the same denominator (common fractional unit), then add the numerators!",
+    "अलग-अलग हर वाली भिन्नों को जोड़ने की ब्रह्मगुप्त विधि: दोनों के हर बराबर करो, फिर अंश जोड़ दो!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Add {1/4} + {2/3}.",
+    "{1/4} + {2/3} जोड़ो।"
+   ],
+   "steps": [
+    [
+     "Common denominator of 4 and 3 is 12.",
+     "4 और 3 का साझा हर 12 है।"
+    ],
+    [
+     "{1/4} = {3/12} and {2/3} = {8/12}.",
+     "{1/4} = {3/12} और {2/3} = {8/12}।"
+    ],
+    [
+     "Add numerators: {3/12} + {8/12} = {11/12}.",
+     "अंश जोड़ो: {3/12} + {8/12} = {11/12}।"
+    ]
+   ],
+   "ans": [
+    "{11/12}",
+    "{11/12}"
+   ]
+  },
+  "life": [
+   "Sharing rotis or pizza, measuring ½ cup of milk or ¾ metre of cloth, reading time (quarter past, half past).",
+   "रोटी या पिज़्ज़ा बाँटना, ½ कप दूध या ¾ मीटर कपड़ा नापना, समय पढ़ना (सवा, साढ़े)।"
+  ],
+  "tip": [
+   "Never add denominators! {1/2} + {1/3} is NOT {2/5}. Make the bottoms match first: {3/6} + {2/6} = {5/6}.",
+   "हर को कभी मत जोड़ो! {1/2} + {1/3} बराबर {2/5} नहीं है। पहले हर बराबर करो: {3/6} + {2/6} = {5/6}।"
+  ]
+ },
+ "m6_ch8": {
+  "big": [
+   "With just a ruler and a compass, we can draw exact circles, squares, rectangles and artistic curves.",
+   "केवल पैमाने (रूलर) और परकार (कम्पास) से हम सटीक वृत्त, वर्ग, आयत और सुंदर ज्यामितीय आकृतियाँ बना सकते हैं।"
+  ],
+  "steps": [
+   [
+    "Diameter = 2 × Radius\nd = 2r",
+    "Every point on a circle is the exact same distance (the radius) from the centre. The diameter goes right across through the centre and equals 2 × radius.",
+    "वृत्त पर हर बिंदु केंद्र से ठीक बराबर दूरी (त्रिज्या) पर होता है। व्यास केंद्र से होकर आर-पार जाता है और त्रिज्या का दोगुना होता है।",
+    "व्यास = 2 × त्रिज्या\nd = 2r"
+   ],
+   [
+    "Square: 4 equal sides, 4 right angles\nRectangle: opposite sides equal, 4 right angles",
+    "To construct a rectangle or square cleanly, draw the base with a ruler, make 90° corners, and mark exact side lengths with a compass.",
+    "साफ़ वर्ग या आयत बनाने के लिए पैमाने से आधार खींचो, 90° के कोने बनाओ और परकार से भुजाओं की सटीक लंबाई काटो।",
+    "वर्ग: 4 बराबर भुजाएँ, 4 समकोण\nआयत: सम्मुख भुजाएँ बराबर, 4 समकोण"
+   ],
+   [
+    "Diagonals of a rectangle are EQUAL\nand bisect each other!",
+    "The two diagonals of a rectangle (and a square) always have the exact same length and cut each other into two equal halves at the centre.",
+    "आयत (और वर्ग) के दोनों विकर्ण हमेशा बराबर लंबे होते हैं और केंद्र पर एक-दूसरे को दो बराबर भागों में काटते हैं!",
+    "आयत के विकर्ण बराबर होते हैं\nऔर एक-दूसरे को समद्विभाजित करते हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "A circle has radius 7 cm. What is its diameter?",
+    "एक वृत्त की त्रिज्या 7 सेमी है। इसका व्यास कितना होगा?"
+   ],
+   "steps": [
+    [
+     "Diameter = 2 × Radius.",
+     "व्यास = 2 × त्रिज्या।"
+    ],
+    [
+     "Diameter = 2 × 7 = 14 cm.",
+     "व्यास = 2 × 7 = 14 सेमी।"
+    ]
+   ],
+   "ans": [
+    "14 cm",
+    "14 सेमी"
+   ]
+  },
+  "life": [
+   "Drawing rangoli circles with chalk and string, architectural blueprints, wheel spokes (all radii are equal!).",
+   "धागे और चॉक से रंगोली के गोले बनाना, मकान के नक़्शे, साइकिल के पहिये की तीलियाँ (सभी त्रिज्याएँ बराबर!)।"
+  ],
+  "tip": [
+   "Keep the compass opening fixed when drawing arcs of equal length. Diameter is always twice the radius.",
+   "बराबर लंबाई के चाप खींचते समय परकार का फैलाव न बदलने दो। व्यास हमेशा त्रिज्या का दोगुना होता है।"
+  ]
+ },
+ "m6_ch9": {
+  "big": [
+   "A shape has line symmetry if it folds onto itself, and rotational symmetry if turning it around its centre makes it look the same.",
+   "अगर कोई आकार मोड़ने पर ख़ुद को पूरा ढक ले तो उसमें रैखिक सममिति है, और केंद्र पर घुमाने पर वैसा ही दिखे तो घूर्णन सममिति है।"
+  ],
+  "steps": [
+   [
+    "Line of Symmetry (Mirror Line)\nSquare: 4 lines · Rectangle: 2 lines",
+    "A line of symmetry divides a figure into two mirror-image halves. A circle has infinitely many lines of symmetry!",
+    "सममिति रेखा आकार को दो दर्पण-समान हिस्सों में बाँटती है। वृत्त में अनगिनत सममिति रेखाएँ होती हैं!",
+    "सममिति रेखा (दर्पण रेखा)\nवर्ग: 4 रेखाएँ · आयत: 2 रेखाएँ"
+   ],
+   [
+    "Rotational Symmetry\nOrder = 360° ÷ smallest angle of turn",
+    "Turn a windmill or a square around its centre: a square matches itself 4 times in a full 360° turn (every 90°), so its order of rotation is 4.",
+    "पवनचक्की या वर्ग को केंद्र पर घुमाओ: वर्ग पूरे 360° चक्कर में 4 बार (हर 90° पर) पहले जैसा दिखता है, इसलिए इसकी घूर्णन कोटि 4 है।",
+    "घूर्णन सममिति\nकोटि = 360° ÷ सबसे छोटा घुमाव कोण"
+   ],
+   [
+    "Equilateral triangle: 3 lines, order 3 (120°)\nRegular hexagon: 6 lines, order 6 (60°)",
+    "A regular polygon with n equal sides always has n lines of symmetry and rotational symmetry of order n!",
+    "n बराबर भुजाओं वाले समबहुभुज में हमेशा n सममिति रेखाएँ और कोटि n की घूर्णन सममिति होती है!",
+    "समबाहु त्रिभुज: 3 रेखाएँ, कोटि 3 (120°)\nसमषट्भुज: 6 रेखाएँ, कोटि 6 (60°)"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "What is the smallest angle of rotational symmetry of an equilateral triangle?",
+    "समबाहु त्रिभुज का सबसे छोटा घूर्णन सममिति कोण कितना है?"
+   ],
+   "steps": [
+    [
+     "An equilateral triangle has 3 equal sides, so order of rotation = 3.",
+     "समबाहु त्रिभुज की 3 बराबर भुजाएँ हैं, इसलिए घूर्णन कोटि = 3।"
+    ],
+    [
+     "Angle of rotation = 360° ÷ 3 = 120°.",
+     "घुमाव कोण = 360° ÷ 3 = 120°।"
+    ]
+   ],
+   "ans": [
+    "120°",
+    "120°"
+   ]
+  },
+  "life": [
+   "Butterflies, leaves, ceiling fans (order 3), rangoli and kolam patterns, Ashoka Chakra (24 spokes!).",
+   "तितलियाँ, पत्तियाँ, छत के पंखे (कोटि 3), रंगोली और कोलम डिज़ाइन, अशोक चक्र (24 तीलियाँ!)।"
+  ],
+  "tip": [
+   "A non-square rectangle has 2 lines of symmetry (horizontal & vertical), NOT along its diagonals!",
+   "साधारण आयत की 2 सममिति रेखाएँ होती हैं (खड़ी और आड़ी), विकर्णों के साथ नहीं!"
+  ]
+ },
+ "m6_ch10": {
+  "big": [
+   "Numbers don't stop at 0! Negative numbers go below zero (like underground floors or freezing temperatures) and follow the same number line.",
+   "संख्याएँ 0 पर नहीं रुकतीं! ऋणात्मक संख्याएँ शून्य से नीचे जाती हैं (जैसे बेसमेंट मंज़िल या ठंडा तापमान) और उसी संख्या रेखा पर चलती हैं।"
+  ],
+  "steps": [
+   [
+    "… −4  −3  −2  −1   0  +1  +2  +3 …",
+    "On a number line, numbers get BIGGER as you move right and SMALLER as you move left. So −2 is greater than −5, and 0 is greater than every negative number!",
+    "संख्या रेखा पर दाईं ओर जाने पर संख्याएँ बड़ी और बाईं ओर जाने पर छोटी होती हैं। इसलिए −2, −5 से बड़ा है, और 0 हर ऋणात्मक संख्या से बड़ा है!"
+   ],
+   [
+    "(+5) + (−3) = +2\n(−4) + (−2) = −6",
+    "Think of Bela's Building of Fun (lift): + means go UP, − means go DOWN. Start at +5 and go down 3 → you land on +2! Start at −4 and go down 2 → −6.",
+    "लिफ़्ट की तरह सोचो: + मतलब ऊपर जाओ, − मतलब नीचे जाओ। +5 से 3 नीचे जाओ → +2 पर पहुँचे! −4 से 2 नीचे जाओ → −6 पर पहुँचे!"
+   ],
+   [
+    "Additive Inverse: (+6) + (−6) = 0\nSubtracting (−3) = Adding (+3)",
+    "Every integer has an opposite (additive inverse) that cancels it to 0. Subtracting a negative is the same as adding its positive: 5 − (−3) = 5 + 3 = 8.",
+    "हर पूर्णांक का एक विपरीत (योज्य प्रतिलोम) होता है जो मिलकर 0 बनाता है। ऋणात्मक संख्या घटाना मतलब उसकी धनात्मक संख्या जोड़ना: 5 − (−3) = 5 + 3 = 8।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Compute (−7) + 4 and 3 − (−5).",
+    "(−7) + 4 और 3 − (−5) का मान निकालो।"
+   ],
+   "steps": [
+    [
+     "Start at −7 on the number line and move 4 steps right → −3.",
+     "संख्या रेखा पर −7 से शुरू करके 4 कदम दाईं ओर चलो → −3।"
+    ],
+    [
+     "Subtracting −5 is the same as adding +5: 3 + 5 = 8.",
+     "−5 घटाना मतलब +5 जोड़ना: 3 + 5 = 8।"
+    ]
+   ],
+   "ans": [
+    "−3 and 8",
+    "−3 और 8"
+   ]
+  },
+  "life": [
+   "Basement floors (−1, −2) in a mall lift, winter temperatures in Leh (−10°C), bank credits (+) and debits (−), sea level.",
+   "मॉल की लिफ़्ट में बेसमेंट (−1, −2), लेह में सर्दी का तापमान (−10°C), बैंक में जमा (+) और निकासी (−), समुद्र तल।"
+  ],
+  "tip": [
+   "Watch the minus sign carefully! −2 > −8 because −2 is further RIGHT on the number line (warmer than −8°C).",
+   "ऋण चिह्न ध्यान से देखो! −2 > −8 क्योंकि संख्या रेखा पर −2 दाईं ओर है (−8°C से ज़्यादा गर्म)।"
+  ]
+ },
+ "m7_p1_ch1": {
+  "big": [
+   "Huge numbers become easy to read and compare using place-value commas (Indian: lakh, crore; International: million, billion) and rounding.",
+   "बड़ी संख्याएँ स्थानीय मान के अल्पविराम (भारतीय: लाख, करोड़; अंतर्राष्ट्रीय: मिलियन, बिलियन) और सन्निकटन से पढ़ना-तुलना करना आसान हो जाता है।"
+  ],
+  "steps": [
+   [
+    "Indian: 1,00,000 = 1 Lakh · 1,00,00,000 = 1 Crore\nInternational: 1,000,000 = 1 Million",
+    "Indian system groups digits as 3-2-2 from the right (thousands, lakhs, crores). International system groups in 3-3-3 (thousands, millions, billions). 1 Million = 10 Lakhs!",
+    "भारतीय पद्धति में दाईं ओर से 3-2-2 के समूह बनते हैं (हज़ार, लाख, करोड़)। अंतर्राष्ट्रीय पद्धति में 3-3-3 (हज़ार, मिलियन, बिलियन)। 1 मिलियन = 10 लाख!",
+    "भारतीय: 1,00,000 = 1 लाख · 1,00,00,000 = 1 करोड़\nअंतर्राष्ट्रीय: 1,000,000 = 1 मिलियन"
+   ],
+   [
+    "1 Crore = 100 Lakhs = 10 Million",
+    "Every step left multiplies the place value by 10! So 10 thousands = 10,000; 100 thousands = 1 lakh; 100 lakhs = 1 crore.",
+    "बाईं ओर हर कदम पर मान 10 गुना हो जाता है! 10 हज़ार = 10,000; 100 हज़ार = 1 लाख; 100 लाख = 1 करोड़।",
+    "1 करोड़ = 100 लाख = 10 मिलियन"
+   ],
+   [
+    "Rounding to nearest 1,000:\n4,680 → 5,000  |  4,320 → 4,000",
+    "To round a number, look at the digit just to the right: if it is 5 or more, round UP; if 4 or less, keep it and turn trailing digits to 0.",
+    "सन्निकटन के लिए ठीक दाएँ अंक को देखो: 5 या ज़्यादा हो तो ऊपर बढ़ाओ; 4 या कम हो तो वही रखो और बाद के अंक 0 बना दो।",
+    "निकटतम 1,000 तक:\n4,680 → 5,000 | 4,320 → 4,000"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "How many lakhs make 3 million?",
+    "3 मिलियन में कितने लाख होते हैं?"
+   ],
+   "steps": [
+    [
+     "1 million = 10,00,000 = 10 lakhs.",
+     "1 मिलियन = 10,00,000 = 10 लाख।"
+    ],
+    [
+     "So 3 million = 3 × 10 = 30 lakhs.",
+     "इसलिए 3 मिलियन = 3 × 10 = 30 लाख।"
+    ]
+   ],
+   "ans": [
+    "30 lakhs",
+    "30 लाख"
+   ]
+  },
+  "life": [
+   "Population of Indian cities, distance to the Moon (3,84,400 km), YouTube views (millions) and government budgets (crores).",
+   "शहरों की जनसंख्या, चाँद की दूरी (3,84,400 किमी), यूट्यूब व्यूज़ (मिलियन) और सरकारी बजट (करोड़)।"
+  ],
+  "tip": [
+   "Quick bridge: 1 Million = 10 Lakhs, 1 Crore = 10 Million, 1 Billion = 100 Crores.",
+   "याद रखो: 1 मिलियन = 10 लाख, 1 करोड़ = 10 मिलियन, 1 बिलियन = 100 करोड़।"
+  ]
+ },
+ "m7_p1_ch2": {
+  "big": [
+   "An arithmetic expression is a maths phrase of numbers and operations. Brackets and terms tell everyone the exact same order to evaluate it.",
+   "अंकगणितीय व्यंजक संख्याओं और चिह्नों का गणितीय वाक्य है। कोष्ठक और पद सबको एक ही सही क्रम में हल करना बताते हैं।"
+  ],
+  "steps": [
+   [
+    "Brackets first → × and ÷ → + and −\n3 + 4 × 5 = 3 + 20 = 23",
+    "Multiplication and division happen BEFORE addition and subtraction, unless brackets say otherwise! (3 + 4) × 5 = 35, but 3 + 4 × 5 = 23.",
+    "कोष्ठक न हों तो गुणा और भाग, जोड़ और घटाव से पहले होते हैं! (3 + 4) × 5 = 35, पर 3 + 4 × 5 = 23।",
+    "पहले कोष्ठक → फिर × और ÷ → फिर + और −"
+   ],
+   [
+    "Terms separated by + or −:\n12 + 3 × 4 − 5  has 3 terms: 12, (3×4), −5",
+    "Splitting an expression into terms makes it crystal clear! Evaluate each term first, then combine them left to right.",
+    "व्यंजक को पदों में बाँटने से हल करना बहुत आसान हो जाता है! पहले हर पद का मान निकालो, फिर बाएँ से दाएँ जोड़ो-घटाओ।"
+   ],
+   [
+    "Distributive Property:\na × (b + c) = a × b + a × c",
+    "Brackets can be opened cleanly: 7 × 102 = 7 × (100 + 2) = 700 + 14 = 714! And a minus before brackets flips signs inside: 20 − (8 + 3) = 20 − 8 − 3.",
+    "वितरण नियम से कोष्ठक आसानी से खुलते हैं: 7 × 102 = 7 × (100 + 2) = 700 + 14 = 714! कोष्ठक से पहले − हो तो अंदर के चिह्न बदल जाते हैं।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Evaluate: 30 − 4 × (2 + 3)",
+    "मान निकालो: 30 − 4 × (2 + 3)"
+   ],
+   "steps": [
+    [
+     "First solve inside brackets: 2 + 3 = 5.",
+     "पहले कोष्ठक हल करो: 2 + 3 = 5।"
+    ],
+    [
+     "Next multiply: 4 × 5 = 20.",
+     "फिर गुणा करो: 4 × 5 = 20।"
+    ],
+    [
+     "Finally subtract: 30 − 20 = 10.",
+     "अंत में घटाओ: 30 − 20 = 10।"
+    ]
+   ],
+   "ans": [
+    "10",
+    "10"
+   ]
+  },
+  "life": [
+   "Writing a single bill formula for 3 notebooks at ₹25 and 2 pens at ₹10: 3 × 25 + 2 × 10, or calculator order.",
+   "₹25 की 3 कॉपियों और ₹10 के 2 पेन का बिल: 3 × 25 + 2 × 10 लिखना, या कैलकुलेटर का क्रम।"
+  ],
+  "tip": [
+   "Never add before multiplying! Spot the × and ÷ terms first, or use brackets to make your meaning 100% clear.",
+   "गुणा से पहले जोड़ कभी मत करो! पहले × और ÷ वाले पद हल करो, और कोष्ठक सबसे पहले।"
+  ]
+ },
+ "m7_p1_ch3": {
+  "big": [
+   "The decimal point extends place value to the right: tenths (1/10), hundredths (1/100) and thousandths (1/1000).",
+   "दशमलव बिंदु स्थानीय मान को दाईं ओर बढ़ाता है: दसवाँ (1/10), सौवाँ (1/100) और हज़ारवाँ (1/1000)।"
+  ],
+  "steps": [
+   [
+    "3.45 = 3 + {4/10} + {5/100}",
+    "Each place to the right of the decimal point is 10 times smaller! 0.4 means 4 tenths; 0.05 means 5 hundredths. Trailing zeros don't change value: 0.5 = 0.50.",
+    "दशमलव के दाईं ओर हर स्थान 10 गुना छोटा होता है! 0.4 मतलब 4 दसवाँ; 0.05 मतलब 5 सौवाँ। अंत के शून्य मान नहीं बदलते: 0.5 = 0.50।"
+   ],
+   [
+    "Comparing: 0.4 vs 0.38\n0.40 > 0.38 ✓",
+    "Don't think 0.38 is bigger just because 38 > 4! Compare tenths first: 0.4 = 0.40 has 4 tenths, while 0.38 has only 3 tenths.",
+    "यह मत सोचो कि 38 > 4 इसलिए 0.38 बड़ा है! पहले दसवाँ स्थान देखो: 0.4 = 0.40 में 4 दसवाँ हैं, जबकि 0.38 में केवल 3।"
+   ],
+   [
+    "Line up the decimal points to + or −:\n  4.50\n+ 1.75\n= 6.25",
+    "When adding or subtracting decimals, line up the decimal points vertically and pad with zeros if needed. Then add or subtract like whole numbers!",
+    "दशमलव जोड़ते या घटाते समय दशमलव बिंदुओं को एक सीध में रखो और ज़रूरत हो तो अंत में 0 लगाओ। फिर सामान्य संख्याओं की तरह जोड़ो-घटाओ!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Add 2.7 + 0.45.",
+    "2.7 + 0.45 जोड़ो।"
+   ],
+   "steps": [
+    [
+     "Write 2.7 as 2.70 so both have two decimal places.",
+     "2.7 को 2.70 लिखो ताकि दोनों में दो दशमलव स्थान हों।"
+    ],
+    [
+     "Line up decimal points and add: 2.70 + 0.45 = 3.15.",
+     "दशमलव एक सीध में रखकर जोड़ो: 2.70 + 0.45 = 3.15।"
+    ]
+   ],
+   "ans": [
+    "3.15",
+    "3.15"
+   ]
+  },
+  "life": [
+   "Rupees and paise (₹12.50), body temperature (98.6°F), cricket overs, ruler lengths (4.7 cm) and petrol prices.",
+   "रुपये-पैसे (₹12.50), शरीर का तापमान (98.6°F), पैमाने पर लंबाई (4.7 सेमी) और पेट्रोल के दाम।"
+  ],
+  "tip": [
+   "10 mm = 1 cm → 1 mm = 0.1 cm. 100 cm = 1 m → 1 cm = 0.01 m. 100 paise = ₹1 → 5 paise = ₹0.05 (not ₹0.5!).",
+   "10 मिमी = 1 सेमी → 1 मिमी = 0.1 सेमी। 100 पैसे = ₹1 → 5 पैसे = ₹0.05 (₹0.5 नहीं!)।"
+  ]
+ },
+ "m7_p1_ch4": {
+  "big": [
+   "A letter-number (variable) like n or x stands for any number. Algebraic expressions let us write one general rule for all cases.",
+   "अक्षर-संख्या (चर) जैसे n या x किसी भी संख्या के लिए आती है। बीजीय व्यंजक से हम एक ही सामान्य नियम सभी मामलों के लिए लिख सकते हैं।"
+  ],
+  "steps": [
+   [
+    "1 triangle: 3 sticks · 2: 6 · n triangles: 3n",
+    "Instead of writing 3×1, 3×2, 3×3 forever, we write 3n! Here n is a letter-number (variable) and 3n means 3 × n.",
+    "बार-बार 3×1, 3×2, 3×3 लिखने के बजाय हम 3n लिखते हैं! यहाँ n एक अक्षर-संख्या (चर) है और 3n का मतलब 3 × n है।",
+    "1 त्रिभुज: 3 तीलियाँ · 2: 6 · n त्रिभुज: 3n"
+   ],
+   [
+    "Evaluate 2x + 5 when x = 4:\n2(4) + 5 = 8 + 5 = 13",
+    "To find the value of an expression, substitute (plug in) the given number for the letter and calculate carefully.",
+    "व्यंजक का मान निकालने के लिए अक्षर की जगह दी गई संख्या रखो और ध्यान से गणना करो।"
+   ],
+   [
+    "Combine like terms:\n3a + 4 + 2a − 1 = 5a + 3",
+    "Like terms have the exact same letter part (3a and 2a). Add their coefficients (3 + 2 = 5), and keep plain numbers separate!",
+    "समान पदों में एक ही अक्षर होता है (3a और 2a)। उनके गुणांक जोड़ो (3 + 2 = 5), और सादी संख्याओं को अलग जोड़ो!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Simplify 5m + 3 − 2m + 4, then find its value when m = 2.",
+    "5m + 3 − 2m + 4 को सरल करो, फिर m = 2 के लिए मान निकालो।"
+   ],
+   "steps": [
+    [
+     "Group like terms: (5m − 2m) + (3 + 4) = 3m + 7.",
+     "समान पद साथ रखो: (5m − 2m) + (3 + 4) = 3m + 7।"
+    ],
+    [
+     "Put m = 2: 3(2) + 7 = 6 + 7 = 13.",
+     "m = 2 रखो: 3(2) + 7 = 6 + 7 = 13।"
+    ]
+   ],
+   "ans": [
+    "3m + 7; value = 13",
+    "3m + 7; मान = 13"
+   ]
+  },
+  "life": [
+   "Taxi fare = ₹30 + ₹12k (for k km), spreadsheet formulas, and perimeter of any square = 4s.",
+   "ऑटो किराया = ₹30 + ₹12k (k किमी के लिए), एक्सेल फ़ॉर्मूले, और किसी भी वर्ग का परिमाप = 4s।"
+  ],
+  "tip": [
+   "3a + 2 is NOT 5a! You can only combine terms with the same letter: 3a + 2a = 5a.",
+   "3a + 2 बराबर 5a नहीं है! केवल एक जैसे अक्षर वाले पद ही जुड़ते हैं: 3a + 2a = 5a।"
+  ],
+  "lab": "balance",
+  "why": [
+   "⚖️🛒",
+   "At the ration shop, 3 identical bags of sugar and a 2 kg weight balance 14 kg. Nobody wrote the weight of one bag. Can you find it?",
+   "राशन की दुकान पर चीनी के 3 एक जैसे थैले और 2 किग्रा का बाट मिलकर 14 किग्रा के बराबर हैं। एक थैले का भार किसी ने नहीं लिखा। क्या तुम निकाल सकते हो?"
+  ],
+  "uses": [
+   [
+    "🛒",
+    "Working out an unknown price or weight",
+    "अज्ञात दाम या भार निकालना"
+   ],
+   [
+    "📱",
+    "Formulas in spreadsheets and apps",
+    "स्प्रेडशीट और ऐप के सूत्र"
+   ],
+   [
+    "🧪",
+    "Science formulas like speed = distance ÷ time",
+    "विज्ञान के सूत्र, जैसे गति = दूरी ÷ समय"
+   ]
+  ],
+  "careers": [
+   "engineer",
+   "data",
+   "ca"
+  ]
+ },
+ "m7_p1_ch5": {
+  "big": [
+   "When lines cross, opposite angles are equal and adjacent angles on a straight line add to 180°. Parallel lines cut by a transversal create matching equal angles.",
+   "जब रेखाएँ कटती हैं, शीर्षाभिमुख कोण बराबर होते हैं और सीधी रेखा पर सटे कोणों का योग 180° होता है। समांतर रेखाओं को तिर्यक रेखा काटने पर बराबर कोणों के जोड़े बनते हैं।"
+  ],
+  "steps": [
+   [
+    "Linear Pair: a + b = 180°\nVertically Opposite: a = c, b = d",
+    "Two angles sitting side-by-side on a straight line always sum to 180° (linear pair). Angles across an X-intersection (vertically opposite) are always equal!",
+    "सीधी रेखा पर पास-पास के दो कोणों का योग हमेशा 180° होता है (रैखिक युग्म)। X की तरह कटान के आमने-सामने के कोण (शीर्षाभिमुख) हमेशा बराबर होते हैं!"
+   ],
+   [
+    "Parallel Lines + Transversal:\nCorresponding (F) · Alternate Interior (Z)",
+    "When a transversal cuts two parallel lines: Corresponding angles (F-shape) are EQUAL, and Alternate Interior angles (Z-shape) are EQUAL!",
+    "जब तिर्यक रेखा दो समांतर रेखाओं को काटती है: संगत कोण (F आकार) बराबर होते हैं, और एकांतर अंतःकोण (Z आकार) बराबर होते हैं!"
+   ],
+   [
+    "Co-interior Angles (C / U shape):\nx + y = 180°",
+    "Interior angles on the same side of the transversal add up to 180°. If one is 110°, the other must be 70°!",
+    "तिर्यक रेखा के एक ही ओर बने अंतःकोणों का योग 180° होता है। अगर एक 110° है, तो दूसरा 70° होगा!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Two lines intersect and one angle is 65°. Find the adjacent angle on the straight line.",
+    "दो रेखाएँ कटती हैं और एक कोण 65° है। सीधी रेखा पर सटा हुआ दूसरा कोण निकालो।"
+   ],
+   "steps": [
+    [
+     "Adjacent angles on a straight line form a linear pair (sum = 180°).",
+     "सीधी रेखा पर सटे कोण रैखिक युग्म बनाते हैं (योग = 180°)।"
+    ],
+    [
+     "Other angle = 180° − 65° = 115°.",
+     "दूसरा कोण = 180° − 65° = 115°।"
+    ]
+   ],
+   "ans": [
+    "115°",
+    "115°"
+   ]
+  },
+  "life": [
+   "Railway tracks (parallel lines) with a road crossing them (transversal), window grilles and stair railings.",
+   "रेल की पटरियाँ (समांतर रेखाएँ) और उन्हें काटती सड़क (तिर्यक रेखा), खिड़की की जाली और सीढ़ी की रेलिंग।"
+  ],
+  "tip": [
+   "Remember F-Z-C for parallel lines: F (Corresponding) = equal, Z (Alternate) = equal, C (Co-interior) = add to 180°.",
+   "समांतर रेखाओं के लिए F-Z-C याद रखो: F (संगत) = बराबर, Z (एकांतर) = बराबर, C (सह-अंतः) = योग 180°।"
+  ]
+ },
+ "m7_p1_ch6": {
+  "big": [
+   "Even-odd rules (parity), magic squares and Virahanka sequences let us solve puzzles with pure logic instead of guessing.",
+   "सम-विषम नियम (समता), जादुई वर्ग और विरहांक अनुक्रम हमें अंदाज़े के बजाय पक्के तर्क से पहेलियाँ हल करना सिखाते हैं।"
+  ],
+  "steps": [
+   [
+    "Even + Even = Even · Odd + Odd = Even\nEven + Odd = Odd",
+    "Parity (even or odd) is a superpower! Adding two odd numbers always makes an even number (like 3 + 5 = 8). An even number times anything is always even!",
+    "सम-विषम (समता) एक महाशक्ति है! दो विषम संख्याओं का जोड़ हमेशा सम होता है (जैसे 3 + 5 = 8)। सम संख्या से किसी भी संख्या का गुणा हमेशा सम होता है!"
+   ],
+   [
+    "3×3 Magic Square (1 to 9):\nMagic sum = 15, Centre = 5",
+    "In a 3×3 magic square using 1 to 9, every row, column and diagonal adds to 15! The centre is always the middle number 5.",
+    "1 से 9 तक के 3×3 जादुई वर्ग में हर पंक्ति, स्तंभ और विकर्ण का योग 15 होता है! बीच में हमेशा 5 आता है।"
+   ],
+   [
+    "Virahanka numbers: 1, 2, 3, 5, 8, 13, 21…\nEach term = sum of previous two",
+    "Ancient Indian poet-mathematician Virahanka discovered this sequence while counting poetic rhythms of short (1) and long (2) beats!",
+    "प्राचीन भारतीय गणितज्ञ विरहांक ने लघु (1) और गुरु (2) मात्राओं से छंद गिनते समय यह अनुक्रम खोजा था!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Without calculating, is 135 + 247 + 89 even or odd?",
+    "बिना जोड़े बताओ, 135 + 247 + 89 सम है या विषम?"
+   ],
+   "steps": [
+    [
+     "All three numbers end in 5, 7, 9 → all three are ODD.",
+     "तीनों के अंतिम अंक 5, 7, 9 हैं → तीनों विषम हैं।"
+    ],
+    [
+     "Odd + Odd = Even; then Even + Odd = Odd.",
+     "विषम + विषम = सम; फिर सम + विषम = विषम।"
+    ]
+   ],
+   "ans": [
+    "Odd",
+    "विषम"
+   ]
+  },
+  "life": [
+   "Checking if a sum can possibly be right (parity check), computer error-detection bits, and rhythm patterns in music.",
+   "जोड़ सही हो सकता है या नहीं यह तुरंत जाँचना, कंप्यूटर में त्रुटि-जाँच, और संगीत की ताल।"
+  ],
+  "tip": [
+   "Count how many ODD numbers you are adding: an EVEN count of odds gives an Even sum; an ODD count gives an Odd sum!",
+   "गिनो कितनी विषम संख्याएँ जोड़ रहे हो: सम बार विषम जोड़ो तो सम; विषम बार विषम जोड़ो तो विषम!"
+  ]
+ },
+ "m7_p1_ch7": {
+  "big": [
+   "In every triangle, any two sides together must be longer than the third side, and the three interior angles always add to 180°.",
+   "हर त्रिभुज में किन्हीं दो भुजाओं का योग तीसरी से बड़ा होता है, और तीनों अंतःकोणों का योग हमेशा 180° होता है।"
+  ],
+  "steps": [
+   [
+    "Triangle Inequality:\na + b > c (always!)",
+    "Can sticks of length 2 cm, 3 cm and 7 cm make a triangle? No! 2 + 3 = 5 < 7, so they can never meet. The two shorter sides must add up to MORE than the longest side.",
+    "क्या 2 सेमी, 3 सेमी और 7 सेमी की तीलियों से त्रिभुज बनेगा? नहीं! 2 + 3 = 5 < 7, वे मिल ही नहीं पाएँगी। दो छोटी भुजाओं का जोड़ सबसे बड़ी से ज़्यादा होना चाहिए।"
+   ],
+   [
+    "Angle Sum Property:\n∠A + ∠B + ∠C = 180°",
+    "Tear off the three corners of any paper triangle and put them together: they always form a straight line (180°)! So if two angles are 50° and 60°, the third is 70°.",
+    "किसी भी कागज़ के त्रिभुज के तीनों कोने फाड़कर साथ रखो: वे हमेशा सीधी रेखा (180°) बनाते हैं! इसलिए दो कोण 50° और 60° हों, तो तीसरा 70° होगा।"
+   ],
+   [
+    "Exterior Angle = Sum of two opposite interior angles",
+    "Extend one side of a triangle: the outside (exterior) angle equals the sum of the two far inside angles! Also: equilateral = 3 equal sides (60° each), isosceles = 2 equal sides.",
+    "त्रिभुज की एक भुजा आगे बढ़ाओ: बाहरी कोण अंदर के दोनों दूर वाले कोणों के योग के बराबर होता है! समबाहु = 3 बराबर भुजाएँ (60° प्रत्येक), समद्विबाहु = 2 बराबर भुजाएँ।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "In a triangle, two angles are 45° and 75°. Find the third angle.",
+    "एक त्रिभुज के दो कोण 45° और 75° हैं। तीसरा कोण निकालो।"
+   ],
+   "steps": [
+    [
+     "Sum of all three angles of a triangle = 180°.",
+     "त्रिभुज के तीनों कोणों का योग = 180°।"
+    ],
+    [
+     "45° + 75° = 120°.",
+     "45° + 75° = 120°।"
+    ],
+    [
+     "Third angle = 180° − 120° = 60°.",
+     "तीसरा कोण = 180° − 120° = 60°।"
+    ]
+   ],
+   "ans": [
+    "60°",
+    "60°"
+   ]
+  },
+  "life": [
+   "Triangles are the strongest shape! That's why bridges, bicycle frames, roof trusses and electric towers are built from triangles.",
+   "त्रिभुज सबसे मज़बूत आकार है! इसलिए पुल, साइकिल के फ़्रेम, छत के ढाँचे और बिजली के टावर त्रिभुजों से बनते हैं।"
+  ],
+  "tip": [
+   "Fast triangle check: add the two smallest sides — if their sum > largest side, a triangle is possible!",
+   "तुरंत जाँच: दो सबसे छोटी भुजाएँ जोड़ो — अगर उनका योग सबसे बड़ी भुजा से ज़्यादा है, तो त्रिभुज बन सकता है!"
+  ]
+ },
+ "m7_p1_ch8": {
+  "big": [
+   "Multiply fractions straight across (top × top, bottom × bottom). To divide by a fraction, multiply by its reciprocal.",
+   "भिन्नों का गुणा सीधे करो (अंश × अंश, हर × हर)। किसी भिन्न से भाग देने के लिए उसके व्युत्क्रम (उल्टे) से गुणा करो।"
+  ],
+  "steps": [
+   [
+    "{a/b} × {c/d} = {a×c/b×d}\n{2/3} × {4/5} = {8/15}",
+    "Multiplying fractions means taking a fraction OF a fraction! Half of three-quarters is {1/2} × {3/4} = {3/8}. Cancel common factors first to keep numbers small.",
+    "भिन्नों का गुणा मतलब भिन्न का भिन्न निकालना! तीन-चौथाई का आधा है {1/2} × {3/4} = {3/8}। संख्याएँ छोटी रखने के लिए पहले साझा गुणनखंड काट दो।"
+   ],
+   [
+    "Reciprocal of {3/4} is {4/3}\n{3/4} × {4/3} = 1",
+    "Swap the numerator and denominator to get the reciprocal (multiplicative inverse). A fraction times its reciprocal is always 1!",
+    "अंश और हर को आपस में बदलने से व्युत्क्रम मिलता है। भिन्न और उसके व्युत्क्रम का गुणनफल हमेशा 1 होता है!"
+   ],
+   [
+    "{2/3} ÷ {4/5} = {2/3} × {5/4} = {10/12} = {5/6}",
+    "Brahmagupta's division rule: keep the first fraction, change ÷ to ×, and flip the second fraction to its reciprocal. Then simplify!",
+    "ब्रह्मगुप्त का भाग नियम: पहली भिन्न वैसी ही रखो, ÷ को × बनाओ, और दूसरी भिन्न को पलट दो। फिर सरलतम रूप में लिखो!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Calculate {3/5} ÷ {9/10}.",
+    "{3/5} ÷ {9/10} का मान निकालो।"
+   ],
+   "steps": [
+    [
+     "Multiply by the reciprocal of {9/10}, which is {10/9}.",
+     "{9/10} के व्युत्क्रम {10/9} से गुणा करो।"
+    ],
+    [
+     "{3/5} × {10/9} = {30/45}.",
+     "{3/5} × {10/9} = {30/45}।"
+    ],
+    [
+     "Divide top and bottom by 15 → {2/3}.",
+     "अंश और हर को 15 से भाग दो → {2/3}।"
+    ]
+   ],
+   "ans": [
+    "{2/3}",
+    "{2/3}"
+   ]
+  },
+  "life": [
+   "Halving a recipe that needs ¾ cup of sugar, or finding how many ¼-litre cups fill a 2-litre jug (2 ÷ ¼ = 8).",
+   "¾ कप चीनी वाली रेसिपी को आधा करना, या 2 लीटर जग से ¼ लीटर के कितने कप भरेंगे (2 ÷ ¼ = 8)।"
+  ],
+  "tip": [
+   "Dividing by a fraction smaller than 1 makes the answer BIGGER! (e.g., 3 ÷ ½ = 6 halves).",
+   "1 से छोटी भिन्न से भाग देने पर उत्तर बड़ा हो जाता है! (जैसे 3 ÷ ½ = 6 आधे)।"
+  ]
+ },
+ "m7_p2_ch1": {
+  "big": [
+   "Congruent shapes are exact geometric twins — same shape and same size. We only need 3 matching facts (SSS, SAS, ASA or RHS) to prove two triangles congruent.",
+   "सर्वांगसम आकार बिलकुल एक जैसे जुड़वाँ होते हैं — समान आकार और समान माप। दो त्रिभुजों को सर्वांगसम सिद्ध करने के लिए केवल 3 शर्तें (SSS, SAS, ASA या RHS) काफ़ी हैं।"
+  ],
+  "steps": [
+   [
+    "Congruent (≅): exact copy\nFlip, slide or turn — still congruent!",
+    "If one figure can be placed right on top of another so every side and angle matches completely, they are congruent (written ≅).",
+    "अगर एक आकृति को दूसरी के ऊपर रखने पर वह उसे पूरा ढक ले, तो वे सर्वांगसम (≅) हैं। घुमाने या पलटने से सर्वांगसमता नहीं बदलती!"
+   ],
+   [
+    "SSS · SAS · ASA · RHS",
+    "Four tests for congruent triangles: SSS (3 equal sides), SAS (2 sides + included angle), ASA (2 angles + side between them), RHS (Right angle, Hypotenuse, one Side).",
+    "सर्वांगसम त्रिभुजों के चार नियम: SSS (3 बराबर भुजाएँ), SAS (2 भुजाएँ + बीच का कोण), ASA (2 कोण + बीच की भुजा), RHS (समकोण, कर्ण, एक भुजा)।"
+   ],
+   [
+    "Order matters! △ABC ≅ △PQR\n⇒ AB = PQ, ∠B = ∠Q",
+    "Watch out: AAA (three equal angles) is NOT enough for congruence — a small and a giant equilateral triangle both have 60°-60°-60° angles!",
+    "ध्यान दो: AAA (तीन बराबर कोण) सर्वांगसमता के लिए काफ़ी नहीं — छोटे और बड़े समबाहु त्रिभुज दोनों के कोण 60°-60°-60° होते हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "If △ABC ≅ △DEF and AB = 5 cm, ∠B = 70°, what are DE and ∠E?",
+    "यदि △ABC ≅ △DEF और AB = 5 सेमी, ∠B = 70°, तो DE और ∠E क्या होंगे?"
+   ],
+   "steps": [
+    [
+     "Match the letters in order: A↔D, B↔E, C↔F.",
+     "अक्षरों को क्रम से मिलाओ: A↔D, B↔E, C↔F।"
+    ],
+    [
+     "Corresponding parts of congruent triangles are equal: DE = AB = 5 cm and ∠E = ∠B = 70°.",
+     "सर्वांगसम त्रिभुजों के संगत भाग बराबर होते हैं: DE = AB = 5 सेमी और ∠E = ∠B = 70°।"
+    ]
+   ],
+   "ans": [
+    "DE = 5 cm, ∠E = 70°",
+    "DE = 5 सेमी, ∠E = 70°"
+   ]
+  },
+  "life": [
+   "Identical biscuits from the same mould, pages of a book, ATM cards and matching floor tiles.",
+   "एक ही साँचे के बिस्कुट, किताब के पन्ने, एटीएम कार्ड और एक जैसी फ़र्श की टाइलें।"
+  ],
+  "tip": [
+   "In SAS, the angle MUST be between the two sides! And AAA only proves same shape, not same size.",
+   "SAS में कोण दोनों भुजाओं के बीच होना ज़रूरी है! और AAA केवल समान आकार बताता है, समान माप नहीं।"
+  ]
+ },
+ "m7_p2_ch2": {
+  "big": [
+   "Multiplying or dividing integers follows one clean sign rule: same signs give positive (+), different signs give negative (−).",
+   "पूर्णांकों के गुणा और भाग का एक आसान चिह्न नियम है: समान चिह्न (+) देते हैं, अलग-अलग चिह्न (−) देते हैं।"
+  ],
+  "steps": [
+   [
+    "(+) × (+) = (+)   |   (−) × (−) = (+)\n(+) × (−) = (−)   |   (−) × (+) = (−)",
+    "Multiply the numbers as usual, then pick the sign! Same signs → positive (+). Opposite signs → negative (−). So (−4) × (−3) = +12.",
+    "पहले सामान्य गुणा करो, फिर चिह्न चुनो! एक जैसे चिह्न → धनात्मक (+)। अलग चिह्न → ऋणात्मक (−)। इसलिए (−4) × (−3) = +12।"
+   ],
+   [
+    "Division uses the EXACT same sign rule!\n(−24) ÷ 6 = −4   |   (−24) ÷ (−6) = +4",
+    "Since division is the reverse of multiplication, same signs give + and different signs give −. Remember: dividing by 0 is NEVER allowed!",
+    "भाग गुणा का उल्टा है, इसलिए वही चिह्न नियम चलता है: समान चिह्न +, अलग चिह्न −। याद रखो: 0 से भाग कभी नहीं दिया जा सकता!"
+   ],
+   [
+    "Odd count of minus signs → (−)\nEven count of minus signs → (+)",
+    "Multiplying several integers? Count the negative numbers: (−2) × (−3) × (−1) has 3 negatives (odd) → −6.",
+    "कई पूर्णांकों का गुणा हो तो ऋणात्मक संख्याएँ गिनो: (−2) × (−3) × (−1) में 3 ऋण चिह्न (विषम) → −6।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Evaluate (−5) × (−4) × (−2).",
+    "(−5) × (−4) × (−2) का मान निकालो।"
+   ],
+   "steps": [
+    [
+     "First: (−5) × (−4) = +20 (same signs → +).",
+     "पहले: (−5) × (−4) = +20 (समान चिह्न → +)।"
+    ],
+    [
+     "Next: (+20) × (−2) = −40 (different signs → −).",
+     "फिर: (+20) × (−2) = −40 (अलग चिह्न → −)।"
+    ]
+   ],
+   "ans": [
+    "−40",
+    "−40"
+   ]
+  },
+  "life": [
+   "Quiz scoring (+4 for right, −2 for wrong), temperature dropping 3°C every hour for 5 hours (−3 × 5 = −15°C), submarine depths.",
+   "क्विज़ के अंक (+4 सही, −2 ग़लत), हर घंटे 3°C तापमान गिरना (−3 × 5 = −15°C), पनडुब्बी की गहराई।"
+  ],
+  "tip": [
+   "Sign rule: Same = Positive (+), Different = Negative (−). Applies to BOTH × and ÷!",
+   "चिह्न नियम: समान = धनात्मक (+), अलग = ऋणात्मक (−)। यह गुणा और भाग दोनों पर लागू होता है!"
+  ]
+ },
+ "m7_p2_ch3": {
+  "big": [
+   "HCF is the biggest number that divides both numbers; LCM is the smallest number both divide into. Prime factorisation finds both quickly!",
+   "म.स. (HCF) सबसे बड़ी संख्या है जो दोनों को काटे; ल.स. (LCM) सबसे छोटी संख्या है जो दोनों से कटे। अभाज्य गुणनखंडन से दोनों तुरंत मिल जाते हैं!"
+  ],
+  "steps": [
+   [
+    "HCF (Highest Common Factor)\n12 = 2×2×3 · 18 = 2×3×3 → HCF = 2×3 = 6",
+    "To find HCF using prime factors, take ONLY the common prime factors (with the smaller count). 6 is the largest number that divides both 12 and 18.",
+    "अभाज्य गुणनखंडों से म.स. (HCF) निकालने के लिए केवल साझा अभाज्य गुणनखंड लो। 6 सबसे बड़ी संख्या है जो 12 और 18 दोनों को काटती है।"
+   ],
+   [
+    "LCM (Lowest Common Multiple)\n12 = 2×2×3 · 18 = 2×3×3 → LCM = 2×2×3×3 = 36",
+    "To find LCM, take every prime factor at its highest count! 36 is the smallest number that appears in both the 12-table and the 18-table.",
+    "ल.स. (LCM) के लिए हर अभाज्य गुणनखंड की अधिकतम गिनती लो! 36 सबसे छोटी संख्या है जो 12 और 18 दोनों के पहाड़े में आती है।"
+   ],
+   [
+    "Golden Property:\nHCF(a, b) × LCM(a, b) = a × b",
+    "Check with 12 and 18: HCF × LCM = 6 × 36 = 216, and 12 × 18 = 216! This works for ANY two positive whole numbers.",
+    "12 और 18 से जाँचो: HCF × LCM = 6 × 36 = 216, और 12 × 18 = 216! यह किन्हीं भी दो धनात्मक संख्याओं पर लागू होता है।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the HCF and LCM of 8 and 12.",
+    "8 और 12 का HCF और LCM निकालो।"
+   ],
+   "steps": [
+    [
+     "Prime factors: 8 = 2 × 2 × 2, and 12 = 2 × 2 × 3.",
+     "अभाज्य गुणनखंड: 8 = 2 × 2 × 2, और 12 = 2 × 2 × 3।"
+    ],
+    [
+     "Common primes → HCF = 2 × 2 = 4.",
+     "साझा गुणनखंड → HCF = 2 × 2 = 4।"
+    ],
+    [
+     "Highest counts → LCM = 2 × 2 × 2 × 3 = 24.",
+     "अधिकतम गिनती → LCM = 2 × 2 × 2 × 3 = 24।"
+    ]
+   ],
+   "ans": [
+    "HCF = 4, LCM = 24",
+    "HCF = 4, LCM = 24"
+   ]
+  },
+  "life": [
+   "HCF: cutting two ribbons into the longest equal pieces. LCM: finding when two traffic lights blink together again.",
+   "HCF: दो रिबनों को सबसे लंबे बराबर टुकड़ों में काटना। LCM: दो ट्रैफ़िक लाइटें फिर एक साथ कब चमकेंगी।"
+  ],
+  "tip": [
+   "HCF is always ≤ the smaller number; LCM is always ≥ the bigger number!",
+   "HCF हमेशा छोटी संख्या से छोटा या बराबर होता है; LCM हमेशा बड़ी संख्या से बड़ा या बराबर!"
+  ]
+ },
+ "m7_p2_ch4": {
+  "big": [
+   "Multiply decimals like whole numbers and count total decimal places. Multiplying by 10, 100, 1000 shifts the decimal right; dividing shifts it left.",
+   "दशमलव का गुणा सामान्य संख्याओं जैसा करो और कुल दशमलव स्थान गिनो। 10, 100, 1000 से गुणा करने पर बिंदु दाईं ओर और भाग करने पर बाईं ओर खिसकता है।"
+  ],
+  "steps": [
+   [
+    "3.45 × 10 = 34.5   |   3.45 × 100 = 345\n3.45 ÷ 10 = 0.345",
+    "Multiplying by 10 shifts the decimal point 1 step RIGHT (bigger!). Dividing by 10 shifts it 1 step LEFT (smaller!).",
+    "10 से गुणा करने पर दशमलव 1 स्थान दाईं ओर (बड़ा!) और 10 से भाग करने पर 1 स्थान बाईं ओर (छोटा!) खिसकता है।"
+   ],
+   [
+    "0.4 × 0.3 → 4 × 3 = 12 → 0.12\n(1 + 1 = 2 decimal places)",
+    "Ignore the decimal points, multiply the whole numbers, then count the total digits after the decimal points in BOTH numbers and place the point!",
+    "दशमलव भूलकर गुणा करो, फिर दोनों संख्याओं में दशमलव के बाद के कुल अंक गिनो और उत्तर में उतने स्थान पहले बिंदु लगाओ!"
+   ],
+   [
+    "Dividing by a decimal:\n4.8 ÷ 0.4 = 48 ÷ 4 = 12",
+    "Multiply BOTH numbers by 10 (or 100) to make the divisor a whole number! Then divide normally.",
+    "दोनों संख्याओं को 10 (या 100) से गुणा करके भाजक को पूर्ण संख्या बना लो! फिर सामान्य भाग दो।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Calculate 1.2 × 0.5 and 3.6 ÷ 0.6.",
+    "1.2 × 0.5 और 3.6 ÷ 0.6 निकालो।"
+   ],
+   "steps": [
+    [
+     "12 × 5 = 60. Total decimal places = 1 + 1 = 2 → 0.60 = 0.6.",
+     "12 × 5 = 60। कुल दशमलव स्थान = 1 + 1 = 2 → 0.60 = 0.6।"
+    ],
+    [
+     "Multiply both by 10: 3.6 ÷ 0.6 = 36 ÷ 6 = 6.",
+     "दोनों को 10 से गुणा करो: 3.6 ÷ 0.6 = 36 ÷ 6 = 6।"
+    ]
+   ],
+   "ans": [
+    "0.6 and 6",
+    "0.6 और 6"
+   ]
+  },
+  "life": [
+   "Buying 2.5 kg of apples at ₹120.50/kg, converting 3.5 km to metres (× 1000 = 3500 m), and splitting a ₹45.60 bill.",
+   "₹120.50/किग्रा के भाव से 2.5 किग्रा सेब ख़रीदना, 3.5 किमी को मीटर में बदलना (× 1000 = 3500 मी)।"
+  ],
+  "tip": [
+   "Always do a quick sense check: 1.2 × 0.5 should be half of 1.2, which is 0.6!",
+   "हमेशा अंदाज़ा लगाओ: 1.2 × 0.5 मतलब 1.2 का आधा, यानी 0.6!"
+  ]
+ },
+ "m7_p2_ch5": {
+  "big": [
+   "Mean (average), median (middle) and mode (most frequent) are three ways to summarise a set of data with one representative number.",
+   "माध्य (औसत), माध्यक (बीच का मान) और बहुलक (सबसे ज़्यादा बार आने वाला) आँकड़ों को एक प्रतिनिधि संख्या से समझाने के तीन तरीके हैं।"
+  ],
+  "steps": [
+   [
+    "Mean (Average) = Sum of all values ÷ Number of values",
+    "Add all the numbers and divide by how many there are! For 4, 6, 8, 10: Sum = 28, Count = 4 → Mean = 28 ÷ 4 = 7.",
+    "सभी संख्याओं को जोड़ो और उनकी गिनती से भाग दो! 4, 6, 8, 10 के लिए: योग = 28, गिनती = 4 → माध्य = 28 ÷ 4 = 7।",
+    "माध्य (औसत) = सभी मानों का योग ÷ मानों की संख्या"
+   ],
+   [
+    "Median = middle value (after sorting!)\n3, 5, [7], 9, 12 → Median = 7",
+    "ALWAYS sort the data from smallest to largest first! The middle number is the median. If there are two middle numbers, take their average.",
+    "हमेशा पहले आँकड़ों को छोटे से बड़े क्रम में लगाओ! बीच की संख्या माध्यक है। अगर बीच में दो संख्याएँ हों, तो उनका औसत लो।",
+    "माध्यक = बीच का मान (क्रम में लगाने के बाद!)"
+   ],
+   [
+    "Mode = most frequent · Range = Max − Min\nDouble bar graphs compare two groups side by side.",
+    "Mode is the value that shows up most often. Range (Largest − Smallest) tells how spread out the data is!",
+    "बहुलक वह मान है जो सबसे ज़्यादा बार आए। परिसर (सबसे बड़ा − सबसे छोटा) बताता है कि आँकड़े कितने फैले हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the mean, median and range of: 8, 3, 5, 10, 4.",
+    "8, 3, 5, 10, 4 का माध्य, माध्यक और परिसर निकालो।"
+   ],
+   "steps": [
+    [
+     "Sort first: 3, 4, 5, 8, 10.",
+     "पहले क्रम में लगाओ: 3, 4, 5, 8, 10।"
+    ],
+    [
+     "Mean = (3+4+5+8+10) ÷ 5 = 30 ÷ 5 = 6.",
+     "माध्य = (3+4+5+8+10) ÷ 5 = 30 ÷ 5 = 6।"
+    ],
+    [
+     "Median = middle value = 5. Range = 10 − 3 = 7.",
+     "माध्यक = बीच का मान = 5। परिसर = 10 − 3 = 7।"
+    ]
+   ],
+   "ans": [
+    "Mean = 6, Median = 5, Range = 7",
+    "माध्य = 6, माध्यक = 5, परिसर = 7"
+   ]
+  },
+  "life": [
+   "Batting average in cricket (mean), shoe size stocked most in a shop (mode), and comparing boys' & girls' scores on a double bar graph.",
+   "क्रिकेट का बैटिंग औसत (माध्य), दुकान में सबसे ज़्यादा बिकने वाला जूता नंबर (बहुलक), और दोहरे दंड आलेख से तुलना।"
+  ],
+  "tip": [
+   "Never forget to SORT the numbers before finding the median! Unsorted middle is a classic trap.",
+   "माध्यक निकालने से पहले संख्याओं को क्रम में लगाना कभी मत भूलो!"
+  ]
+ },
+ "m7_p2_ch6": {
+  "big": [
+   "Compass arcs let us bisect lines and angles accurately. Regular polygons tile a floor without gaps only when their corner angle divides 360°.",
+   "परकार के चाप से हम रेखाखंड और कोण को ठीक आधा बाँट सकते हैं। समबहुभुज बिना जगह छोड़े फ़र्श पर तभी जुड़ते हैं जब उनका कोण 360° को पूरा काटे।"
+  ],
+  "steps": [
+   [
+    "Perpendicular Bisector:\nCuts a segment into 2 equal halves at 90°",
+    "Open the compass wider than half the segment, draw arcs from both ends above and below, and join the crossings. Every point on this line is equidistant from both ends!",
+    "परकार को रेखाखंड के आधे से ज़्यादा खोलो, दोनों सिरों से ऊपर-नीचे चाप लगाओ और कटान बिंदुओं को मिलाओ। यह रेखाखंड को 90° पर दो बराबर भागों में बाँटती है!"
+   ],
+   [
+    "Angle Bisector:\nSplits an angle into 2 equal halves",
+    "Draw an arc from the vertex across both rays, then equal arcs from those two points to meet inside. Joining the vertex to that meeting point halves the angle (e.g. 90° → 45° + 45°).",
+    "शीर्ष से दोनों किरणों पर चाप लगाओ, फिर उन दोनों बिंदुओं से अंदर चाप काटकर शीर्ष से मिलाओ। कोण ठीक आधा हो जाता है (जैसे 90° → 45° + 45°)।"
+   ],
+   [
+    "Regular Tilings (Tessellations):\nTriangles (6×60°) · Squares (4×90°) · Hexagons (3×120°)",
+    "For tiles to meet neatly around a point, their angles must add to 360°! Only 3 regular polygons tile the plane by themselves: equilateral triangle, square and regular hexagon.",
+    "एक बिंदु के चारों ओर टाइलें बिना गैप के मिलने के लिए उनके कोणों का योग 360° होना चाहिए! केवल 3 समबहुभुज अकेले पूरा फ़र्श ढकते हैं: समबाहु त्रिभुज, वर्ग और समषट्भुज।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Can regular pentagons (each angle 108°) tile a floor on their own without gaps?",
+    "क्या समपंचभुज (हर कोण 108°) अकेले बिना जगह छोड़े फ़र्श ढक सकते हैं?"
+   ],
+   "steps": [
+    [
+     "Check if 108° divides 360° evenly.",
+     "जाँचो कि क्या 108° से 360° पूरा कटता है।"
+    ],
+    [
+     "3 × 108° = 324° (leaves a 36° gap), and 4 × 108° = 432° (overlaps!).",
+     "3 × 108° = 324° (36° जगह बची), और 4 × 108° = 432° (ओवरलैप!)।"
+    ]
+   ],
+   "ans": [
+    "No, because 108° does not divide 360°.",
+    "नहीं, क्योंकि 108° से 360° पूरा विभाजित नहीं होता।"
+   ]
+  },
+  "life": [
+   "Honeycombs (hexagons!), chessboards (squares), Islamic geometric art, rangoli grids and bathroom tiles.",
+   "मधुमक्खी का छत्ता (षट्भुज!), शतरंज का बोर्ड (वर्ग), रंगोली और फ़र्श की टाइलें।"
+  ],
+  "tip": [
+   "360° ÷ 60° = 6 triangles, 360° ÷ 90° = 4 squares, 360° ÷ 120° = 3 hexagons — the ONLY three regular tilings!",
+   "360° ÷ 60° = 6 त्रिभुज, 360° ÷ 90° = 4 वर्ग, 360° ÷ 120° = 3 षट्भुज — केवल यही तीन नियमित टाइलिंग संभव हैं!"
+  ]
+ },
+ "m7_p2_ch7": {
+  "big": [
+   "An equation is a balanced scale (=). Do the exact same operation to both sides to uncover the unknown number!",
+   "समीकरण एक संतुलित तराज़ू (=) है। अज्ञात संख्या निकालने के लिए दोनों तरफ़ एक ही संक्रिया करो!"
+  ],
+  "steps": [
+   [
+    "LHS = RHS (Balanced Scale)\nx + 7 = 15  →  x = 15 − 7 = 8",
+    "Whatever you do to the Left-Hand Side, do to the Right-Hand Side so the balance never tips! Moving a term across = (transposing) flips its sign: + becomes −, × becomes ÷.",
+    "बाएँ पक्ष में जो करो, वही दाएँ पक्ष में करो ताकि तराज़ू संतुलित रहे! = के पार ले जाने (पक्षांतरण) पर चिह्न उलट जाता है: + का −, × का ÷।"
+   ],
+   [
+    "Two-step equation:\n3x + 4 = 19  →  3x = 15  →  x = 5",
+    "Peel off operations from the outside in: first undo +4 (subtract 4 from both sides → 3x = 15), then undo ×3 (divide both sides by 3 → x = 5).",
+    "बाहर से अंदर की ओर उलटो: पहले +4 हटाओ (दोनों ओर 4 घटाओ → 3x = 15), फिर ×3 हटाओ (दोनों ओर 3 से भाग दो → x = 5)।"
+   ],
+   [
+    "Always CHECK your answer!\n3(5) + 4 = 15 + 4 = 19 ✓",
+    "Plug your solution back into the original equation. If Left Side equals Right Side, your answer is 100% guaranteed right!",
+    "अपना उत्तर वापस मूल समीकरण में रखकर जाँचो। अगर बायाँ पक्ष = दायाँ पक्ष, तो उत्तर 100% सही है!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Solve: 2x − 5 = 11",
+    "हल करो: 2x − 5 = 11"
+   ],
+   "steps": [
+    [
+     "Add 5 to both sides: 2x = 11 + 5 = 16.",
+     "दोनों पक्षों में 5 जोड़ो: 2x = 11 + 5 = 16।"
+    ],
+    [
+     "Divide both sides by 2: x = 16 ÷ 2 = 8.",
+     "दोनों पक्षों को 2 से भाग दो: x = 16 ÷ 2 = 8।"
+    ],
+    [
+     "Check: 2(8) − 5 = 16 − 5 = 11 ✓.",
+     "जाँच: 2(8) − 5 = 16 − 5 = 11 ✓।"
+    ]
+   ],
+   "ans": [
+    "x = 8",
+    "x = 8"
+   ]
+  },
+  "life": [
+   "Finding the price of 1 item from a total bill, age puzzles, and splitting costs fairly among friends.",
+   "कुल बिल से एक चीज़ की क़ीमत निकालना, उम्र की पहेलियाँ और दोस्तों में ख़र्च बाँटना।"
+  ],
+  "tip": [
+   "Undo +/− before ×/÷, and ALWAYS plug your answer back in to check!",
+   "×/÷ से पहले +/− हटाओ, और उत्तर वापस रखकर हमेशा जाँचो!"
+  ]
+ },
+ "m8_p1_ch1": {
+  "big": [
+   "Squaring multiplies a number by itself (n²); cubing multiplies it three times (n³). Square root (√) and cube root (∛) undo them!",
+   "वर्ग किसी संख्या को उसी से गुणा करता है (n²); घन तीन बार गुणा करता है (n³)। वर्गमूल (√) और घनमूल (∛) इन्हें उलटते हैं!"
+  ],
+  "steps": [
+   [
+    "Squares: 1²=1, 2²=4, 3²=9 … 12²=144\n√81 = 9  because  9 × 9 = 81",
+    "A perfect square ends ONLY in 0, 1, 4, 5, 6 or 9 — never in 2, 3, 7 or 8! And it always has an EVEN number of trailing zeros.",
+    "पूर्ण वर्ग संख्या के अंत में केवल 0, 1, 4, 5, 6 या 9 आता है — 2, 3, 7 या 8 कभी नहीं! और अंत में शून्यों की संख्या हमेशा सम होती है।"
+   ],
+   [
+    "Cubes: 1³=1, 2³=8, 3³=27, 4³=64, 5³=125\n∛27 = 3  because  3 × 3 × 3 = 27",
+    "A cube has length × width × height = n × n × n = n³. Cube root ∛ asks: which number multiplied 3 times gives this?",
+    "घन का आयतन = n × n × n = n³। घनमूल ∛ पूछता है: किस संख्या को 3 बार गुणा करने पर यह मिलता है?"
+   ],
+   [
+    "Prime factor pairs (√) & triplets (∛):\n36 = (2×2)×(3×3) → √36 = 2×3 = 6",
+    "To find √ by prime factorisation, group identical primes into PAIRS and take one from each pair. For ∛, group them into TRIPLETS!",
+    "अभाज्य गुणनखंडन से √ निकालने के लिए समान अंकों के जोड़े (2-2) बनाओ; ∛ के लिए त्रिक (3-3) बनाओ!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find √144 and ∛64.",
+    "√144 और ∛64 निकालो।"
+   ],
+   "steps": [
+    [
+     "12 × 12 = 144, so √144 = 12.",
+     "12 × 12 = 144, इसलिए √144 = 12।"
+    ],
+    [
+     "4 × 4 × 4 = 64, so ∛64 = 4.",
+     "4 × 4 × 4 = 64, इसलिए ∛64 = 4।"
+    ]
+   ],
+   "ans": [
+    "12 and 4",
+    "12 और 4"
+   ]
+  },
+  "life": [
+   "Finding the side of a square garden from its area (√), or the edge of a cubical water tank from its volume (∛).",
+   "क्षेत्रफल से वर्गाकार बगीचे की भुजा निकालना (√), या आयतन से घनाकार टंकी की भुजा निकालना (∛)।"
+  ],
+  "tip": [
+   "Instant non-square test: if a number ends in 2, 3, 7 or 8 (like 247), it can NEVER be a perfect square!",
+   "तुरंत पहचान: अगर किसी संख्या के अंत में 2, 3, 7 या 8 हो (जैसे 247), तो वह कभी पूर्ण वर्ग नहीं हो सकती!"
+  ]
+ },
+ "m8_p1_ch2": {
+  "big": [
+   "Exponents (powers) write repeated multiplication compactly, and simple exponent laws let us calculate with gigantic and tiny numbers effortlessly.",
+   "घातांक बार-बार गुणा को छोटे रूप में लिखते हैं, और घातांक के आसान नियमों से बहुत बड़ी व बहुत छोटी संख्याओं की गणना सरल हो जाती है।"
+  ],
+  "steps": [
+   [
+    "aᵐ × aⁿ = aᵐ⁺ⁿ   |   aᵐ ÷ aⁿ = aᵐ⁻ⁿ\n(aᵐ)ⁿ = aᵐˣⁿ",
+    "When bases are the SAME: multiplying adds the powers (2³ × 2⁴ = 2⁷), dividing subtracts them (5⁶ ÷ 5² = 5⁴), and a power of a power multiplies them!",
+    "जब आधार समान हो: गुणा में घातें जुड़ती हैं (2³ × 2⁴ = 2⁷), भाग में घटती हैं (5⁶ ÷ 5² = 5⁴), और घात की घात में गुणा होता है!"
+   ],
+   [
+    "a⁰ = 1 (for a ≠ 0)\na⁻ⁿ = {1/aⁿ}",
+    "Any non-zero number to the power 0 is ALWAYS 1 (because aⁿ ÷ aⁿ = a⁰ = 1). A negative exponent means reciprocal: 2⁻³ = {1/2³} = {1/8}.",
+    "किसी भी अशून्य संख्या की घात 0 हमेशा 1 होती है। ऋणात्मक घात का मतलब व्युत्क्रम है: 2⁻³ = {1/2³} = {1/8}।"
+   ],
+   [
+    "Standard Form (Scientific Notation):\n3,00,000 = 3 × 10⁵   |   0.004 = 4 × 10⁻³",
+    "Scientists write huge distances and tiny cell sizes as (number between 1 and 10) × 10ⁿ so nobody has to count 20 zeros!",
+    "वैज्ञानिक बहुत बड़ी दूरियाँ और सूक्ष्म आकार (1 से 10 के बीच संख्या) × 10ⁿ के रूप में लिखते हैं ताकि 20 शून्य न गिनने पड़ें!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Simplify: 3⁴ × 3² ÷ 3⁵",
+    "सरल करो: 3⁴ × 3² ÷ 3⁵"
+   ],
+   "steps": [
+    [
+     "Same base 3: add powers when multiplying → 3⁴⁺² = 3⁶.",
+     "समान आधार 3: गुणा में घातें जोड़ो → 3⁴⁺² = 3⁶।"
+    ],
+    [
+     "Subtract power when dividing → 3⁶⁻⁵ = 3¹ = 3.",
+     "भाग में घात घटाओ → 3⁶⁻⁵ = 3¹ = 3।"
+    ]
+   ],
+   "ans": [
+    "3",
+    "3"
+   ]
+  },
+  "life": [
+   "Computer memory (2¹⁰ = 1024 bytes = 1 KB), speed of light (3 × 10⁸ m/s), bacteria size (10⁻⁶ m) and folding paper!",
+   "कंप्यूटर मेमोरी (2¹⁰ = 1024 बाइट = 1 KB), प्रकाश की गति (3 × 10⁸ मी/से) और जीवाणु का आकार (10⁻⁶ मी)।"
+  ],
+  "tip": [
+   "Watch out: 2³ is 2 × 2 × 2 = 8, NOT 2 × 3 = 6! And 5⁰ = 1, NOT 0.",
+   "ध्यान दो: 2³ का मतलब 2 × 2 × 2 = 8 है, 2 × 3 = 6 नहीं! और 5⁰ = 1 होता है, 0 नहीं।"
+  ]
+ },
+ "m8_p1_ch3": {
+  "big": [
+   "Humans invented many number systems — from tally marks and Roman numerals to India's base-10 place-value system with zero, and computers' base-2 (binary).",
+   "मनुष्यों ने कई संख्या पद्धतियाँ बनाईं — मिलान चिह्न और रोमन अंकों से लेकर भारत की शून्य सहित आधार-10 स्थानीय मान पद्धति और कंप्यूटर की आधार-2 (बाइनरी) तक।"
+  ],
+  "steps": [
+   [
+    "Roman: I=1, V=5, X=10, L=50, C=100\nIV = 4 · IX = 9 · XL = 40 · XC = 90",
+    "Roman numerals add symbols left to right, EXCEPT when a smaller symbol sits before a bigger one — then you subtract (IX = 10 − 1 = 9).",
+    "रोमन अंक बाएँ से दाएँ जुड़ते हैं, सिवाय तब जब छोटा अंक बड़े से पहले हो — तब घटता है (IX = 10 − 1 = 9)।"
+   ],
+   [
+    "Hindu-Arabic Base-10 (with 0!):\n405 = 4×10² + 0×10¹ + 5×10⁰",
+    "India's great gift to the world: just 10 digits (0–9) plus place value can write ANY number cleanly and make arithmetic effortless!",
+    "भारत की विश्व को महान देन: केवल 10 अंकों (0–9) और स्थानीय मान से कोई भी संख्या आसानी से लिखी और हल की जा सकती है!"
+   ],
+   [
+    "Binary (Base-2): only 0 and 1!\n1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11",
+    "Computers use switches (OFF = 0, ON = 1), so they count in powers of 2 (1, 2, 4, 8, 16…) instead of powers of 10!",
+    "कंप्यूटर स्विच (बंद = 0, चालू = 1) से चलते हैं, इसलिए वे 10 के बजाय 2 की घातों (1, 2, 4, 8, 16…) में गिनते हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Convert Roman numeral XLIV and binary 101₂ to base-10.",
+    "रोमन अंक XLIV और बाइनरी 101₂ को सामान्य संख्या में बदलो।"
+   ],
+   "steps": [
+    [
+     "XL = 50 − 10 = 40, and IV = 5 − 1 = 4 → XLIV = 44.",
+     "XL = 50 − 10 = 40, और IV = 5 − 1 = 4 → XLIV = 44।"
+    ],
+    [
+     "101₂ = 1×4 + 0×2 + 1×1 = 5.",
+     "101₂ = 1×4 + 0×2 + 1×1 = 5।"
+    ]
+   ],
+   "ans": [
+    "44 and 5",
+    "44 और 5"
+   ]
+  },
+  "life": [
+   "Clock faces & chapter numbers (Roman), everyday maths & money (Base-10), phones & internet (Binary 0s and 1s).",
+   "घड़ियों व अध्यायों में (रोमन), रोज़मर्रा के हिसाब में (आधार-10), फ़ोन व इंटरनेट में (बाइनरी 0 और 1)।"
+  ],
+  "tip": [
+   "Binary place values from the right double each time: 1, 2, 4, 8, 16, 32. Just add the places that have a 1!",
+   "बाइनरी में दाईं ओर से मान दोगुने होते हैं: 1, 2, 4, 8, 16, 32। जहाँ 1 है, बस उन्हें जोड़ दो!"
+  ]
+ },
+ "m8_p1_ch4": {
+  "big": [
+   "Every quadrilateral's four angles add to 360°. Special quadrilaterals (parallelogram, rectangle, rhombus, square, kite, trapezium) are defined by their sides, angles and diagonals.",
+   "हर चतुर्भुज के चारों कोणों का योग 360° होता है। विशेष चतुर्भुज (समांतर, आयत, समचतुर्भुज, वर्ग, पतंग, समलंब) अपनी भुजाओं, कोणों और विकर्णों से पहचाने जाते हैं।"
+  ],
+  "steps": [
+   [
+    "Angle Sum of a Quadrilateral = 360°\n(2 triangles × 180° = 360°)",
+    "Draw one diagonal in any quadrilateral and it splits into 2 triangles! Since each triangle has 180°, the four angles always add to 360°.",
+    "किसी भी चतुर्भुज में एक विकर्ण खींचो तो वह 2 त्रिभुजों में बँट जाता है! हर त्रिभुज 180°, इसलिए चारों कोणों का योग हमेशा 360° होता है।"
+   ],
+   [
+    "Parallelogram: opposite sides ∥ and equal;\nopposite angles equal; adjacent angles add to 180°",
+    "In a parallelogram, diagonals bisect each other. A rectangle is a parallelogram with 90° angles (equal diagonals). A rhombus has 4 equal sides (diagonals meet at 90°!).",
+    "समांतर चतुर्भुज में विकर्ण एक-दूसरे को समद्विभाजित करते हैं। आयत में 90° कोण (बराबर विकर्ण)। समचतुर्भुज की 4 बराबर भुजाएँ (विकर्ण 90° पर कटते हैं!)।"
+   ],
+   [
+    "Square = Rectangle + Rhombus!\nTrapezium: 1 pair of ∥ sides · Kite: 2 adjacent equal pairs",
+    "A square is the superstar: 4 equal sides, 4 right angles, and equal diagonals that bisect each other at 90°!",
+    "वर्ग में आयत और समचतुर्भुज दोनों के गुण हैं: 4 बराबर भुजाएँ, 4 समकोण, और बराबर विकर्ण जो 90° पर समद्विभाजित होते हैं!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Three angles of a quadrilateral are 80°, 110° and 75°. Find the fourth angle.",
+    "एक चतुर्भुज के तीन कोण 80°, 110° और 75° हैं। चौथा कोण निकालो।"
+   ],
+   "steps": [
+    [
+     "Sum of all 4 angles = 360°.",
+     "चारों कोणों का योग = 360°।"
+    ],
+    [
+     "80° + 110° + 75° = 265°.",
+     "80° + 110° + 75° = 265°।"
+    ],
+    [
+     "Fourth angle = 360° − 265° = 95°.",
+     "चौथा कोण = 360° − 265° = 95°।"
+    ]
+   ],
+   "ans": [
+    "95°",
+    "95°"
+   ]
+  },
+  "life": [
+   "Kites, scissor-lifts (parallelograms!), carrom boards (squares), diamond traffic signs (rhombus) and bridge piers (trapeziums).",
+   "पतंग, कैंची-लिफ़्ट (समांतर चतुर्भुज!), कैरम बोर्ड (वर्ग), हीरे जैसे रोड साइन (समचतुर्भुज) और पुल के खंभे (समलंब)।"
+  ],
+  "tip": [
+   "Every square IS a rectangle and IS a rhombus — but not every rectangle or rhombus is a square!",
+   "हर वर्ग आयत भी है और समचतुर्भुज भी — पर हर आयत या समचतुर्भुज वर्ग नहीं होता!"
+  ]
+ },
+ "m8_p1_ch5": {
+  "big": [
+   "Writing a 2-digit number as 10a + b explains why divisibility rules (by 3, 4, 8, 9, 11) and number tricks ALWAYS work!",
+   "2-अंकीय संख्या को 10a + b लिखने से समझ आता है कि विभाज्यता के नियम (3, 4, 8, 9, 11) और संख्याओं के जादू हमेशा क्यों काम करते हैं!"
+  ],
+  "steps": [
+   [
+    "2-digit number ab = 10a + b\nReverse ba = 10b + a",
+    "Add any 2-digit number and its reverse: (10a + b) + (10b + a) = 11(a + b) — ALWAYS divisible by 11! Subtract them: 9(a − b) — ALWAYS divisible by 9!",
+    "किसी 2-अंकीय संख्या और उसके उल्टे को जोड़ो: (10a + b) + (10b + a) = 11(a + b) — हमेशा 11 से कटता है! घटाओ तो 9(a − b) — हमेशा 9 से कटता है!"
+   ],
+   [
+    "Divisibility by 3 & 9: sum of digits!\nDivisibility by 4: last 2 digits!",
+    "Because 10 = 9 + 1, a number is divisible by 9 (or 3) exactly when its digit sum is! And because 100 is divisible by 4, check only the last 2 digits for 4 (and last 3 for 8).",
+    "क्योंकि 10 = 9 + 1, कोई संख्या 9 (या 3) से तभी कटती है जब उसके अंकों का योग कटे! 4 के लिए अंतिम 2 अंक और 8 के लिए अंतिम 3 अंक देखो।"
+   ],
+   [
+    "Divisibility by 11:\n(Sum of odd-place digits) − (Sum of even-place digits) = 0 or multiple of 11",
+    "Check 385: (3 + 5) − 8 = 0 → divisible by 11! (385 = 11 × 35). That's why algebra turns number magic into proof!",
+    "385 जाँचो: (3 + 5) − 8 = 0 → 11 से विभाज्य! (385 = 11 × 35)। बीजगणित संख्याओं के जादू को सिद्ध कर देता है!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "If the 3-digit number 4x5 is divisible by 9, find the digit x.",
+    "यदि 3-अंकीय संख्या 4x5, 9 से विभाज्य है, तो अंक x ज्ञात करो।"
+   ],
+   "steps": [
+    [
+     "Sum of digits = 4 + x + 5 = 9 + x.",
+     "अंकों का योग = 4 + x + 5 = 9 + x।"
+    ],
+    [
+     "For 9 + x to be a multiple of 9 (with x a single digit 0–9), x can be 0 or 9.",
+     "9 + x को 9 का गुणज होने के लिए (जहाँ x एक अंक 0–9 है), x = 0 या 9 हो सकता है।"
+    ]
+   ],
+   "ans": [
+    "x = 0 or 9",
+    "x = 0 या 9"
+   ]
+  },
+  "life": [
+   "Check digits on ISBN book codes, Aadhaar/bank account verification and quick mental division checks.",
+   "किताबों के ISBN कोड, बैंक खाता नंबर की जाँच और तेज़ मानसिक विभाज्यता जाँच।"
+  ],
+  "tip": [
+   "Remember: divisible by 6 means divisible by BOTH 2 AND 3 (since 2 and 3 are co-prime).",
+   "याद रखो: 6 से विभाज्य होने के लिए संख्या का 2 और 3 दोनों से कटना ज़रूरी है।"
+  ]
+ },
+ "m8_p1_ch6": {
+  "big": [
+   "The distributive law multiplies every term in one bracket by every term in the other — giving three superstar algebraic identities!",
+   "वितरण नियम पहले कोष्ठक के हर पद को दूसरे के हर पद से गुणा करता है — जिससे तीन प्रमुख बीजीय सर्वसमिकाएँ बनती हैं!"
+  ],
+  "steps": [
+   [
+    "Distributive Law:\na(b + c) = ab + ac\n(a + b)(c + d) = ac + ad + bc + bd",
+    "Picture a rectangle split into smaller rooms: total area = sum of each room's area! Every term in the first bracket greets every term in the second.",
+    "एक आयत को छोटे कमरों में बँटा मानो: कुल क्षेत्रफल = हर कमरे के क्षेत्रफल का योग! पहले कोष्ठक का हर पद दूसरे के हर पद से गुणा होता है।"
+   ],
+   [
+    "Identity 1: (a + b)² = a² + 2ab + b²\nIdentity 2: (a − b)² = a² − 2ab + b²",
+    "Don't forget the middle term 2ab! Check with 12² = (10 + 2)² = 100 + 40 + 4 = 144 (not 100 + 4 = 104!).",
+    "बीच वाला पद 2ab कभी मत भूलो! जाँचो: 12² = (10 + 2)² = 100 + 40 + 4 = 144 (100 + 4 = 104 नहीं!)।"
+   ],
+   [
+    "Identity 3: (a + b)(a − b) = a² − b²",
+    "Mental maths magic! What is 49 × 51? It's (50 − 1)(50 + 1) = 50² − 1² = 2500 − 1 = 2499 in two seconds!",
+    "मानसिक गणित का जादू! 49 × 51 कितना होगा? (50 − 1)(50 + 1) = 50² − 1² = 2500 − 1 = 2499 बस दो सेकंड में!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Expand (x + 5)² using an identity.",
+    "सर्वसमिका का उपयोग करके (x + 5)² का प्रसार करो।"
+   ],
+   "steps": [
+    [
+     "Use (a + b)² = a² + 2ab + b² with a = x and b = 5.",
+     "(a + b)² = a² + 2ab + b² में a = x और b = 5 रखो।"
+    ],
+    [
+     "x² + 2(x)(5) + 5² = x² + 10x + 25.",
+     "x² + 2(x)(5) + 5² = x² + 10x + 25।"
+    ]
+   ],
+   "ans": [
+    "x² + 10x + 25",
+    "x² + 10x + 25"
+   ]
+  },
+  "life": [
+   "Lightning-fast mental squaring (103² = 10000 + 600 + 9 = 10609), area of bordered gardens and physics formulas.",
+   "तेज़ मानसिक वर्ग निकालना (103² = 10609), रास्ते वाले बगीचे का क्षेत्रफल और विज्ञान के सूत्र।"
+  ],
+  "tip": [
+   "The #1 mistake in algebra: writing (a + b)² = a² + b². Always include + 2ab!",
+   "बीजगणित की सबसे आम ग़लती: (a + b)² = a² + b² लिख देना। बीच का + 2ab हमेशा लिखो!"
+  ]
+ },
+ "m8_p1_ch7": {
+  "big": [
+   "A ratio compares two quantities by division (a : b). Equal ratios form a proportion, and the unitary method solves almost every proportion problem cleanly.",
+   "अनुपात दो मात्राओं की भाग द्वारा तुलना है (a : b)। बराबर अनुपात समानुपात बनाते हैं, और ऐकिक विधि लगभग हर सवाल को आसानी से हल करती है।"
+  ],
+  "steps": [
+   [
+    "Ratio a : b  (same units!)\n12 : 18 = 2 : 3  (divide by HCF = 6)",
+    "A ratio compares sizes, not differences! Always convert to the SAME unit first (e.g. 50 cm to 1 m = 50 : 100 = 1 : 2), then divide by their HCF for simplest form.",
+    "अनुपात आकार की तुलना है! हमेशा पहले एक ही इकाई में बदलो (जैसे 50 सेमी और 1 मी = 50 : 100 = 1 : 2), फिर म.स. से भाग देकर सरलतम रूप लिखो।"
+   ],
+   [
+    "Direct Proportion: a : b :: c : d\nCross products equal: a × d = b × c",
+    "When two ratios are equal (like 2 : 3 and 6 : 9), they are in proportion. Both quantities grow or shrink by the same factor!",
+    "जब दो अनुपात बराबर हों (जैसे 2 : 3 और 6 : 9), तो वे समानुपात में हैं। दोनों मात्राएँ एक ही गुणक से बढ़ती या घटती हैं!"
+   ],
+   [
+    "Unitary Method & Sharing in a Ratio:\nFind value of 1 part first!",
+    "To share ₹500 in the ratio 2 : 3: total parts = 2 + 3 = 5. Each part = ₹500 ÷ 5 = ₹100. So shares are ₹200 and ₹300!",
+    "₹500 को 2 : 3 में बाँटना हो तो: कुल भाग = 2 + 3 = 5। 1 भाग = ₹500 ÷ 5 = ₹100। हिस्से = ₹200 और ₹300!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "If 5 notebooks cost ₹120, how much do 8 notebooks cost?",
+    "यदि 5 कॉपियों की क़ीमत ₹120 है, तो 8 कॉपियों की क़ीमत कितनी होगी?"
+   ],
+   "steps": [
+    [
+     "Cost of 1 notebook = ₹120 ÷ 5 = ₹24.",
+     "1 कॉपी की क़ीमत = ₹120 ÷ 5 = ₹24।"
+    ],
+    [
+     "Cost of 8 notebooks = ₹24 × 8 = ₹192.",
+     "8 कॉपियों की क़ीमत = ₹24 × 8 = ₹192।"
+    ]
+   ],
+   "ans": [
+    "₹192",
+    "₹192"
+   ]
+  },
+  "life": [
+   "Scaling recipes (2 cups water : 1 cup milk for tea), mixing paint shades, fuel mileage and screen aspect ratios (16:9).",
+   "चाय या खाने की रेसिपी बढ़ाना-घटाना, रंग मिलाना, गाड़ी का माइलेज और टीवी स्क्रीन का अनुपात (16:9)।"
+  ],
+  "tip": [
+   "Always check units before writing a ratio! 25 paise to ₹1 is 25 : 100 = 1 : 4, NOT 25 : 1.",
+   "अनुपात लिखने से पहले इकाइयाँ ज़रूर मिलाओ! 25 पैसे और ₹1 का अनुपात 25 : 100 = 1 : 4 है, 25 : 1 नहीं।"
+  ]
+ },
+ "m8_p2_ch1": {
+  "big": [
+   "Percent (%) literally means 'per 100' — a fraction with denominator 100! It makes comparing marks, discounts, profit and interest super easy.",
+   "प्रतिशत (%) का सीधा अर्थ है 'प्रति 100' — यानी 100 के हर वाली भिन्न! इससे अंक, छूट, लाभ-हानि और ब्याज की तुलना बहुत आसान हो जाती है।"
+  ],
+  "steps": [
+   [
+    "p% = {p/100}\n25% = {1/4} · 50% = {1/2} · 75% = {3/4} · 10% = {1/10}",
+    "To turn a fraction into %, multiply by 100%. To find p% of a quantity, multiply by {p/100}: e.g., 20% of 150 = {20/100} × 150 = 30.",
+    "भिन्न को % बनाने के लिए 100% से गुणा करो। किसी संख्या का p% निकालने के लिए {p/100} से गुणा करो: 150 का 20% = {20/100} × 150 = 30।"
+   ],
+   [
+    "Profit % = {Profit/CP} × 100\nDiscount = Discount % of Marked Price",
+    "Profit or Loss % is ALWAYS calculated on Cost Price (CP). Discount is ALWAYS calculated on Marked Price (MP)!",
+    "लाभ या हानि % हमेशा क्रय मूल्य (CP) पर निकलता है। छूट (डिस्काउंट) हमेशा अंकित मूल्य (MP) पर निकलती है!"
+   ],
+   [
+    "Simple Interest:\nSI = {P × R × T / 100}   |   Amount = P + SI",
+    "When money P (Principal) is saved or borrowed at R% per year for T years, Simple Interest is P × R × T ÷ 100.",
+    "जब मूलधन P को R% वार्षिक दर से T वर्ष के लिए रखा जाए, तो साधारण ब्याज = (P × R × T) ÷ 100 होता है।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "A shirt marked ₹600 has a 15% discount. What is the sale price?",
+    "₹600 अंकित मूल्य वाली शर्ट पर 15% छूट है। बिक्री मूल्य कितना होगा?"
+   ],
+   "steps": [
+    [
+     "Discount = 15% of 600 = {15/100} × 600 = ₹90.",
+     "छूट = 600 का 15% = {15/100} × 600 = ₹90।"
+    ],
+    [
+     "Sale price = ₹600 − ₹90 = ₹510.",
+     "बिक्री मूल्य = ₹600 − ₹90 = ₹510।"
+    ]
+   ],
+   "ans": [
+    "₹510",
+    "₹510"
+   ]
+  },
+  "life": [
+   "Exam percentages, festival sales (20% OFF), phone battery level, GST on bills and bank savings interest.",
+   "परीक्षा के प्रतिशत, त्योहारों की सेल (20% छूट), फ़ोन की बैटरी, बिल पर GST और बैंक ब्याज।"
+  ],
+  "tip": [
+   "10% trick: divide by 10! Once you know 10% of 240 is 24, then 20% = 48, 5% = 12, and 15% = 36!",
+   "10% ट्रिक: 10 से भाग दो! 240 का 10% = 24, तो 20% = 48, 5% = 12 और 15% = 36 तुरंत मिल जाते हैं!"
+  ]
+ },
+ "m8_p2_ch2": {
+  "big": [
+   "In any right-angled triangle, the square on the longest side (hypotenuse) equals the sum of the squares on the other two sides: a² + b² = c².",
+   "किसी भी समकोण त्रिभुज में सबसे बड़ी भुजा (कर्ण) का वर्ग बाकी दोनों भुजाओं के वर्गों के योग के बराबर होता है: a² + b² = c²।"
+  ],
+  "steps": [
+   [
+    "a² + b² = c²\n(c = hypotenuse, opposite 90°)",
+    "First stated in India by Baudhayana in the Sulbasutras (~800 BCE) and proved by Pythagoras! The hypotenuse c is ALWAYS the longest side, opposite the 90° corner.",
+    "भारत में लगभग 800 ई.पू. बौधायन ने शुल्वसूत्र में इसे बताया और पाइथागोरस ने सिद्ध किया! कर्ण c हमेशा 90° के सामने सबसे लंबी भुजा होती है।"
+   ],
+   [
+    "Famous Triples:\n(3, 4, 5) · (5, 12, 13) · (6, 8, 10) · (8, 15, 17)",
+    "Check (3, 4, 5): 3² + 4² = 9 + 16 = 25 = 5²! Multiply any triple by 2 or 3 to get more right triangles, like (6, 8, 10) and (9, 12, 15).",
+    "जाँचो (3, 4, 5): 3² + 4² = 9 + 16 = 25 = 5²! किसी भी त्रिक को 2 या 3 से गुणा करने पर नए समकोण त्रिभुज मिलते हैं।"
+   ],
+   [
+    "Finding a shorter side:\na² = c² − b²",
+    "If you know the hypotenuse c and one leg b, SUBTRACT the squares! E.g., c = 13, b = 12 → a² = 169 − 144 = 25 → a = 5.",
+    "अगर कर्ण c और एक भुजा b पता हो, तो वर्गों को घटाओ! जैसे c = 13, b = 12 → a² = 169 − 144 = 25 → a = 5।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "A ladder leans against a wall. Its foot is 6 m away and it reaches 8 m high. How long is the ladder?",
+    "एक सीढ़ी दीवार के सहारे खड़ी है। उसका निचला सिरा 6 मी दूर है और वह 8 मी ऊँचाई तक पहुँचती है। सीढ़ी की लंबाई कितनी है?"
+   ],
+   "steps": [
+    [
+     "The wall, ground and ladder form a right triangle with legs 6 m and 8 m.",
+     "दीवार, ज़मीन और सीढ़ी मिलकर 6 मी व 8 मी भुजाओं वाला समकोण त्रिभुज बनाते हैं।"
+    ],
+    [
+     "c² = 6² + 8² = 36 + 64 = 100.",
+     "c² = 6² + 8² = 36 + 64 = 100।"
+    ],
+    [
+     "c = √100 = 10 m.",
+     "c = √100 = 10 मी।"
+    ]
+   ],
+   "ans": [
+    "10 m",
+    "10 मी"
+   ]
+  },
+  "life": [
+   "TV screen sizes (measured along the diagonal!), carpenters checking a true 90° corner with a 3-4-5 rope, and GPS distance.",
+   "टीवी स्क्रीन का नाप (विकर्ण से!), बढ़ई द्वारा 3-4-5 रस्सी से पक्का 90° कोना बनाना, और नक़्शे में सीधी दूरी।"
+  ],
+  "tip": [
+   "Always check which side is opposite the 90° angle — THAT side goes alone on the right of a² + b² = c²!",
+   "हमेशा देखो 90° के सामने कौन-सी भुजा है — वही अकेली c² की जगह जाएगी!"
+  ],
+  "lab": "ladder",
+  "why": [
+   "🚒🪜",
+   "A fire is on the 3rd floor, 12 m up. The fire truck can only park 5 m from the wall. How long must the ladder be?",
+   "तीसरी मंज़िल पर, 12 मी ऊपर, आग लगी है। दमकल की गाड़ी दीवार से 5 मी दूर ही खड़ी हो सकती है। सीढ़ी कितनी लंबी होनी चाहिए?"
+  ],
+  "uses": [
+   [
+    "🪜",
+    "Ladders, ramps and staircases",
+    "सीढ़ियाँ, रैंप और ज़ीने"
+   ],
+   [
+    "📺",
+    "TV and phone screen sizes are measured on the diagonal",
+    "टीवी और फ़ोन स्क्रीन का नाप विकर्ण पर"
+   ],
+   [
+    "🧭",
+    "Shortest distance on a map",
+    "नक्शे पर सबसे छोटी दूरी"
+   ]
+  ],
+  "careers": [
+   "architect",
+   "engineer",
+   "defence"
+  ]
+ },
+ "m8_p2_ch3": {
+  "big": [
+   "Proportional reasoning powers map scales, pie charts (fraction × 360°) and inverse proportion (where one quantity doubles while the other halves: x × y = constant).",
+   "आनुपातिक तर्क से नक़्शे के पैमाने, पाई चार्ट (भिन्न × 360°) और प्रतिलोम समानुपात (जहाँ एक दोगुना हो तो दूसरा आधा: x × y = स्थिरांक) हल होते हैं।"
+  ],
+  "steps": [
+   [
+    "Map Scale: 1 cm = 5 km\n3-term Ratio: 2 : 3 : 5 (total = 10 parts)",
+    "Map scales work by direct proportion: if 1 cm represents 5 km, then 4 cm represents 20 km. For 3-term ratios, add all 3 parts first!",
+    "नक़्शे के पैमाने सीधे समानुपात से चलते हैं: 1 सेमी = 5 किमी तो 4 सेमी = 20 किमी। 3-पदीय अनुपात में तीनों भाग जोड़कर 1 भाग निकालो!"
+   ],
+   [
+    "Pie Chart Central Angle:\nAngle = ({Part / Total}) × 360°",
+    "A full circle is 360°. If ¼ of students play cricket, its slice angle is {1/4} × 360° = 90°!",
+    "पूरा वृत्त 360° का है। अगर ¼ बच्चे क्रिकेट खेलते हैं, तो उसका कोण {1/4} × 360° = 90° होगा!"
+   ],
+   [
+    "Inverse Proportion: x₁ × y₁ = x₂ × y₂\nMore workers → LESS time!",
+    "When one quantity goes UP and the other goes DOWN at the same rate (like speed and time, or workers and days), their PRODUCT stays constant!",
+    "जब एक मात्रा बढ़े और दूसरी उसी दर से घटे (जैसे चाल और समय, या मज़दूर और दिन), तो उनका गुणनफल हमेशा बराबर रहता है!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "6 workers finish a wall in 10 days. How many days will 12 workers take?",
+    "6 मज़दूर एक दीवार 10 दिन में बनाते हैं। 12 मज़दूर कितने दिन लेंगे?"
+   ],
+   "steps": [
+    [
+     "More workers means FEWER days → inverse proportion!",
+     "ज़्यादा मज़दूर मतलब कम दिन → प्रतिलोम समानुपात!"
+    ],
+    [
+     "6 × 10 = 12 × days → 60 = 12 × days.",
+     "6 × 10 = 12 × दिन → 60 = 12 × दिन।"
+    ],
+    [
+     "days = 60 ÷ 12 = 5 days.",
+     "दिन = 60 ÷ 12 = 5 दिन।"
+    ]
+   ],
+   "ans": [
+    "5 days",
+    "5 दिन"
+   ]
+  },
+  "life": [
+   "Google Maps scale bar, monthly budget pie charts, travel speed vs travel time, and sharing a fixed food stock.",
+   "गूगल मैप्स का पैमाना, मासिक बजट का पाई चार्ट, गाड़ी की रफ़्तार बनाम समय, और राशन के दिन।"
+  ],
+  "tip": [
+   "Ask first: if A goes up, does B go UP (direct: divide) or DOWN (inverse: multiply)? That one check prevents every mix-up!",
+   "पहले पूछो: A बढ़ने पर B बढ़ेगा (सीधा समानुपात) या घटेगा (प्रतिलोम: x×y बराबर)? यही एक जाँच सारी ग़लती रोकती है!"
+  ]
+ },
+ "m8_p2_ch4": {
+  "big": [
+   "3D solids unfold into flat 2D nets, look different from top/front/side views, and obey Euler's remarkable formula: V − E + F = 2.",
+   "3D ठोस खुलकर सपाट 2D जाल (नेट) बनाते हैं, ऊपर/सामने/बगल से अलग दिखते हैं, और ऑयलर के अद्भुत सूत्र V − E + F = 2 का पालन करते हैं।"
+  ],
+  "steps": [
+   [
+    "Faces (F), Edges (E), Vertices (V)\nCube: F = 6, E = 12, V = 8",
+    "Faces are flat surfaces, edges are lines where two faces meet, and vertices are sharp corners where edges meet.",
+    "फलक (F) सपाट सतहें हैं, किनारे (E) जहाँ दो फलक मिलते हैं, और शीर्ष (V) जहाँ किनारे मिलते हैं।",
+    "फलक (F), किनारे (E), शीर्ष (V)\nघन: F = 6, E = 12, V = 8"
+   ],
+   [
+    "Euler's Formula (for polyhedra):\nV − E + F = 2   (or F + V = E + 2)",
+    "Test it on a cube: 8 − 12 + 6 = 2! Test it on a triangular pyramid (F=4, V=4, E=6): 4 − 6 + 4 = 2! Works for every flat-faced solid without holes.",
+    "घन पर जाँचो: 8 − 12 + 6 = 2! त्रिभुजाकार पिरामिड (F=4, V=4, E=6): 4 − 6 + 4 = 2! हर सपाट फलक वाले ठोस पर लागू होता है।"
+   ],
+   [
+    "2D Nets & Views (Top, Front, Side)",
+    "A net is a flat cutout that folds into a 3D box (a cube has 11 different nets!). Architects draw Top (plan), Front and Side views to show 3D buildings on paper.",
+    "जाल (नेट) वह सपाट कागज़ है जिसे मोड़कर 3D डिब्बा बनता है (घन के 11 अलग जाल हैं!)। इंजीनियर कागज़ पर ऊपर, सामने और बगल के दृश्य बनाते हैं।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "A polyhedron has 6 faces and 8 vertices. Use Euler's formula to find its edges.",
+    "एक बहुफलक में 6 फलक और 8 शीर्ष हैं। ऑयलर के सूत्र से किनारों की संख्या निकालो।"
+   ],
+   "steps": [
+    [
+     "Euler's formula: F + V − E = 2.",
+     "ऑयलर का सूत्र: F + V − E = 2।"
+    ],
+    [
+     "6 + 8 − E = 2 → 14 − E = 2 → E = 12.",
+     "6 + 8 − E = 2 → 14 − E = 2 → E = 12।"
+    ]
+   ],
+   "ans": [
+    "12 edges",
+    "12 किनारे"
+   ]
+  },
+  "life": [
+   "Cardboard shipping boxes unfolded flat (nets!), origami, football panels (pentagons & hexagons), and 3D video-game graphics.",
+   "गत्ते के डिब्बे खोलना (नेट!), ओरिगामी, फ़ुटबॉल के पैनल और 3D वीडियो-गेम ग्राफ़िक्स।"
+  ],
+  "tip": [
+   "Memory aid: F + V = E + 2 ('Faces + Vertices = Edges + 2').",
+   "याद रखने का तरीका: F + V = E + 2 (फलक + शीर्ष = किनारे + 2)।"
+  ]
+ },
+ "m8_p2_ch5": {
+  "big": [
+   "Every point on a graph has an address (x, y) — across first, then up! Line graphs reveal how one quantity changes with another, like distance over time.",
+   "ग्राफ़ पर हर बिंदु का एक पता (x, y) होता है — पहले दाएँ (x), फिर ऊपर (y)! रेखा आलेख दिखाते हैं कि एक राशि दूसरी के साथ कैसे बदलती है।"
+  ],
+  "steps": [
+   [
+    "Coordinates (x, y):\nGo ACROSS to x, then UP to y!",
+    "The horizontal line is the x-axis, the vertical line is the y-axis, and they meet at the Origin (0, 0). Note: (3, 5) is NOT the same point as (5, 3)!",
+    "आड़ी रेखा x-अक्ष है, खड़ी रेखा y-अक्ष है, और दोनों मूलबिंदु (0, 0) पर मिलते हैं। ध्यान दो: (3, 5) और (5, 3) अलग-अलग बिंदु हैं!"
+   ],
+   [
+    "On x-axis: y = 0  (like (4, 0))\nOn y-axis: x = 0  (like (0, 6))",
+    "Any point sitting right on the x-axis has height y = 0. Any point sitting right on the y-axis has x = 0.",
+    "x-अक्ष पर स्थित हर बिंदु का y = 0 होता है। y-अक्ष पर स्थित हर बिंदु का x = 0 होता है।"
+   ],
+   [
+    "Reading Line Graphs:\nRising = increasing · Flat = steady · Falling = decreasing",
+    "A steeper line means faster change! In a distance-time graph, a flat horizontal line means the vehicle has STOPPED.",
+    "ज़्यादा खड़ी रेखा का मतलब तेज़ बदलाव! दूरी-समय ग्राफ़ में सीधी सपाट रेखा का मतलब गाड़ी रुकी हुई है।"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "A car travels 60 km in 1 hour, 120 km in 2 hours, and 180 km in 3 hours. What point represents 2 hours, and what is the car's speed?",
+    "एक कार 1 घंटे में 60 किमी, 2 घंटे में 120 किमी और 3 घंटे में 180 किमी चलती है। 2 घंटे का बिंदु क्या है और चाल कितनी है?"
+   ],
+   "steps": [
+    [
+     "Put time on x-axis and distance on y-axis → point is (2, 120).",
+     "x-अक्ष पर समय और y-अक्ष पर दूरी रखो → बिंदु (2, 120) है।"
+    ],
+    [
+     "Speed = Distance ÷ Time = 120 ÷ 2 = 60 km/h.",
+     "चाल = दूरी ÷ समय = 120 ÷ 2 = 60 किमी/घंटा।"
+    ]
+   ],
+   "ans": [
+    "(2, 120); 60 km/h",
+    "(2, 120); 60 किमी/घंटा"
+   ]
+  },
+  "life": [
+   "Hospital fever charts, stock/gold price graphs, weather temperature curves and chess board coordinates (e4!).",
+   "अस्पताल का बुख़ार चार्ट, सोने के भाव का ग्राफ़, मौसम का तापमान और शतरंज के खाने।"
+  ],
+  "tip": [
+   "Remember the alphabet: x comes before y! Walk ALONG the corridor (x) before going UP the stairs (y).",
+   "अंग्रेज़ी वर्णमाला याद रखो: पहले x, फिर y! पहले ज़मीन पर चलो (x), फिर ऊपर चढ़ो (y)।"
+  ]
+ },
+ "m8_p2_ch6": {
+  "big": [
+   "Factorisation is expanding in reverse — rewriting an expression as a product of simpler factors. Together with linear equations, it turns word problems into quick solutions!",
+   "गुणनखंडन प्रसार का उल्टा है — व्यंजक को सरल गुणनखंडों के गुणनफल में लिखना। रैखिक समीकरणों के साथ यह इबारती सवालों को चुटकियों में हल करता है!"
+  ],
+  "steps": [
+   [
+    "Common Factor:\n6x + 9 = 3(2x + 3)\nx² + 5x = x(x + 5)",
+    "Step 1 of every factorisation: pull out the highest common factor (HCF) of all terms! Check by multiplying back.",
+    "हर गुणनखंडन का पहला कदम: सभी पदों का सबसे बड़ा साझा गुणनखंड बाहर निकालो! वापस गुणा करके जाँच लो।"
+   ],
+   [
+    "Using Identities in Reverse:\nx² − 16 = (x + 4)(x − 4)\nx² + 6x + 9 = (x + 3)²",
+    "Spot a² − b²? Factor instantly as (a + b)(a − b)! Spot a² + 2ab + b²? Factor as (a + b)²! For x² + 5x + 6, find two numbers that add to 5 and multiply to 6 → (x + 2)(x + 3).",
+    "a² − b² दिखे तो तुरंत (a + b)(a − b) लिखो! x² + 5x + 6 के लिए दो संख्याएँ ढूँढो जिनका योग 5 और गुणनफल 6 हो → (x + 2)(x + 3)।"
+   ],
+   [
+    "Linear Equations with variables on both sides:\n5x − 3 = 2x + 9  →  3x = 12  →  x = 4",
+    "Move all x-terms to one side and all plain numbers to the other side, combine like terms, and divide!",
+    "सारे x वाले पद एक तरफ़ और सादी संख्याएँ दूसरी तरफ़ ले जाओ, समान पद जोड़ो-घटाओ और भाग दे दो!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Factorise x² − 25, and solve 4x + 3 = 2x + 11.",
+    "x² − 25 का गुणनखंड करो, और 4x + 3 = 2x + 11 हल करो।"
+   ],
+   "steps": [
+    [
+     "x² − 25 = x² − 5² = (x + 5)(x − 5).",
+     "x² − 25 = x² − 5² = (x + 5)(x − 5)।"
+    ],
+    [
+     "4x − 2x = 11 − 3 → 2x = 8 → x = 4.",
+     "4x − 2x = 11 − 3 → 2x = 8 → x = 4।"
+    ]
+   ],
+   "ans": [
+    "(x + 5)(x − 5) and x = 4",
+    "(x + 5)(x − 5) और x = 4"
+   ]
+  },
+  "life": [
+   "Simplifying formulas in science, solving age & number puzzles, and finding dimensions of rooms from their area.",
+   "विज्ञान के सूत्र सरल करना, उम्र व संख्या की पहेलियाँ और क्षेत्रफल से कमरे की लंबाई-चौड़ाई निकालना।"
+  ],
+  "tip": [
+   "Always check your factorisation by expanding it back in your head — it takes 3 seconds and catches every sign slip!",
+   "गुणनखंडन के बाद मन में वापस गुणा करके ज़रूर जाँचो — बस 3 सेकंड लगते हैं और हर ग़लती पकड़ी जाती है!"
+  ]
+ },
+ "m8_p2_ch7": {
+  "big": [
+   "Every polygon's area builds from rectangles! Cut and rearrange shapes to get clean formulas for parallelograms, triangles, trapeziums and circles.",
+   "हर बहुभुज का क्षेत्रफल आयत से बनता है! आकारों को काटकर फिर से जोड़ने पर समांतर चतुर्भुज, त्रिभुज, समलंब और वृत्त के आसान सूत्र मिलते हैं।"
+  ],
+  "steps": [
+   [
+    "Parallelogram = b × h\nTriangle = ½ × b × h",
+    "Slice the triangular tip off a parallelogram and slide it to the other side — it becomes a rectangle of base b and perpendicular height h! A triangle is half of that.",
+    "समांतर चतुर्भुज का एक कोना काटकर दूसरी तरफ़ जोड़ो — वह आधार b और ऊँचाई h का आयत बन जाता है! त्रिभुज उसका ठीक आधा है।"
+   ],
+   [
+    "Trapezium = ½ × (a + b) × h\nRhombus = ½ × d₁ × d₂",
+    "For a trapezium, average the two parallel sides a and b, then multiply by the height h between them! For a rhombus, multiply the two diagonals and halve.",
+    "समलंब के लिए दोनों समांतर भुजाओं a और b के योग का आधा करके ऊँचाई h से गुणा करो! समचतुर्भुज के लिए दोनों विकर्णों के गुणनफल का आधा।"
+   ],
+   [
+    "Circle: Circumference = 2πr\nArea = πr²   (π ≈ {22/7} or 3.14)",
+    "Cut a circle into thin pizza wedges and arrange them alternating up and down — they form a rectangle of length πr and height r, so Area = πr × r = πr²!",
+    "वृत्त को पतले टुकड़ों में काटकर उल्टा-सीधा जमाओ तो लंबाई πr और ऊँचाई r का आयत बनता है, इसलिए क्षेत्रफल = πr²!"
+   ]
+  ],
+  "ex": {
+   "q": [
+    "Find the area of a trapezium with parallel sides 10 cm and 6 cm, and height 5 cm.",
+    "एक समलंब चतुर्भुज की समांतर भुजाएँ 10 सेमी और 6 सेमी हैं, और ऊँचाई 5 सेमी है। क्षेत्रफल निकालो।"
+   ],
+   "steps": [
+    [
+     "Area = ½ × (a + b) × h.",
+     "क्षेत्रफल = ½ × (a + b) × h।"
+    ],
+    [
+     "Area = ½ × (10 + 6) × 5 = ½ × 16 × 5 = 40 sq cm.",
+     "क्षेत्रफल = ½ × (10 + 6) × 5 = ½ × 16 × 5 = 40 वर्ग सेमी।"
+    ]
+   ],
+   "ans": [
+    "40 sq cm",
+    "40 वर्ग सेमी"
+   ]
+  },
+  "life": [
+   "Measuring farm plots (often trapeziums!), circular pizza size (a 12-inch pizza has 2.25× the area of an 8-inch one!), and painting walls.",
+   "खेतों का क्षेत्रफल (अक्सर समलंब!), गोल पिज़्ज़ा का आकार और दीवारों की पुताई का ख़र्च।"
+  ],
+  "tip": [
+   "Always use the PERPENDICULAR height (90° to the base), never the slanted side! And for circles, remember radius r = diameter ÷ 2.",
+   "हमेशा लंबवत ऊँचाई (90° वाली) लो, तिरछी भुजा नहीं! और वृत्त में त्रिज्या r = व्यास ÷ 2।"
+  ]
+ }
+}
