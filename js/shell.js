@@ -213,6 +213,81 @@
     return out;
   }
 
-  MB.shell = { path: path, dock: dock, checker: checker, parts: { t: t, st: st, R: R, shuffle: shuffle, sfx: sfx, speak: speak, stars: stars, jr: jr, md: md, weakMap: weakMap, foundations: foundations, passed: passed, progress: progress, minutes: minutes, daysThisWeek: daysThisWeek },
+  /* ---------- 1-Tap Rough-Work Scratchpad (Khan Academy style, 100% offline canvas) ---------- */
+  var padWrap = null, padCanvas = null, padCtx = null, padStrokes = [], padColor = '#4F46E5', padGrid = false;
+  function clearScratch() {
+    padStrokes = [];
+    if (padCtx && padCanvas) padCtx.clearRect(0, 0, padCanvas.width, padCanvas.height);
+    if (padWrap) padWrap.hidden = true;
+  }
+  function redrawPad() {
+    if (!padCtx || !padCanvas) return;
+    padCtx.clearRect(0, 0, padCanvas.width, padCanvas.height);
+    padCtx.lineCap = 'round'; padCtx.lineJoin = 'round';
+    padStrokes.forEach(function (st) {
+      if (!st.pts.length) return;
+      padCtx.strokeStyle = st.col; padCtx.lineWidth = 3;
+      padCtx.beginPath();
+      padCtx.moveTo(st.pts[0][0], st.pts[0][1]);
+      for (var i = 1; i < st.pts.length; i++) padCtx.lineTo(st.pts[i][0], st.pts[i][1]);
+      padCtx.stroke();
+    });
+  }
+  function openScratch() {
+    if (!padWrap) {
+      padCanvas = h('canvas', { class: 'pad-canvas' });
+      var hi = MB.lang === 'hi';
+      var col1 = h('button', { class: 'pad-dot on', type: 'button', style: 'background:#4F46E5', 'aria-label': 'Blue ink', onclick: function () { padColor = '#4F46E5'; col1.classList.add('on'); col2.classList.remove('on'); } });
+      var col2 = h('button', { class: 'pad-dot', type: 'button', style: 'background:#E11D48', 'aria-label': 'Red ink', onclick: function () { padColor = '#E11D48'; col2.classList.add('on'); col1.classList.remove('on'); } });
+      var gridBtn = h('button', { class: 'pad-btn', type: 'button', 'aria-label': 'Grid', onclick: function () { padGrid = !padGrid; padWrap.classList.toggle('grid', padGrid); gridBtn.classList.toggle('on', padGrid); } }, '#');
+      var undoBtn = h('button', { class: 'pad-btn', type: 'button', 'aria-label': 'Undo', onclick: function () { padStrokes.pop(); redrawPad(); } }, '↩');
+      var clrBtn = h('button', { class: 'pad-btn', type: 'button', 'aria-label': 'Clear', onclick: function () { padStrokes = []; redrawPad(); } }, '🗑️');
+      var closeBtn = h('button', { class: 'pad-btn pad-done', type: 'button', onclick: function () { padWrap.hidden = true; } }, hi ? '✓ बंद' : '✓ Done');
+      var bar = h('div', { class: 'pad-bar' }, h('span', { class: 'pad-lbl' }, hi ? '✏️ रफ़ काम' : '✏️ Scratchpad'), col1, col2, gridBtn, undoBtn, clrBtn, closeBtn);
+      padWrap = h('div', { class: 'pad-overlay', hidden: 'hidden' }, bar, padCanvas);
+      document.body.appendChild(padWrap);
+
+      var drawing = false, cur = null;
+      function pt(e) {
+        var r = padCanvas.getBoundingClientRect();
+        return [e.clientX - r.left, e.clientY - r.top];
+      }
+      padCanvas.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); drawing = true;
+        try { padCanvas.setPointerCapture(e.pointerId); } catch (x) {}
+        cur = { col: padColor, pts: [pt(e)] };
+        padStrokes.push(cur);
+      });
+      padCanvas.addEventListener('pointermove', function (e) {
+        if (!drawing || !cur) return;
+        e.preventDefault();
+        var p = pt(e); cur.pts.push(p);
+        var prev = cur.pts[cur.pts.length - 2];
+        padCtx.strokeStyle = cur.col; padCtx.lineWidth = 3; padCtx.lineCap = 'round';
+        padCtx.beginPath(); padCtx.moveTo(prev[0], prev[1]); padCtx.lineTo(p[0], p[1]); padCtx.stroke();
+      });
+      function endDraw() { drawing = false; cur = null; }
+      padCanvas.addEventListener('pointerup', endDraw);
+      padCanvas.addEventListener('pointercancel', endDraw);
+    }
+    var show = padWrap.hidden;
+    padWrap.hidden = !show;
+    if (show) {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var r = padCanvas.getBoundingClientRect();
+      if (padCanvas.width !== Math.round(r.width * dpr) || padCanvas.height !== Math.round(r.height * dpr)) {
+        padCanvas.width = Math.max(1, Math.round(r.width * dpr));
+        padCanvas.height = Math.max(1, Math.round(r.height * dpr));
+        padCtx = padCanvas.getContext('2d');
+        padCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      redrawPad();
+    }
+  }
+  function scratchBtn() {
+    return h('button', { class: 'iconbtn pad-trig', type: 'button', title: MB.lang === 'hi' ? 'रफ़ काम' : 'Scratchpad', 'aria-label': MB.lang === 'hi' ? 'रफ़ काम' : 'Scratchpad', onclick: openScratch }, '✏️');
+  }
+
+  MB.shell = { path: path, dock: dock, checker: checker, scratchBtn: scratchBtn, clearScratch: clearScratch, parts: { t: t, st: st, R: R, shuffle: shuffle, sfx: sfx, speak: speak, stars: stars, jr: jr, md: md, weakMap: weakMap, foundations: foundations, passed: passed, progress: progress, minutes: minutes, daysThisWeek: daysThisWeek },
      today: todayCard, foundations: foundationsBlock, nextClass: nextClassBlock, topicsOf: topicsOf, find: find, isUnlocked: isUnlocked, dueReviews: dueReviews, words: W };
 })();

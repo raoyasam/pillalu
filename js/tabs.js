@@ -100,6 +100,7 @@
       top.appendChild(h('span', { class: 'jtitle' }, mode === 'start' ? t(W.startTitle) : t(W.chalTitle, { n: c })));
       var d = h('div', { class: 'tprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': k, 'aria-label': t(W.qOf, { i: Math.min(k + 1, N), n: N }) }, h('i', { style: 'width:' + Math.round(k / N * 100) + '%' }));
       top.appendChild(d);
+      if (S.scratchBtn) top.appendChild(S.scratchBtn());
     }
     function intro() {
       bar(); body.innerHTML = '';
@@ -109,6 +110,7 @@
       speak(msg, 300);
     }
     function ask() {
+      if (S.clearScratch) S.clearScratch();
       bar(); body.innerHTML = '';
       var tp = plan[k], q = makeQ(tp), done = false;
       if (!q) { res[tp.id] = res[tp.id] || 0; k++; if (k >= N) end(); else ask(); return; }
@@ -188,6 +190,12 @@
       el.appendChild(dCard);
     }
     var quick = h('div', { class: 'pquick' });
+    quick.appendChild(h('a', { class: 'pcard', href: '#/gym' }, h('span', { class: 'pico c5', 'aria-hidden': 'true' }, '🏋️'),
+      h('b', null, MB.lang === 'hi' ? '2-मिनट मैथ्स जिम' : '2-Min Math Gym'),
+      h('span', { class: 'muted small' }, MB.lang === 'hi' ? 'रोज़ाना दिमागी अभ्यास' : 'Daily mental maths')));
+    quick.appendChild(h('a', { class: 'pcard', href: '#/playground' }, h('span', { class: 'pico c1', 'aria-hidden': 'true' }, '🧱'),
+      h('b', null, MB.lang === 'hi' ? 'मैथ्स प्लेग्राउंड' : 'Maths Playground'),
+      h('span', { class: 'muted small' }, MB.lang === 'hi' ? 'भिन्न दीवार और लैब्स' : 'Fraction Wall & Labs')));
     if (weak) quick.appendChild(h('a', { class: 'pcard', href: '#/' + weak.quiz }, h('span', { class: 'pico c3', 'aria-hidden': 'true' }, '🔁'), h('b', null, t(W.replay)), h('span', { class: 'muted small' }, weak.e + ' ' + L(weak.t))));
     if (c < 12 && ts.length) quick.appendChild(h('a', { class: 'pcard', href: '#/challenge/' + c }, h('span', { class: 'pico c2', 'aria-hidden': 'true' }, '🏆'), h('b', null, t(W.takeChal, { n: c }).replace('🏆 ', '')), h('span', { class: 'muted small' }, passed(c) ? '✓' : t(W.tenQ))));
     if (c <= 5) quick.appendChild(h('a', { class: 'pcard', href: '#/learn' }, h('span', { class: 'pico c1', 'aria-hidden': 'true' }, '📖'), h('b', null, t(W.pStories).replace('📖 ', ''))));
@@ -476,5 +484,237 @@
       ? 'MathBridge (maths.yasam.in) · मुफ़्त, ऑफ़लाइन NCERT गणित · कोई अंक नहीं, कोई रैंक नहीं।'
       : 'MathBridge (maths.yasam.in) · Free, offline NCERT maths · No marks, no ranks, zero ads.'));
     el.appendChild(sheet);
+  };
+
+  /* ---------- 2-Minute Daily "Math Gym" (#/gym) — Cuemath mental fitness + Duolingo gentle combos, zero timer stress ---------- */
+  function gymQ(cls) {
+    var hi = MB.lang === 'hi';
+    function pick(a) { return a[R(a.length)]; }
+    function makeOpts(ans, deltas) {
+      var set = {}; set[String(ans)] = 1;
+      var out = [ans];
+      deltas.forEach(function (d) {
+        var v = ans + d;
+        if (out.length < 4 && !set[String(v)] && (ans >= 0 ? v >= 0 : true)) { set[String(v)] = 1; out.push(v); }
+      });
+      var k = 1;
+      while (out.length < 4) { var v2 = ans + k++; if (!set[String(v2)]) { set[String(v2)] = 1; out.push(v2); } }
+      return shuffle(out).map(String);
+    }
+    var a, b, ans, q, why;
+    if (cls <= 2) {
+      var mode = R(3);
+      if (mode === 0) {
+        a = 1 + R(9); ans = 10 - a;
+        q = a + ' + ? = 10';
+        why = hi ? a + ' और ' + ans + ' मिलकर 10 बनाते हैं।' : a + ' and ' + ans + ' make a friendly 10.';
+      } else if (mode === 1) {
+        a = 2 + R(9); ans = a * 2;
+        q = (hi ? 'दोगुना करो: ' : 'Double: ') + a + ' + ' + a + ' = ?';
+        why = hi ? a + ' का दोगुना ' + ans + ' होता है।' : 'Doubling ' + a + ' gives ' + ans + '.';
+      } else {
+        a = 6 + R(12); b = 2 + R(7); ans = a + b;
+        q = a + ' + ' + b + ' = ?';
+        why = hi ? a + ' से ' + b + ' आगे गिनने पर ' + ans + ' आता है।' : 'Counting ' + b + ' on from ' + a + ' lands on ' + ans + '.';
+      }
+      return { q: q, ans: String(ans), opts: makeOpts(ans, [1, -1, 2, -2, 3]), why: why };
+    }
+    if (cls <= 5) {
+      var m3 = R(4);
+      if (m3 === 0) {
+        a = 3 + R(9); b = 3 + R(9); ans = a * b;
+        q = a + ' × ' + b + ' = ?';
+        why = hi ? a + ' का पहाड़ा ' + b + ' बार = ' + ans + '।' : a + ' groups of ' + b + ' = ' + ans + '.';
+      } else if (m3 === 1) {
+        a = 2 + R(8); ans = 2 + R(9); b = a * ans;
+        q = a + ' × ? = ' + b;
+        why = hi ? b + ' ÷ ' + a + ' = ' + ans + '।' : b + ' ÷ ' + a + ' = ' + ans + '.';
+      } else if (m3 === 2) {
+        ans = 12 + R(28); a = ans * 2;
+        q = (hi ? a + ' का आधा = ?' : 'Half of ' + a + ' = ?');
+        why = hi ? a + ' ÷ 2 = ' + ans + '।' : a + ' ÷ 2 = ' + ans + '.';
+      } else {
+        a = 24 + R(45); b = 9 + R(19); ans = a + b;
+        q = a + ' + ' + b + ' = ?';
+        why = hi ? 'दहाई और इकाई अलग जोड़ो: ' + ans + '।' : 'Add tens, then ones: ' + ans + '.';
+      }
+      return { q: q, ans: String(ans), opts: makeOpts(ans, [a || 2, -(a || 2), 1, -1, 10, -10]), why: why };
+    }
+    if (cls <= 8) {
+      var m6 = R(4);
+      if (m6 === 0) {
+        a = -(4 + R(12)); b = 5 + R(16); ans = a + b;
+        q = '(' + a + ') + ' + b + ' = ?';
+        why = hi ? 'संख्या रेखा पर ' + a + ' से ' + b + ' दाईं ओर चलो → ' + ans + '।' : 'Start at ' + a + ' on the number line and move +' + b + ' → ' + ans + '.';
+        return { q: q, ans: String(ans), opts: makeOpts(ans, [-ans * 2 || 2, 2, -2, 4, -4]), why: why };
+      } else if (m6 === 1) {
+        a = 6 + R(10); ans = a * a;
+        q = a + '² = ?';
+        why = a + ' × ' + a + ' = ' + ans + '.';
+        return { q: q, ans: String(ans), opts: makeOpts(ans, [a, -a, 2, -2, 10]), why: why };
+      } else if (m6 === 2) {
+        var pct = pick([10, 20, 25, 50]); b = pick([40, 60, 80, 100, 120, 200]); ans = (pct * b) / 100;
+        q = pct + '% ' + (hi ? 'का ' : 'of ') + b + ' = ?';
+        why = hi ? pct + '% = ' + pct + '/100, इसलिए (' + pct + ' × ' + b + ') ÷ 100 = ' + ans + '।' : pct + '% = ' + pct + '/100, so (' + pct + ' × ' + b + ') ÷ 100 = ' + ans + '.';
+        return { q: q, ans: String(ans), opts: makeOpts(ans, [5, -5, 10, -10, 2]), why: why };
+      } else {
+        a = 2 + R(7); ans = 2 + R(11); b = a * ans;
+        q = a + 'x = ' + b + ' → x = ?';
+        why = hi ? 'दोनों तरफ़ ' + a + ' से भाग दो: ' + b + ' ÷ ' + a + ' = ' + ans + '।' : 'Divide both sides by ' + a + ': ' + b + ' ÷ ' + a + ' = ' + ans + '.';
+        return { q: q, ans: String(ans), opts: makeOpts(ans, [1, -1, 2, -2, a]), why: why };
+      }
+    }
+    var m9 = R(4);
+    if (m9 === 0) {
+      ans = 11 + R(10); a = ans * ans;
+      q = '√' + a + ' = ?';
+      why = ans + ' × ' + ans + ' = ' + a + '.';
+      return { q: q, ans: String(ans), opts: makeOpts(ans, [1, -1, 2, -2]), why: why };
+    } else if (m9 === 1) {
+      var trig = pick([['sin 30°', '1/2'], ['cos 60°', '1/2'], ['tan 45°', '1'], ['sin 90°', '1'], ['cos 0°', '1'], ['sin 0°', '0']]);
+      return { q: trig[0] + ' = ?', ans: trig[1], opts: shuffle(['0', '1/2', '1', '√3/2']),
+        why: hi ? 'मानक त्रिकोणमिति सारणी से: ' + trig[0] + ' = ' + trig[1] + '।' : 'From standard trig values: ' + trig[0] + ' = ' + trig[1] + '.' };
+    } else if (m9 === 2) {
+      a = 2 + R(4); b = 2 + R(3); ans = Math.pow(a, b);
+      q = a + (b === 2 ? '²' : b === 3 ? '³' : '⁴') + ' = ?';
+      why = hi ? a + ' को ' + b + ' बार गुणा करने पर ' + ans + ' आता है।' : 'Multiplying ' + a + ' by itself ' + b + ' times gives ' + ans + '.';
+      return { q: q, ans: String(ans), opts: makeOpts(ans, [a, -a, 2, -2, a * 2]), why: why };
+    } else {
+      ans = 2 + R(9); a = 2 + R(5); b = 1 + R(9); var rhs = a * ans + b;
+      q = a + 'x + ' + b + ' = ' + rhs + ' → x = ?';
+      why = hi ? 'पहले ' + b + ' घटाओ (' + (rhs - b) + '), फिर ' + a + ' से भाग दो → ' + ans + '।' : 'Subtract ' + b + ' (' + (rhs - b) + '), then divide by ' + a + ' → ' + ans + '.';
+      return { q: q, ans: String(ans), opts: makeOpts(ans, [1, -1, 2, -2]), why: why };
+    }
+  }
+
+  V.gym = function (el) {
+    var c = st().cls || 6, hi = MB.lang === 'hi', N = 8, k = 0, right = 0, combo = 0, bestCombo = 0, t0 = Date.now();
+    var top = h('div', { class: 'jtop' }), body = h('div', { class: 'jbody' });
+    el.appendChild(top); el.appendChild(body);
+    function drawTop() {
+      top.innerHTML = '';
+      top.appendChild(h('a', { class: 'iconbtn', href: '#/practice', 'aria-label': t(W.home) }, '✕'));
+      top.appendChild(h('span', { class: 'jtitle' }, '🏋️ ' + (hi ? 'मैथ्स जिम · ' : 'Math Gym · ') + A.clsText(c)));
+      top.appendChild(h('div', { class: 'tprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': k }, h('i', { style: 'width:' + Math.round(k / N * 100) + '%' })));
+      if (S.scratchBtn) top.appendChild(S.scratchBtn());
+    }
+    function ask() {
+      if (S.clearScratch) S.clearScratch();
+      drawTop(); body.innerHTML = '';
+      var q = gymQ(c), done = false;
+      if (combo >= 2) body.appendChild(h('div', { class: 'gym-combo pop' }, '🔥 ' + combo + (hi ? ' लगातार सही!' : ' in a row!')));
+      body.appendChild(h('div', { class: 'jqcard' }, h('p', { class: 'jsay', style: 'font-size:1.55rem;text-align:center' }, q.q)));
+      var opts = h('div', { class: 'jopts' }), feed = h('p', { class: 'jfeed', role: 'status', 'aria-live': 'polite' }), whyBox = h('p', { class: 'muted small center', style: 'margin:4px 0 0' }), wrap = h('div', { class: 'jnextwrap' }), btns = [];
+      q.opts.forEach(function (v) {
+        var b = h('button', { class: 'jopt', type: 'button', onclick: function () {
+          if (done) return; done = true;
+          var ok = String(v) === String(q.ans);
+          if (ok) {
+            right++; combo++; if (combo > bestCombo) bestCombo = combo;
+            b.classList.add('right'); feed.className = 'jfeed good';
+            feed.textContent = combo >= 3 ? (hi ? '🔥 लगातार ' + combo + ' सही!' : '🔥 ' + combo + ' in a row! Sharp!') : t(W.right);
+            sfx('good');
+          } else {
+            combo = 0; b.classList.add('wrong'); feed.className = 'jfeed try'; sfx('bad');
+            btns.forEach(function (x) { if (String(x[1]) === String(q.ans)) x[0].classList.add('right', 'reveal'); });
+            feed.textContent = t(W.wrong, { a: q.ans });
+          }
+          whyBox.textContent = '💡 ' + q.why;
+          btns.forEach(function (x) { x[0].disabled = true; });
+          setTimeout(function () {
+            wrap.appendChild(h('button', { class: 'btn pri block jnext', type: 'button', onclick: function () { k++; if (k >= N) end(); else ask(); } }, t(k >= N - 1 ? W.finish : W.next2)));
+          }, 260);
+        } }, v);
+        btns.push([b, v]); opts.appendChild(b);
+      });
+      body.appendChild(opts); body.appendChild(whyBox); body.appendChild(S.dock(feed, wrap));
+    }
+    function end() {
+      k = N; drawTop(); body.innerHTML = '';
+      var secs = Math.max(5, Math.round((Date.now() - t0) / 1000));
+      if (A.addMinutes) A.addMinutes(2);
+      A.save(); sfx('win');
+      body.appendChild(h('div', { class: 'card jend' },
+        h('div', { class: 'tbig', 'aria-hidden': 'true' }, right >= 6 ? '🏋️' : '💪'),
+        h('h1', null, t(W.score, { a: right, b: N })),
+        h('p', { class: 'muted' }, (hi ? 'समय: ' + secs + ' सेकंड · सबसे लंबी लय: ' + bestCombo : 'Pace: ' + secs + 's · Best streak: ' + bestCombo + ' in a row'))));
+      body.appendChild(h('button', { class: 'btn pri block', type: 'button', onclick: function () { A.route(); } }, '↻ ' + (hi ? 'एक और सेट करें' : 'Play another 2-min set')));
+      body.appendChild(h('a', { class: 'btn block', style: 'margin-top:8px', href: '#/practice' }, hi ? '← अभ्यास पर वापस' : '← Back to Practice'));
+    }
+    ask();
+  };
+
+  /* ---------- Open Maths Playground (#/playground) — Interactive Fraction Wall (Mathigon Polypad style) + All Labs ---------- */
+  V.playground = function (el) {
+    var hi = MB.lang === 'hi';
+    el.appendChild(h('div', { class: 'row', style: 'margin:0 0 8px;align-items:center' },
+      h('a', { class: 'btn sm', style: 'flex:none', href: '#/practice' }, hi ? '← अभ्यास' : '← Practice'),
+      h('h1', { style: 'margin:0;font-size:1.35rem' }, '🧱 ' + (hi ? 'मैथ्स प्लेग्राउंड' : 'Maths Playground'))));
+    el.appendChild(h('p', { class: 'muted small', style: 'margin:0 0 12px' }, hi
+      ? 'कोई भी टुकड़े छुओ, तुलना करो और पैटर्न खुद खोजो — कोई अंक या दबाव नहीं।'
+      : 'Tap any fraction tiles to compare sizes and discover equivalent fractions — open sandbox, zero pressure.'));
+
+    /* Interactive Fraction Wall */
+    var DENS = [1, 2, 3, 4, 5, 6, 8, 10, 12];
+    var COLS = ['#4F46E5', '#0284C7', '#0D9488', '#16A34A', '#CA8A04', '#EA580C', '#E11D48', '#9333EA', '#2563EB'];
+    var active = {};   // key "d:i" -> true
+    var readEl = h('div', { class: 'fw-read' });
+    var wall = h('div', { class: 'fwall' });
+
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    function updateRead() {
+      var num = 0, den = 120, parts = [];
+      DENS.forEach(function (d) {
+        var cnt = 0;
+        for (var i = 0; i < d; i++) if (active[d + ':' + i]) cnt++;
+        if (cnt) { parts.push(cnt + '/' + d); num += cnt * (den / d); }
+      });
+      if (!parts.length) {
+        readEl.innerHTML = hi ? 'नीचे किसी भी पट्टी को छुओ और जोड़ देखो!' : 'Tap any tiles below to compare lengths and see their total!';
+        return;
+      }
+      var g = gcd(num, den), sn = num / g, sd = den / g;
+      var dec = (num / den).toFixed(2).replace(/\.?0+$/, '');
+      var pct = Math.round((num / den) * 100);
+      readEl.innerHTML = '<b>' + parts.join(' + ') + ' = ' + (sd === 1 ? sn : sn + '/' + sd) + '</b>' +
+        ' <span class="muted small">(' + dec + ' · ' + pct + '%)</span>';
+    }
+    DENS.forEach(function (d, ri) {
+      var row = h('div', { class: 'fw-row' });
+      for (var i = 0; i < d; i++) (function (d, i) {
+        var key = d + ':' + i;
+        var tile = h('button', { class: 'fw-tile', type: 'button', style: '--fwc:' + COLS[ri], onclick: function () {
+          active[key] = !active[key];
+          tile.classList.toggle('on', !!active[key]);
+          sfx('tap'); updateRead();
+        } }, d === 1 ? '1' : '1/' + d);
+        row.appendChild(tile);
+      })(d, i);
+      wall.appendChild(row);
+    });
+    updateRead();
+    el.appendChild(h('div', { class: 'card' },
+      h('div', { class: 'row', style: 'margin:0 0 8px;align-items:center' },
+        h('h2', { style: 'margin:0;flex:1' }, hi ? 'भिन्न दीवार (Fraction Wall)' : 'Interactive Fraction Wall'),
+        h('button', { class: 'btn sm', style: 'flex:none', type: 'button', onclick: function () {
+          active = {}; var ts = wall.querySelectorAll('.fw-tile.on');
+          for (var j = 0; j < ts.length; j++) ts[j].classList.remove('on');
+          updateRead();
+        } }, hi ? 'साफ़ करें' : 'Clear')),
+      readEl, wall));
+
+    /* All 9 Interactive Labs in one open grid */
+    var labs = Object.keys(LAB_CH).map(find).filter(Boolean);
+    if (labs.length) {
+      el.appendChild(h('h2', { class: 'mgroup' }, hi ? '👆 सभी इंटरैक्टिव गणित लैब्स' : '👆 All Interactive Maths Labs'));
+      var lg = h('div', { class: 'pgrid' });
+      labs.forEach(function (x) {
+        lg.appendChild(h('a', { class: 'pgame', href: '#/' + x.learn },
+          h('span', { class: 'e', 'aria-hidden': 'true' }, LAB_CH[x.id]),
+          h('span', { class: 't' }, L(x.t)),
+          h('span', { class: 'muted small' }, A.clsText(x.cls))));
+      });
+      el.appendChild(lg);
+    }
   };
 })();

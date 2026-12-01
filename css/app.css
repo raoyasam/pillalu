@@ -1279,3 +1279,102 @@ body[data-stage="higher"] { --pri: #7C3AED; --pri-d: #5B21B6; --on: #FFFFFF; --c
   body, #app { background: #fff !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
   .print-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
 }
+
+
+/* ================= v28: Calm Evening Dark Mode (Brilliant.org style) ================= */
+html[data-theme="dark"] {
+  --bg: #0F172A;
+  --card: #1E293B;
+  --ink: #F1F5F9;
+  --muted: #94A3B8;
+  --line: #334155;
+  --field: #64748B;
+  --green-bg: #064E3B;
+  --red-bg: #4C0519;
+}
+html[data-theme="dark"] body { background: #0F172A !important; color: #F1F5F9 !important; }
+html[data-theme="dark"] #hdr,
+html[data-theme="dark"] #tabs,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .sheet,
+html[data-theme="dark"] .item,
+html[data-theme="dark"] .jopt,
+html[data-theme="dark"] .optbtn,
+html[data-theme="dark"] .pcard,
+html[data-theme="dark"] .pgame,
+html[data-theme="dark"] .tfnode,
+html[data-theme="dark"] .jqcard,
+html[data-theme="dark"] .mpanel,
+html[data-theme="dark"] .jdock,
+html[data-theme="dark"] .lfoot,
+html[data-theme="dark"] .btn:not(.pri):not(.sun):not(.ok):not(.danger),
+html[data-theme="dark"] .chip:not(.on),
+html[data-theme="dark"] .iconbtn,
+html[data-theme="dark"] .langbtn,
+html[data-theme="dark"] .stat-cls,
+html[data-theme="dark"] .mstage-card {
+  background: #1E293B !important;
+  color: #F1F5F9 !important;
+  border-color: #334155 !important;
+}
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] .st-inp,
+html[data-theme="dark"] .backup-inp {
+  background: #0F172A !important;
+  color: #F1F5F9 !important;
+  border-color: #475569 !important;
+}
+html[data-theme="dark"] .stat-pill.fire { background: #431407 !important; border-color: #9A3412 !important; color: #FDBA74 !important; }
+html[data-theme="dark"] .stat-pill.star { background: #422006 !important; border-color: #A16207 !important; color: #FDE047 !important; }
+html[data-theme="dark"] .due-card { background: linear-gradient(135deg, #2E1A05 0%, #422006 100%) !important; border-color: #D97706 !important; }
+html[data-theme="dark"] .pnode .pbub { background: #1E293B; border-color: #475569; }
+html[data-theme="dark"] .unit-banner .ub-btn { background: #0F172A !important; color: #F8FAFC !important; }
+html[data-theme="dark"] .jopt.right { background: #064E3B !important; border-color: #10B981 !important; color: #ECFDF5 !important; }
+html[data-theme="dark"] .jopt.wrong { background: #4C0519 !important; border-color: #F43F5E !important; color: #FFF1F2 !important; }
+
+/* ================= v28: 1-Tap Rough-Work Scratchpad (Khan Academy style) ================= */
+.pad-overlay {
+  position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column;
+  background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(2px);
+}
+html[data-theme="dark"] .pad-overlay { background: rgba(15, 23, 42, 0.88); }
+.pad-overlay.grid .pad-canvas {
+  background-image: linear-gradient(to right, rgba(148, 163, 184, .22) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(148, 163, 184, .22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.pad-bar {
+  display: flex; align-items: center; gap: 6px; padding: 10px 12px;
+  background: var(--card, #fff); border-bottom: 2px solid var(--line, #E2E8F0);
+  flex-wrap: wrap;
+}
+.pad-lbl { font-weight: 800; font-size: .9rem; margin-right: auto; }
+.pad-dot { width: 28px; height: 28px; border-radius: 50%; border: 3px solid transparent; padding: 0; }
+.pad-dot.on { border-color: var(--ink, #1F2340); transform: scale(1.1); }
+.pad-btn {
+  min-width: 36px; height: 34px; padding: 0 10px; border-radius: 10px;
+  border: 2px solid var(--line, #E2E8F0); background: var(--card, #fff); color: var(--ink, #1F2340);
+  font-weight: 800; font-size: .88rem;
+}
+.pad-btn.on { background: #EEF2FF; border-color: #4F46E5; color: #4F46E5; }
+.pad-btn.pad-done { background: #46A302; border-color: #367E00; color: #fff; }
+.pad-canvas { flex: 1; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+
+/* ================= v28: Math Gym Combo & Interactive Fraction Wall ================= */
+.gym-combo {
+  align-self: center; background: #FFF7ED; color: #C2410C; border: 2px solid #FB923C;
+  padding: 4px 12px; border-radius: 999px; font-weight: 900; font-size: .9rem; margin-bottom: 8px;
+}
+.fw-read {
+  background: #F8FAFC; border: 2px solid var(--line, #E2E8F0); border-radius: 12px;
+  padding: 10px 12px; text-align: center; font-size: 1.05rem; margin-bottom: 10px;
+}
+html[data-theme="dark"] .fw-read { background: #0F172A; }
+.fwall { display: flex; flex-direction: column; gap: 5px; }
+.fw-row { display: flex; gap: 3px; width: 100%; }
+.fw-tile {
+  flex: 1; min-width: 0; height: 36px; padding: 0 2px; border-radius: 8px;
+  border: 2px solid var(--line, #CBD5E1); background: var(--card, #fff); color: var(--ink, #1F2340);
+  font-weight: 800; font-size: .78rem; transition: transform .08s, background .12s;
+}
+.fw-tile.on { background: var(--fwc); border-color: var(--fwc); color: #fff; transform: translateY(-1px); box-shadow: 0 2px 0 rgba(0, 0, 0, .2); }

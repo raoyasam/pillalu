@@ -409,7 +409,7 @@
   var TAB = ['js/tabs.js'];   // Practice, Family, Me and the Class challenge
   var LES = ['data/lessons.json'];   // the Class 6+ hands-on lessons: only where a screen lists or opens them
   var VIEW_NEEDS = { play: JR, learn: JR, stickers: JR, bridges: JR, mlearn: ALL.concat(LES), mplay: ALL, mistake: ALL, careers: SEC,
-    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB) };
+    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB), gym: TAB, playground: ALL.concat(TAB) };
   function loadScript(src) {
     if (LOADED[src]) return Promise.resolve();
     if (!LOADING[src]) LOADING[src] = new Promise(function (res, rej) {
@@ -455,7 +455,8 @@
     var name = own(VIEWS, p[0]) ? p[0] : 'home';
     if (!state.role && !open[name]) name = 'welcome';
     document.body.classList.toggle('in-lesson', name === 'lesson');
-    document.body.classList.toggle('in-play', name === 'play' || (name === 'learn' && !!p[1]) || name === 'mplay' || name === 'mlearn' || name === 'mistake' || name === 'challenge' || name === 'who');
+    document.body.classList.toggle('in-play', name === 'play' || (name === 'learn' && !!p[1]) || name === 'mplay' || name === 'mlearn' || name === 'mistake' || name === 'challenge' || name === 'who' || name === 'gym');
+    if (MB.shell && MB.shell.clearScratch) MB.shell.clearScratch();
     document.body.classList.toggle('in-welcome', name === 'welcome' || name === 'signup' || name === 'login');
     if (name !== 'lesson') { run = null; lastFinish = null; }
     if (name !== 'stuck') diagSess = null;
@@ -1133,6 +1134,12 @@
     var langSeg = h('div', { class: 'seg' });
     MB.LANGS.forEach(function (l) { langSeg.appendChild(chip(l.name, MB.lang === l.id, function () { closeSheet(false); setLang(l.id); })); });
     sheet.appendChild(h('div', { class: 'sec' }, h('h3', null, t('set.lang')), langSeg, h('p', { class: 'muted small' }, t('set.langNote'))));
+    /* Calm Evening Dark Mode (Brilliant.org style) */
+    var thMode = getTheme(), thSeg = h('div', { class: 'seg' });
+    [['light', MB.lang === 'hi' ? '☀️ दिन' : '☀️ Light'], ['dark', MB.lang === 'hi' ? '🌙 रात (Dark)' : '🌙 Dark'], ['auto', MB.lang === 'hi' ? 'ऑटो' : 'Auto']].forEach(function (x) {
+      thSeg.appendChild(chip(x[1], thMode === x[0], function () { setTheme(x[0]); closeSheet(false); openSettings(); }));
+    });
+    sheet.appendChild(h('div', { class: 'sec' }, h('h3', null, MB.lang === 'hi' ? 'दिखावट (थीम)' : 'Appearance'), thSeg));
     if (MB.voice) sheet.appendChild(MB.voice.settings());
     var nameIn = h('input', { type: 'text', value: state.name || '', maxlength: 20, style: 'font:inherit;padding:10px;border:2px solid var(--line);border-radius:12px;width:100%', 'aria-label': t('set.name'),
       oninput: function () { state.name = nameIn.value.replace(/[<>&]/g, '').trim(); save(); } });
@@ -1193,6 +1200,18 @@
     resetState: function (s2) { state = s2; save(); }, eraseAll: eraseAll, ensure: ensure,
     prof: function () { return prof; }, saveProf: saveProfiles, switchTo: switchTo, addChild: addChild, removeChild: removeChild, picked: picked, dataBox: dataBox
   };
+
+  /* ================= THEME (Calm Evening Dark Mode) ================= */
+  function getTheme() { try { return localStorage.getItem('mb.theme') || 'light'; } catch (e) { return 'light'; } }
+  function applyTheme(mode) {
+    var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  }
+  function setTheme(mode) {
+    try { localStorage.setItem('mb.theme', mode); } catch (e) {}
+    applyTheme(mode);
+  }
+  applyTheme(getTheme());
 
   function boot() {
     main = document.getElementById('app'); tabsEl = document.getElementById('tabs');

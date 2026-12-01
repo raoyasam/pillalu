@@ -1194,6 +1194,7 @@
       if (sess.hist.length) top.appendChild(h('button', { class: 'iconbtn jbackbtn', type: 'button', 'aria-label': mw('seeAnswers'), onclick: function () { review(sess.hist.length - 1); } }, '◀'));
       top.appendChild(h('span', { class: 'jtitle' }, sess.practice ? '✋ ' + mw('yourTurn') : mw('ch', { n: tp.ch }) + ' · ' + txt(tp.t)));
       top.appendChild(dotsEl);
+      if (MB.shell && MB.shell.scratchBtn) top.appendChild(MB.shell.scratchBtn());
       top.appendChild(h('button', { class: 'iconbtn jstorybtn', type: 'button', 'aria-label': mw('readAgain'), onclick: function () { A.go('mlearn/' + tp.id); } }, '📖'));
     }
 
@@ -1208,6 +1209,7 @@
     }
 
     function ask() {
+      if (MB.shell && MB.shell.clearScratch) MB.shell.clearScratch();
       drawTop();
       var q = make(), tries = 0, done = false;
       body.innerHTML = ''; body.className = 'jbody mbody' + (q.pic ? ' haspic' : '');
