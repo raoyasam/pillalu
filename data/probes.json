@@ -75,5 +75,10 @@
     "q": { "en": "{1/2} × {3/4} = ?", "hi": "{1/2} × {3/4} = ?" },
     "opts": ["{3/8}", "{4/6}", "{5/4}", "{3/4}"],
     "a": 0
+  },
+  "ratio_intro": {
+    "q": { "en": "A chai recipe uses 2 cups of water for every 1 cup of milk (ratio 2 : 1). For 6 cups of water, how many cups of milk keep the same taste?", "hi": "चाय में हर 2 कप पानी के लिए 1 कप दूध लगता है (अनुपात 2 : 1)। 6 कप पानी के लिए वही स्वाद रखने को कितने कप दूध चाहिए?" },
+    "opts": ["2", "3", "4", "5"],
+    "a": 1
   }
 }

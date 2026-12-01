@@ -167,8 +167,8 @@ if (t3.res.path.join() !== 'add_unlike') fail('child who knows prerequisites sho
 ok('child who knows all prerequisites -> path is only the target (' + t3.n + ' question)');
 
 let t4 = simulate('percentage', knownBelow('division'));
-ok('percentage (planned) -> assumed gaps ' + t4.res.assumed + '; roots ' + t4.res.roots + '; ' + t4.n + ' questions');
-if (!t4.res.assumed.includes('ratio_intro')) fail('planned ratio_intro should be an assumed gap');
+ok('percentage (planned) -> assumed gaps ' + (t4.res.assumed.length ? t4.res.assumed : 'none') + '; roots ' + t4.res.roots + '; ' + t4.n + ' questions');
+if (!t4.res.roots.includes('division')) fail('percentage w/ division gap should find root division');
 
 let t5 = simulate('lin_eq_frac', new Set());  // knows nothing
 ok('lin_eq_frac, knows nothing -> ' + t5.n + ' questions (max ' + G.ancestors('lin_eq_frac').filter(hasProbe).length + '), roots ' + t5.res.roots);

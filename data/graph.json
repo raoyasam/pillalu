@@ -589,7 +589,7 @@
     "hi": "अनुपात"
    },
    "cls": 8,
-   "status": "planned",
+   "status": "live",
    "requires": [
     "equiv_frac",
     "division",

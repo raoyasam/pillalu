@@ -1264,3 +1264,18 @@ body[data-stage="higher"] { --pri: #7C3AED; --pri-d: #5B21B6; --on: #FFFFFF; --c
   flex: 1; min-width: 0; font: 600 .9rem ui-monospace, monospace;
   padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
 }
+
+
+/* v27 additions: Teacher / Parent 1-page printable gap sheet */
+.print-sheet { background: #fff; padding: 20px; }
+.print-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--line); padding-bottom: 12px; margin-bottom: 12px; }
+.print-kpis { display: flex; gap: 6px; flex-wrap: wrap; }
+.print-sec { margin: 12px 0; }
+.print-sec h2 { font-size: 1.02rem; margin: 0 0 6px; color: var(--ink); }
+.print-list { margin: 0; padding-left: 20px; }
+.print-list li { margin: 5px 0; line-height: 1.45; }
+@media print {
+  #hdr, #tabs, .no-print { display: none !important; }
+  body, #app { background: #fff !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+  .print-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
+}

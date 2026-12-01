@@ -1029,5 +1029,241 @@
         }
       ]
     }
+  },
+
+  "add_like": {
+    "title": { "en": "Adding same-size pieces", "hi": "एक जैसे टुकड़े जोड़ना" },
+    "hook": {
+      "scene": "two_chikki",
+      "labels": { "en": ["Rani", "Kabir", "2 of 5", "1 of 5"], "hi": ["रानी", "कबीर", "5 में से 2", "5 में से 1"] },
+      "title": { "en": "Two friends, one chikki", "hi": "दो दोस्त, एक चिक्की" },
+      "text": {
+        "en": "One chikki is cut into 5 equal pieces. Rani eats 2 pieces ({2/5}) and Kabir eats 1 piece ({1/5}). Together, how much of the chikki did they eat?",
+        "hi": "एक चिक्की 5 बराबर टुकड़ों में कटी है। रानी ने 2 टुकड़े ({2/5}) खाए और कबीर ने 1 टुकड़ा ({1/5}) खाया। दोनों ने मिलकर चिक्की का कितना भाग खाया?"
+      },
+      "guess": {
+        "q": { "en": "What is {2/5} + {1/5}?", "hi": "{2/5} + {1/5} कितना होगा?" },
+        "options": [ "{3/5}", "{3/10}", "{2/10}" ],
+        "answer": 0,
+        "reveal": {
+          "en": "{3/5}! Each piece is still one-fifth of the chikki. Only the count of pieces changes (2 + 1 = 3), not the size of the pieces.",
+          "hi": "{3/5}! हर टुकड़ा अब भी चिक्की का पाँचवाँ भाग ही है। सिर्फ़ टुकड़ों की गिनती बदलती है (2 + 1 = 3), टुकड़ों का आकार नहीं।"
+        }
+      }
+    },
+    "touch": {
+      "widget": "bars",
+      "cfg": {
+        "prompt": { "en": "Cut the ribbon into 5 equal pieces. Colour 2 pieces, then colour 1 more. Notice the bottom number stays 5!", "hi": "रिबन को 5 बराबर टुकड़ों में काटो। पहले 2 टुकड़े रंगो, फिर 1 और रंगो। देखो नीचे की संख्या 5 ही रहती है!" },
+        "min": 2, "max": 8, "start": 5, "minActions": 4
+      }
+    },
+    "draw": {
+      "widget": "bars",
+      "cfg": {
+        "prompt": { "en": "Show the total by colouring {[n]/[d]} of the ribbon.", "hi": "रिबन का {[n]/[d]} भाग रंगकर कुल दिखाओ।" },
+        "min": 2, "max": 8, "start": 6,
+        "tasks": [ { "n": 4, "d": 6 }, { "n": 5, "d": 8 } ],
+        "hints": {
+          "parts": { "en": "Keep the bottom number the same: cut the ribbon into [d] equal pieces.", "hi": "नीचे की संख्या वही रखो: रिबन को [d] बराबर टुकड़ों में काटो।" },
+          "shaded": { "en": "Add the top numbers and colour [n] pieces.", "hi": "ऊपर की संख्याएँ जोड़ो और [n] टुकड़े रंगो।" }
+        }
+      }
+    },
+    "symbols": {
+      "widget": "fill",
+      "cfg": {
+        "items": [
+          {
+            "say": { "en": "Same bottom (7): add the tops, keep the bottom.", "hi": "नीचे की संख्या एक जैसी (7): ऊपर जोड़ो, नीचे वही रखो।" },
+            "expr": "{2/7} + {3/7} = {?/?}", "ans": [5, 7],
+            "labels": [ { "en": "Top", "hi": "ऊपर" }, { "en": "Bottom", "hi": "नीचे" } ],
+            "hint": { "en": "2 + 3 = 5 pieces, and each piece is still a seventh (7).", "hi": "2 + 3 = 5 टुकड़े, और हर टुकड़ा अब भी सातवाँ भाग (7) है।" }
+          },
+          {
+            "say": { "en": "Try another one!", "hi": "एक और आज़माओ!" },
+            "expr": "{1/8} + {4/8} = {?/?}", "ans": [5, 8],
+            "labels": [ { "en": "Top", "hi": "ऊपर" }, { "en": "Bottom", "hi": "नीचे" } ],
+            "hint": { "en": "Add 1 + 4 for the top. The bottom stays 8.", "hi": "ऊपर के लिए 1 + 4 जोड़ो। नीचे 8 ही रहेगा।" }
+          },
+          {
+            "say": { "en": "One more: {3/9} + {4/9}.", "hi": "एक और: {3/9} + {4/9}।" },
+            "expr": "{3/9} + {4/9} = {?/?}", "ans": [7, 9],
+            "labels": [ { "en": "Top", "hi": "ऊपर" }, { "en": "Bottom", "hi": "नीचे" } ],
+            "hint": { "en": "3 + 4 = 7 on top, and 9 stays on the bottom.", "hi": "ऊपर 3 + 4 = 7 और नीचे 9 ही रहेगा।" }
+          }
+        ],
+        "note": { "en": "When bottom numbers match, the pieces are the same size: add the numerators and keep the denominator.", "hi": "जब हर (नीचे की संख्या) बराबर हो, तो टुकड़े एक ही आकार के होते हैं: अंश जोड़ो और हर वही रखो।" }
+      }
+    },
+    "methods": {
+      "items": [
+        {
+          "id": "pie", "name": { "en": "Roti slices", "hi": "रोटी के टुकड़े" },
+          "viz": { "kind": "pie", "d": 5, "n": 3 },
+          "captions": [
+            { "en": "One whole roti.", "hi": "एक पूरी रोटी।" },
+            { "en": "Cut into 5 equal slices (fifths).", "hi": "5 बराबर टुकड़ों में काटो।" },
+            { "en": "2 slices + 1 slice = 3 slices.", "hi": "2 टुकड़े + 1 टुकड़ा = 3 टुकड़े।" },
+            { "en": "So {2/5} + {1/5} = {3/5}.", "hi": "इसलिए {2/5} + {1/5} = {3/5}।" }
+          ]
+        },
+        {
+          "id": "line", "name": { "en": "Number line hops", "hi": "संख्या रेखा पर छलाँग" },
+          "viz": { "kind": "numberline", "lines": [ { "d": 5, "hops": [ { "a": 0, "b": 2, "label": "+2/5" }, { "a": 2, "b": 3, "label": "+1/5", "end": "3/5" } ] } ] },
+          "captions": [
+            { "en": "0 to 1 is one whole.", "hi": "0 से 1 तक एक पूरा है।" },
+            { "en": "Divide it into 5 equal steps.", "hi": "इसे 5 बराबर कदमों में बाँटो।" },
+            { "en": "Hop 2 steps forward to {2/5}.", "hi": "2 कदम आगे कूदो: {2/5}।" },
+            { "en": "Hop 1 more step to land on {3/5}!", "hi": "1 कदम और कूदो: {3/5} पर पहुँच गए!" }
+          ]
+        },
+        {
+          "id": "rule", "name": { "en": "Same-size rule", "hi": "एक-सा हर नियम" },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "<b>{2/5} + {1/5} = ?</b>",
+              "Both have bottom <b>5</b> (same-size pieces)",
+              "Add the tops: 2 + 1 = <b>3</b>",
+              "Keep the bottom: <b>{3/5}</b>",
+              "<small>Think: 2 apples + 1 apple = 3 apples. 2 fifths + 1 fifth = 3 fifths.</small>"
+            ],
+            "lines_hi": [
+              "<b>{2/5} + {1/5} = ?</b>",
+              "दोनों में नीचे <b>5</b> है (एक ही आकार के टुकड़े)",
+              "ऊपर की संख्याएँ जोड़ो: 2 + 1 = <b>3</b>",
+              "नीचे वही रखो: <b>{3/5}</b>",
+              "<small>सोचो: 2 सेब + 1 सेब = 3 सेब। वैसे ही 2 पाँचवाँ + 1 पाँचवाँ = 3 पाँचवाँ।</small>"
+            ]
+          }
+        }
+      ]
+    }
+  },
+
+  "ratio_intro": {
+    "title": { "en": "Keeping the same balance", "hi": "वही संतुलन बनाए रखना" },
+    "hook": {
+      "scene": "two_chikki",
+      "labels": { "en": ["Small pot", "Big pot", "2 water : 1 milk", "4 water : ? milk"], "hi": ["छोटा बर्तन", "बड़ा बर्तन", "2 पानी : 1 दूध", "4 पानी : ? दूध"] },
+      "title": { "en": "Same chai taste, bigger pot", "hi": "चाय का वही स्वाद, बड़ा बर्तन" },
+      "text": {
+        "en": "Amma makes chai with 2 cups of water and 1 cup of milk (ratio 2 : 1). Guests arrive, so she pours 4 cups of water. How much milk keeps the exact same taste?",
+        "hi": "अम्मा 2 कप पानी और 1 कप दूध से चाय बनाती हैं (अनुपात 2 : 1)। मेहमान आ गए, तो उन्होंने 4 कप पानी डाला। वही स्वाद रखने के लिए कितना दूध डालना होगा?"
+      },
+      "guess": {
+        "q": { "en": "For 4 cups of water, how many cups of milk?", "hi": "4 कप पानी के लिए कितने कप दूध?" },
+        "options": [ { "en": "1 cup", "hi": "1 कप" }, { "en": "2 cups", "hi": "2 कप" }, { "en": "3 cups", "hi": "3 कप" } ],
+        "answer": 1,
+        "reveal": {
+          "en": "2 cups! Water doubled (2 → 4), so milk must also double (1 → 2). 2 : 1 and 4 : 2 are equivalent ratios.",
+          "hi": "2 कप! पानी दोगुना हुआ (2 → 4), तो दूध भी दोगुना होगा (1 → 2)। 2 : 1 और 4 : 2 बराबर (समतुल्य) अनुपात हैं।"
+        }
+      }
+    },
+    "touch": {
+      "widget": "cutbars",
+      "cfg": {
+        "mode": "refine",
+        "prompt": { "en": "A ratio compares parts of a whole. Drag the slider to multiply BOTH numbers by the same factor — watch the balance stay identical!", "hi": "अनुपात भागों की तुलना करता है। स्लाइडर खींचकर दोनों संख्याओं को एक ही संख्या से गुणा करो — देखो संतुलन बिल्कुल वही रहता है!" },
+        "bases": [ { "n": 1, "d": 2 }, { "n": 2, "d": 3 }, { "n": 3, "d": 4 } ],
+        "max": 5, "minActions": 3
+      }
+    },
+    "draw": {
+      "widget": "bars",
+      "cfg": {
+        "prompt": { "en": "A mix has [d] total equal parts. Colour the first part ({[n]/[d]} of the whole).", "hi": "मिश्रण में कुल [d] बराबर भाग हैं। पहला हिस्सा ({[n]/[d]}) रंगो।" },
+        "min": 2, "max": 8, "start": 3,
+        "tasks": [ { "n": 2, "d": 3 }, { "n": 3, "d": 5 } ],
+        "hints": {
+          "parts": { "en": "Add both ratio numbers to get the total parts ([d]).", "hi": "कुल भाग पाने के लिए अनुपात की दोनों संख्याएँ जोड़ो ([d])।" },
+          "shaded": { "en": "Colour [n] parts for the first quantity.", "hi": "पहली मात्रा के लिए [n] भाग रंगो।" }
+        }
+      }
+    },
+    "symbols": {
+      "widget": "fill",
+      "cfg": {
+        "items": [
+          {
+            "say": { "en": "Keep the chai ratio 2 : 1. Water was multiplied by 3 (2 × 3 = 6). Multiply milk by 3 too!", "hi": "चाय का अनुपात 2 : 1 रखो। पानी 3 गुना हुआ (2 × 3 = 6)। दूध को भी 3 से गुणा करो!" },
+            "expr": "2 : 1 = 6 : ?", "ans": [3],
+            "labels": [ { "en": "Milk cups", "hi": "दूध के कप" } ],
+            "hint": { "en": "1 × 3 = 3 cups of milk.", "hi": "1 × 3 = 3 कप दूध।" }
+          },
+          {
+            "say": { "en": "Scale the ratio 3 : 2 up so the second number becomes 8 (2 × 4 = 8).", "hi": "अनुपात 3 : 2 को बढ़ाओ ताकि दूसरी संख्या 8 हो जाए (2 × 4 = 8)।" },
+            "expr": "3 : 2 = ? : 8", "ans": [12],
+            "labels": [ { "en": "First number", "hi": "पहली संख्या" } ],
+            "hint": { "en": "Multiply the first number by 4 too: 3 × 4 = 12.", "hi": "पहली संख्या को भी 4 से गुणा करो: 3 × 4 = 12।" }
+          },
+          {
+            "say": { "en": "Simplify 6 : 9 by dividing both numbers by 3.", "hi": "दोनों संख्याओं को 3 से भाग देकर 6 : 9 को सरल करो।" },
+            "expr": "6 : 9 = 2 : ?", "ans": [3],
+            "labels": [ { "en": "Second number", "hi": "दूसरी संख्या" } ],
+            "hint": { "en": "6 ÷ 3 = 2, and 9 ÷ 3 = 3.", "hi": "6 ÷ 3 = 2, और 9 ÷ 3 = 3।" }
+          }
+        ],
+        "note": { "en": "A ratio stays the same when you multiply or divide BOTH numbers by the same non-zero number — never by adding.", "hi": "दोनों संख्याओं को एक ही संख्या से गुणा या भाग करने पर अनुपात वही रहता है — जोड़ने से नहीं।" }
+      }
+    },
+    "methods": {
+      "items": [
+        {
+          "id": "bars", "name": { "en": "Tape bar", "hi": "पट्टी चित्र" },
+          "viz": {
+            "kind": "barseq",
+            "frames": [
+              { "rows": [ { "label": { "en": "2 : 1 (3 parts)", "hi": "2 : 1 (3 भाग)" }, "parts": 3, "segs": [ { "n": 2, "c": 0 }, { "n": 1, "c": 1 } ] } ] },
+              { "rows": [
+                { "label": { "en": "2 : 1", "hi": "2 : 1" }, "parts": 3, "segs": [ { "n": 2, "c": 0 }, { "n": 1, "c": 1 } ] },
+                { "label": { "en": "Double both → 4 : 2", "hi": "दोनों दोगुने → 4 : 2" }, "parts": 6, "segs": [ { "n": 4, "c": 0 }, { "n": 2, "c": 1 } ], "every": 2 }
+              ] },
+              { "rows": [
+                { "label": { "en": "2 : 1", "hi": "2 : 1" }, "parts": 3, "segs": [ { "n": 2, "c": 0 }, { "n": 1, "c": 1 } ] },
+                { "label": { "en": "Triple both → 6 : 3", "hi": "दोनों तिगुने → 6 : 3" }, "parts": 9, "segs": [ { "n": 6, "c": 0 }, { "n": 3, "c": 1 } ], "every": 3 }
+              ] }
+            ]
+          },
+          "captions": [
+            { "en": "2 parts water and 1 part milk make 3 equal parts.", "hi": "2 भाग पानी और 1 भाग दूध मिलाकर 3 बराबर भाग बनते हैं।" },
+            { "en": "Double each part: 4 : 2 keeps the exact same split.", "hi": "हर भाग दोगुना करो: 4 : 2 में बँटवारा बिल्कुल वही है।" },
+            { "en": "Triple each part: 6 : 3 is still the same ratio 2 : 1!", "hi": "हर भाग तिगुना करो: 6 : 3 भी वही अनुपात 2 : 1 है!" }
+          ]
+        },
+        {
+          "id": "set", "name": { "en": "Equal groups", "hi": "बराबर समूह" },
+          "viz": { "kind": "set", "total": 12, "groups": 3, "take": 2 },
+          "captions": [
+            { "en": "12 cups of chai to share in ratio 2 : 1.", "hi": "12 कप को 2 : 1 के अनुपात में बाँटना है।" },
+            { "en": "2 + 1 = 3 equal groups of 4 cups each.", "hi": "2 + 1 = 3 बराबर समूह, हर समूह में 4 कप।" },
+            { "en": "Give 2 groups to water (8 cups) and 1 group to milk (4 cups).", "hi": "पानी को 2 समूह (8 कप) और दूध को 1 समूह (4 कप)।" },
+            { "en": "8 : 4 simplifies right back to 2 : 1!", "hi": "8 : 4 सरल होकर फिर से 2 : 1 बनता है!" }
+          ]
+        },
+        {
+          "id": "rule", "name": { "en": "Multiply or divide both", "hi": "दोनों को गुणा या भाग" },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "<b>2 : 1 = 6 : ?</b>",
+              "Compare the known side: 2 × <b>3</b> = 6",
+              "Do the exact same to the other side: 1 × <b>3</b> = 3",
+              "So 2 : 1 = <b>6 : 3</b>",
+              "<small>To simplify 6 : 9, divide both by their HCF (3) → 2 : 3.</small>"
+            ],
+            "lines_hi": [
+              "<b>2 : 1 = 6 : ?</b>",
+              "ज्ञात तरफ़ देखो: 2 × <b>3</b> = 6",
+              "दूसरी तरफ़ भी वही करो: 1 × <b>3</b> = 3",
+              "इसलिए 2 : 1 = <b>6 : 3</b>",
+              "<small>6 : 9 को सरल करने के लिए दोनों को उनके म.स. (3) से भाग दो → 2 : 3।</small>"
+            ]
+          }
+        }
+      ]
+    }
   }
 }

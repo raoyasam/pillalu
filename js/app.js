@@ -409,7 +409,7 @@
   var TAB = ['js/tabs.js'];   // Practice, Family, Me and the Class challenge
   var LES = ['data/lessons.json'];   // the Class 6+ hands-on lessons: only where a screen lists or opens them
   var VIEW_NEEDS = { play: JR, learn: JR, stickers: JR, bridges: JR, mlearn: ALL.concat(LES), mplay: ALL, mistake: ALL, careers: SEC,
-    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB };
+    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB) };
   function loadScript(src) {
     if (LOADED[src]) return Promise.resolve();
     if (!LOADING[src]) LOADING[src] = new Promise(function (res, rej) {
@@ -721,6 +721,7 @@
     el.appendChild(pathLadder(d));
     el.appendChild(h('div', { class: 'row' },
       h('button', { class: 'btn', type: 'button', onclick: function () { go('map/' + d.target); } }, t('res.onMap')),
+      h('button', { class: 'btn', type: 'button', onclick: function () { go('print'); } }, MB.lang === 'hi' ? '🖨️ प्रिंट शीट' : '🖨️ Print sheet'),
       h('button', { class: 'btn', type: 'button', onclick: function () { go('stuck'); } }, t('res.again'))));
   }
 

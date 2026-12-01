@@ -301,6 +301,7 @@
         var bubble = h('div', { class: 'bubble', html: A.msgHTML(rep.text) + '<span class="time">' + A.esc(time) + ' ✓✓</span>' });
         repBox.appendChild(h('details', { class: 'faq', style: 'margin-top:8px' }, h('summary', null, MB.t('par.full')),
           h('div', { class: 'phone', style: 'margin-top:8px' }, h('div', { class: 'who' }, 'MathBridge · ' + MB.t('par.weekly')), bubble)));
+        repBox.appendChild(h('a', { class: 'btn block', style: 'margin-top:10px', href: '#/print' }, MB.lang === 'hi' ? '🖨️ शिक्षक / अभिभावक 1-पेज प्रिंट शीट' : '🖨️ Teacher / Parent 1-page printable gap sheet'));
       }
       drawRep();
       el.appendChild(repBox);
@@ -403,5 +404,77 @@
     el.appendChild(links);
     el.appendChild(h('button', { class: 'btn block', type: 'button', style: 'margin-top:10px', onclick: function () { var g = document.querySelector('#hdr button.iconbtn'); if (g) g.click(); } }, t(W.meSettings)));
     if (MB.install && MB.install.available && MB.install.available()) el.appendChild(h('button', { class: 'btn block', type: 'button', style: 'margin-top:10px', onclick: MB.install.open }, '📲 ' + L(T('Add to home screen', 'होम स्क्रीन पर जोड़ें'))));
+  };
+
+  /* ---------- Teacher / Parent 1-Page Printable Gap & Home-Activity Sheet (#/print) ---------- */
+  V.print = function (el) {
+    var s = st(), c = s.cls || 6, G = A.G(), d = s.diag, hi = MB.lang === 'hi';
+    var p = progress(c), f = foundations(c), total = 0, weekMin = 0;
+    topicsOf(c).forEach(function (x) { total += x.best; });
+    for (var i = 0; i < 7; i++) weekMin += minutes(i);
+    var dateStr = new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    el.appendChild(h('div', { class: 'row no-print', style: 'margin:0 0 12px' },
+      h('button', { class: 'btn pri', type: 'button', onclick: function () { window.print(); } }, hi ? '🖨️ प्रिंट करें / PDF सेव करें' : '🖨️ Print / Save PDF'),
+      h('button', { class: 'btn', type: 'button', onclick: function () { history.length > 1 ? history.back() : A.go('home'); } }, hi ? '← वापस' : '← Back')));
+
+    var sheet = h('div', { class: 'card print-sheet' });
+    sheet.appendChild(h('div', { class: 'print-head' },
+      h('div', null,
+        h('h1', { style: 'margin:0;font-size:1.35rem' }, 'MathBridge · ' + (hi ? 'गणित प्रगति और गैप शीट' : 'Maths Gap & Home Activity Sheet')),
+        h('p', { class: 'muted small', style: 'margin:4px 0 0' }, (s.name || (hi ? 'विद्यार्थी' : 'Student')) + ' · ' + A.clsText(c) + ' · ' + dateStr)),
+      h('div', { class: 'print-kpis' },
+        h('span', { class: 'badge cls' }, '⭐ ' + total),
+        h('span', { class: 'badge' }, '📗 ' + p.done + '/' + p.total),
+        h('span', { class: 'badge' }, '⏱️ ' + weekMin + (hi ? ' मिनट/सप्ताह' : ' min/wk')))));
+
+    /* Section 1: Bridge path / Gaps */
+    var gapSec = h('div', { class: 'print-sec' },
+      h('h2', null, hi ? '1. पहचान की गई कमियाँ (पहले क्या मज़बूत करें)' : '1. Identified Gaps (What to Strengthen First)'));
+    var conceptIds = [];
+    if (d && d.path && d.path.length) {
+      gapSec.appendChild(h('p', { class: 'small', style: 'margin:0 0 6px' }, hi
+        ? 'लक्ष्य: ' + A.nm(d.target) + ' · शुरुआत का कदम: ' + A.nm(d.roots[0])
+        : 'Goal: ' + A.nm(d.target) + ' · Root starting step: ' + A.nm(d.roots[0])));
+      var ol = h('ol', { class: 'print-list' });
+      d.path.forEach(function (id) {
+        conceptIds.push(id);
+        var lit = A.lvl(id) >= 2;
+        ol.appendChild(h('li', null, h('b', null, A.nm(id)), ' (' + A.clsText(G.c[id].cls) + ') — ', lit ? (hi ? '✓ पूरा' : '✓ Lit') : (hi ? 'अभ्यास बाकी' : 'Needs practice')));
+      });
+      gapSec.appendChild(ol);
+    } else if (f.length) {
+      var ul = h('ul', { class: 'print-list' });
+      f.forEach(function (x) { ul.appendChild(h('li', null, x.e + ' ', h('b', null, L(x.t)), ' (' + A.clsText(x.cls) + ')')); });
+      gapSec.appendChild(ul);
+    } else {
+      gapSec.appendChild(h('p', { class: 'muted small' }, hi
+        ? 'अभी कोई कमी दर्ज नहीं है। बच्चा "कहाँ अटकन आ रही है?" जाँच से अपना पुल बना सकता है।'
+        : 'No gaps recorded yet. Run "Why am I stuck?" to build a personalised prerequisite bridge.'));
+    }
+    sheet.appendChild(gapSec);
+
+    /* Section 2: 2-Minute Paper & Home Activities (offline, zero phone needed) */
+    if (!conceptIds.length && G) {
+      conceptIds = G.ids.filter(function (id) { return G.c[id].cls <= c + 1 && A.lvl(id) < 2 && G.c[id].tip; }).slice(0, 3);
+      if (!conceptIds.length) conceptIds = ['equal_share', 'fraction_meaning', 'ratio_intro'];
+    }
+    var tipSec = h('div', { class: 'print-sec' },
+      h('h2', null, hi ? '2. घर या कक्षा में 2-मिनट की कागज़/रोटी गतिविधि (बिना फ़ोन)' : '2. 2-Minute Paper / Home Activities (No Phone Needed)'));
+    var tipList = h('ul', { class: 'print-list' });
+    conceptIds.slice(0, 4).forEach(function (id) {
+      if (G.c[id] && G.c[id].tip) {
+        var rs = A.refs(id, 'ganita_2024');
+        var refStr = rs.length ? (' [' + A.clsText(rs[0].cls) + ' · ' + rs[0].book + ' Ch ' + rs[0].ch + ']') : '';
+        tipList.appendChild(h('li', null, h('b', null, A.nm(id) + ': '), L(G.c[id].tip), refStr ? h('span', { class: 'muted small' }, refStr) : null));
+      }
+    });
+    tipSec.appendChild(tipList);
+    sheet.appendChild(tipSec);
+
+    sheet.appendChild(h('p', { class: 'muted small', style: 'margin:14px 0 0;border-top:1px solid var(--line);padding-top:8px' }, hi
+      ? 'MathBridge (maths.yasam.in) · मुफ़्त, ऑफ़लाइन NCERT गणित · कोई अंक नहीं, कोई रैंक नहीं।'
+      : 'MathBridge (maths.yasam.in) · Free, offline NCERT maths · No marks, no ranks, zero ads.'));
+    el.appendChild(sheet);
   };
 })();
