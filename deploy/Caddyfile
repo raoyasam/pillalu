@@ -41,8 +41,6 @@ www.pillalu.in {
 	redir https://pillalu.in{uri} permanent
 }
 
-# Keep serving maths.yasam.in until pillalu.in DNS + HTTPS is verified live,
-# then switch this block to: redir https://pillalu.in{uri} permanent
 maths.yasam.in {
-	import mathbridge_site
+	redir https://pillalu.in{uri} permanent
 }
