@@ -2,12 +2,12 @@
    Strategy:
    - Audio clips (/audio/*): cache-first in a persistent cache that survives app updates (capped at 250 clips).
    - App shell & data: network with a 3-second timeout, falling back immediately to cache (fast on flaky 2G/3G). */
-var CACHE = 'mathbridge-v28';
+var CACHE = 'mathbridge-v29';
 var AUDIO_CACHE = 'mathbridge-audio-v1';
 var MAX_AUDIO = 250;
 var FILES = [
-  './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/core.js', 'js/graph.js', 'js/scenes.js', 'js/widgets.js', 'js/app.js', 'js/roles.js', 'js/stages.js', 'js/shell.js', 'js/tabs.js', 'js/junior.js', 'js/middle.js', 'js/secondary.js', 'js/voice.js', 'js/install.js', 'js/labs.js',
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/desktop.css',
+  'js/core.js', 'js/graph.js', 'js/scenes.js', 'js/widgets.js', 'js/app.js', 'js/roles.js', 'js/stages.js', 'js/shell.js', 'js/tabs.js', 'js/junior.js', 'js/middle.js', 'js/secondary.js', 'js/voice.js', 'js/install.js', 'js/labs.js', 'js/desktop.js',
   'data/graph.json', 'data/lessons.json', 'data/probes.json', 'data/ui.json', 'data/ncert.json', 'data/learn.json', 'data/middle.json', 'data/secondary.json', 'data/careers.json', 'data/voice/f-en.json', 'data/voice/f-hi.json', 'data/voice/m-en.json', 'data/voice/m-hi.json',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
 ];

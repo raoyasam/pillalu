@@ -1,0 +1,222 @@
+/* MathBridge Desktop Studio (by Pillalu) — lazy-loaded ONLY on screens >= 1024px.
+   Provides a dedicated widescreen desktop shell:
+   - Left Studio Sidebar (Navigation + live Chapter Quick-Jumper for the student's class)
+   - Right Live Dock (Side-by-Side Whiteboard during quizzes/lessons; Focus & Shortcuts on browse)
+   - Keyboard-first shortcuts (1-4 to pick answers, Enter to Check/Next, D for Dark Mode) */
+(function () {
+  'use strict';
+  var MB = window.MB, A = MB && MB.app;
+  if (!MB || !A) return;
+  var h = MB.h, L = MB.L;
+
+  var leftEl = null, rightEl = null, mq = window.matchMedia('(min-width: 1024px)');
+  var wbCanvas = null, wbCtx = null, wbStrokes = [], wbColor = '#4F46E5', wbGrid = true;
+
+  function isDesktop() { return mq.matches; }
+  function hi() { return MB.lang === 'hi'; }
+
+  function ensureShell() {
+    if (!leftEl) {
+      leftEl = h('aside', { id: 'desk-left', 'aria-label': 'Studio navigation' });
+      document.body.appendChild(leftEl);
+    }
+    if (!rightEl) {
+      rightEl = h('aside', { id: 'desk-right', 'aria-label': 'Studio tools' });
+      document.body.appendChild(rightEl);
+    }
+  }
+
+  function injectBrand() {
+    var hdr = document.getElementById('hdr');
+    if (!hdr || hdr.querySelector('.desk-brand')) return;
+    var brand = h('a', { class: 'desk-brand', href: '#/home' },
+      h('span', { class: 'desk-pillalu' }, 'pillalu.in'),
+      h('span', { class: 'desk-sep', 'aria-hidden': 'true' }, '/'),
+      h('span', { class: 'desk-prod' }, 'MathBridge Studio'));
+    hdr.insertBefore(brand, hdr.firstChild);
+    /* Quick 1-click Dark/Light button in Desktop header */
+    if (!hdr.querySelector('.desk-theme-btn')) {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var tb = h('button', {
+        class: 'iconbtn desk-theme-btn', type: 'button',
+        title: hi() ? 'थीम बदलें (D)' : 'Toggle Dark Mode (D)',
+        'aria-label': hi() ? 'थीम बदलें' : 'Toggle Dark Mode',
+        onclick: function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          if (A.setTheme) A.setTheme(next);
+          tb.textContent = next === 'dark' ? '☀️' : '🌙';
+        }
+      }, dark ? '☀️' : '🌙');
+      var gear = hdr.lastElementChild;
+      hdr.insertBefore(tb, gear);
+    }
+  }
+
+  function renderLeft(routeName) {
+    if (!leftEl) return;
+    var s = A.st(), c = s.cls || 0;
+    leftEl.innerHTML = '';
+    if (!c) { leftEl.style.display = 'none'; return; }
+    leftEl.style.display = '';
+
+    var nav = h('nav', { class: 'dl-nav' });
+    var items = [
+      ['home', '🏠', hi() ? 'सीखें (होम)' : 'Learn Home'],
+      ['gym', '🏋️', hi() ? '2-मिनट मैथ्स जिम' : '2-Min Math Gym'],
+      ['playground', '🧱', hi() ? 'मैथ्स प्लेग्राउंड' : 'Maths Playground'],
+      ['practice', '⚡', hi() ? 'अभ्यास और लैब्स' : 'Practice & Labs'],
+      ['bridges', '🌉', hi() ? 'नींव के पुल' : 'Skill Bridges'],
+      ['stuck', '🔎', hi() ? 'गैप जाँच (Stuck?)' : 'Find My Gap'],
+      ['book', '📚', hi() ? 'NCERT किताबें' : 'NCERT Textbooks'],
+      ['map', '⭐', hi() ? 'तारा-नक्शा' : 'Star Map'],
+      ['print', '🖨️', hi() ? 'प्रिंट गैप शीट' : 'Print Gap Sheet'],
+      ['family', '👪', hi() ? 'अभिभावक / रिपोर्ट' : 'Parent & Report']
+    ];
+    items.forEach(function (it) {
+      nav.appendChild(h('a', { class: 'dl-link' + (routeName === it[0] ? ' on' : ''), href: '#/' + it[0] },
+        h('span', { class: 'ico', 'aria-hidden': 'true' }, it[1]), h('span', null, it[2])));
+    });
+    leftEl.appendChild(nav);
+
+    /* Live Class Chapter Quick-Jumper */
+    var topics = MB.shell && MB.shell.topicsOf ? MB.shell.topicsOf(c) : [];
+    if (topics.length) {
+      leftEl.appendChild(h('div', { class: 'dl-head' }, A.clsText(c) + ' · ' + (hi() ? 'अध्याय' : 'Chapters') + ' (' + topics.length + ')'));
+      var list = h('div', { class: 'dl-chapters' });
+      topics.forEach(function (tp, idx) {
+        var stStr = tp.best ? ('★'.repeat(tp.best)) : '';
+        list.appendChild(h('a', { class: 'dl-ch', href: '#/' + tp.learn, title: L(tp.t) },
+          h('span', { class: 'ch-e', 'aria-hidden': 'true' }, tp.e),
+          h('span', { class: 'ch-t' }, (tp.ch || (idx + 1)) + '. ' + L(tp.t)),
+          stStr ? h('span', { class: 'ch-s' }, stStr) : null));
+      });
+      leftEl.appendChild(list);
+    }
+  }
+
+  function redrawWB() {
+    if (!wbCtx || !wbCanvas) return;
+    wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
+    wbCtx.lineCap = 'round'; wbCtx.lineJoin = 'round';
+    wbStrokes.forEach(function (st) {
+      if (!st.pts.length) return;
+      wbCtx.strokeStyle = st.col; wbCtx.lineWidth = 2.6;
+      wbCtx.beginPath();
+      wbCtx.moveTo(st.pts[0][0], st.pts[0][1]);
+      for (var i = 1; i < st.pts.length; i++) wbCtx.lineTo(st.pts[i][0], st.pts[i][1]);
+      wbCtx.stroke();
+    });
+  }
+
+  function buildWhiteboard() {
+    wbStrokes = [];
+    wbCanvas = h('canvas', { class: 'dr-board-canvas' });
+    var c1 = h('button', { class: 'pad-dot on', type: 'button', style: 'background:#4F46E5;width:22px;height:22px', onclick: function () { wbColor = '#4F46E5'; c1.classList.add('on'); c2.classList.remove('on'); } });
+    var c2 = h('button', { class: 'pad-dot', type: 'button', style: 'background:#E11D48;width:22px;height:22px', onclick: function () { wbColor = '#E11D48'; c2.classList.add('on'); c1.classList.remove('on'); } });
+    var gBtn = h('button', { class: 'pad-btn on', type: 'button', style: 'height:28px;min-width:28px;padding:0 7px', onclick: function () { wbGrid = !wbGrid; wrap.classList.toggle('grid', wbGrid); gBtn.classList.toggle('on', wbGrid); } }, '#');
+    var uBtn = h('button', { class: 'pad-btn', type: 'button', style: 'height:28px;min-width:28px;padding:0 7px', onclick: function () { wbStrokes.pop(); redrawWB(); } }, '↩');
+    var clBtn = h('button', { class: 'pad-btn', type: 'button', style: 'height:28px;min-width:28px;padding:0 7px', onclick: function () { wbStrokes = []; redrawWB(); } }, '🗑️');
+    var bar = h('div', { class: 'dr-board-bar' }, h('span', null, hi() ? '✏️ रफ़ बोर्ड' : '✏️ Rough Work'), c1, c2, gBtn, uBtn, clBtn);
+    var wrap = h('div', { class: 'dr-board-wrap' + (wbGrid ? ' grid' : '') }, bar, wbCanvas);
+
+    var drawing = false, cur = null;
+    function pt(e) { var r = wbCanvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    wbCanvas.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); drawing = true;
+      try { wbCanvas.setPointerCapture(e.pointerId); } catch (x) {}
+      cur = { col: wbColor, pts: [pt(e)] }; wbStrokes.push(cur);
+    });
+    wbCanvas.addEventListener('pointermove', function (e) {
+      if (!drawing || !cur) return; e.preventDefault();
+      var p = pt(e); cur.pts.push(p);
+      var prev = cur.pts[cur.pts.length - 2];
+      wbCtx.strokeStyle = cur.col; wbCtx.lineWidth = 2.6; wbCtx.lineCap = 'round';
+      wbCtx.beginPath(); wbCtx.moveTo(prev[0], prev[1]); wbCtx.lineTo(p[0], p[1]); wbCtx.stroke();
+    });
+    function stop() { drawing = false; cur = null; }
+    wbCanvas.addEventListener('pointerup', stop);
+    wbCanvas.addEventListener('pointercancel', stop);
+
+    setTimeout(function () {
+      if (!wbCanvas || !wbCanvas.isConnected) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), r = wbCanvas.getBoundingClientRect();
+      if (r.width > 10 && r.height > 10) {
+        wbCanvas.width = Math.round(r.width * dpr); wbCanvas.height = Math.round(r.height * dpr);
+        wbCtx = wbCanvas.getContext('2d'); wbCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }, 60);
+    return wrap;
+  }
+
+  function renderRight(routeName) {
+    if (!rightEl) return;
+    var s = A.st(), c = s.cls || 0;
+    rightEl.innerHTML = '';
+    if (!c) { rightEl.style.display = 'none'; return; }
+    rightEl.style.display = '';
+
+    var inPlay = routeName === 'mplay' || routeName === 'play' || routeName === 'challenge' || routeName === 'gym' || routeName === 'lesson';
+    if (inPlay) {
+      rightEl.appendChild(buildWhiteboard());
+    } else {
+      if (MB.shell && MB.shell.today) MB.shell.today(rightEl);
+      var quick = h('div', { class: 'dr-card' },
+        h('h3', null, hi() ? '⚡ डेस्कटॉप शॉर्टकट' : '⚡ Quick Studio Tools'),
+        h('div', { style: 'display:flex;flex-direction:column;gap:8px' },
+          h('a', { class: 'btn pri block', href: '#/gym' }, hi() ? '🏋️ 2-मिनट मैथ्स जिम' : '🏋️ Start 2-Min Math Gym'),
+          h('a', { class: 'btn block', href: '#/playground' }, hi() ? '🧱 भिन्न दीवार (Playground)' : '🧱 Open Fraction Wall'),
+          h('a', { class: 'btn block', href: '#/print' }, hi() ? '🖨️ 1-पेज प्रिंट शीट' : '🖨️ Print 1-Page Gap Sheet')));
+      rightEl.appendChild(quick);
+    }
+
+    rightEl.appendChild(h('div', { class: 'dr-card' },
+      h('h3', null, hi() ? '⌨️ कीबोर्ड शॉर्टकट' : '⌨️ Keyboard Shortcuts'),
+      h('div', { class: 'dr-shortcuts' },
+        h('kbd', null, '1 – 4'), h('span', null, hi() ? 'उत्तर चुनें' : 'Pick answer option'),
+        h('kbd', null, 'Enter'), h('span', null, hi() ? 'जाँचो / आगे बढ़ो' : 'Check or Next'),
+        h('kbd', null, 'D'), h('span', null, hi() ? 'डार्क / लाइट मोड' : 'Toggle Dark Mode'))));
+  }
+
+  /* Keyboard-first desktop controls */
+  document.addEventListener('keydown', function (e) {
+    if (!isDesktop()) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key >= '1' && e.key <= '4') {
+      var opts = document.querySelectorAll('#app .jopt:not(:disabled), #app .optbtn:not(:disabled)');
+      var idx = parseInt(e.key, 10) - 1;
+      if (opts[idx]) { e.preventDefault(); opts[idx].click(); }
+    } else if (e.key === 'Enter') {
+      var btn = document.querySelector('#app .jnext, #app .jcheck, #app .lfoot .btn.pri:not(:disabled)');
+      if (btn) { e.preventDefault(); btn.click(); }
+    } else if (e.key === 'd' || e.key === 'D') {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      if (A.setTheme) A.setTheme(next);
+      var tb = document.querySelector('.desk-theme-btn');
+      if (tb) tb.textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+  });
+
+  function sync(routeName) {
+    var on = isDesktop();
+    document.documentElement.classList.toggle('is-desktop', on);
+    if (!on) {
+      if (leftEl) leftEl.style.display = 'none';
+      if (rightEl) rightEl.style.display = 'none';
+      return;
+    }
+    ensureShell();
+    injectBrand();
+    renderLeft(routeName || 'home');
+    renderRight(routeName || 'home');
+  }
+
+  /* Hook cleanly into MB.afterRoute (preserving install.js or any previous hook) */
+  var prevAfter = MB.afterRoute;
+  MB.afterRoute = function (name, mainEl) {
+    if (prevAfter) try { prevAfter(name, mainEl); } catch (e) {}
+    sync(name);
+  };
+  if (mq.addEventListener) mq.addEventListener('change', function () { sync(location.hash.replace(/^#\/?/, '').split('/')[0] || 'home'); });
+  sync(location.hash.replace(/^#\/?/, '').split('/')[0] || 'home');
+})();

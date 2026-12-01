@@ -1,6 +1,7 @@
-# MathBridge: static site, automatic HTTPS (Let's Encrypt via Caddy).
-# Installed at /etc/caddy/Caddyfile by setup-server.sh
-maths.yasam.in {
+# MathBridge by Pillalu: static site, automatic HTTPS (Let's Encrypt via Caddy).
+# Installed at /etc/caddy/Caddyfile
+
+(mathbridge_site) {
 	root * /var/www/mathbridge
 	encode zstd gzip
 	file_server
@@ -9,6 +10,7 @@ maths.yasam.in {
 		X-Content-Type-Options nosniff
 		Referrer-Policy no-referrer
 		X-Frame-Options DENY
+		Strict-Transport-Security "max-age=31536000"
 		Permissions-Policy "geolocation=(), camera=(), microphone=()"
 		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
 	}
@@ -29,4 +31,18 @@ maths.yasam.in {
 		path /tools/* /docs/* /deploy/* /BRIEF.md /README.md /serve.sh
 	}
 	respond @private 404
+}
+
+pillalu.in {
+	import mathbridge_site
+}
+
+www.pillalu.in {
+	redir https://pillalu.in{uri} permanent
+}
+
+# Keep serving maths.yasam.in until pillalu.in DNS + HTTPS is verified live,
+# then switch this block to: redir https://pillalu.in{uri} permanent
+maths.yasam.in {
+	import mathbridge_site
 }

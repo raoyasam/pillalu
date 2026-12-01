@@ -481,8 +481,8 @@
     sheet.appendChild(tipSec);
 
     sheet.appendChild(h('p', { class: 'muted small', style: 'margin:14px 0 0;border-top:1px solid var(--line);padding-top:8px' }, hi
-      ? 'MathBridge (maths.yasam.in) · मुफ़्त, ऑफ़लाइन NCERT गणित · कोई अंक नहीं, कोई रैंक नहीं।'
-      : 'MathBridge (maths.yasam.in) · Free, offline NCERT maths · No marks, no ranks, zero ads.'));
+      ? 'MathBridge by Pillalu (pillalu.in) · मुफ़्त, ऑफ़लाइन NCERT गणित · कोई अंक नहीं, कोई रैंक नहीं।'
+      : 'MathBridge by Pillalu (pillalu.in) · Free, offline NCERT maths · No marks, no ranks, zero ads.'));
     el.appendChild(sheet);
   };
 

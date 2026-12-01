@@ -1196,7 +1196,7 @@
     lvl: lvl, nm: nm, sh: sh, hasLesson: hasLesson, hasProbe: hasProbe, isPlanned: isPlanned, liveIds: liveIds,
     starIcon: starIcon, lessonList: lessonList, icon: icon, chip: chip, clsText: clsText, refs: refs, esc: esc, sheetWith: sheetWith, closeSheet: closeSheet,
     startDiag: startDiag, dayKey: dayKey, addMinutes: addMinutes, shareText: shareText, copyText: copyText, demoState: demoState, freshState: freshState, who: who,
-    buildReport: buildReport, msgHTML: msgHTML, syncChapterConcepts: syncChapterConcepts, scheduleReview: scheduleReview, exportCode: exportCode, importCode: importCode,
+    buildReport: buildReport, msgHTML: msgHTML, syncChapterConcepts: syncChapterConcepts, scheduleReview: scheduleReview, exportCode: exportCode, importCode: importCode, setTheme: setTheme,
     resetState: function (s2) { state = s2; save(); }, eraseAll: eraseAll, ensure: ensure,
     prof: function () { return prof; }, saveProf: saveProfiles, switchTo: switchTo, addChild: addChild, removeChild: removeChild, picked: picked, dataBox: dataBox
   };
@@ -1236,6 +1236,22 @@
       window.addEventListener('storage', function (e) { if (e.storageArea === window.localStorage && (e.key === null || e.key === KEY) && e.newValue === null) erasedElsewhere(); });
       if (prof.list.length > 1 && !picked()) location.hash = '#/who';   // shared phone: ask who is learning, once per visit
       route();
+      /* Lazy-load the dedicated Desktop Studio UI ONLY on laptops/computers (>= 1024px); zero bytes on phones */
+      (function () {
+        var deskLoaded = false;
+        function maybeDesk() {
+          if (deskLoaded || !(window.matchMedia && window.matchMedia('(min-width: 1024px)').matches)) return;
+          deskLoaded = true;
+          var lnk = document.createElement('link'); lnk.rel = 'stylesheet'; lnk.href = 'css/desktop.css';
+          document.head.appendChild(lnk);
+          loadScript('js/desktop.js').catch(function () {});
+        }
+        maybeDesk();
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(min-width: 1024px)');
+          if (mq.addEventListener) mq.addEventListener('change', maybeDesk);
+        }
+      })();
       if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
     }).catch(function (err) {
       if (G && state) { showProblem(err); return; }   // data loaded fine: this is a bug or damaged saved data, not a missing web server
