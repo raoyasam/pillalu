@@ -455,6 +455,16 @@ body.in-play #app { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 /* the game screen */
 .jtop { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; }
 .jtitle { flex: 1; min-width: 0; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 420px) {
+  .jtitle {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.15;
+    font-size: .82rem;
+  }
+}
 .jprog { display: flex; gap: 5px; flex: none; }
 .jprog span { width: 12px; height: 12px; border-radius: 50%; background: #E3DAC4; }
 .jprog span.on { background: var(--green); }
@@ -621,7 +631,15 @@ body.in-play #app { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
 .jfeed[data-streak]::after { content: " 🔥" attr(data-streak); }
 @media (orientation: landscape) and (max-height: 500px) { .jface .jclock { max-width: 120px; } .jtray { min-height: 50px; } }
 
-.jtop .jbridgetag { margin: 0; padding: 3px 10px; font-size: .85rem; border-width: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jtop .jbridgetag {
+  margin: 0; padding: 3px 10px; font-size: .85rem; border-width: 2px;
+  white-space: normal; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  line-height: 1.2; max-width: 100%; border-radius: 14px;
+}
+@media (min-width: 421px) {
+  .jtop .jbridgetag { white-space: nowrap; display: inline-block; -webkit-line-clamp: unset; text-overflow: ellipsis; border-radius: 999px; }
+}
 @media (orientation: landscape) and (max-height: 500px) {
   .jbuild { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
   .jbuild .jbig { font-size: 1.4rem; }
@@ -1099,7 +1117,6 @@ html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] h3 { letter-spacing: 0; 
   box-shadow: 0 2px 5px rgba(15, 23, 42, .05), 0 6px 16px -6px rgba(15, 23, 42, .08), var(--rim);
   transition: transform .18s var(--spring), box-shadow .18s ease, background .15s ease;
 }
-.btn:hover:not([disabled]) { transform: translateY(-1.5px); box-shadow: 0 4px 10px rgba(15, 23, 42, .07), 0 12px 24px -8px rgba(15, 23, 42, .12), var(--rim); }
 .btn:active:not([disabled]) { transform: translateY(1px) scale(.985); box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
 
 .btn.pri {
@@ -1108,7 +1125,6 @@ html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] h3 { letter-spacing: 0; 
   border: 1px solid rgba(255, 255, 255, .24);
   box-shadow: 0 8px 22px -6px color-mix(in srgb, var(--pri) 58%, transparent), 0 2px 4px rgba(15, 23, 42, .08), inset 0 1.5px 0 rgba(255, 255, 255, .42);
 }
-.btn.pri:hover:not([disabled]) { transform: translateY(-2px); box-shadow: 0 12px 28px -6px color-mix(in srgb, var(--pri) 66%, transparent), inset 0 1.5px 0 rgba(255, 255, 255, .5); }
 .btn.pri:active:not([disabled]) { transform: translateY(1px) scale(.985); }
 
 .btn.sun {
@@ -1127,8 +1143,13 @@ html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] h3 { letter-spacing: 0; 
   box-shadow: 0 14px 32px -10px color-mix(in srgb, var(--pri) 52%, transparent), inset 0 1.5px 0 rgba(255, 255, 255, .4);
   transition: transform .18s var(--spring), box-shadow .18s ease;
 }
-.big-cta:hover { transform: translateY(-2px); }
 .big-cta:active { transform: translateY(1px) scale(.985); }
+/* Hover lifts only on real pointers — sticky :hover on cheap Androids freezes tiles mid-air. */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not([disabled]) { transform: translateY(-1.5px); box-shadow: 0 4px 10px rgba(15, 23, 42, .07), 0 12px 24px -8px rgba(15, 23, 42, .12), var(--rim); }
+  .btn.pri:hover:not([disabled]) { transform: translateY(-2px); box-shadow: 0 12px 28px -6px color-mix(in srgb, var(--pri) 66%, transparent), inset 0 1.5px 0 rgba(255, 255, 255, .5); }
+  .big-cta:hover { transform: translateY(-2px); }
+}
 .big-cta, .big-cta h2, .big-cta p, .stagetitle .num, .onb-clsbtn.on, .mpnum, .mex-step .sn, .mroad .sn { color: #FFFFFF; }
 
 /* Luminous Glass Bento Cards & List Tiles (zero heavy flat borders!) */
@@ -1148,11 +1169,13 @@ html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] h3 { letter-spacing: 0; 
   box-shadow: var(--elev-1), var(--rim);
   transition: transform .18s var(--spring), box-shadow .18s ease;
 }
-.item:hover, .pcard:hover, .pgame:hover, .mstage-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--elev-2), var(--rim);
-}
 .item:active, .pcard:active, .pgame:active, .mstage-card:active { transform: scale(.985); }
+@media (hover: hover) and (pointer: fine) {
+  .item:hover, .pcard:hover, .pgame:hover, .mstage-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--elev-2), var(--rim);
+  }
+}
 
 .chip {
   border: 1px solid rgba(15, 23, 42, .09);
@@ -1250,12 +1273,19 @@ body[data-stage="primary"] .jopt { min-height: 66px; font-size: 1.22rem; }
 }
 #tabs .nav-brand { display: none; }
 #tabs a { min-height: 54px; gap: 2px; padding: 5px 4px; color: var(--muted); font-weight: 800; font-size: 11.5px; border-radius: 20px; transition: background .15s ease, color .15s ease; }
+#tabs .tab-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; }
 #tabs .tab-ico {
   width: 38px; height: 30px; border-radius: 14px; display: grid; place-items: center; font-size: 1.2rem;
   border: 0; transition: transform .2s var(--spring), background .15s ease;
 }
 #tabs a.on { color: var(--pri-t); background: color-mix(in srgb, var(--pri) 12%, transparent); }
 #tabs a.on .tab-ico { background: transparent; transform: translateY(-2px) scale(1.1); }
+@media (max-width: 359px) {
+  /* Five learner tabs on a 320 px phone: keep labels on one line, never "Practi / e". */
+  #tabs { left: 8px; right: 8px; padding: 3px 4px; }
+  #tabs a { font-size: 10px; padding: 4px 1px; min-height: 52px; }
+  #tabs .tab-ico { width: 34px; height: 28px; font-size: 1.05rem; }
+}
 #app { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 
 /* Next-Gen Luminous Mesh Hero Card + Frosted Glass Action Pill */
@@ -1294,8 +1324,10 @@ body[data-stage="primary"] .jopt { min-height: 66px; font-size: 1.22rem; }
   font-weight: 800; font-size: .96rem;
   transition: transform .18s var(--spring), box-shadow .18s ease;
 }
-.unit-banner .ub-go:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -6px rgba(15, 23, 42, .25); }
 .unit-banner .ub-go:active { transform: scale(.985); }
+@media (hover: hover) and (pointer: fine) {
+  .unit-banner .ub-go:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -6px rgba(15, 23, 42, .25); }
+}
 .unit-banner .ub-go .ue { font-size: 1.55rem; flex: none; }
 .unit-banner .ub-go .grow { flex: 1; min-width: 0; }
 .unit-banner .ub-go small { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); }
@@ -1657,5 +1689,336 @@ html[data-theme="dark"] .subj-chip.live { background: linear-gradient(135deg, rg
 .legal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
 .legal-grid .legal-card { margin: 0; padding: 16px; }
 .set-legal { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .84rem; font-weight: 700; }
-.set-legal a { color: var(--pri-t); text-decoration: none; }
-.set-legal a:hover { text-decoration: underline; }
+.set-legal a {
+  color: var(--pri-t); text-decoration: none;
+  min-height: 44px; min-width: 44px; padding: 8px 10px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.set-legal a:hover { text-decoration: underline; background: color-mix(in srgb, var(--pri) 10%, transparent); }
+
+/* ================= v34: 3D Tactile Ceramic Format + Vibrant Chromatic Hover Highlights ================= */
+/* True 3D extruded depth on cards, buttons, options, chips & stepping stones */
+.card {
+  box-shadow:
+    0 5px 0 rgba(148, 163, 184, .22),
+    0 14px 32px -12px rgba(15, 23, 42, .11),
+    inset 0 1.5px 0 rgba(255, 255, 255, .95);
+  transition: transform .22s var(--spring), box-shadow .22s ease, border-color .2s ease, background .2s ease;
+}
+.item, .subj-chip, .tmissions a, .jbnode, .mstage-card {
+  position: relative;
+  /* visible so hover lift / icon scale / slab shadow are not clipped; sheen uses border-radius */
+  overflow: visible;
+  box-shadow:
+    0 4px 0 rgba(148, 163, 184, .24),
+    0 10px 22px -10px rgba(15, 23, 42, .1),
+    inset 0 1.5px 0 rgba(255, 255, 255, .92);
+  transition: transform .22s var(--spring), box-shadow .22s ease, border-color .2s ease, background .2s ease;
+}
+.btn {
+  box-shadow:
+    0 4px 0 rgba(148, 163, 184, .34),
+    0 8px 18px -8px rgba(15, 23, 42, .12),
+    inset 0 1.5px 0 rgba(255, 255, 255, .95);
+  transition: transform .18s var(--spring), box-shadow .18s ease, border-color .18s ease, background .18s ease, color .18s ease, filter .18s ease;
+}
+.btn:active { transform: translateY(2px) scale(.985) !important; box-shadow: 0 1px 0 rgba(148, 163, 184, .3), 0 3px 8px -4px rgba(15, 23, 42, .12) !important; }
+.btn.pri {
+  box-shadow:
+    0 5px 0 color-mix(in srgb, var(--pri) 75%, #0F172A),
+    0 12px 26px -8px color-mix(in srgb, var(--pri) 52%, transparent),
+    inset 0 1.5px 0 rgba(255, 255, 255, .45);
+}
+.btn.pri:active {
+  box-shadow:
+    0 1.5px 0 color-mix(in srgb, var(--pri) 75%, #0F172A),
+    0 4px 10px -4px color-mix(in srgb, var(--pri) 42%, transparent) !important;
+}
+.chip {
+  box-shadow:
+    0 3px 0 rgba(148, 163, 184, .28),
+    0 6px 14px -6px rgba(15, 23, 42, .08),
+    inset 0 1px 0 rgba(255, 255, 255, .95);
+  transition: transform .18s var(--spring), box-shadow .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+}
+.chip.on {
+  box-shadow:
+    0 4px 0 color-mix(in srgb, var(--pri) 72%, #0F172A),
+    0 10px 20px -6px color-mix(in srgb, var(--pri) 48%, transparent),
+    inset 0 1.5px 0 rgba(255, 255, 255, .42);
+}
+.jopt, .optbtn {
+  position: relative;
+  overflow: visible;
+  box-shadow:
+    0 5px 0 rgba(148, 163, 184, .32),
+    0 10px 22px -10px rgba(15, 23, 42, .11),
+    inset 0 1.5px 0 rgba(255, 255, 255, .95);
+  transition: transform .2s var(--spring), box-shadow .2s ease, border-color .18s ease, background .18s ease;
+}
+.jopt:active, .optbtn:active { transform: translateY(2px) scale(.985) !important; }
+.fw-tile {
+  box-shadow: 0 3px 0 rgba(15, 23, 42, .16), inset 0 1.5px 0 rgba(255, 255, 255, .5);
+  transition: transform .18s var(--spring), box-shadow .18s ease, filter .18s ease, border-color .18s ease;
+}
+.unit-banner {
+  box-shadow:
+    0 7px 0 color-mix(in srgb, var(--pri) 68%, #0F172A),
+    0 22px 42px -14px color-mix(in srgb, var(--pri) 52%, transparent),
+    inset 0 2px 0 rgba(255, 255, 255, .46);
+  transition: transform .24s var(--spring), box-shadow .24s ease;
+}
+.unit-banner.primary {
+  box-shadow:
+    0 7px 0 #047857,
+    0 22px 42px -14px rgba(16, 185, 129, .48),
+    inset 0 2px 0 rgba(255, 255, 255, .48);
+}
+.unit-banner .ub-go {
+  box-shadow:
+    0 4px 0 rgba(15, 23, 42, .14),
+    0 10px 24px -6px rgba(15, 23, 42, .22),
+    inset 0 1.5px 0 #FFFFFF;
+}
+#hdr .langbtn, #hdr .iconbtn, .stat-cls {
+  box-shadow:
+    0 3px 0 rgba(148, 163, 184, .3),
+    0 6px 14px -6px rgba(15, 23, 42, .09),
+    inset 0 1.5px 0 rgba(255, 255, 255, .95);
+  transition: transform .18s var(--spring), box-shadow .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+}
+.pnode .pbub {
+  box-shadow:
+    0 8px 0 rgba(148, 163, 184, .42),
+    0 16px 28px -8px rgba(15, 23, 42, .18),
+    inset 0 2px 3px rgba(255, 255, 255, .95);
+  transition: transform .22s var(--spring), box-shadow .22s ease, filter .2s ease;
+}
+.pnode.done .pbub {
+  box-shadow:
+    0 8px 0 #B45309,
+    0 18px 30px -6px rgba(245, 158, 11, .45),
+    inset 0 2px 3px rgba(255, 255, 255, .65);
+}
+.pnode.now .pbub {
+  box-shadow:
+    0 8px 0 color-mix(in srgb, var(--pri) 70%, #0F172A),
+    0 18px 34px -6px color-mix(in srgb, var(--pri) 55%, transparent),
+    inset 0 2px 3px rgba(255, 255, 255, .6);
+}
+
+/* Cursor-tracked chromatic 3D glass sheen overlay (activated by desktop pointer physics) */
+.tilt3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+  isolation: isolate;
+}
+.tilt3d::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--pri) 20%, rgba(255, 255, 255, .45)), transparent 65%);
+  transition: opacity .22s ease;
+}
+.tilt3d.tilting::before { opacity: 1; }
+.unit-banner.tilt3d::before {
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .34), transparent 62%);
+}
+
+/* Vibrant Chromatic Highlight on Mouse Hover (Desktop / Pointer devices) */
+@media (hover: hover) and (pointer: fine) {
+  /* Interactive cards, stage picks, subject chips, mission rows */
+  .item:hover, .subj-chip:hover, .tmissions a:hover, .jbnode:hover, .mstage-card:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) scale(1.012);
+    border-color: color-mix(in srgb, var(--pri) 65%, #38BDF8);
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--pri) 12%, #FFFFFF),
+      color-mix(in srgb, var(--cta-to) 10%, #FFFFFF));
+    box-shadow:
+      0 7px 0 color-mix(in srgb, var(--pri) 42%, transparent),
+      0 20px 36px -10px color-mix(in srgb, var(--pri) 36%, transparent),
+      inset 0 1.5px 0 #FFFFFF;
+  }
+  .item:hover .emo, .subj-chip:hover .subj-ico {
+    transform: scale(1.16) rotate(-5deg);
+    transition: transform .22s var(--spring);
+  }
+  .item:hover .t, .subj-chip:hover b { color: var(--pri-t); }
+  .item:hover > span:last-child {
+    color: var(--pri);
+    transform: translateX(4px);
+    transition: transform .18s var(--spring), color .18s ease;
+  }
+
+  /* 3D Buttons & Chips light up with rich chromatic color */
+  .btn:not(.pri):not(:disabled):hover, .chip:not(.on):hover {
+    transform: translateY(-3px) scale(1.015);
+    border-color: var(--pri);
+    color: var(--pri-t);
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--pri) 14%, #FFFFFF),
+      color-mix(in srgb, var(--cta-to) 12%, #FFFFFF));
+    box-shadow:
+      0 6px 0 color-mix(in srgb, var(--pri) 40%, transparent),
+      0 14px 26px -8px color-mix(in srgb, var(--pri) 34%, transparent),
+      inset 0 1.5px 0 #FFFFFF;
+  }
+  .btn.pri:not(:disabled):hover, .chip.on:hover {
+    transform: translateY(-3px) scale(1.02);
+    filter: brightness(1.07) saturate(1.16);
+    box-shadow:
+      0 7px 0 color-mix(in srgb, var(--pri) 75%, #0F172A),
+      0 18px 34px -8px color-mix(in srgb, var(--pri) 62%, transparent),
+      inset 0 1.5px 0 rgba(255, 255, 255, .58);
+  }
+
+  /* Header buttons & class pill */
+  #hdr .langbtn:hover, #hdr .iconbtn:hover, .stat-cls:hover {
+    transform: translateY(-2.5px) scale(1.04);
+    border-color: var(--pri);
+    color: var(--pri-t);
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--pri) 14%, #FFFFFF),
+      color-mix(in srgb, var(--cta-to) 12%, #FFFFFF));
+    box-shadow:
+      0 5px 0 color-mix(in srgb, var(--pri) 36%, transparent),
+      0 12px 22px -6px color-mix(in srgb, var(--pri) 32%, transparent),
+      inset 0 1.5px 0 #FFFFFF;
+  }
+
+  /* Hero Banner & Action Pill 3D Highlight */
+  .unit-banner:hover {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+    filter: saturate(1.08);
+  }
+  .unit-banner .ub-go:hover {
+    transform: translateY(-3px) scale(1.012);
+    background: linear-gradient(135deg, #FFFFFF, color-mix(in srgb, var(--pri) 12%, #FFFFFF));
+    border-color: color-mix(in srgb, var(--pri) 55%, #FFFFFF);
+    box-shadow:
+      0 6px 0 color-mix(in srgb, var(--pri) 38%, transparent),
+      0 18px 34px -8px rgba(15, 23, 42, .28),
+      inset 0 1.5px 0 #FFFFFF;
+  }
+  .unit-banner .ub-go:hover .arrow { transform: translateX(4px); transition: transform .18s var(--spring); }
+
+  /* 3D Quiz Options & Fraction Wall Tiles */
+  .jopt:not(:disabled):hover, .optbtn:not(:disabled):hover {
+    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) scale(1.016);
+    border-color: var(--pri);
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--pri) 13%, #FFFFFF),
+      color-mix(in srgb, var(--cta-to) 10%, #FFFFFF));
+    box-shadow:
+      0 7px 0 color-mix(in srgb, var(--pri) 46%, transparent),
+      0 18px 32px -10px color-mix(in srgb, var(--pri) 38%, transparent),
+      inset 0 1.5px 0 #FFFFFF;
+  }
+  .fw-tile:hover {
+    transform: translateY(-3px) scale(1.03);
+    filter: saturate(1.22) brightness(1.06);
+    box-shadow: 0 5px 0 rgba(15, 23, 42, .22), 0 10px 20px -6px rgba(14, 165, 233, .4), inset 0 1.5px 0 rgba(255, 255, 255, .7);
+    z-index: 3;
+  }
+
+  /* 3D Ceramic Stepping Stones */
+  .pnode:hover .pbub {
+    transform: translateY(-6px) scale(1.09);
+    filter: saturate(1.18) brightness(1.05);
+    box-shadow:
+      0 11px 0 color-mix(in srgb, var(--pri) 62%, #0F172A),
+      0 24px 38px -6px color-mix(in srgb, var(--pri) 55%, transparent),
+      0 0 0 4px color-mix(in srgb, var(--pri) 22%, transparent),
+      inset 0 2px 4px rgba(255, 255, 255, .95);
+  }
+  .pnode.done:hover .pbub {
+    box-shadow:
+      0 11px 0 #B45309,
+      0 24px 38px -6px rgba(245, 158, 11, .6),
+      0 0 0 4px rgba(250, 204, 21, .3),
+      inset 0 2px 4px rgba(255, 255, 255, .8);
+  }
+  .pnode:hover .plab { color: var(--pri-t); }
+
+  /* Bottom dock / mobile logo hover */
+  #tabs a:hover {
+    transform: translateY(-2px);
+    color: var(--pri-t);
+    background: color-mix(in srgb, var(--pri) 14%, transparent);
+  }
+  .logo:hover .brand-mark, .legal-logo:hover {
+    transform: translateY(-3px) scale(1.1) rotate(-3deg);
+    filter: drop-shadow(0 10px 20px rgba(14, 165, 233, .55));
+  }
+}
+.brand-mark, .legal-logo { transition: transform .24s var(--spring), filter .24s ease; }
+
+/* Dark-Mode 3D OLED Neon-Glass Depth & Hover Highlights */
+html[data-theme="dark"] .card {
+  box-shadow: 0 5px 0 #040710, 0 16px 36px -12px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+html[data-theme="dark"] .item,
+html[data-theme="dark"] .subj-chip,
+html[data-theme="dark"] .jopt,
+html[data-theme="dark"] .optbtn,
+html[data-theme="dark"] .btn:not(.pri),
+html[data-theme="dark"] .chip:not(.on) {
+  box-shadow: 0 4px 0 #040710, 0 10px 24px -10px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .item:hover,
+  html[data-theme="dark"] .subj-chip:hover,
+  html[data-theme="dark"] .tmissions a:hover,
+  html[data-theme="dark"] .jbnode:hover,
+  html[data-theme="dark"] .jopt:not(:disabled):hover,
+  html[data-theme="dark"] .optbtn:not(:disabled):hover {
+    border-color: rgba(56, 189, 248, .68) !important;
+    background: linear-gradient(135deg, rgba(37, 99, 235, .28), rgba(6, 182, 212, .18)) !important;
+    box-shadow:
+      0 7px 0 #040710,
+      0 18px 36px -8px rgba(56, 189, 248, .35),
+      0 0 0 1px rgba(56, 189, 248, .35),
+      inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+  }
+  html[data-theme="dark"] .btn:not(.pri):not(:disabled):hover,
+  html[data-theme="dark"] .chip:not(.on):hover,
+  html[data-theme="dark"] #hdr .langbtn:hover,
+  html[data-theme="dark"] #hdr .iconbtn:hover,
+  html[data-theme="dark"] .stat-cls:hover {
+    border-color: rgba(56, 189, 248, .72) !important;
+    color: #E0F2FE !important;
+    background: linear-gradient(135deg, rgba(37, 99, 235, .32), rgba(6, 182, 212, .22)) !important;
+    box-shadow:
+      0 5px 0 #040710,
+      0 14px 28px -6px rgba(56, 189, 248, .34),
+      inset 0 1px 0 rgba(255, 255, 255, .2) !important;
+  }
+  html[data-theme="dark"] .unit-banner .ub-go:hover {
+    background: linear-gradient(135deg, rgba(15, 23, 42, .92), rgba(30, 58, 138, .65)) !important;
+    border-color: rgba(56, 189, 248, .65) !important;
+    box-shadow: 0 6px 0 #040710, 0 16px 32px -6px rgba(56, 189, 248, .32) !important;
+  }
+}
+
+/* v34: reduced-motion — keep colour feedback, drop perspective tilt / spring lifts */
+@media (prefers-reduced-motion: reduce) {
+  .tilt3d, .tilt3d.tilting {
+    transform: none !important;
+    will-change: auto !important;
+  }
+  .tilt3d::before, .tilt3d.tilting::before { opacity: 0 !important; }
+  .item:hover, .subj-chip:hover, .tmissions a:hover, .jbnode:hover, .mstage-card:hover,
+  .btn:not(:disabled):hover, .chip:hover,
+  #hdr .langbtn:hover, #hdr .iconbtn:hover, .stat-cls:hover,
+  .unit-banner:hover, .unit-banner .ub-go:hover,
+  .jopt:not(:disabled):hover, .optbtn:not(:disabled):hover,
+  .fw-tile:hover, .pnode:hover .pbub, #tabs a:hover,
+  .logo:hover .brand-mark, .legal-logo:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+  .item:hover .emo, .subj-chip:hover .subj-ico,
+  .item:hover > span:last-child, .unit-banner .ub-go:hover .arrow {
+    transform: none !important;
+  }
+}

@@ -945,7 +945,7 @@
     var j0 = J();
     // a new idea starts with its story (wherever the child came from); the story then offers a practice question
     if (args[1] !== 'try' && j0.story && !j0.seen[tp.id] && !played(tp.id)) { location.replace('#/learn/' + tp.id); return; }
-    var N = 5, sess = { i: 0, first: 0, last: '', practice: args[1] === 'try', hist: [], view: -1 };
+    var N = 5, sess = { i: 0, first: 0, last: '', seen: {}, practice: args[1] === 'try', hist: [], view: -1 };
     var top = h('div', { class: 'jtop' }), body = h('div', { class: 'jbody' }), revbar = h('div', { class: 'jrevbar', hidden: 'hidden' });
     el.appendChild(top); el.appendChild(body); el.appendChild(revbar);
 
@@ -960,11 +960,23 @@
       if (tp.cls >= 3 && MB.shell && MB.shell.scratchBtn) top.appendChild(MB.shell.scratchBtn());
       top.appendChild(h('button', { class: 'iconbtn jstorybtn', type: 'button', 'aria-label': w('story', { t: txt(tp.t) }), title: w('seeStory'), onclick: function () { A.go('learn/' + tp.id); } }, '📖'));
     }
+    function qKey(q) {
+      var picTxt = '';
+      try {
+        if (q.pic) {
+          if (typeof q.pic === 'string') picTxt = q.pic;
+          else if (q.pic.textContent) picTxt = q.pic.textContent;
+          else if (q.pic.outerHTML) picTxt = q.pic.outerHTML.slice(0, 160);
+        }
+      } catch (e) {}
+      return txt(q.say) + '|' + picTxt.replace(/\s+/g, ' ').trim() + '|' + String(q.ans);
+    }
     function make() {
       var q, key, n = 0, from = tp;
       // question 1 is a warm-up from the idea this one is built on (the bridge), when there is one
       if (sess.i === 0 && tp.needs && !sess.practice) from = BY[tp.needs];
-      do { q = genFor(from); key = txt(q.say) + '|' + q.ans; n++; } while (key === sess.last && n < 6);
+      do { q = genFor(from); key = qKey(q); n++; } while (sess.seen[key] && n < 16);
+      sess.seen[key] = 1;
       if (from !== tp) q.bridge = from;
       sess.last = key; return q;
     }

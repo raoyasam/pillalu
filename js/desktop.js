@@ -234,6 +234,52 @@
     }
   });
 
+  /* v34: Subtle 3D Perspective Cursor-Tilt + Chromatic Specular Spotlight (60fps, reduced-motion safe) */
+  (function init3DTilt() {
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (rm || !fine) return;
+    var SEL = '.item, .subj-chip, .mstage-card, .unit-banner, .jopt:not(:disabled), .optbtn:not(:disabled)';
+    var active = null, raf = 0, lastX = 0, lastY = 0;
+
+    function clear(el) {
+      if (!el) return;
+      el.classList.remove('tilting');
+      el.style.removeProperty('--rx');
+      el.style.removeProperty('--ry');
+      el.style.removeProperty('--mx');
+      el.style.removeProperty('--my');
+    }
+    function apply() {
+      raf = 0;
+      if (!active || !document.body.contains(active)) { active = null; return; }
+      var r = active.getBoundingClientRect();
+      if (r.width < 20 || r.height < 20) return;
+      var px = Math.max(0, Math.min(1, (lastX - r.left) / r.width));
+      var py = Math.max(0, Math.min(1, (lastY - r.top) / r.height));
+      var maxDeg = active.classList.contains('unit-banner') ? 3.2 : 5.2;
+      var rx = ((0.5 - py) * maxDeg * 2).toFixed(2) + 'deg';
+      var ry = ((px - 0.5) * maxDeg * 2).toFixed(2) + 'deg';
+      active.style.setProperty('--mx', Math.round(px * 100) + '%');
+      active.style.setProperty('--my', Math.round(py * 100) + '%');
+      active.style.setProperty('--rx', rx);
+      active.style.setProperty('--ry', ry);
+    }
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      var el = e.target && e.target.closest ? e.target.closest(SEL) : null;
+      if (el !== active) {
+        clear(active);
+        active = el;
+        if (active) { active.classList.add('tilt3d', 'tilting'); }
+      }
+      if (!active) return;
+      lastX = e.clientX; lastY = e.clientY;
+      if (!raf) raf = requestAnimationFrame(apply);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { clear(active); active = null; }, { passive: true });
+  })();
+
   function sync(routeName) {
     var on = isDesktop(), hasCls = !!(A.st() && A.st().cls);
     document.documentElement.classList.toggle('is-desktop', on);

@@ -252,3 +252,56 @@ Every new lesson will need Hindi, flagged to `localization-editor`.
 - On-screen behaviour of the widgets (what the fill widget accepts, whether `cutbars` can reach 12 on a phone). I read the JSON and the SVG scenes, not the running app. `qa-tester` should check M-08 on screen.
 - The simulation (section 7) is a model with invented knowledge rates, not data from children.
 - No real child was involved; nothing here is user research.
+
+---
+
+# Maths scholar report: duplicate / near-duplicate question audit
+
+Date: 2 Dec 2026. Author: `maths-scholar`. Scope: `data/probes.json`, `data/lessons.json`, `data/learn.json`, `data/middle.json`, `data/secondary.json`, plus generators in `js/tabs.js` (gym, playground), `js/junior.js`, `js/middle.js` (practice + Spot the Mistake), `js/secondary.js`.
+
+Playground (`#/playground`) is a fraction-wall sandbox with **no scored prompts** — no duplicates there.
+
+## 1. Exact duplicates (same math item kids answer)
+
+No two **different probe IDs** shared an identical stem. The real exact duplicates were **cross-surface**: diagnosis reused the same expression/answer as a lesson fill-in, middle practice generator, Spot-the-Mistake item, or gym item.
+
+| Severity | Item | Where it appeared | Fix applied |
+|---|---|---|---|
+| P1 | `{2/7}+{3/7}` | `probes.json#add_like` **and** `lessons.json#add_like.symbols[0]` | Probe → `{5/11}+{3/11}` (en+hi) |
+| P1 | Write `{12/18}` simplest | `probes.json#simplify_frac` **and** whole `simplify_frac` lesson methods/symbols | Probe → `{16/24}` |
+| P1 | `{1/2}+{1/3}` | `probes.json#add_unlike`, lesson hook/methods, `middle.json` tip, `MGEN.m6_ch7` pair, Spot-the-Mistake | Probe → `{2/5}+{1/4}`; removed `[1,2,1,3,5,6]` from `MGEN.m6_ch7`; Spot-the-Mistake → `{2/5}+{1/3}` |
+| P1 | `{1/2}×{3/4}` | `probes.json#mult_frac` **and** `middle.json#m7_ch` tip example | Probe → `{2/5}×{1/3}` |
+| P1 | chai 2:1 with **6** water → 3 milk | `probes.json#ratio_intro` **and** `lessons.json#ratio_intro.symbols[0]` (`2:1=6:?`) | Probe → **8** cups water → 4 milk |
+| P1 | LCM/GCD of **4 and 6** | `probes.json#factors_multiples` **and** `factors_multiples` lesson (jumps on 4 and 6) | Probe → 6 and 9 → 18 and 3 |
+| P2 | Number-line **3/4** (`d:4,dot:3`) | probe `number_line_frac` **and** `fraction_meaning` lesson viz hop to 3/4 | Probe → `d:5,dot:2` → `{2/5}` |
+| P2 | `tan 45° = ?` / `sin 30°` / `cos 60°` alone | gym (`js/tabs.js#gymQ`) **and** secondary trig practice (`js/secondary.js`) | Gym pool → cos30, sin45, cos45, tan30, tan60, cos90 |
+| P2 | `7 × 6 = ?` | `probes.json#mult_tables`; gym Class 3–5 could emit the same | Gym skips exact 7×6 / 6×7 |
+
+## 2. Near-duplicates that can still confuse kids (not auto-rewritten)
+
+| Severity | Pair | Why it confuses | Recommended edit |
+|---|---|---|---|
+| P2 | `equal_share` probe (“Which chikki… EQUAL halves?”) vs junior `GEN` halves (“Which one is cut into 2 equal parts (halves)?”) in `js/junior.js` | Same idea and similar English/Hindi; different pictures | Reword junior to “Which picture shows two matching halves?” (keep probe) |
+| P2 | `division` probe (48 sweets ÷ 6) vs `division` lesson methods text “6 × 8 = 48, then 48 ÷ 6 = 8” | After diagnosis, lesson walks the same numbers | Change lesson worked example to 36 ÷ 4 or 56 ÷ 7 |
+| P2 | `ratio_intro` probe (chai 2:1) vs lesson hook (same chai story, 4 cups) | Same story frame; numbers now differ (8 vs 4) — acceptable | Optional: lesson hook → lemonade 3:2 to separate stories |
+| P2 | `middle.json` tip still teaches `{1/2}+{1/3}` (same as add_unlike lesson) | Tip, not a scored question; reinforces lesson | Keep (classic NCERT warning) |
+| P3 | Gym / junior / middle random generators can still collide on short stems (`a + b = ?`, `Write {n/d}…`) | Chance collision, not fixed text | Acceptable; already blocked the worst fixed collisions |
+| P3 | `learn.json` `try` fields are en+hi pairs, not two English questions | Earlier naive scans look like duplicates | No change |
+
+## 3. Fixes made this pass (files)
+
+- `data/probes.json` — diversified `number_line_frac`, `add_like`, `factors_multiples`, `simplify_frac`, `add_unlike`, `mult_frac`, `ratio_intro` (en+hi kept in sync). Answers re-checked by hand.
+- `js/middle.js` — `MGEN.m6_ch7` pairs; Spot-the-Mistake Class 6 fraction item.
+- `js/tabs.js` — gym trig pool + skip `7×6`.
+- `node tools/check.js` — **all checks passed** after edits.
+
+## 4. Mathematical correctness noted while scanning
+
+- **No new wrong answers** introduced; each changed probe answer verified (`5/11+3/11=8/11`, `16/24=2/3`, `2/5+1/4=13/20`, `2/5×1/3=2/15`, ratio 8→4, LCM/GCD(6,9)=18/3, number-line 2/5, Spot-the-Mistake correct path `{11/15}`).
+- Prior open items still stand from pass 1 where not yet fixed in product: M-08 (any common multiple marked wrong in add_unlike symbols), M-09 (cancel-without-reason in mult_frac), M-06 historical note (factors probe now tests both LCM and GCD wording — good — but still one item).
+- Spot-the-Mistake Class 10 face-card item correctly treats aces as non-face (why text is right).
+- `MGEN.m6_ch7` simplify branch can still emit lesson-like fractions (e.g. multiples of 2/3) but **not** the new probe `{16/24}` (`k` only goes to 5).
+
+## 5. Five concepts that still unblock the most children
+
+Unchanged ranking intent from pass 1 / graph: `factors_multiples`, `simplify_frac`, `division`, `add_like`, `ratio_intro` — each now has a probe whose numbers no longer leak into its own lesson practice fill-in.

@@ -16,6 +16,7 @@ Maintained by the qa-tester agent. Every bug found gets a check here (see docs/r
 """
 import argparse, hashlib, json, os, re, sys, time, traceback
 import urllib.request, urllib.error
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
 
@@ -3924,6 +3925,247 @@ def t_redesign_challenge(T):
     b.page.wait_for_timeout(300)
     T.sub('challenge: #/challenge/99 goes Home instead of crashing', b.page.evaluate('location.hash') == '#/home' and len(b.text('#app')) > 30, b.page.evaluate('location.hash'))
 
+
+
+# ---------------------------------------------------------------- QA-dec2: Class 7 gym/mplay duplicates + UI polish (2 Dec 2026)
+def _answer_mplay_until_next(a, tries=5):
+    """Class 7+: select an enabled option, tap Check if present, wait for Next."""
+    for _ in range(tries):
+        if a.count('.jnext'): return 'next'
+        if a.count('.jend') and a.count('.jopt') == 0: return 'end'
+        en = a.page.locator('.jopt:not([disabled])')
+        if en.count() == 0:
+            a.page.wait_for_timeout(200); continue
+        en.first.click(); a.page.wait_for_timeout(180)
+        if a.count('.jcheck'):
+            a.q('.jcheck').first.click(); a.page.wait_for_timeout(480)
+        for __ in range(8):
+            if a.count('.jnext'): return 'next'
+            if a.count('.jcheck'): break
+            a.page.wait_for_timeout(120)
+    return 'stuck'
+
+
+def _play_mplay_stems(a, n=5):
+    stems = []
+    for _ in range(n):
+        say = a.page.evaluate("() => (document.querySelector('.jsay')||{}).innerText||''")
+        if say: stems.append(say)
+        st = _answer_mplay_until_next(a)
+        if st != 'next': break
+        a.q('.jnext').first.click(); a.page.wait_for_timeout(400)
+    return stems
+
+
+@check('QA-dec2: Math Gym and Class 7 chapter-quiz duplicates + UI polish', slow=True)
+def t_qa_dec2_dupes(T):
+    """Guards QA-dec2-01..06: gym de-dupe (forced RNG), mplay unique stems, title clip, settings tap targets."""
+    # --- QA-dec2-01 / 02: force Math.random so gymQ repeats without de-dupe ---
+    a = T.app(width=390, state=seed_state(role='student', cls=7, name='Meera', goal='keep', daily=10), route='home')
+    a.page.evaluate("""() => {
+      // Class 6-8 gymQ: m6 = R(4). Mode 1 → a=6+R(10), q = a².
+      // Feed the same draws repeatedly so without de-dupe the set is all '8² = ?'.
+      let i = 0;
+      const seq = [0.30, 0.20];   // R(4)→1, R(10)→2 → a=8
+      Math.random = function () { const v = seq[i % seq.length]; i++; return v; };
+    }""")
+    a.hash('gym'); a.page.wait_for_timeout(400)
+    gym = []
+    for _ in range(8):
+        q = a.page.evaluate("() => (document.querySelector('.jsay')||{}).innerText||''")
+        if q: gym.append(q)
+        if a.count('.jopt'):
+            a.q('.jopt').first.click(); a.page.wait_for_timeout(280)
+            if a.count('.jnext'):
+                a.q('.jnext').first.click(); a.page.wait_for_timeout(280)
+            else: break
+        else: break
+    a.shot('QA_dec2_gym_forced')
+    consec = [(i + 1, gym[i]) for i in range(len(gym) - 1) if gym[i] == gym[i + 1]]
+    T.sub('QA-dec2-01: Math Gym never repeats the previous prompt (forced RNG)', not consec, 'consec=%s gym=%s' % (consec, gym))
+    dups = [q for q, c in Counter(gym).items() if c > 1]
+    T.sub('QA-dec2-02: Math Gym prompts in one set are unique (forced RNG)', not dups, 'dups=%s gym=%s' % (dups, gym))
+
+    # --- QA-dec2-03: m7_p1_ch1 unique stems (pool of 4 fixed facts + warm-up) ---
+    b = T.app(width=390, state=seed_state(role='student', cls=7, name='Meera', goal='keep', daily=10), route='mplay/m7_p1_ch1')
+    b.page.wait_for_timeout(700)
+    stems = _play_mplay_stems(b, 5)
+    b.shot('QA_dec2_ch1_session')
+    stem_dups = [s for s, c in Counter(stems).items() if c > 1]
+    T.sub('QA-dec2-03: mplay/m7_p1_ch1 five questions have unique stems', len(stems) >= 4 and not stem_dups, 'n=%d dups=%s stems=%s' % (len(stems), stem_dups, stems))
+
+    # --- QA-dec2-04: m7_p1_ch8 no consecutive identical stems ---
+    c = T.app(width=390, state=seed_state(role='student', cls=7, name='Meera', goal='keep', daily=10), route='mplay/m7_p1_ch8')
+    c.page.wait_for_timeout(700)
+    stems8 = _play_mplay_stems(c, 5)
+    c.shot('QA_dec2_ch8_session')
+    consec8 = [(i + 1, stems8[i]) for i in range(len(stems8) - 1) if stems8[i] == stems8[i + 1]]
+    T.sub('QA-dec2-04: mplay/m7_p1_ch8 no consecutive identical stems', len(stems8) >= 4 and not consec8, 'consec=%s stems=%s' % (consec8, stems8))
+
+    # --- QA-dec2-05: warm-up title not clipped ---
+    d = T.app(width=390, state=seed_state(role='student', cls=7, name='Meera', goal='keep', daily=10), route='mplay/m7_p1_ch1')
+    d.page.wait_for_timeout(600)
+    clip = d.page.evaluate("""() => {
+      const t = document.querySelector('.jtitle');
+      if (!t) return {ok:false};
+      return {ok:true, text:t.innerText, sw:t.scrollWidth, cw:t.clientWidth, clipped:t.scrollWidth > t.clientWidth + 4};
+    }""")
+    d.shot('QA_dec2_title_clip')
+    T.sub('QA-dec2-05: mplay .jtitle is not clipped at 390', clip.get('ok') and not clip.get('clipped'), str(clip))
+
+    # --- QA-dec2-06: Settings legal links ≥ 44 px ---
+    e = T.app(width=390, state=seed_state(role='student', cls=7, name='Meera', goal='keep', daily=10), route='me')
+    e.page.wait_for_timeout(400)
+    e.q('#hdr button.iconbtn').last.click(); e.page.wait_for_timeout(450)
+    links = e.page.evaluate("""() => [...document.querySelectorAll('.sheet a')].map(a => ({
+      t: a.innerText.trim(), h: Math.round(a.getBoundingClientRect().height), w: Math.round(a.getBoundingClientRect().width)
+    }))""")
+    e.shot('QA_dec2_settings_links')
+    small = [L for L in links if L['h'] < 44]
+    T.sub('QA-dec2-06: Settings legal links are at least 44 px tall', links and not small, str(small or links))
+
+
+# ---------------------------------------------------------------- v34 desktop studio (3D tilt, sidebar, reduced-motion)
+@check('v34: desktop studio sidebar, 44px targets, chapter scroll, 3D tilt, reduced-motion')
+def t_v34_desktop(T):
+    """Class 7 at 1366x840: is-desktop, .dl-link sidebar, nav works, tilt engages, reduced-motion kills transforms.
+    Also asserts Print/Parent (and on shorter laptops more links) are not clipped by .dl-nav max-height (QA-v34-01)."""
+    a = T.app(width=1366, height=840, touch=False, state=seed_state(role='student', cls=7, name='Meera'), route='home')
+    a.page.wait_for_function(
+        "() => document.documentElement.classList.contains('is-desktop') && document.querySelectorAll('#desk-left .dl-link').length >= 8",
+        timeout=10000)
+    a.page.wait_for_timeout(200)
+    desk2 = a.page.evaluate("""() => {
+      const nav = document.querySelector('.dl-nav');
+      const nr = nav.getBoundingClientRect();
+      const clipped = [...document.querySelectorAll('#desk-left .dl-link')].filter(el => {
+        const r = el.getBoundingClientRect();
+        return !(r.top >= nr.top - 1 && r.bottom <= nr.bottom + 1);
+      }).map(el => el.textContent.trim());
+      return {
+        clipped, navCanScroll: nav.scrollHeight > nav.clientHeight + 2,
+        smallLinks: [...document.querySelectorAll('#desk-left .dl-link')].filter(el => el.getBoundingClientRect().height < 43.5).map(el => el.textContent.trim()),
+        smallCh: [...document.querySelectorAll('#desk-left .dl-ch')].filter(el => el.getBoundingClientRect().height < 43.5).length,
+        nLinks: document.querySelectorAll('#desk-left .dl-link').length,
+        deskVisible: (() => { const l = document.getElementById('desk-left'); return l && getComputedStyle(l).display !== 'none' && l.getBoundingClientRect().width > 40; })(),
+        isDesktop: document.documentElement.classList.contains('is-desktop'),
+        brand: !!document.querySelector('.desk-brand'),
+        overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        ch: (() => { const w = document.querySelector('.dl-chapters'); if (!w) return null; const b = w.scrollTop; w.scrollTop = 200; const o = { oy: getComputedStyle(w).overflowY, moved: w.scrollTop > b }; w.scrollTop = b; return o; })()
+      };
+    }""")
+    T.sub('v34: html.is-desktop and #desk-left visible at 1366x840 for Class 7', desk2['isDesktop'] and desk2['deskVisible'], str(desk2))
+    T.sub('v34: desk-brand logo present', desk2['brand'])
+    T.sub('v34: sidebar has 10 main .dl-link routes', desk2['nLinks'] == 10, 'n=%d' % desk2['nLinks'])
+    T.sub('v34: every .dl-link is at least 44 px tall', not desk2['smallLinks'], str(desk2['smallLinks'][:4]))
+    T.sub('v34: every .dl-ch is at least 44 px tall (or none yet)', desk2['smallCh'] == 0, 'small=%d' % desk2['smallCh'])
+    T.sub('v34: .dl-chapters is scrollable', desk2['ch'] and desk2['ch']['oy'] in ('auto', 'scroll', 'overlay') and desk2['ch']['moved'], str(desk2['ch']))
+    T.sub('v34: Learn Home has no horizontal overflow at 1366', not desk2['overflow'])
+    # QA-v34-01: after 44px targets, Print + Parent (and more on short laptops) sit under .dl-nav max-height:52%
+    T.sub('v34/QA-v34-01: every .dl-link fully visible in .dl-nav without scrolling (Print/Parent not clipped)', not desk2['clipped'], 'clipped=%s' % desk2['clipped'])
+
+    # each sidebar link navigates and keeps the sidebar
+    bad_nav = []
+    for href in a.page.evaluate("() => [...document.querySelectorAll('#desk-left .dl-link')].map(a => a.getAttribute('href'))"):
+        a.q('#desk-left a.dl-link[href="%s"]' % href).click()
+        a.page.wait_for_timeout(350)
+        ok = a.page.evaluate("""(href) => {
+          const hash = location.hash;
+          const left = document.getElementById('desk-left');
+          const visible = left && getComputedStyle(left).display !== 'none' && left.getBoundingClientRect().width > 40;
+          const on = !!document.querySelector('#desk-left a.dl-link.on[href="' + href + '"]');
+          const overflow = document.documentElement.scrollWidth > innerWidth + 1;
+          return { hash, visible, on, overflow, ok: hash.indexOf(href.replace('#','')) >= 0 || hash.startsWith(href) };
+        }""", href)
+        if not (ok['visible'] and ok['on'] and not ok['overflow']):
+            bad_nav.append('%s -> %s vis=%s on=%s ov=%s' % (href, ok['hash'], ok['visible'], ok['on'], ok['overflow']))
+    T.sub('v34: each of 10 sidebar links navigates, stays highlighted, no overflow', not bad_nav, '; '.join(bad_nav[:4]))
+
+    # 3D tilt on .item (stuck list)
+    a.hash('stuck'); a.q('#app .item').first.wait_for()
+    a.page.wait_for_timeout(200)
+    box = a.q('#app .item').first.bounding_box()
+    if box:
+        a.page.mouse.move(box['x'] + box['width'] * 0.2, box['y'] + box['height'] * 0.8)
+        a.page.wait_for_timeout(40)
+        a.page.mouse.move(box['x'] + box['width'] * 0.85, box['y'] + box['height'] * 0.15)
+        a.page.wait_for_timeout(120)
+    tilt = a.page.evaluate("""() => {
+      const el = document.querySelector('.item');
+      if (!el) return {ok:false};
+      const cs = getComputedStyle(el);
+      return {
+        ok: true, tilting: el.classList.contains('tilting'), tilt3d: el.classList.contains('tilt3d'),
+        rx: el.style.getPropertyValue('--rx'), ry: el.style.getPropertyValue('--ry'),
+        overflow: cs.overflow, transform: cs.transform
+      };
+    }""")
+    T.sub('v34: .item hover sets tilt3d+tilting and --rx/--ry', tilt.get('tilting') and tilt.get('tilt3d') and bool(tilt.get('rx')), str(tilt))
+    T.sub('v34: tilt cards use overflow visible (lift not self-clipped)', tilt.get('overflow') == 'visible', str(tilt.get('overflow')))
+    a.shot('v34_tilt_stuck')
+
+    # dark theme no overflow
+    if a.count('.desk-theme-btn'):
+        a.q('.desk-theme-btn').click(); a.page.wait_for_timeout(200)
+        theme = a.page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+        ov = a.page.evaluate("() => document.documentElement.scrollWidth > innerWidth + 1")
+        T.sub('v34: dark theme toggles and does not overflow', theme == 'dark' and not ov, 'theme=%s ov=%s' % (theme, ov))
+        a.shot('v34_dark')
+
+    # reduced-motion: new context so desktop.js sees reduce at init
+    b = T.app(width=1366, height=840, touch=False, state=seed_state(role='student', cls=7, name='Meera'), route='stuck')
+    b.page.emulate_media(reduced_motion='reduce')
+    b.reload()
+    b.page.wait_for_function(
+        "() => document.documentElement.classList.contains('is-desktop') && document.querySelector('#app .item')",
+        timeout=10000)
+    box = b.q('#app .item').first.bounding_box()
+    if box:
+        b.page.mouse.move(box['x'] + 8, box['y'] + 8)
+        b.page.wait_for_timeout(30)
+        b.page.mouse.move(box['x'] + box['width'] * 0.9, box['y'] + box['height'] * 0.1)
+        b.page.wait_for_timeout(120)
+    rm = b.page.evaluate("""() => {
+      const el = document.querySelector('.item');
+      const dl = document.querySelector('.dl-link');
+      if (dl) { const r = dl.getBoundingClientRect(); /* hover via class check after mouse in caller */ }
+      return {
+        reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        tilting: el && el.classList.contains('tilting'),
+        rx: el ? el.style.getPropertyValue('--rx') : '',
+        transform: el ? getComputedStyle(el).transform : null,
+        dlTransform: dl ? getComputedStyle(dl).transform : null
+      };
+    }""")
+    if b.count('.dl-link') >= 2:
+        bb = b.q('.dl-link').nth(1).bounding_box()
+        if bb:
+            b.page.mouse.move(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2)
+            b.page.wait_for_timeout(80)
+    rm2 = b.page.evaluate("""() => {
+      const el = document.querySelector('.item');
+      const dl = document.querySelector('.dl-link:hover, .dl-link');
+      return {
+        tilting: el && el.classList.contains('tilting'),
+        rx: el ? el.style.getPropertyValue('--rx') : '',
+        itemT: el ? getComputedStyle(el).transform : null,
+        dlT: dl ? getComputedStyle(dl).transform : null
+      };
+    }""")
+    T.sub('v34: prefers-reduced-motion: reduce skips 3D tilt (--rx empty, not tilting)', rm.get('reduced') and not rm2.get('tilting') and not rm2.get('rx'), str({'init': rm, 'hover': rm2}))
+    id_ok = (rm2.get('itemT') in (None, 'none', 'matrix(1, 0, 0, 1, 0, 0)')) and (rm2.get('dlT') in (None, 'none', 'matrix(1, 0, 0, 1, 0, 0)'))
+    T.sub('v34: reduced-motion keeps hover transforms identity on .item and .dl-link', id_ok, str(rm2))
+    b.shot('v34_reduced')
+
+    # Middle→Class 7 onboarding still reaches Learn Home (mobile, then desktop shell after)
+    c = T.app(width=390, height=844, route='')
+    onboard(c, 7, mode='go')
+    T.sub('v34: Middle→Class 7 Start Chapter 1 opens #/mlearn/m7_…', c.page.evaluate('location.hash').startswith('#/mlearn/m7_'), c.page.evaluate('location.hash'))
+    c.hash('home'); c.page.wait_for_timeout(200)
+    tabs = c.q('#tabs a').evaluate_all("els=>els.map(e=>e.getAttribute('data-tab'))")
+    T.sub('v34: after onboarding, Learn Home shows learner tabs %s' % LEARNER_TABS, tabs == LEARNER_TABS, str(tabs))
+    T.sub('v34: mobile Learn Home has no horizontal overflow', c.page.evaluate('() => document.documentElement.scrollWidth <= innerWidth + 1'))
+    c.shot('v34_onb_home_390')
 
 
 # ================================================================== main

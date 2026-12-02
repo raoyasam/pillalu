@@ -1,4 +1,4 @@
-# MathBridge design system (as built, updated 26 Nov 2026, Cycle 1 Round A)
+# MathBridge design system (as built, updated 2 Dec 2026, v35 ceramic + Khan-inspired mastery cues)
 
 This describes what `css/app.css`, `js/app.js` and `js/roles.js` really do today, so new work stays consistent. It is a record, not a wish list. Proposed changes live in [reports/ux.md](reports/ux.md). Where the code breaks a rule below, the rule says so under "Known gaps".
 
@@ -38,7 +38,7 @@ Hard-coded colours that are not tokens yet (a real part of the look): hero gradi
 
 **Mastery levels** (stars and teacher dots). Level 0 outline only (star outline `#7A7466`, dot letters `--muted`, both 3:1 or better; the star colour is overridden in CSS because the SVG attribute is in JS), 1 orange `#FF9F43` ("needs a light"), 2 yellow `#FFD66B` ("glowing"), 3 pale yellow `#FFE88A` or `#FFF3B0` with an orange ring `#E08A00` ("shining"), planned = dashed circle ("coming soon"). Stars carry shape and a word in the legend; teacher dots (`.dot.lv0..lv3`) are colour plus a letter only.
 
-Light theme only (`color-scheme: light`). No dark mode.
+Light theme is the default. Dark mode is available via Settings Appearance and the desktop `D` key (`html[data-theme="dark"]` token overrides in `css/app.css`).
 
 ## 3. Typography
 
@@ -86,9 +86,19 @@ Light theme only (`color-scheme: light`). No dark mode.
 ## 6. Navigation pattern
 
 - Role gate first (`welcome`), role remembered in `localStorage`, changeable in Settings or Account.
-- Four bottom tabs per role, priority order: Student Home, Stuck?, Textbook, Stars. Parent This week, My child, How to help, Account. Teacher Class, Syllabus, Teach, Account.
-- Header has the language switch and Settings on every screen (in lessons it scrolls away). The role chip is on its way out (B-007): role and a link to the profile page move into Settings.
+- **First visit:** any route to `#/home` (and the learner shell) with `state.cls` empty shows the stage → class onboarding (`js/roles.js`). That is intentional gating, not a router bug. Aliases: `#/why` → `#/stuck`, `#/report` → `#/family`, `#/lessons` → `#/home`. `#/settings` opens the Settings sheet over Home.
+- **Learner bottom tabs (as built, Classes 1–12):** five tabs — Learn Home, Practice, Bridges, Textbook, Me (`TABS.learner` in `js/app.js`; owner kept Textbook, 30 Nov 2026). Older four-tab maps (student / junior / middle / parent / teacher) remain in code for legacy roles.
+- **Desktop Studio (≥ 1024 px):** `js/desktop.js` toggles `html.is-desktop`, hides `#tabs`, and mounts `#desk-left` / `#desk-right` (right dock from 1280 px). Sidebar `.dl-link` rows only render when `cls` is set; without a class, `desk-onb` keeps the onboarding column full-width. Brand, theme (D) and focus (F) live in the floating header.
+- Header has the language switch and Settings on every screen (in lessons it scrolls away).
 - Detail goes in bottom sheets (star, chapter, teaching notes, settings). Lessons take over the screen and hide the tabs.
+
+### v34 spatial / ceramic notes (as built)
+
+- Ceramic slab shadows and pointer-fine hover lifts live at the end of `css/app.css`; desktop extras in `css/desktop.css` inside `@media (min-width: 1024px)`.
+- Cursor tilt (`init3DTilt` in `js/desktop.js`) runs only when `(hover: hover) and (pointer: fine)` and not `prefers-reduced-motion`. CSS hover perspective transforms are also zeroed under reduced motion.
+- Tilt targets (`.item`, `.subj-chip`, `.jopt`, `.optbtn`) use `overflow: visible` so lifts are not clipped; sheen is a `::before` with `border-radius: inherit`.
+- Animated hamsa mark: `icons/icon.svg` (and PNG exports); SVG animations honour `prefers-reduced-motion`. Cache bump: `mathbridge-v34` in `sw.js`.
+- Dark mode tokens under `html[data-theme="dark"]` are live (Settings Appearance + desktop D key).
 
 ## 7. Accessibility as built
 

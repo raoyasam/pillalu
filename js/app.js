@@ -457,7 +457,14 @@
     }
     var open = { welcome: 1, signup: 1, login: 1, account: 1 };   // reachable without a role
     var GONE = { welcome: 1, signup: 1, login: 1, account: 1, parent: 1, pchild: 1, phelp: 1, tclass: 1, tsyl: 1, tteach: 1 };
+    /* Old / alternate names: rewrite the hash so the URL matches what the child sees. */
+    var ALIAS = { why: 'stuck', report: 'family', lessons: 'home' };
     if (GONE[p[0]]) { location.replace('#/home'); return; }
+    if (ALIAS[p[0]]) {
+      location.replace('#/' + ALIAS[p[0]] + (p.length > 1 ? '/' + p.slice(1).join('/') : ''));
+      return;
+    }
+    if (p[0] && !own(VIEWS, p[0])) { location.replace('#/home'); return; }
     state.role = 'student';
     var name = own(VIEWS, p[0]) ? p[0] : 'home';
     if (!state.role && !open[name]) name = 'welcome';
@@ -1189,7 +1196,11 @@
   }
 
   /* ================= boot ================= */
-  VIEWS.settings = function () { go('home'); };
+  /* #/settings must open the gear sheet (not dump the child on Home with a lying URL). */
+  VIEWS.settings = function (el) {
+    try { VIEWS.home(el, []); } catch (e) { el.appendChild(h('p', { class: 'muted center' }, '…')); }
+    setTimeout(function () { openSettings(); }, 0);
+  };
 
   /* Small internal API so roles.js (welcome, sign-up, parent and teacher areas) can reuse the same helpers. */
   function sheetWith(label, kids) {

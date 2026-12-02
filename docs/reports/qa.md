@@ -5,6 +5,93 @@ Suite: `python3 tools/e2e.py [--base URL] [--only TEXT] [--skip-net] [--skip-slo
 Screenshots: `/private/tmp/claude-501/-Users-suhaan-Desktop-MathBridge/234b41cf-9890-44c0-9436-c1dba067f114/scratchpad/qa/` (called `QA/` below); round 2 used `.../scratchpad/qa2/` (called `QA2/`).
 
 
+# Hunt: Class 7 duplicates + UI @390 / @1366 (2 Dec 2026)
+
+Scope: adversarial Playwright pass on Class 7 (seeded `mathbridge.proto.v1` + `mathbridge.profiles.v1`), mobile 390×844 and desktop 1366×840. Focus: duplicate quiz/probe prompts, stuck flows, console errors, overflow, settings/tabs polish. Evidence: `QA/hunt-dec2/` = `/private/tmp/claude-501/-Users-suhaan-Desktop-MathBridge/234b41cf-9890-44c0-9436-c1dba067f114/scratchpad/qa/hunt-dec2/`.
+
+### Health summary
+- **Seeded Class 7 home:** healthy after init-script seed (cls 7, name Meera, learner tabs Learn/Practice/Bridges/Textbook/Me). Bottom tabs navigate; Settings gear opens a scrollable sheet; gym sets `in-play` and hides tabs; Check+Next chapter quizzes complete; Class challenge finishes 10 questions; Practice and Playground render; no console/page errors in the hunt; no horizontal overflow on home/practice/bridges/book/me/family/about/playground/map at 390.
+- **Desktop 1366:** `is-desktop`, sidebar 10 links, no clip regression of QA-v34-01, links navigate to non-empty screens.
+- **Scratchpad (✏️):** opens a `pad-canvas` overlay (works; not a dead control).
+
+### Bugs (severity order)
+
+#### QA-dec2-01 (P1) Math Gym can show the exact same question twice in a row
+- **Steps:** Class 7 → Practice → 2-Min Math Gym. Answer through an 8-question set (tap option; gym has no Check). Watch the prompt text on consecutive items. Reproduced on mobile 390 and desktop 1366.
+- **Expected:** no two consecutive gym prompts are identical (`ask` should de-dupe like `#/mplay`).
+- **Actual:** `gymQ()` has no memory of the last prompt. Hit rate ~1/6 to 1/16 sets. Example mobile set: Q1=`14² = ?`, Q2=`14² = ?` (then `12²`, …). Desktop: Q4/Q5 both `14² = ?`.
+- **Evidence:** `QA/hunt-dec2/QA-gym-consec-a.png`, `QA/hunt-dec2/QA-gym-consec-b.png`, `QA/hunt-dec2/QA-desk-gym-consec-a.png`, `QA/hunt-dec2/QA-desk-gym-consec-b.png`; set `QA/hunt-dec2/QA-gym-consec-set-q1.png`…`q8.png`. Root: `js/tabs.js` `V.gym` / `gymQ` (no `last` key).
+- **Test:** `QA-dec2-01: Math Gym never repeats the previous prompt (forced RNG)`.
+
+#### QA-dec2-02 (P2) Math Gym can repeat an identical prompt later in the same set
+- **Steps:** Same as QA-dec2-01; compare all 8 prompts in one set.
+- **Expected:** each prompt in a set is unique (or at least not an exact string match).
+- **Actual:** e.g. desktop set with `10% of 100 = ?` as Q4 and Q8 (`QA/hunt-dec2/QA-desk-gym-sess-q*.png`). Same root cause as QA-dec2-01 (no session de-dupe).
+- **Evidence:** `QA/hunt-dec2/QA-desk-gym-sess-q4.png`, `QA/hunt-dec2/QA-desk-gym-sess-q8.png`.
+- **Test:** `QA-dec2-02: Math Gym prompts in one set are unique (forced RNG)`.
+
+#### QA-dec2-03 (P2) Chapter quiz (`#/mplay`) only de-dupes against the previous item, so the same fact returns mid-session
+- **Steps:** Class 7 → `#/mplay/m7_p1_ch1` (or Practice → chapter quiz). Answer all 5 questions (select + Check + Next). Compare `.jsay` texts.
+- **Expected:** no identical question stem repeats in one 5-question session.
+- **Actual:** `make()` only skips when `key === sess.last` (`js/middle.js`). Pool for `m7_p1_ch1` is **four fixed templates**, so after the Class 6 warm-up the four main items easily collide. Example: Q3 and Q5 both `Round 4,680 to the nearest 1,000.` (options reshuffled). Kids notice “I just did this.”
+- **Evidence:** `QA/hunt-dec2/QA-ch1-q3.png`, `QA/hunt-dec2/QA-ch1-q5.png`.
+- **Test:** `QA-dec2-03: mplay/m7_p1_ch1 five questions have unique stems`.
+
+#### QA-dec2-04 (P2) Fractions chapter quiz stacks the same stem back-to-back (“Divide these fractions:”)
+- **Steps:** `#/mplay/m7_p1_ch8`, play five questions. Read `.jsay` on consecutive items.
+- **Expected:** consecutive items feel like different tasks (vary the stem, or avoid same stem twice in a row).
+- **Actual:** numbers change but the stem often repeats consecutively (e.g. Q3–Q4 both `Divide these fractions:` with different pics). Across 8 sessions, 13 consecutive same-stem pairs; one session served four divides in a row. De-dupe key is `say|ans`, so different answers slip through and the child still reads the same sentence.
+- **Evidence:** `QA/hunt-dec2/QA-ch8-q3.png`, `QA/hunt-dec2/QA-ch8-q4.png` (and `ch8-samesay-r*.png` from the hunt).
+- **Test:** `QA-dec2-04: mplay/m7_p1_ch8 no consecutive identical stems`.
+
+#### QA-dec2-05 (P2) Warm-up title in the mplay top bar is clipped at 390
+- **Steps:** Class 7, `#/mplay/m7_p1_ch1` at 390×844. Read the centre `.jtitle` (warm-up bridge line).
+- **Expected:** full title readable, or truncates with ellipsis/`title` tooltip without cutting mid-glyph unnoticed.
+- **Actual:** `scrollWidth` 314 vs `clientWidth` 196 — e.g. `🌉 Warm-up bridge: Number Play (Class 6)` is clipped beside ✏️/📖.
+- **Evidence:** `QA/hunt-dec2/QA-title-clip.png`.
+- **Test:** `QA-dec2-05: mplay .jtitle is not clipped at 390`.
+
+#### QA-dec2-06 (P2) Settings footer links are ~19 px tall (under 44 px)
+- **Steps:** Me → gear → Settings sheet. Measure About Pillalu / Privacy Policy / Disclaimer.
+- **Expected:** tap targets ≥ 44 px (TEAM.md).
+- **Actual:** plain `<a>` links ~19×71–93 px.
+- **Evidence:** `QA/hunt-dec2/QA-settings-links.png`.
+- **Test:** `QA-dec2-06: Settings legal links are at least 44 px tall`.
+
+### Not bugs / notes
+- Seed via `localStorage` after first paint without reload leaves onboarding up; e2e init-script seed is correct.
+- Class 7 answers need **Check** after selecting (shell `checker`); not a stuck bug.
+- Diagnosis advances on option tap (no Next on the probe card); earlier “Next disabled” was a harness false positive.
+- Angle warm-up (`m6_ch2`) includes fixed 90°/180° in a 4-way pick — variety is limited by design; not filed.
+
+**Not tested:** offline SW after this hunt; Hindi full chapter play-through; real phone; parent/teacher (retired); slow 3G; screen reader on clipped title.
+
+---
+
+# v34 UX fix pass: 3D hover + logo + desktop nav targets (2 Dec 2026)
+
+Scope: claimed fixes in `css/desktop.css` (media-query brace scope, 44px `.dl-link`/`.dl-ch`, scrollable chapters, reduced-motion hover kill) and `css/app.css` / `js/desktop.js` (tilt cards, overflow, reduced-motion). Local `http://localhost:8080`. Evidence folder `QA/v34/` = `/private/tmp/claude-501/-Users-suhaan-Desktop-MathBridge/234b41cf-9890-44c0-9436-c1dba067f114/scratchpad/qa/v34/`. Suite: `python3 tools/e2e.py --only 'v34:' --skip-net` → **16 passed, 1 failed** (QA-v34-01 below).
+
+### Health summary
+- **Onboarding → Learn Home:** healthy. Clear storage → Middle → Class 7 → Keep up → 10 min → Start Chapter 1 opens `#/mlearn/m7_p1_ch1`; `#/home` shows “Ready for maths?” / Hindi “गणित के लिए तैयार?”; learner tabs `home, practice, bridges, book, me`; no console errors; no horizontal overflow at 390.
+- **Desktop sidebar / tabs:** healthy for navigation. At 1366×840, `html.is-desktop`, `#desk-left` visible (262px), Pillalu desk-brand, 10 `.dl-link` routes each navigate and stay highlighted, chapters scroll (15 Class 7), dark+light About OK, no page overflow, no console errors. Mobile bottom tabs navigate; Settings gear opens sheet; `#/stuck`, `#/map`, `#/family`, `#/practice`, `#/gym`, `#/about` OK (gym hides tabs via `in-play`, intentional).
+- **v34 hover:** works. Pointer over `.item` on `#/stuck` sets `tilt3d`+`tilting`, `--rx`/`--ry` (~3°), `matrix3d` lift; card `overflow: visible`. With `prefers-reduced-motion: reduce`, JS skips tilt (`rx` empty, not tilting) and CSS forces identity transforms on `.item` / `.dl-link`.
+
+### Bugs (severity order)
+
+#### QA-v34-01 (P2) Desktop `.dl-nav` clips Print & Parent after 44px targets
+- **Steps:** Class 7 student, viewport 1366×840 (also 1280×720, 1024×768). Open `#/home`. Look at left sidebar main links without scrolling `.dl-nav`.
+- **Expected:** all 10 `.dl-link` rows fully visible (or a clear scroll cue), including Print Gap Sheet and Parent & Report, while keeping ≥44px hit targets.
+- **Actual:** `.dl-nav { max-height: 52%; overflow-y: auto }` + 44px rows → nav height ~383px vs content ~476px. At 1366×840, **Print Gap Sheet** shows ~5px and **Parent & Report** is fully below the clip. At 1280×720, **NCERT Textbooks** and **Star Map** are also hidden. Links still work if the user discovers the nav scrolls; Family is also in the header.
+- **Evidence:** `QA/v34/60-nav-fold.png`, `QA/v34/63-navclip-1366.png`, `QA/v34/63-navclip-1280x720.png`; measure `clipped=['Print Gap Sheet','Parent & Report']`.
+- **Test:** `v34/QA-v34-01: every .dl-link fully visible in .dl-nav without scrolling` — **FIXED** 2 Dec 2026 (removed 52% cap; chapters scroll in leftover space; short-laptop fallback at `max-height: 700px`). Re-check @ 1366×840 & 1280×720: `clipped=[]`, all 10 routes navigate.
+
+No open P0/P1 from this v34 pass. `desktop.css` brace balance holds.
+
+**Not tested:** real laptop trackpad hover feel; Safari; slow 3G on desktop shell; offline SW after desktop.css/js cache bump; Hindi native wording of sidebar (“कहाँ अटकन है?” looks off — hand to localization); whether chapter ellipsis + `title` is enough for screen readers.
+
+---
+
 # Owner change: open student-only app, Classes 1 to 5, Bridges (27 Nov 2026, later)
 
 Scope: the change in `docs/BACKLOG.md` "Owner change, 27 Nov 2026 (later)". `tools/e2e.py` updated to match:

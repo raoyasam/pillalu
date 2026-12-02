@@ -188,3 +188,67 @@ Backlog B-002 and spec P0 item 4. Nothing here is built; it needs a maths-schola
 - Lesson widgets were only checked at the first state of each stage on one lesson (`fraction_meaning`) at 320 and 390 px; drag and draw interactions, the other three lessons, quiz feedback states and the celebration screen were not driven. Diagnosis was only started, not completed.
 - Landscape orientation, text-size scaling to 200 percent, high-contrast and forced-colours modes, and the live site (maths.yasam.in) were not checked.
 - No real child, parent or teacher was observed; severity is my judgement from the screens.
+
+---
+
+# UX audit + fix pass — v34 ceramic / desktop studio (2 Dec 2026)
+
+Author: ux-designer. Local only (`http://localhost:8080`). No commit, no deploy. Screenshots: `/private/tmp/claude-501/-Users-suhaan-Desktop-MathBridge/234b41cf-9890-44c0-9436-c1dba067f114/scratchpad/ux-v34/`.
+
+## v34 status
+
+Ceramic slab shadows, pointer-fine chromatic hover, and `init3DTilt` are live on stage/list cards and About subject chips. Animated 3D hamsa is in `icons/*`; SW cache `mathbridge-v34`. Dark About reads well. Desktop sidebar appears at ≥1024 px when `cls` is set (`html.is-desktop`).
+
+## Findings
+
+### UX-v34-01 (P1) Desktop sidebar nav + chapter rows under 44 px — **fixed**
+- **Where:** `.dl-link` (~42 px), `.dl-ch` (~35 px), `.dl-foot a` in `css/desktop.css`.
+- **Why it hurts:** DESIGN / WCAG target size; parents on a trackpad still miss short rows, and Hindi chapter titles sit in a cramped hit area.
+- **Fix:** `min-height: 44px` on `.dl-link`, `.dl-ch`, `.dl-foot a`; scrollable `.dl-nav` (`max-height: 52%`) + `.dl-chapters { min-height: 0 }` so chapters are not trapped under the foot.
+- **Evidence:** before `audit2.json` tap failures; after re-check `linkH/chH/footH` all 44, `bad: []`, `1366-home-after.png`.
+
+### UX-v34-02 (P1) `desktop.css` v34 block leaked outside `@media (min-width: 1024px)` — **fixed**
+- **Where:** premature `}` after `.desk-focus-btn.on`; `.dl-foot` and v34 hover rules were global.
+- **Why it hurts:** studio hover transforms could apply to stray markup below 1024 px; brace mismatch made future edits unsafe.
+- **Fix:** moved `.dl-foot` + v34 desktop hovers + reduced-motion overrides inside the 1024 px media query.
+- **Evidence:** brace delta 0; 800 px probe keeps `#desk-left` static/not studio-fixed.
+
+### UX-v34-03 (P2) v34 hover tilt not fully reduced-motion safe in CSS — **fixed**
+- **Where:** `@media (hover: hover)` perspective lifts in `css/app.css`; JS tilt already bailed on RM.
+- **Why it hurts:** vestibular users still got instant spring transforms (transitions already off).
+- **Fix:** RM block zeroes tilt/`::before` sheen and hover transforms; desktop studio lifts likewise.
+- **Evidence:** `reduced-motion-tilt` (JS off); after fix `hasRmRule: true`.
+
+### UX-v34-04 (P2) `overflow: hidden` on ceramic interactive cards — **fixed**
+- **Where:** `.item`, `.subj-chip`, `.jopt`, `.optbtn` v34 rules.
+- **Why it hurts:** clips icon scale / slab lift beside neighbouring path nodes.
+- **Fix:** `overflow: visible` + `isolation` on `.tilt3d`.
+
+### UX-v34-05 (note, not a bug) `#/home` shows stage picker when `cls` empty
+- **Where:** `V.home` gate in `js/roles.js`.
+- **Why:** intentional first-run onboarding; tabs/sidebar stay hidden via `desk-onb` / no tabs until class is chosen.
+- **Evidence:** `390-incomplete-home.png`, `1366-fresh.png`.
+
+### UX-v34-06 (P2, open) Five learner tabs vs DESIGN “at most four”
+- **Where:** `TABS.learner` in `js/app.js` (owner 30 Nov 2026).
+- **Why it hurts:** labels compress at 320 px; reading load for Class 1–5.
+- **Fix:** documented in `docs/DESIGN.md` as as-built; product trim is a PM call, not this pass.
+
+### UX-v34-07 (P2, open) Desktop left nav lists 10 destinations
+- **Where:** `renderLeft` in `js/desktop.js`.
+- **Why it hurts:** competes with “one obvious action”; short laptop heights need scrolling (now works).
+- **Fix:** hand to frontend/PM to prioritise ≤6 primary links; not changed here.
+
+## Fixes applied (files)
+
+- `css/desktop.css` — media-query brace, 44 px targets, scroll regions, RM studio hovers
+- `css/app.css` — overflow/tilt sheen, RM hover/tilt kill switch
+- `docs/DESIGN.md` — learner tabs, desktop gate, v34 notes
+- `docs/reports/ux.md` — this section
+
+## Remaining risks
+
+- Five-tab mobile dock and 10-link desktop nav still exceed “one glance” priority (P2).
+- Sheet focus trap / Escape still open (B-023).
+- Not re-run: full `e2e.py`, real Android phone, TalkBack, 200% text, offline SW behaviour after cache bump.
+- Class 1–5 home copy still wordy vs picture-first rule (handoff, not layout).

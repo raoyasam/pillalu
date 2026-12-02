@@ -144,6 +144,18 @@
     for (var k in (more || {})) q[k] = more[k];
     return q;
   }
+  /* Uniqueness key for a session: stem + expression + answer (avoids identical back-to-back prompts). */
+  function qKey(q) {
+    var picTxt = '';
+    try {
+      if (q.pic) {
+        if (typeof q.pic === 'string') picTxt = q.pic;
+        else if (q.pic.textContent) picTxt = q.pic.textContent;
+        else if (q.pic.outerHTML) picTxt = q.pic.outerHTML.slice(0, 160);
+      }
+    } catch (e) {}
+    return txt(q.say) + '|' + picTxt.replace(/\s+/g, ' ').trim() + '|' + String(q.ans);
+  }
 
   /* ================= 39 NCERT QUESTION GENERATORS ================= */
   var MGEN = {};
@@ -257,12 +269,14 @@
         mathBox('{' + num + '/' + den + '} = ?'), opts, ans,
         T('Divide both numerator and denominator by ' + k + ': ' + num + '÷' + k + ' = ' + n + ', ' + den + '÷' + k + ' = ' + d + ' → ' + ans + '.', 'अंश और हर दोनों को ' + k + ' से भाग दो → ' + ans + '।'));
     }
-    var pairs = [[1, 2, 1, 3, 5, 6], [1, 2, 1, 4, 3, 4], [1, 3, 1, 4, 7, 12], [2, 3, 1, 6, 5, 6], [1, 4, 2, 3, 11, 12], [1, 2, 1, 6, 2, 3]];
+    /* Avoid {1/2}+{1/3} here: that exact sum is the add_unlike lesson + Spot-the-Mistake classic. */
+    var pairs = [[2, 5, 1, 4, 13, 20], [1, 2, 1, 4, 3, 4], [1, 3, 1, 4, 7, 12], [2, 3, 1, 6, 5, 6], [1, 4, 2, 3, 11, 12], [1, 2, 1, 6, 2, 3]];
     var p = pick(pairs), ans2 = '{' + p[4] + '/' + p[5] + '}';
     var wrong1 = '{' + (p[0] + p[2]) + '/' + (p[1] + p[3]) + '}';
     var opts2 = [ans2, wrong1, '{' + (p[4] + 1) + '/' + p[5] + '}', '{' + Math.max(1, p[4] - 1) + '/' + p[5] + '}'];
-    return Q(T('Add these fractions:', 'इन भिन्नों को जोड़ो:'),
-      mathBox('{' + p[0] + '/' + p[1] + '} + {' + p[2] + '/' + p[3] + '} = ?'), shuffle(opts2), ans2,
+    var addExpr = '{' + p[0] + '/' + p[1] + '} + {' + p[2] + '/' + p[3] + '}';
+    return Q(T('Add: ' + addExpr + ' = ?', 'जोड़ो: ' + addExpr + ' = ?'),
+      mathBox(addExpr + ' = ?'), shuffle(opts2), ans2,
       T('Make a common denominator first, then add the numerators to get ' + ans2 + '.', 'पहले हर बराबर करो, फिर अंश जोड़ो: ' + ans2 + '।'));
   };
 
@@ -313,10 +327,14 @@
       [T('How many lakhs make 1 million?', '1 मिलियन में कितने लाख होते हैं?'), [10, 100, 1000, 1], 10, T('1 million = 10,00,000 = 10 lakhs.', '1 मिलियन = 10,00,000 = 10 लाख।')],
       [T('How many lakhs make 1 crore?', '1 करोड़ में कितने लाख होते हैं?'), [10, 100, 1000, 50], 100, T('1 crore = 1,00,00,000 = 100 lakhs.', '1 करोड़ = 1,00,00,000 = 100 लाख।')],
       [T('How many millions make 1 crore?', '1 करोड़ में कितने मिलियन होते हैं?'), [1, 10, 100, 1000], 10, T('1 crore = 10,000,000 = 10 million.', '1 करोड़ = 10,000,000 = 10 मिलियन।')],
-      [T('Round 4,680 to the nearest 1,000.', '4,680 को निकटतम 1,000 तक सन्निकट करो।'), [4000, 4600, 4700, 5000], 5000, T('The hundreds digit is 6 (≥ 5), so 4,680 rounds up to 5,000.', 'सैकड़े का अंक 6 (≥ 5) है, इसलिए 4,680 → 5,000।')]
+      [T('Round 4,680 to the nearest 1,000.', '4,680 को निकटतम 1,000 तक सन्निकट करो।'), [4000, 4600, 4700, 5000], 5000, T('The hundreds digit is 6 (≥ 5), so 4,680 rounds up to 5,000.', 'सैकड़े का अंक 6 (≥ 5) है, इसलिए 4,680 → 5,000।')],
+      [T('How many thousands make 1 lakh?', '1 लाख में कितने हज़ार होते हैं?'), [10, 100, 1000, 10000], 100, T('1 lakh = 1,00,000 = 100 thousands.', '1 लाख = 1,00,000 = 100 हज़ार।')],
+      [T('Round 7,350 to the nearest 100.', '7,350 को निकटतम 100 तक सन्निकट करो।'), [7300, 7400, 7000, 7350], 7400, T('The tens digit is 5, so 7,350 rounds up to 7,400.', 'दहाई का अंक 5 है, इसलिए 7,350 → 7,400।')],
+      [T('Which is greater: 2 million or 25 lakh?', 'कौन बड़ा है: 2 मिलियन या 25 लाख?'), [T('2 million', '2 मिलियन'), T('25 lakh', '25 लाख'), T('Equal', 'बराबर'), T('Cannot say', 'कह नहीं सकते')], T('25 lakh', '25 लाख'), T('2 million = 20 lakh, and 25 lakh is larger than 20 lakh.', '2 मिलियन = 20 लाख, और 25 लाख 20 लाख से बड़ा है।')],
+      [T('Write the place value of 6 in 46,08,215 (Indian system).', 'भारतीय पद्धति में 46,08,215 में 6 का स्थानीय मान लिखो।'), [T('6 lakh', '6 लाख'), T('60 thousand', '60 हज़ार'), T('6 thousand', '6 हज़ार'), T('6 crore', '6 करोड़')], T('6 lakh', '6 लाख'), T('In 46,08,215 the 6 sits in the lakhs place → 6,00,000.', '46,08,215 में 6 लाखों के स्थान पर है → 6,00,000।')]
     ];
     var p = pick(qs);
-    return Q(p[0], null, shuffle(p[1]), p[2], p[3], { show: fmt });
+    return Q(p[0], null, shuffle(p[1].slice()), p[2], p[3], { show: fmt });
   };
 
   // Class 7 Part I Ch 2: Arithmetic Expressions
@@ -410,8 +428,12 @@
     var opts = [ans];
     var f1 = '{' + (rn + 1) + '/' + (rd === 1 ? 2 : rd) + '}', f2 = '{' + rn + '/' + (rd + 1) + '}', f3 = '{' + Math.max(1, rn - 1) + '/' + (rd + 2) + '}';
     [f1, f2, f3].forEach(function (x) { if (opts.indexOf(x) < 0) opts.push(x); });
-    return Q(isDiv ? T('Divide these fractions:', 'इन भिन्नों का भाग दो:') : T('Multiply these fractions (simplest form):', 'इन भिन्नों का गुणा करो (सरलतम रूप में):'),
-      mathBox('{' + a + '/' + b + '} ' + (isDiv ? '÷' : '×') + ' {' + c + '/' + d + '} = ?'), shuffle(opts), ans,
+    var expr = '{' + a + '/' + b + '} ' + (isDiv ? '÷' : '×') + ' {' + c + '/' + d + '}';
+    /* Put the expression in the stem so consecutive ×/÷ items do not look identical. */
+    return Q(isDiv
+        ? T('Divide: ' + expr + ' = ?', 'भाग दो: ' + expr + ' = ?')
+        : T('Multiply (simplest form): ' + expr + ' = ?', 'गुणा (सरलतम रूप): ' + expr + ' = ?'),
+      mathBox(expr + ' = ?'), shuffle(opts), ans,
       isDiv ? T('Multiply by the reciprocal {' + d + '/' + c + '}, then simplify → ' + ans + '.', 'व्युत्क्रम {' + d + '/' + c + '} से गुणा करके सरल करो → ' + ans + '।')
         : T('Multiply tops (' + a + '×' + c + ') and bottoms (' + b + '×' + d + '), then simplify → ' + ans + '.', 'अंश×अंश और हर×हर करके सरल करो → ' + ans + '।'));
   };
@@ -826,7 +848,7 @@
   /* ================= SPOT THE MISTAKE (NCERT "Mind the Mistake, Mend the Mistake") ================= */
   var MISTAKES = [
     // Class 6
-    { cls: 6, q: T('Add {1/2} + {1/3}', '{1/2} + {1/3} जोड़ो'), steps: [T('Write {1/2} + {1/3}', '{1/2} + {1/3} लिखा'), T('Add tops and bottoms: {1+1 / 2+3} = {2/5}', 'अंश और हर सीधे जोड़े: {1+1 / 2+3} = {2/5}'), T('Answer: {2/5}', 'उत्तर: {2/5}')], bad: 1, why: T('Never add denominators! Convert to a common denominator first: {3/6} + {2/6} = {5/6}.', 'हर को कभी मत जोड़ो! पहले हर बराबर करो: {3/6} + {2/6} = {5/6}।') },
+    { cls: 6, q: T('Add {2/5} + {1/3}', '{2/5} + {1/3} जोड़ो'), steps: [T('Write {2/5} + {1/3}', '{2/5} + {1/3} लिखा'), T('Add tops and bottoms: {2+1 / 5+3} = {3/8}', 'अंश और हर सीधे जोड़े: {2+1 / 5+3} = {3/8}'), T('Answer: {3/8}', 'उत्तर: {3/8}')], bad: 1, why: T('Never add denominators! Convert to a common denominator first: {6/15} + {5/15} = {11/15}.', 'हर को कभी मत जोड़ो! पहले हर बराबर करो: {6/15} + {5/15} = {11/15}।') },
     { cls: 6, q: T('Which is greater: −5 or −2?', '−5 और −2 में कौन बड़ा है?'), steps: [T('Compare 5 and 2: 5 > 2', '5 और 2 की तुलना: 5 > 2'), T('So −5 > −2', 'इसलिए −5 > −2'), T('Answer: −5 is greater', 'उत्तर: −5 बड़ा है')], bad: 1, why: T('On a number line, −2 is to the RIGHT of −5, so −2 > −5!', 'संख्या रेखा पर −2, −5 के दाईं ओर है, इसलिए −2 > −5!') },
     { cls: 6, q: T('Find the perimeter of a 6 cm × 4 cm rectangle.', '6 सेमी × 4 सेमी आयत का परिमाप निकालो।'), steps: [T('Length = 6 cm, Breadth = 4 cm', 'लंबाई = 6 सेमी, चौड़ाई = 4 सेमी'), T('Perimeter = 6 × 4 = 24 cm', 'परिमाप = 6 × 4 = 24 सेमी'), T('Answer: 24 cm', 'उत्तर: 24 सेमी')], bad: 1, why: T('6 × 4 is the AREA! Perimeter is 2 × (6 + 4) = 20 cm.', '6 × 4 क्षेत्रफल है! परिमाप = 2 × (6 + 4) = 20 सेमी होता है।') },
     { cls: 6, q: T('Write the prime factorisation of 36.', '36 का अभाज्य गुणनखंडन लिखो।'), steps: [T('36 = 4 × 9', '36 = 4 × 9'), T('So prime factorisation is 4 × 9', 'इसलिए अभाज्य गुणनखंडन = 4 × 9'), T('Done!', 'हो गया!')], bad: 1, why: T('4 and 9 are composite, not prime! Keep splitting: 36 = 2 × 2 × 3 × 3.', '4 और 9 अभाज्य नहीं हैं! आगे तोड़ो: 36 = 2 × 2 × 3 × 3।') },
@@ -898,9 +920,13 @@
     tryAgain: T('Not quite — try once more!', 'थोड़ा चूक गए — एक बार फिर कोशिश करो!'),
     howTo: T('Solution:', 'हल:'),
     praise: [T('Spot on!', 'बिल्कुल सही!'), T('Well done!', 'शाबाश!'), T('Correct!', 'सही जवाब!'), T('Great thinking!', 'बहुत अच्छा सोचा!'), T('Nice work!', 'बढ़िया!')],
-    end3: T('Excellent! All 5 right on the first try.', 'शानदार! पाँचों पहली बार में सही।'),
-    end2: T('Good job! Try once more for 3 stars.', 'बढ़िया! 3 तारों के लिए एक बार फिर खेलो।'),
-    end1: T('Good effort! Review the explainer or bridge back to strengthen the basics.', 'अच्छी कोशिश! बुनियाद मज़बूत करने के लिए समझाया गया पाठ या पिछला पुल देखो।'),
+    end3: T('Excellent! All 5 right on the first try — this skill is Mastered.', 'शानदार! पाँचों पहली बार में सही — यह कौशल मज़बूत (Mastered) है।'),
+    end2: T('Proficient glow! One more clean run unlocks Mastered (3 stars).', 'मज़बूत चमक! एक और साफ़ रन से Mastered (3 तारे) मिलेंगे।'),
+    end1: T('Familiar start. Keep practising this chapter until it feels easy — depth beats rushing ahead.', 'शुरुआत अच्छी है। जल्दी अगले पर जाने से बेहतर है: इसी अध्याय को तब तक दोहराओ जब तक आसान न लगे।'),
+    masteryTag: T('Mastery: {level}', 'महारत: {level}'),
+    mastery3: T('Mastered', 'मज़बूत (Mastered)'),
+    mastery2: T('Proficient', 'मज़बूत (Proficient)'),
+    mastery1: T('Familiar', 'परिचित (Familiar)'),
     bridgeBack: T('Strengthen basics first: {t} (Class {n})', 'पहले बुनियाद पक्की करो: {t} (कक्षा {n})'),
     nextCh: T('Next chapter: Ch {n} · {t}', 'अगला अध्याय: अध्याय {n} · {t}'),
     readAgain: T('Read explainer again', 'पाठ फिर से पढ़ो'),
@@ -1182,13 +1208,13 @@
   V.mplay = function (el, args) {
     var tp = args && args[0] && MBY[args[0]];
     if (!tp) { A.go('home'); return; }
-    var N = 5, sess = { i: 0, first: 0, last: '', practice: args[1] === 'try', hist: [], view: -1 };
+    var N = 5, sess = { i: 0, first: 0, last: '', seen: {}, practice: args[1] === 'try', hist: [], view: -1 };
     var top = h('div', { class: 'jtop' }), body = h('div', { class: 'jbody mbody' }), revbar = h('div', { class: 'jrevbar', hidden: 'hidden' });
     el.appendChild(top); el.appendChild(body); el.appendChild(revbar);
 
     function drawTop() {
       top.innerHTML = '';
-      var dotsEl = h('div', { class: 'jprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': sess.i });
+      var dotsEl = h('div', { class: 'jprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': sess.i, 'aria-label': mw('qOf', { i: Math.min(sess.i + 1, N), n: N }) });
       for (var i = 0; i < N; i++) dotsEl.appendChild(h('span', { class: i < sess.i ? 'on' : i === sess.i ? 'cur' : '' }));
       top.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': mw('exit'), onclick: function () { A.go('home'); } }, '✕'));
       if (sess.hist.length) top.appendChild(h('button', { class: 'iconbtn jbackbtn', type: 'button', 'aria-label': mw('seeAnswers'), onclick: function () { review(sess.hist.length - 1); } }, '◀'));
@@ -1203,7 +1229,8 @@
       if (sess.i === 0 && tp.needs && !sess.practice && MBY[tp.needs] && MGEN[tp.needs]) {
         from = MBY[tp.needs]; warm = from;
       }
-      do { q = MGEN[from.id](); key = txt(q.say) + '|' + q.ans; n++; } while (key === sess.last && n < 6);
+      do { q = MGEN[from.id](); key = qKey(q); n++; } while (sess.seen[key] && n < 16);
+      sess.seen[key] = 1;
       if (warm) q.warm = warm;
       sess.last = key; return q;
     }
@@ -1291,7 +1318,9 @@
       top.innerHTML = ''; body.innerHTML = ''; body.className = 'jbody mbody';
       var stEl = mstars(0, 3, 'big');
       var msg = mw(got === 3 ? 'end3' : got === 2 ? 'end2' : 'end1');
+      var mLevel = got >= 3 ? 'mastery3' : got >= 2 ? 'mastery2' : 'mastery1';
       body.appendChild(h('div', { class: 'card jend mend' }, h('div', { class: 'mend-emo', 'aria-hidden': 'true' }, tp.e), stEl, h('h1', null, msg),
+        h('p', { class: 'badge mastery-pill', style: 'display:inline-block;margin:6px 0 8px' }, mw('masteryTag', { level: mw(mLevel) })),
         h('p', { class: 'muted small' }, A.clsText(tp.cls) + ' · ' + mw('ch', { n: tp.ch }) + ' · ' + txt(tp.t))));
 
       var btns = h('div', { class: 'jendbtns' });
@@ -1301,11 +1330,13 @@
         if (preM) btns.appendChild(h('button', { class: 'btn sun block', type: 'button', onclick: function () { A.go('mlearn/' + preM.id); } }, '🌉 ' + mw('bridgeBack', { t: txt(preM.t), n: preM.cls })));
         else if (preJ) btns.appendChild(h('button', { class: 'btn sun block', type: 'button', onclick: function () { A.go('learn/' + preJ.id); } }, '🌉 ' + mw('bridgeBack', { t: txt(preJ.t), n: preJ.cls })));
       }
+      /* Khan-style: prefer deepening this skill before leaping to the next chapter. */
+      if (got < 3) btns.appendChild(h('button', { class: 'btn pri block', type: 'button', onclick: function () { A.route(); } }, '↻ ' + mw('tryAgainBtn')));
       var list = mtopicsFor(tp.cls), idx = list.indexOf(tp), nextCh = idx >= 0 ? list[idx + 1] : null;
-      if (nextCh) btns.appendChild(h('button', { class: 'btn pri block', type: 'button', onclick: function () { A.go('mlearn/' + nextCh.id); } }, '▶ ' + mw('nextCh', { n: nextCh.ch, t: txt(nextCh.t) })));
+      if (nextCh) btns.appendChild(h('button', { class: (got >= 3 ? 'btn pri' : 'btn') + ' block', type: 'button', onclick: function () { A.go('mlearn/' + nextCh.id); } }, '▶ ' + mw('nextCh', { n: nextCh.ch, t: txt(nextCh.t) })));
       btns.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { review(0); } }, '👀 ' + mw('seeAnswers')));
       btns.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { A.go('mlearn/' + tp.id); } }, '📖 ' + mw('readAgain')));
-      btns.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { A.route(); } }, '↻ ' + mw('tryAgainBtn')));
+      if (got >= 3) btns.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { A.route(); } }, '↻ ' + mw('tryAgainBtn')));
       btns.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { A.go('home'); } }, mw('allChapters')));
       body.appendChild(btns);
       sfx().win();

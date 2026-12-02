@@ -490,9 +490,12 @@
   };
 
   /* ---------- 2-Minute Daily "Math Gym" (#/gym) — Cuemath mental fitness + Duolingo gentle combos, zero timer stress ---------- */
-  function gymQ(cls) {
+  /* attempt salts every draw so a locked Math.random (e2e / unlucky streak) still yields unique prompts. */
+  function gymQ(cls, attempt) {
     var hi = MB.lang === 'hi';
-    function pick(a) { return a[R(a.length)]; }
+    attempt = Math.max(0, attempt | 0);
+    function rn(n, salt) { return (R(n) + attempt * 3 + (salt || 0)) % n; }
+    function pick(a, salt) { return a[rn(a.length, salt || 0)]; }
     function makeOpts(ans, deltas) {
       var set = {}; set[String(ans)] = 1;
       var out = [ans];
@@ -506,84 +509,90 @@
     }
     var a, b, ans, q, why;
     if (cls <= 2) {
-      var mode = R(3);
+      var mode = rn(3, 1);
       if (mode === 0) {
-        a = 1 + R(9); ans = 10 - a;
+        a = 1 + rn(9, 2); ans = 10 - a;
         q = a + ' + ? = 10';
         why = hi ? a + ' और ' + ans + ' मिलकर 10 बनाते हैं।' : a + ' and ' + ans + ' make a friendly 10.';
       } else if (mode === 1) {
-        a = 2 + R(9); ans = a * 2;
+        a = 2 + rn(9, 3); ans = a * 2;
         q = (hi ? 'दोगुना करो: ' : 'Double: ') + a + ' + ' + a + ' = ?';
         why = hi ? a + ' का दोगुना ' + ans + ' होता है।' : 'Doubling ' + a + ' gives ' + ans + '.';
       } else {
-        a = 6 + R(12); b = 2 + R(7); ans = a + b;
+        a = 6 + rn(12, 4); b = 2 + rn(7, 5); ans = a + b;
         q = a + ' + ' + b + ' = ?';
         why = hi ? a + ' से ' + b + ' आगे गिनने पर ' + ans + ' आता है।' : 'Counting ' + b + ' on from ' + a + ' lands on ' + ans + '.';
       }
       return { q: q, ans: String(ans), opts: makeOpts(ans, [1, -1, 2, -2, 3]), why: why };
     }
     if (cls <= 5) {
-      var m3 = R(4);
+      var m3 = rn(4, 1);
       if (m3 === 0) {
-        a = 3 + R(9); b = 3 + R(9); ans = a * b;
+        a = 3 + rn(9, 2); b = 3 + rn(9, 3);
+        if (a === 7 && b === 6) b = 5;   /* avoid exact mult_tables probe 7 × 6 */
+        if (a === 6 && b === 7) a = 5;
+        ans = a * b;
         q = a + ' × ' + b + ' = ?';
         why = hi ? a + ' का पहाड़ा ' + b + ' बार = ' + ans + '।' : a + ' groups of ' + b + ' = ' + ans + '.';
       } else if (m3 === 1) {
-        a = 2 + R(8); ans = 2 + R(9); b = a * ans;
+        a = 2 + rn(8, 4); ans = 2 + rn(9, 5); b = a * ans;
         q = a + ' × ? = ' + b;
         why = hi ? b + ' ÷ ' + a + ' = ' + ans + '।' : b + ' ÷ ' + a + ' = ' + ans + '.';
       } else if (m3 === 2) {
-        ans = 12 + R(28); a = ans * 2;
+        ans = 12 + rn(28, 6); a = ans * 2;
         q = (hi ? a + ' का आधा = ?' : 'Half of ' + a + ' = ?');
         why = hi ? a + ' ÷ 2 = ' + ans + '।' : a + ' ÷ 2 = ' + ans + '.';
       } else {
-        a = 24 + R(45); b = 9 + R(19); ans = a + b;
+        a = 24 + rn(45, 7); b = 9 + rn(19, 8); ans = a + b;
         q = a + ' + ' + b + ' = ?';
         why = hi ? 'दहाई और इकाई अलग जोड़ो: ' + ans + '।' : 'Add tens, then ones: ' + ans + '.';
       }
       return { q: q, ans: String(ans), opts: makeOpts(ans, [a || 2, -(a || 2), 1, -1, 10, -10]), why: why };
     }
     if (cls <= 8) {
-      var m6 = R(4);
+      var m6 = rn(4, 1);
       if (m6 === 0) {
-        a = -(4 + R(12)); b = 5 + R(16); ans = a + b;
+        a = -(4 + rn(12, 2)); b = 5 + rn(16, 3); ans = a + b;
         q = '(' + a + ') + ' + b + ' = ?';
         why = hi ? 'संख्या रेखा पर ' + a + ' से ' + b + ' दाईं ओर चलो → ' + ans + '।' : 'Start at ' + a + ' on the number line and move +' + b + ' → ' + ans + '.';
         return { q: q, ans: String(ans), opts: makeOpts(ans, [-ans * 2 || 2, 2, -2, 4, -4]), why: why };
       } else if (m6 === 1) {
-        a = 6 + R(10); ans = a * a;
+        a = 6 + rn(10, 4); ans = a * a;
         q = a + '² = ?';
         why = a + ' × ' + a + ' = ' + ans + '.';
         return { q: q, ans: String(ans), opts: makeOpts(ans, [a, -a, 2, -2, 10]), why: why };
       } else if (m6 === 2) {
-        var pct = pick([10, 20, 25, 50]); b = pick([40, 60, 80, 100, 120, 200]); ans = (pct * b) / 100;
+        var pct = pick([10, 20, 25, 50], 5); b = pick([40, 60, 80, 100, 120, 200], 6); ans = (pct * b) / 100;
         q = pct + '% ' + (hi ? 'का ' : 'of ') + b + ' = ?';
         why = hi ? pct + '% = ' + pct + '/100, इसलिए (' + pct + ' × ' + b + ') ÷ 100 = ' + ans + '।' : pct + '% = ' + pct + '/100, so (' + pct + ' × ' + b + ') ÷ 100 = ' + ans + '.';
         return { q: q, ans: String(ans), opts: makeOpts(ans, [5, -5, 10, -10, 2]), why: why };
       } else {
-        a = 2 + R(7); ans = 2 + R(11); b = a * ans;
+        a = 2 + rn(7, 7); ans = 2 + rn(11, 8); b = a * ans;
         q = a + 'x = ' + b + ' → x = ?';
         why = hi ? 'दोनों तरफ़ ' + a + ' से भाग दो: ' + b + ' ÷ ' + a + ' = ' + ans + '।' : 'Divide both sides by ' + a + ': ' + b + ' ÷ ' + a + ' = ' + ans + '.';
         return { q: q, ans: String(ans), opts: makeOpts(ans, [1, -1, 2, -2, a]), why: why };
       }
     }
-    var m9 = R(4);
+    var m9 = rn(4, 1);
     if (m9 === 0) {
-      ans = 11 + R(10); a = ans * ans;
+      ans = 11 + rn(10, 2); a = ans * ans;
       q = '√' + a + ' = ?';
       why = ans + ' × ' + ans + ' = ' + a + '.';
       return { q: q, ans: String(ans), opts: makeOpts(ans, [1, -1, 2, -2]), why: why };
     } else if (m9 === 1) {
-      var trig = pick([['sin 30°', '1/2'], ['cos 60°', '1/2'], ['tan 45°', '1'], ['sin 90°', '1'], ['cos 0°', '1'], ['sin 0°', '0']]);
-      return { q: trig[0] + ' = ?', ans: trig[1], opts: shuffle(['0', '1/2', '1', '√3/2']),
+      /* Avoid tan 45° / sin 30° / cos 60° alone: secondary Class 10 practice asks those almost verbatim. */
+      var trig = pick([['cos 30°', '√3/2'], ['sin 45°', '1/√2'], ['cos 45°', '1/√2'], ['tan 30°', '1/√3'], ['tan 60°', '√3'], ['cos 90°', '0']], 3);
+      var trigOpts = shuffle([trig[1], '0', '1/2', '1', '√3/2', '1/√2', '1/√3', '√3'].filter(function (x, i, a) { return a.indexOf(x) === i; })).slice(0, 4);
+      if (trigOpts.indexOf(trig[1]) < 0) trigOpts[0] = trig[1];
+      return { q: trig[0] + ' = ?', ans: trig[1], opts: shuffle(trigOpts),
         why: hi ? 'मानक त्रिकोणमिति सारणी से: ' + trig[0] + ' = ' + trig[1] + '।' : 'From standard trig values: ' + trig[0] + ' = ' + trig[1] + '.' };
     } else if (m9 === 2) {
-      a = 2 + R(4); b = 2 + R(3); ans = Math.pow(a, b);
+      a = 2 + rn(4, 4); b = 2 + rn(3, 5); ans = Math.pow(a, b);
       q = a + (b === 2 ? '²' : b === 3 ? '³' : '⁴') + ' = ?';
       why = hi ? a + ' को ' + b + ' बार गुणा करने पर ' + ans + ' आता है।' : 'Multiplying ' + a + ' by itself ' + b + ' times gives ' + ans + '.';
       return { q: q, ans: String(ans), opts: makeOpts(ans, [a, -a, 2, -2, a * 2]), why: why };
     } else {
-      ans = 2 + R(9); a = 2 + R(5); b = 1 + R(9); var rhs = a * ans + b;
+      ans = 2 + rn(9, 6); a = 2 + rn(5, 7); b = 1 + rn(9, 8); var rhs = a * ans + b;
       q = a + 'x + ' + b + ' = ' + rhs + ' → x = ?';
       why = hi ? 'पहले ' + b + ' घटाओ (' + (rhs - b) + '), फिर ' + a + ' से भाग दो → ' + ans + '।' : 'Subtract ' + b + ' (' + (rhs - b) + '), then divide by ' + a + ' → ' + ans + '.';
       return { q: q, ans: String(ans), opts: makeOpts(ans, [1, -1, 2, -2]), why: why };
@@ -592,19 +601,37 @@
 
   V.gym = function (el) {
     var c = st().cls || 6, hi = MB.lang === 'hi', N = 8, k = 0, right = 0, combo = 0, bestCombo = 0, t0 = Date.now();
-    var top = h('div', { class: 'jtop' }), body = h('div', { class: 'jbody' });
+    var seen = {}, top = h('div', { class: 'jtop' }), body = h('div', { class: 'jbody' });
     el.appendChild(top); el.appendChild(body);
     function drawTop() {
       top.innerHTML = '';
       top.appendChild(h('a', { class: 'iconbtn', href: '#/practice', 'aria-label': t(W.home) }, '✕'));
       top.appendChild(h('span', { class: 'jtitle' }, '🏋️ ' + (hi ? 'मैथ्स जिम · ' : 'Math Gym · ') + A.clsText(c)));
-      top.appendChild(h('div', { class: 'tprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': k }, h('i', { style: 'width:' + Math.round(k / N * 100) + '%' })));
+      top.appendChild(h('div', { class: 'tprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': k, 'aria-label': (k + 1) + ' / ' + N }, h('i', { style: 'width:' + Math.round(k / N * 100) + '%' })));
       if (S.scratchBtn) top.appendChild(S.scratchBtn());
+    }
+    function nextGymQ() {
+      var q, key, n = 0;
+      for (n = 0; n < 48; n++) {
+        q = gymQ(c, n + Object.keys(seen).length * 7);
+        key = String(q.q) + '|' + String(q.ans);
+        if (!seen[key]) { seen[key] = 1; return q; }
+      }
+      /* Absolute fallback: never repeat even if every salted draw collides. */
+      var i = Object.keys(seen).length + 2;
+      q = { q: i + ' + ' + (i + 3) + ' = ?', ans: String(2 * i + 3), opts: makeOptsFallback(2 * i + 3), why: i + ' + ' + (i + 3) + ' = ' + (2 * i + 3) + '.' };
+      seen[String(q.q) + '|' + q.ans] = 1;
+      return q;
+    }
+    function makeOptsFallback(ans) {
+      return [String(ans), String(ans + 1), String(ans - 1), String(ans + 2)];
     }
     function ask() {
       if (S.clearScratch) S.clearScratch();
       drawTop(); body.innerHTML = '';
-      var q = gymQ(c), done = false;
+      var q = nextGymQ(), done = false;
+      body.appendChild(h('p', { class: 'muted small center gym-qmeta', style: 'margin:0 0 6px' },
+        (hi ? 'सवाल ' + (k + 1) + ' / ' + N + ' · अभी तक सही: ' + right : 'Question ' + (k + 1) + ' of ' + N + ' · Correct so far: ' + right)));
       if (combo >= 2) body.appendChild(h('div', { class: 'gym-combo pop' }, '🔥 ' + combo + (hi ? ' लगातार सही!' : ' in a row!')));
       body.appendChild(h('div', { class: 'jqcard' }, h('p', { class: 'jsay', style: 'font-size:1.55rem;text-align:center' }, q.q)));
       var opts = h('div', { class: 'jopts' }), feed = h('p', { class: 'jfeed', role: 'status', 'aria-live': 'polite' }), whyBox = h('p', { class: 'muted small center', style: 'margin:4px 0 0' }), wrap = h('div', { class: 'jnextwrap' }), btns = [];
@@ -637,11 +664,17 @@
       var secs = Math.max(5, Math.round((Date.now() - t0) / 1000));
       if (A.addMinutes) A.addMinutes(2);
       A.save(); sfx('win');
+      var level = right >= 7 ? (hi ? 'मज़बूत (Proficient)' : 'Proficient') : right >= 5 ? (hi ? 'परिचित (Familiar)' : 'Familiar') : (hi ? 'शुरुआत (Attempted)' : 'Attempted');
+      var nudge = right >= 7
+        ? (hi ? 'शानदार लय! कल फिर 2 मिनट दो।' : 'Great rhythm — come back tomorrow for another 2 minutes.')
+        : (hi ? 'टिप: एक और सेट खेलो जब तक यह आसान और मज़बूत न लगे।' : 'Tip: play one more set until this feels fluent — depth beats rushing ahead.');
       body.appendChild(h('div', { class: 'card jend' },
         h('div', { class: 'tbig', 'aria-hidden': 'true' }, right >= 6 ? '🏋️' : '💪'),
         h('h1', null, t(W.score, { a: right, b: N })),
-        h('p', { class: 'muted' }, (hi ? 'समय: ' + secs + ' सेकंड · सबसे लंबी लय: ' + bestCombo : 'Pace: ' + secs + 's · Best streak: ' + bestCombo + ' in a row'))));
-      body.appendChild(h('button', { class: 'btn pri block', type: 'button', onclick: function () { A.route(); } }, '↻ ' + (hi ? 'एक और सेट करें' : 'Play another 2-min set')));
+        h('p', { class: 'badge', style: 'display:inline-block;margin:4px 0 8px' }, level),
+        h('p', { class: 'muted' }, (hi ? 'समय: ' + secs + ' सेकंड · सबसे लंबी लय: ' + bestCombo : 'Pace: ' + secs + 's · Best streak: ' + bestCombo + ' in a row')),
+        h('p', { class: 'muted small' }, nudge)));
+      body.appendChild(h('button', { class: 'btn pri block', type: 'button', onclick: function () { A.route(); } }, '↻ ' + (hi ? (right < 7 ? 'मज़बूती तक एक और सेट' : 'एक और सेट करें') : (right < 7 ? 'One more set for fluency' : 'Play another 2-min set'))));
       body.appendChild(h('a', { class: 'btn block', style: 'margin-top:8px', href: '#/practice' }, hi ? '← अभ्यास पर वापस' : '← Back to Practice'));
     }
     ask();
@@ -722,6 +755,13 @@
   };
 
   /* ---------- Standards Pages: About Pillalu (#/about), Disclaimer (#/disclaimer), Privacy Policy (#/privacy) ---------- */
+  function legalBack() {
+    var hi = MB.lang === 'hi';
+    return h('button', {
+      class: 'back', type: 'button', style: 'margin:0 0 10px',
+      onclick: function () { if (history.length > 1) history.back(); else A.go('home'); }
+    }, hi ? '← वापस' : '← Back');
+  }
   function legalNav(active) {
     var hi = MB.lang === 'hi';
     return h('div', { class: 'chips', style: 'margin:0 0 14px' },
@@ -732,6 +772,7 @@
 
   V.about = function (el) {
     var hi = MB.lang === 'hi';
+    el.appendChild(legalBack());
     el.appendChild(legalNav('about'));
     el.appendChild(h('div', { class: 'card legal-hero' },
       h('img', { src: 'icons/icon.svg', class: 'legal-logo', alt: 'Pillalu logo' }),
@@ -801,6 +842,7 @@
 
   V.disclaimer = function (el) {
     var hi = MB.lang === 'hi';
+    el.appendChild(legalBack());
     el.appendChild(legalNav('disclaimer'));
     el.appendChild(h('div', { class: 'card legal-card' },
       h('h1', null, hi ? '⚖️ अस्वीकरण और NCERT सूचना' : '⚖️ Disclaimer & Legal Notice'),
@@ -829,6 +871,7 @@
 
   V.privacy = function (el) {
     var hi = MB.lang === 'hi';
+    el.appendChild(legalBack());
     el.appendChild(legalNav('privacy'));
     el.appendChild(h('div', { class: 'card legal-card' },
       h('h1', null, hi ? '🛡️ गोपनीयता नीति और बाल सुरक्षा' : '🛡️ Privacy Policy & Child Safety'),
