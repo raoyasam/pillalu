@@ -380,6 +380,7 @@
       });
       tabsEl.appendChild(inner);
     }
+    if (MB.onChrome) { try { MB.onChrome(); } catch (e) {} }
   }
 
   var VIEWS = {};

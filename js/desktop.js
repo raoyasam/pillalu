@@ -1,8 +1,9 @@
-/* MathBridge Desktop Studio (by Pillalu) — lazy-loaded ONLY on screens >= 1024px.
-   Provides a dedicated widescreen desktop shell:
-   - Left Studio Sidebar (Navigation + live Chapter Quick-Jumper for the student's class)
-   - Right Live Dock (Side-by-Side Whiteboard during quizzes/lessons; Focus & Shortcuts on browse)
-   - Keyboard-first shortcuts (1-4 to pick answers, Enter to Check/Next, D for Dark Mode) */
+/* MathBridge Desktop Studio (by Pillalu) — v30
+   Lazy-loaded ONLY on screens >= 1024px. Zero bytes on phones.
+   - Left Studio Sidebar (Navigation + live Chapter Quick-Jumper)
+   - Right Live Dock (Side-by-Side Whiteboard during quizzes/lessons; Missions + Tools on browse)
+   - 1-Click Calm Focus Mode (key F) grounded in Sweller's Cognitive Load Theory
+   - Keyboard-first controls (1-4 answers, Enter Check/Next, D Dark Mode, F Focus Mode) */
 (function () {
   'use strict';
   var MB = window.MB, A = MB && MB.app;
@@ -11,9 +12,11 @@
 
   var leftEl = null, rightEl = null, mq = window.matchMedia('(min-width: 1024px)');
   var wbCanvas = null, wbCtx = null, wbStrokes = [], wbColor = '#4F46E5', wbGrid = true;
+  var focusMode = false;
 
   function isDesktop() { return mq.matches; }
   function hi() { return MB.lang === 'hi'; }
+  function curRoute() { return location.hash.replace(/^#\/?/, '').split('/')[0] || 'home'; }
 
   function ensureShell() {
     if (!leftEl) {
@@ -26,28 +29,53 @@
     }
   }
 
+  function toggleFocus() {
+    focusMode = !focusMode;
+    document.documentElement.classList.toggle('desk-focus', focusMode);
+    var fb = document.querySelector('.desk-focus-btn');
+    if (fb) {
+      fb.classList.toggle('on', focusMode);
+      fb.setAttribute('aria-pressed', focusMode ? 'true' : 'false');
+    }
+  }
+
+  function toggleTheme() {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    if (A.setTheme) A.setTheme(next);
+    var tb = document.querySelector('.desk-theme-btn');
+    if (tb) tb.textContent = next === 'dark' ? '☀️' : '🌙';
+  }
+
   function injectBrand() {
+    if (!isDesktop()) return;
     var hdr = document.getElementById('hdr');
-    if (!hdr || hdr.querySelector('.desk-brand')) return;
-    var brand = h('a', { class: 'desk-brand', href: '#/home' },
-      h('span', { class: 'desk-pillalu' }, 'pillalu.in'),
-      h('span', { class: 'desk-sep', 'aria-hidden': 'true' }, '/'),
-      h('span', { class: 'desk-prod' }, 'MathBridge Studio'));
-    hdr.insertBefore(brand, hdr.firstChild);
-    /* Quick 1-click Dark/Light button in Desktop header */
+    if (!hdr) return;
+    if (!hdr.querySelector('.desk-brand')) {
+      var brand = h('a', { class: 'desk-brand', href: '#/home' },
+        h('span', { class: 'desk-pillalu' }, 'pillalu.in'),
+        h('span', { class: 'desk-sep', 'aria-hidden': 'true' }, '/'),
+        h('span', { class: 'desk-prod' }, 'MathBridge'));
+      hdr.insertBefore(brand, hdr.firstChild);
+    }
+    var gear = hdr.lastElementChild;
+    if (!hdr.querySelector('.desk-focus-btn') && A.st().cls) {
+      var fb = h('button', {
+        class: 'iconbtn desk-focus-btn' + (focusMode ? ' on' : ''), type: 'button',
+        title: hi() ? 'फ़ोकस मोड (F)' : 'Calm Focus Mode (F)',
+        'aria-label': hi() ? 'फ़ोकस मोड' : 'Calm Focus Mode',
+        'aria-pressed': focusMode ? 'true' : 'false',
+        onclick: toggleFocus
+      }, '🎯');
+      hdr.insertBefore(fb, gear);
+    }
     if (!hdr.querySelector('.desk-theme-btn')) {
       var dark = document.documentElement.getAttribute('data-theme') === 'dark';
       var tb = h('button', {
         class: 'iconbtn desk-theme-btn', type: 'button',
         title: hi() ? 'थीम बदलें (D)' : 'Toggle Dark Mode (D)',
         'aria-label': hi() ? 'थीम बदलें' : 'Toggle Dark Mode',
-        onclick: function () {
-          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          if (A.setTheme) A.setTheme(next);
-          tb.textContent = next === 'dark' ? '☀️' : '🌙';
-        }
+        onclick: toggleTheme
       }, dark ? '☀️' : '🌙');
-      var gear = hdr.lastElementChild;
       hdr.insertBefore(tb, gear);
     }
   }
@@ -66,11 +94,11 @@
       ['playground', '🧱', hi() ? 'मैथ्स प्लेग्राउंड' : 'Maths Playground'],
       ['practice', '⚡', hi() ? 'अभ्यास और लैब्स' : 'Practice & Labs'],
       ['bridges', '🌉', hi() ? 'नींव के पुल' : 'Skill Bridges'],
-      ['stuck', '🔎', hi() ? 'गैप जाँच (Stuck?)' : 'Find My Gap'],
+      ['stuck', '🔎', hi() ? 'कहाँ अटकन है?' : 'Find My Gap'],
       ['book', '📚', hi() ? 'NCERT किताबें' : 'NCERT Textbooks'],
       ['map', '⭐', hi() ? 'तारा-नक्शा' : 'Star Map'],
       ['print', '🖨️', hi() ? 'प्रिंट गैप शीट' : 'Print Gap Sheet'],
-      ['family', '👪', hi() ? 'अभिभावक / रिपोर्ट' : 'Parent & Report']
+      ['family', '👪', hi() ? 'अभिभावक रिपोर्ट' : 'Parent & Report']
     ];
     items.forEach(function (it) {
       nav.appendChild(h('a', { class: 'dl-link' + (routeName === it[0] ? ' on' : ''), href: '#/' + it[0] },
@@ -78,7 +106,6 @@
     });
     leftEl.appendChild(nav);
 
-    /* Live Class Chapter Quick-Jumper */
     var topics = MB.shell && MB.shell.topicsOf ? MB.shell.topicsOf(c) : [];
     if (topics.length) {
       leftEl.appendChild(h('div', { class: 'dl-head' }, A.clsText(c) + ' · ' + (hi() ? 'अध्याय' : 'Chapters') + ' (' + topics.length + ')'));
@@ -112,7 +139,7 @@
     wbStrokes = [];
     wbCanvas = h('canvas', { class: 'dr-board-canvas' });
     var c1 = h('button', { class: 'pad-dot on', type: 'button', style: 'background:#4F46E5;width:22px;height:22px', onclick: function () { wbColor = '#4F46E5'; c1.classList.add('on'); c2.classList.remove('on'); } });
-    var c2 = h('button', { class: 'pad-dot', type: 'button', style: 'background:#E11D48;width:22px;height:22px', onclick: function () { wbColor = '#E11D48'; c2.classList.add('on'); c1.classList.remove('on'); } });
+    var c2 = h('button', { class: 'pad-dot', type: 'button', style: 'background:#D97706;width:22px;height:22px', onclick: function () { wbColor = '#D97706'; c2.classList.add('on'); c1.classList.remove('on'); } });
     var gBtn = h('button', { class: 'pad-btn on', type: 'button', style: 'height:28px;min-width:28px;padding:0 7px', onclick: function () { wbGrid = !wbGrid; wrap.classList.toggle('grid', wbGrid); gBtn.classList.toggle('on', wbGrid); } }, '#');
     var uBtn = h('button', { class: 'pad-btn', type: 'button', style: 'height:28px;min-width:28px;padding:0 7px', onclick: function () { wbStrokes.pop(); redrawWB(); } }, '↩');
     var clBtn = h('button', { class: 'pad-btn', type: 'button', style: 'height:28px;min-width:28px;padding:0 7px', onclick: function () { wbStrokes = []; redrawWB(); } }, '🗑️');
@@ -160,24 +187,24 @@
       rightEl.appendChild(buildWhiteboard());
     } else {
       if (MB.shell && MB.shell.today) MB.shell.today(rightEl);
-      var quick = h('div', { class: 'dr-card' },
-        h('h3', null, hi() ? '⚡ डेस्कटॉप शॉर्टकट' : '⚡ Quick Studio Tools'),
+      if (MB.shell && MB.shell.foundations) MB.shell.foundations(rightEl, c);
+      rightEl.appendChild(h('div', { class: 'dr-card' },
+        h('h3', null, hi() ? '⚡ स्टूडियो टूल्स' : '⚡ Studio Tools'),
         h('div', { style: 'display:flex;flex-direction:column;gap:8px' },
-          h('a', { class: 'btn pri block', href: '#/gym' }, hi() ? '🏋️ 2-मिनट मैथ्स जिम' : '🏋️ Start 2-Min Math Gym'),
-          h('a', { class: 'btn block', href: '#/playground' }, hi() ? '🧱 भिन्न दीवार (Playground)' : '🧱 Open Fraction Wall'),
-          h('a', { class: 'btn block', href: '#/print' }, hi() ? '🖨️ 1-पेज प्रिंट शीट' : '🖨️ Print 1-Page Gap Sheet')));
-      rightEl.appendChild(quick);
+          h('a', { class: 'btn pri block', href: '#/gym' }, hi() ? '🏋️ 2-मिनट मैथ्स जिम' : '🏋️ 2-Min Math Gym'),
+          h('a', { class: 'btn block', href: '#/playground' }, hi() ? '🧱 भिन्न दीवार (Playground)' : '🧱 Fraction Wall'),
+          h('a', { class: 'btn block', href: '#/print' }, hi() ? '🖨️ 1-पेज प्रिंट शीट' : '🖨️ Print 1-Page Gap Sheet'))));
     }
 
     rightEl.appendChild(h('div', { class: 'dr-card' },
       h('h3', null, hi() ? '⌨️ कीबोर्ड शॉर्टकट' : '⌨️ Keyboard Shortcuts'),
       h('div', { class: 'dr-shortcuts' },
-        h('kbd', null, '1 – 4'), h('span', null, hi() ? 'उत्तर चुनें' : 'Pick answer option'),
-        h('kbd', null, 'Enter'), h('span', null, hi() ? 'जाँचो / आगे बढ़ो' : 'Check or Next'),
-        h('kbd', null, 'D'), h('span', null, hi() ? 'डार्क / लाइट मोड' : 'Toggle Dark Mode'))));
+        h('kbd', null, '1 – 4'), h('span', null, hi() ? 'उत्तर चुनें' : 'Pick answer'),
+        h('kbd', null, 'Enter'), h('span', null, hi() ? 'जाँचो / आगे बढ़ो' : 'Check / Next'),
+        h('kbd', null, 'F'), h('span', null, hi() ? 'फ़ोकस मोड' : 'Calm Focus Mode'),
+        h('kbd', null, 'D'), h('span', null, hi() ? 'डार्क / लाइट मोड' : 'Dark / Light Mode'))));
   }
 
-  /* Keyboard-first desktop controls */
   document.addEventListener('keydown', function (e) {
     if (!isDesktop()) return;
     var tag = e.target && e.target.tagName;
@@ -190,16 +217,16 @@
       var btn = document.querySelector('#app .jnext, #app .jcheck, #app .lfoot .btn.pri:not(:disabled)');
       if (btn) { e.preventDefault(); btn.click(); }
     } else if (e.key === 'd' || e.key === 'D') {
-      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      if (A.setTheme) A.setTheme(next);
-      var tb = document.querySelector('.desk-theme-btn');
-      if (tb) tb.textContent = next === 'dark' ? '☀️' : '🌙';
+      toggleTheme();
+    } else if (e.key === 'f' || e.key === 'F') {
+      if (A.st().cls) toggleFocus();
     }
   });
 
   function sync(routeName) {
-    var on = isDesktop();
+    var on = isDesktop(), hasCls = !!(A.st() && A.st().cls);
     document.documentElement.classList.toggle('is-desktop', on);
+    document.documentElement.classList.toggle('desk-onb', on && !hasCls);
     if (!on) {
       if (leftEl) leftEl.style.display = 'none';
       if (rightEl) rightEl.style.display = 'none';
@@ -207,16 +234,21 @@
     }
     ensureShell();
     injectBrand();
-    renderLeft(routeName || 'home');
-    renderRight(routeName || 'home');
+    renderLeft(routeName || curRoute());
+    renderRight(routeName || curRoute());
   }
 
-  /* Hook cleanly into MB.afterRoute (preserving install.js or any previous hook) */
+  /* Hook cleanly into BOTH renderChrome (prevents header flicker!) and afterRoute */
+  var prevChrome = MB.onChrome;
+  MB.onChrome = function () {
+    if (prevChrome) try { prevChrome(); } catch (e) {}
+    if (isDesktop()) injectBrand();
+  };
   var prevAfter = MB.afterRoute;
   MB.afterRoute = function (name, mainEl) {
     if (prevAfter) try { prevAfter(name, mainEl); } catch (e) {}
     sync(name);
   };
-  if (mq.addEventListener) mq.addEventListener('change', function () { sync(location.hash.replace(/^#\/?/, '').split('/')[0] || 'home'); });
-  sync(location.hash.replace(/^#\/?/, '').split('/')[0] || 'home');
+  if (mq.addEventListener) mq.addEventListener('change', function () { sync(curRoute()); });
+  sync(curRoute());
 })();
