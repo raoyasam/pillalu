@@ -1,177 +1,222 @@
 /* ==========================================================================
-   ATELIER PILLALU — Desktop Studio (v30)
-   Loaded ONLY on laptops & computers (>= 1024px). Mobile stays 100% pure PWA.
-   - Zero overlap with app.css mobile rules (guarded by html.is-desktop)
-   - 3-Region Widescreen Studio: Left Curriculum Tree · Wide Center Stage · Right Live Whiteboard/Focus Dock
-   - 1-Click Calm Focus Mode (key F) inspired by Sweller's Cognitive Load Theory
+   PILLALU NEXT-GEN — Spatial Desktop Studio (v31)
+   2026 Liquid-Glass + Bento Spatial UI for laptops & computers (>= 1024px).
+   Soft aurora canvas, floating frosted-glass panels, luminous 1px hairline
+   rims, spring hover micro-physics, and recessed glass side-by-side Whiteboard.
    ========================================================================== */
 
 @media (min-width: 1024px) {
   html.is-desktop body {
-    background: var(--bg) !important;
     padding-left: 0 !important;
     padding-bottom: 0 !important;
   }
 
-  /* Full-width Pillalu Studio Top Bar */
+  /* Floating Frosted-Glass Studio Header */
   html.is-desktop #hdr {
     max-width: none !important;
-    width: 100% !important;
+    width: auto !important;
     margin: 0 !important;
-    padding: 0 24px !important;
-    height: 64px !important;
-    background: rgba(250, 247, 242, 0.92) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1.5px solid var(--line) !important;
+    padding: 0 20px !important;
+    height: 62px !important;
+    background: rgba(255, 255, 255, 0.72) !important;
+    backdrop-filter: blur(22px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, .1), inset 0 1px 0 rgba(255, 255, 255, .95) !important;
     position: fixed !important;
-    top: 0; left: 0; right: 0; z-index: 45;
+    top: 12px; left: 16px; right: 16px; z-index: 45;
     display: flex; align-items: center; gap: 10px;
   }
   html.is-desktop[data-theme="dark"] #hdr {
-    background: rgba(13, 19, 33, 0.92) !important;
-    border-bottom-color: #243047 !important;
+    background: rgba(17, 25, 44, 0.74) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 12px 32px -10px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
   }
 
   .desk-brand {
     display: inline-flex; align-items: center; gap: 10px;
-    margin-right: 14px; text-decoration: none; color: var(--ink); flex: none;
+    margin-right: 12px; text-decoration: none; color: var(--ink); flex: none;
   }
   .desk-pillalu {
-    font-weight: 900; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase;
-    padding: 5px 11px; border-radius: 999px;
+    font-weight: 900; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 999px;
     background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
-    color: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, .12);
+    color: #fff;
+    box-shadow: 0 4px 14px -2px color-mix(in srgb, var(--pri) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, .45);
   }
-  .desk-prod { font-weight: 900; font-size: 1.06rem; letter-spacing: -.02em; }
-  .desk-sep { color: var(--muted); font-weight: 600; opacity: .55; }
+  .desk-prod { font-weight: 900; font-size: 1.06rem; letter-spacing: -.025em; }
+  .desk-sep { color: var(--muted); font-weight: 600; opacity: .45; }
 
-  /* Hide mobile bottom tabs & duplicate in-page home sidebar on Desktop Studio */
+  /* Hide mobile dock & duplicate in-page sidebar */
   html.is-desktop #tabs { display: none !important; }
   html.is-desktop .home-grid { display: block !important; max-width: 780px !important; }
   html.is-desktop .home-side { display: none !important; }
 
-  /* Left Studio Curriculum Sidebar */
+  /* Floating Left Glass Bento Sidebar */
   #desk-left {
-    position: fixed; top: 64px; left: 0; bottom: 0; width: 268px; z-index: 35;
-    background: var(--card); border-right: 1.5px solid var(--line);
+    position: fixed; top: 86px; left: 16px; bottom: 16px; width: 262px; z-index: 35;
+    background: rgba(255, 255, 255, 0.74);
+    backdrop-filter: blur(20px) saturate(175%);
+    -webkit-backdrop-filter: blur(20px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 24px;
+    box-shadow: 0 12px 32px -12px rgba(15, 23, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .95);
     display: flex; flex-direction: column; overflow: hidden;
-    transition: transform .22s ease, opacity .2s ease;
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
   }
+  html.is-desktop[data-theme="dark"] #desk-left {
+    background: rgba(17, 25, 44, 0.72);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07);
+  }
+
   .dl-nav {
-    padding: 14px 12px 10px; display: flex; flex-direction: column; gap: 3px;
-    border-bottom: 1.5px solid var(--line);
+    padding: 12px 10px 10px; display: flex; flex-direction: column; gap: 3px;
+    border-bottom: 1px solid rgba(148, 163, 184, .18);
   }
   .dl-link {
     display: flex; align-items: center; gap: 10px; padding: 9px 12px;
-    border-radius: 12px; text-decoration: none; color: var(--ink);
-    font-weight: 700; font-size: .9rem; transition: background .12s, color .12s;
+    border-radius: 14px; text-decoration: none; color: var(--ink);
+    font-weight: 700; font-size: .9rem;
+    transition: transform .15s cubic-bezier(.34, 1.56, .64, 1), background .15s ease, box-shadow .15s ease;
   }
-  .dl-link:hover { background: rgba(148, 163, 184, .12); }
+  .dl-link:hover { background: rgba(148, 163, 184, .12); transform: translateX(2px); }
   .dl-link.on {
-    background: color-mix(in srgb, var(--pri) 12%, transparent);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--pri) 16%, transparent), color-mix(in srgb, var(--cta-to) 10%, transparent));
     color: var(--pri-t); font-weight: 800;
-    box-shadow: inset 3.5px 0 0 var(--pri);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pri) 30%, transparent), 0 4px 12px -4px color-mix(in srgb, var(--pri) 22%, transparent);
   }
   .dl-link .ico { width: 22px; text-align: center; font-size: 1.05rem; }
 
   .dl-head {
-    padding: 12px 16px 6px; font-size: .72rem; font-weight: 900;
-    text-transform: uppercase; letter-spacing: .07em; color: var(--muted);
+    padding: 12px 16px 6px; font-size: .7rem; font-weight: 900;
+    text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
   }
   .dl-chapters {
-    flex: 1; overflow-y: auto; padding: 4px 10px 20px;
+    flex: 1; overflow-y: auto; padding: 4px 10px 18px;
     display: flex; flex-direction: column; gap: 3px;
   }
   .dl-ch {
     display: flex; align-items: center; gap: 8px; padding: 8px 10px;
-    border-radius: 10px; text-decoration: none; color: var(--ink);
-    font-size: .84rem; font-weight: 600; line-height: 1.25;
+    border-radius: 12px; text-decoration: none; color: var(--ink);
+    font-size: .83rem; font-weight: 600; line-height: 1.25;
+    transition: background .12s ease, transform .12s ease;
   }
-  .dl-ch:hover { background: rgba(148, 163, 184, .12); }
+  .dl-ch:hover { background: rgba(148, 163, 184, .14); transform: translateX(2px); }
   .dl-ch .ch-e { flex: none; font-size: .95rem; }
   .dl-ch .ch-t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dl-ch .ch-s { flex: none; font-size: .74rem; color: #F59E0B; letter-spacing: 1px; }
 
-  /* Wide Center Learning Stage (exact margins, zero double padding) */
+  /* Center Spatial Workspace */
   html.is-desktop #app {
     max-width: none !important;
-    margin: 64px 0 0 268px !important;
-    padding: 28px 36px 56px !important;
-    min-height: calc(100vh - 64px);
+    margin: 76px 0 0 286px !important;
+    padding: 18px 34px 56px !important;
+    min-height: calc(100vh - 76px);
     box-sizing: border-box;
-    transition: margin .22s ease;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: margin .28s cubic-bezier(.22, 1, .36, 1);
   }
   @media (min-width: 1280px) {
-    html.is-desktop #app { margin-right: 320px !important; }
+    html.is-desktop #app { margin-right: 334px !important; }
   }
-  html.is-desktop #app > * {
-    max-width: 780px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  /* Onboarding on desktop: centered cleanly with no sidebars */
-  html.is-desktop.desk-onb #app {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
+  html.is-desktop #app > * { max-width: 780px; margin-left: auto; margin-right: auto; }
+  html.is-desktop.desk-onb #app { margin-left: 0 !important; margin-right: 0 !important; }
 
-  /* Calm Focus Mode (F key or 🎯 button): slides away both sidebars for pure concentration */
-  html.is-desktop.desk-focus #desk-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
-  html.is-desktop.desk-focus #desk-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+  /* Calm Focus Mode (F key) */
+  html.is-desktop.desk-focus #desk-left { transform: translateX(-115%); opacity: 0; pointer-events: none; }
+  html.is-desktop.desk-focus #desk-right { transform: translateX(115%); opacity: 0; pointer-events: none; }
   html.is-desktop.desk-focus #app { margin-left: 0 !important; margin-right: 0 !important; }
   html.is-desktop.desk-focus .lfoot { left: 0 !important; right: 0 !important; }
 
-  /* Spacious Desktop Grids & Clean Studio Action Dock */
+  /* Spacious Bento Grids & Floating Action Dock */
   html.is-desktop .jopts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
   html.is-desktop .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; }
   html.is-desktop .pquick { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
   html.is-desktop .fw-tile { height: 44px; font-size: .88rem; }
-  html.is-desktop .jdock { margin: 16px 0 0 !important; border-radius: 20px !important; border: 1.5px solid var(--line); }
-  html.is-desktop .lfoot { left: 268px !important; right: 0 !important; }
+  html.is-desktop .jdock {
+    margin: 18px 0 0 !important; border-radius: 24px !important;
+    border: 1px solid rgba(255, 255, 255, .85) !important;
+    box-shadow: 0 12px 32px -12px rgba(15, 23, 42, .1), inset 0 1px 0 rgba(255, 255, 255, .9);
+  }
+  html.is-desktop .lfoot { left: 286px !important; right: 0 !important; }
   @media (min-width: 1280px) {
-    html.is-desktop .lfoot { right: 320px !important; }
-    /* Hide floating scratchpad button when side-by-side Whiteboard is already visible! */
+    html.is-desktop .lfoot { right: 334px !important; }
     html.is-desktop:not(.desk-focus) .pad-trig { display: none !important; }
   }
 
-  /* Right Live Studio Dock */
+  /* Floating Right Glass Bento Dock */
   #desk-right { display: none; }
   @media (min-width: 1280px) {
     #desk-right {
-      position: fixed; top: 64px; right: 0; bottom: 0; width: 320px; z-index: 35;
-      background: var(--card); border-left: 1.5px solid var(--line);
-      display: flex; flex-direction: column; padding: 18px; gap: 14px;
+      position: fixed; top: 86px; right: 16px; bottom: 16px; width: 312px; z-index: 35;
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .95);
+      display: flex; flex-direction: column; padding: 16px; gap: 14px;
       overflow-y: auto; box-sizing: border-box;
-      transition: transform .22s ease, opacity .2s ease;
+      transition: transform .28s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
+    }
+    html.is-desktop[data-theme="dark"] #desk-right {
+      background: rgba(17, 25, 44, 0.72);
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07);
     }
   }
   .dr-card {
-    background: var(--bg); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(15, 23, 42, .06);
+    border-radius: 20px; padding: 14px;
+    box-shadow: 0 4px 14px -6px rgba(15, 23, 42, .06), inset 0 1px 0 rgba(255, 255, 255, .9);
   }
-  .dr-card h3 { margin: 0 0 10px; font-size: .9rem; font-weight: 800; letter-spacing: -.01em; }
+  .dr-card h3 { margin: 0 0 10px; font-size: .88rem; font-weight: 800; letter-spacing: -.01em; }
   .dr-shortcuts { display: grid; grid-template-columns: auto 1fr; gap: 7px 10px; font-size: .82rem; align-items: center; }
   .dr-shortcuts kbd {
-    display: inline-block; padding: 2px 7px; border-radius: 6px; font-weight: 800;
-    font-family: ui-monospace, monospace; font-size: .76rem;
-    background: var(--card); border: 1.5px solid var(--line); box-shadow: 0 2px 0 var(--line); color: var(--ink);
+    display: inline-block; padding: 3px 8px; border-radius: 8px; font-weight: 800;
+    font-family: ui-monospace, monospace; font-size: .74rem;
+    background: linear-gradient(180deg, #FFFFFF, #F1F5F9);
+    border: 1px solid rgba(15, 23, 42, .12);
+    box-shadow: 0 2px 0 rgba(15, 23, 42, .08); color: var(--ink);
+  }
+  html.is-desktop[data-theme="dark"] .dr-shortcuts kbd {
+    background: linear-gradient(180deg, #1E293B, #0F172A);
+    border-color: rgba(255, 255, 255, .14);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .4); color: #E2E8F0;
   }
 
-  /* Side-by-Side Live Whiteboard inside #desk-right */
+  /* Recessed Glass Whiteboard */
   .dr-board-wrap {
     display: flex; flex-direction: column; flex: 1; min-height: 360px;
-    background: var(--card); border: 2px solid var(--line); border-radius: 16px; overflow: hidden;
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid rgba(15, 23, 42, .08);
+    border-radius: 20px; overflow: hidden;
+    box-shadow: inset 0 2px 8px rgba(15, 23, 42, .04), 0 4px 16px -6px rgba(15, 23, 42, .08);
+  }
+  html.is-desktop[data-theme="dark"] .dr-board-wrap {
+    background: rgba(9, 14, 26, .85);
+    border-color: rgba(255, 255, 255, .09);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, .35);
   }
   .dr-board-wrap.grid canvas {
-    background-image: linear-gradient(to right, rgba(148, 163, 184, .2) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(148, 163, 184, .2) 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-image: radial-gradient(rgba(100, 116, 139, .32) 1px, transparent 1px);
+    background-size: 18px 18px;
   }
   .dr-board-bar {
-    display: flex; align-items: center; gap: 5px; padding: 8px 10px;
-    border-bottom: 1.5px solid var(--line); background: var(--bg);
+    display: flex; align-items: center; gap: 5px; padding: 9px 11px;
+    border-bottom: 1px solid rgba(148, 163, 184, .18);
+    background: rgba(248, 250, 252, .75);
   }
+  html.is-desktop[data-theme="dark"] .dr-board-bar { background: rgba(23, 32, 51, .8); }
   .dr-board-bar span { font-weight: 800; font-size: .82rem; margin-right: auto; }
   .dr-board-canvas { flex: 1; width: 100%; height: 100%; touch-action: none; cursor: crosshair; display: block; }
-  .desk-focus-btn.on { background: color-mix(in srgb, var(--pri) 16%, var(--card)) !important; border-color: var(--pri) !important; color: var(--pri-t) !important; }
+  .desk-focus-btn.on {
+    background: linear-gradient(135deg, var(--cta-from), var(--cta-to)) !important;
+    color: #fff !important; border-color: transparent !important;
+    box-shadow: 0 4px 14px -2px color-mix(in srgb, var(--pri) 50%, transparent) !important;
+  }
 }
