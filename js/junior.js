@@ -934,7 +934,7 @@
     if (MB.shell) { MB.shell.today(sideCol); MB.shell.foundations(sideCol, c); MB.shell.nextClass(sideCol, c); }
     grid.appendChild(mainCol); grid.appendChild(sideCol);
     el.appendChild(grid);
-    if (MB.install && MB.install.available() && MB.install.dismissed()) el.appendChild(h('button', { class: 'linkbtn', type: 'button', onclick: MB.install.open }, '📲 ' + txt(T('Add MathBridge to the home screen', 'MathBridge को होम स्क्रीन पर जोड़ें'))));
+    if (MB.install && MB.install.available() && MB.install.dismissed()) el.appendChild(h('button', { class: 'linkbtn', type: 'button', onclick: MB.install.open }, '📲 ' + txt(T('Add Pillalu to the home screen', 'Pillalu को होम स्क्रीन पर जोड़ें'))));
     el.appendChild(h('p', { class: 'muted small center' }, txt(T('Everything stays on this phone. No marks, no ranks: just stars for trying.', 'सब कुछ इसी फ़ोन पर रहता है। कोई अंक या रैंक नहीं: बस कोशिश के तारे।'))));
   }
 

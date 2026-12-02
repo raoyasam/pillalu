@@ -356,7 +356,10 @@
         h('span', { class: 'stat-pill fire' }, '🔥 ', h('b', null, String(weekDays()))),
         h('span', { class: 'stat-pill star' }, '⭐ ', h('b', null, String(totalStars())))));
     } else {
-      hdr.appendChild(h('div', { class: 'logo' }, h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }), 'MathBridge', h('small', null, 'pillalu.in')));
+      hdr.appendChild(h('div', { class: 'logo' },
+        h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }),
+        'Pillalu',
+        h('span', { class: 'subj-pill' }, MB.lang === 'hi' ? 'गणित' : 'Maths')));
     }
     hdr.appendChild(h('button', { class: 'langbtn', type: 'button', 'aria-label': other.name, onclick: function () { setLang(other.id); } }, other.label));
     if (state.role === 'student' && state.cls) hdr.appendChild(h('a', { class: 'iconbtn grownup', href: '#/family', 'aria-label': t('tab.family') }, '👪'));
@@ -371,7 +374,10 @@
     tabsEl.hidden = !tabs;
     if (tabs) {
       var inner = h('div', { class: 'in' });
-      inner.appendChild(h('div', { class: 'nav-brand', 'aria-hidden': 'true' }, starIcon(3), 'MathBridge'));
+      inner.appendChild(h('div', { class: 'nav-brand', 'aria-hidden': 'true' },
+        h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '' }),
+        'Pillalu',
+        h('span', { class: 'subj-pill' }, MB.lang === 'hi' ? 'गणित' : 'Maths')));
       tabs.forEach(function (x) {
         var em = TAB_EMO[x[0]];
         inner.appendChild(h('a', { href: '#/' + x[0], 'data-tab': x[0] },
@@ -390,7 +396,7 @@
     var part = '';
     if (name === 'lesson' && args[0] && hasLesson(args[0])) part = L(D.lessons[args[0]].title);
     else if (own(TITLES, name)) part = t(TITLES[name]);
-    document.title = part ? part + ' · MathBridge' : 'MathBridge';
+    document.title = part ? part + ' · Pillalu Maths' : 'Pillalu · Maths';
   }
   /* A crash on one screen must never leave a blank page or a wrong "needs a web server" message. */
   function showProblem() {
@@ -1095,7 +1101,7 @@
       var bubble = h('div', { class: 'bubble', html: msgHTML(rep.text) + '<span class="time">' + esc(time) + ' ✓✓</span>' });
       holder.appendChild(h('details', { class: 'card faq' }, h('summary', null, t('par.full')),
         h('p', { class: 'muted small' }, t('par.sub')),
-        h('div', { class: 'phone' }, h('div', { class: 'who' }, 'MathBridge · ' + t('par.weekly')), bubble)));
+        h('div', { class: 'phone' }, h('div', { class: 'who' }, 'Pillalu Maths · ' + t('par.weekly')), bubble)));
       var mx = Math.max.apply(null, rep.perDay.concat([1]));
       var bars = h('div', { class: 'bar-mini' });
       rep.perDay.forEach(function (v) { bars.appendChild(h('i', { class: v > 0 ? 'on' : '', style: 'height:' + (6 + Math.round(54 * v / mx)) + 'px', title: t('par.minTitle', { n: v }) })); });
@@ -1262,7 +1268,7 @@
       if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
     }).catch(function (err) {
       if (G && state) { showProblem(err); return; }   // data loaded fine: this is a bug or damaged saved data, not a missing web server
-      main.innerHTML = '<div class="card"><h2>Could not load</h2><p>MathBridge needs to be opened from a web server (not by double-clicking the file). Run <code>sh serve.sh</code> in the project folder and open the address it prints.</p><p class="muted small">' + esc(err.message) + '</p></div>';
+      main.innerHTML = '<div class="card"><h2>Could not load</h2><p>Pillalu needs to be opened from a web server (not by double-clicking the file). Run <code>sh serve.sh</code> in the project folder and open the address it prints.</p><p class="muted small">' + esc(err.message) + '</p></div>';
     });
   }
   document.addEventListener('DOMContentLoaded', boot);

@@ -7,18 +7,18 @@
   var HIDE = 'mathbridge.install.hide', deferred = null;
   function T(en, hi) { return { en: en, hi: hi }; }
   var W = {
-    title: T('Add MathBridge to your home screen', 'MathBridge को होम स्क्रीन पर जोड़ें'),
+    title: T('Add Pillalu to your home screen', 'Pillalu को होम स्क्रीन पर जोड़ें'),
     sub: T('It opens like an app and works without internet.', 'यह ऐप की तरह खुलेगा और बिना इंटरनेट के भी चलेगा।'),
-    add: T('Add', 'जोड़ें'), later: T('Not now', 'अभी नहीं'), how: T('How to add MathBridge', 'MathBridge कैसे जोड़ें'),
+    add: T('Add', 'जोड़ें'), later: T('Not now', 'अभी नहीं'), how: T('How to add Pillalu', 'Pillalu कैसे जोड़ें'),
     ios: [T('Tap the Share button (a square with an arrow ⬆) at the bottom or top of Safari.', 'Safari में नीचे या ऊपर शेयर बटन (तीर वाला चौकोर ⬆) दबाएँ।'),
       T('Scroll and tap “Add to Home Screen”.', 'नीचे जाकर “Add to Home Screen” दबाएँ।'),
-      T('Tap “Add”. The MathBridge star appears on your home screen.', '“Add” दबाएँ। MathBridge का तारा होम स्क्रीन पर आ जाएगा।')],
+      T('Tap “Add”. The Pillalu icon appears on your home screen.', '“Add” दबाएँ। Pillalu का आइकन होम स्क्रीन पर आ जाएगा।')],
     and: [T('Tap the browser menu (⋮) at the top right.', 'ब्राउज़र का मेन्यू (⋮) ऊपर दाईं ओर दबाएँ।'),
       T('Tap “Add to Home screen” or “Install app”.', '“Add to Home screen” या “Install app” दबाएँ।'),
-      T('Tap “Add” or “Install”. The MathBridge star appears on your home screen.', '“Add” या “Install” दबाएँ। MathBridge का तारा होम स्क्रीन पर आ जाएगा।')],
-    desk: [T('In Chrome or Edge, click the install icon at the right end of the address bar, or open the menu and choose “Install MathBridge”.', 'Chrome या Edge में पता-पट्टी के दाएँ सिरे पर इंस्टॉल आइकन दबाएँ, या मेन्यू में “Install MathBridge” चुनें।'),
+      T('Tap “Add” or “Install”. The Pillalu icon appears on your home screen.', '“Add” या “Install” दबाएँ। Pillalu का आइकन होम स्क्रीन पर आ जाएगा।')],
+    desk: [T('In Chrome or Edge, click the install icon at the right end of the address bar, or open the menu and choose “Install Pillalu”.', 'Chrome या Edge में पता-पट्टी के दाएँ सिरे पर इंस्टॉल आइकन दबाएँ, या मेन्यू में “Install Pillalu” चुनें।'),
       T('In Safari on a Mac, choose File, then “Add to Dock”.', 'Mac पर Safari में File, फिर “Add to Dock” चुनें।')],
-    already: T('MathBridge is already on this device’s home screen.', 'MathBridge इस डिवाइस की होम स्क्रीन पर पहले से है।'),
+    already: T('Pillalu is already on this device’s home screen.', 'Pillalu इस डिवाइस की होम स्क्रीन पर पहले से है।'),
     btn: T('Add to home screen', 'होम स्क्रीन पर जोड़ें')
   };
   function t(o) { return L(o); }

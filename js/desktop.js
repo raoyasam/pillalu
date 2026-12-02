@@ -50,12 +50,17 @@
     if (!isDesktop()) return;
     var hdr = document.getElementById('hdr');
     if (!hdr) return;
-    if (!hdr.querySelector('.desk-brand')) {
+    var existing = hdr.querySelector('.desk-brand');
+    var subjLabel = hi() ? 'गणित' : 'Maths';
+    if (!existing) {
       var brand = h('a', { class: 'desk-brand', href: '#/home' },
         h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }),
-        h('span', { class: 'desk-prod' }, 'MathBridge'),
-        h('span', { class: 'desk-pillalu' }, 'pillalu.in'));
+        h('span', { class: 'desk-prod' }, 'Pillalu'),
+        h('span', { class: 'desk-subj' }, subjLabel));
       hdr.insertBefore(brand, hdr.firstChild);
+    } else {
+      var subEl = existing.querySelector('.desk-subj');
+      if (subEl) subEl.textContent = subjLabel;
     }
     var gear = hdr.lastElementChild;
     if (!hdr.querySelector('.desk-focus-btn') && A.st().cls) {

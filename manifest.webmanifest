@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "MathBridge by Pillalu",
-  "short_name": "MathBridge",
-  "description": "Free, offline maths that finds the gap behind the struggle.",
+  "name": "Pillalu",
+  "short_name": "Pillalu",
+  "description": "Free, calm, offline-first NCERT learning for Indian kids (Classes 1–10) — starting with Maths.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
