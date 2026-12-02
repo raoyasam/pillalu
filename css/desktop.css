@@ -220,3 +220,11 @@
     box-shadow: 0 4px 14px -2px color-mix(in srgb, var(--pri) 50%, transparent) !important;
   }
 }
+
+  .dl-foot {
+    padding: 10px 14px; border-top: 1px solid rgba(148, 163, 184, .18);
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    font-size: .76rem; font-weight: 700; color: var(--muted); flex: none;
+  }
+  .dl-foot a { color: var(--muted); text-decoration: none; transition: color .12s; }
+  .dl-foot a:hover, .dl-foot a.on { color: var(--pri-t); }

@@ -356,7 +356,7 @@
         h('span', { class: 'stat-pill fire' }, '🔥 ', h('b', null, String(weekDays()))),
         h('span', { class: 'stat-pill star' }, '⭐ ', h('b', null, String(totalStars())))));
     } else {
-      hdr.appendChild(h('div', { class: 'logo' }, starIcon(3), 'MathBridge'));
+      hdr.appendChild(h('div', { class: 'logo' }, h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }), 'MathBridge', h('small', null, 'pillalu.in')));
     }
     hdr.appendChild(h('button', { class: 'langbtn', type: 'button', 'aria-label': other.name, onclick: function () { setLang(other.id); } }, other.label));
     if (state.role === 'student' && state.cls) hdr.appendChild(h('a', { class: 'iconbtn grownup', href: '#/family', 'aria-label': t('tab.family') }, '👪'));
@@ -410,7 +410,7 @@
   var TAB = ['js/tabs.js'];   // Practice, Family, Me and the Class challenge
   var LES = ['data/lessons.json'];   // the Class 6+ hands-on lessons: only where a screen lists or opens them
   var VIEW_NEEDS = { play: JR, learn: JR, stickers: JR, bridges: JR, mlearn: ALL.concat(LES), mplay: ALL, mistake: ALL, careers: SEC,
-    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB), gym: TAB, playground: ALL.concat(TAB) };
+    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB), gym: TAB, playground: ALL.concat(TAB), about: TAB, disclaimer: TAB, privacy: TAB };
   function loadScript(src) {
     if (LOADED[src]) return Promise.resolve();
     if (!LOADING[src]) LOADING[src] = new Promise(function (res, rej) {
@@ -1173,6 +1173,12 @@
     }
     sheet.appendChild(clsSec);
     sheet.appendChild(h('div', { class: 'sec' }, h('h3', null, t('set.data')), h('p', { class: 'muted small' }, t('set.dataNote'))));   // the delete / start-again buttons are in the 👪 grown-ups area
+    sheet.appendChild(h('div', { class: 'set-legal' },
+      h('a', { href: '#/about', onclick: function () { closeSheet(false); } }, MB.lang === 'hi' ? 'हमारे बारे में' : 'About Pillalu'),
+      h('span', { 'aria-hidden': 'true' }, '·'),
+      h('a', { href: '#/privacy', onclick: function () { closeSheet(false); } }, MB.lang === 'hi' ? 'गोपनीयता नीति' : 'Privacy Policy'),
+      h('span', { 'aria-hidden': 'true' }, '·'),
+      h('a', { href: '#/disclaimer', onclick: function () { closeSheet(false); } }, MB.lang === 'hi' ? 'अस्वीकरण' : 'Disclaimer')));
     mountSheet(bg, sheet);
   }
 

@@ -10,7 +10,7 @@ node tools/check.js   # refuse to ship if data checks fail
 
 rsync -az --delete \
   -e "ssh -i $KEY -o IdentitiesOnly=yes" \
-  --include='index.html' --include='manifest.webmanifest' --include='sw.js' \
+  --include='index.html' --include='manifest.webmanifest' --include='sw.js' --include='robots.txt' --include='sitemap.xml' \
   --include='css/***' --include='js/***' --include='data/***' --include='icons/***' --include='audio/***' \
   --exclude='*' \
   ./ "ubuntu@$HOST:/var/www/mathbridge/"

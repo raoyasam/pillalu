@@ -52,9 +52,9 @@
     if (!hdr) return;
     if (!hdr.querySelector('.desk-brand')) {
       var brand = h('a', { class: 'desk-brand', href: '#/home' },
-        h('span', { class: 'desk-pillalu' }, 'pillalu.in'),
-        h('span', { class: 'desk-sep', 'aria-hidden': 'true' }, '/'),
-        h('span', { class: 'desk-prod' }, 'MathBridge'));
+        h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }),
+        h('span', { class: 'desk-prod' }, 'MathBridge'),
+        h('span', { class: 'desk-pillalu' }, 'pillalu.in'));
       hdr.insertBefore(brand, hdr.firstChild);
     }
     var gear = hdr.lastElementChild;
@@ -119,6 +119,12 @@
       });
       leftEl.appendChild(list);
     }
+    leftEl.appendChild(h('footer', { class: 'dl-foot' },
+      h('a', { href: '#/about', class: routeName === 'about' ? 'on' : '' }, hi() ? 'हमारे बारे में' : 'About'),
+      h('span', { 'aria-hidden': 'true' }, '·'),
+      h('a', { href: '#/privacy', class: routeName === 'privacy' ? 'on' : '' }, hi() ? 'गोपनीयता' : 'Privacy'),
+      h('span', { 'aria-hidden': 'true' }, '·'),
+      h('a', { href: '#/disclaimer', class: routeName === 'disclaimer' ? 'on' : '' }, hi() ? 'अस्वीकरण' : 'Disclaimer')));
   }
 
   function redrawWB() {

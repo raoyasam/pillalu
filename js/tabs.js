@@ -409,6 +409,9 @@
     if (A.prof().list.length > 1) link('#/who', '👪 ' + t(W.switchKid));
     if (c <= 5) { link('#/stickers', t(W.meSticker)); link('#/learn', t(W.pStories)); }
     else { link('#/map', t(W.meMap)); link('#/careers', t(W.meCareer)); }
+    link('#/about', MB.lang === 'hi' ? 'ℹ️ हमारे बारे में (Pillalu)' : 'ℹ️ About Pillalu & MathBridge');
+    link('#/privacy', MB.lang === 'hi' ? '🛡️ गोपनीयता और बाल सुरक्षा' : '🛡️ Privacy & Child Safety');
+    link('#/disclaimer', MB.lang === 'hi' ? '⚖️ अस्वीकरण और NCERT सूचना' : '⚖️ Disclaimer & NCERT Notice');
     el.appendChild(links);
     el.appendChild(h('button', { class: 'btn block', type: 'button', style: 'margin-top:10px', onclick: function () { var g = document.querySelector('#hdr button.iconbtn'); if (g) g.click(); } }, t(W.meSettings)));
     if (MB.install && MB.install.available && MB.install.available()) el.appendChild(h('button', { class: 'btn block', type: 'button', style: 'margin-top:10px', onclick: MB.install.open }, '📲 ' + L(T('Add to home screen', 'होम स्क्रीन पर जोड़ें'))));
@@ -716,5 +719,119 @@
       });
       el.appendChild(lg);
     }
+  };
+
+  /* ---------- Standards Pages: About Pillalu (#/about), Disclaimer (#/disclaimer), Privacy Policy (#/privacy) ---------- */
+  function legalNav(active) {
+    var hi = MB.lang === 'hi';
+    return h('div', { class: 'chips', style: 'margin:0 0 14px' },
+      h('a', { class: 'chip' + (active === 'about' ? ' on' : ''), href: '#/about', style: 'text-decoration:none' }, hi ? 'ℹ️ हमारे बारे में' : 'ℹ️ About'),
+      h('a', { class: 'chip' + (active === 'privacy' ? ' on' : ''), href: '#/privacy', style: 'text-decoration:none' }, hi ? '🛡️ गोपनीयता नीति' : '🛡️ Privacy Policy'),
+      h('a', { class: 'chip' + (active === 'disclaimer' ? ' on' : ''), href: '#/disclaimer', style: 'text-decoration:none' }, hi ? '⚖️ अस्वीकरण' : '⚖️ Disclaimer'));
+  }
+
+  V.about = function (el) {
+    var hi = MB.lang === 'hi';
+    el.appendChild(legalNav('about'));
+    el.appendChild(h('div', { class: 'card legal-hero' },
+      h('img', { src: 'icons/icon.svg', class: 'legal-logo', alt: 'MathBridge by Pillalu logo' }),
+      h('div', { class: 'grow' },
+        h('span', { class: 'badge cls' }, 'PILLALU.IN'),
+        h('h1', { style: 'margin:6px 0 4px' }, hi ? 'MathBridge by Pillalu' : 'MathBridge by Pillalu'),
+        h('p', { class: 'muted', style: 'margin:0' }, hi
+          ? '"पिल्ललु" (Pillalu) का अर्थ तेलुगु में "बच्चे" होता है — भारत के हर बच्चे के लिए मुफ़्त, शांत और ऑफ़लाइन सीखने के उपकरण बनाने की एक स्वतंत्र पहल।'
+          : '"Pillalu" means "children" in Telugu — an independent, free-forever initiative building joyful, calm, offline-first learning tools for Indian children.'))));
+
+    el.appendChild(h('div', { class: 'card legal-card' },
+      h('h2', null, hi ? 'हमने MathBridge क्यों बनाया?' : 'Why we built MathBridge'),
+      h('p', null, hi
+        ? 'गणित एक ज़ंजीर की तरह है। जब कक्षा 7 या 9 के किसी विद्यार्थी को भिन्न या समीकरण कठिन लगते हैं, तो असली कमी अक्सर कक्षा 3 या 4 के किसी पुराने विचार में छिपी होती है। MathBridge वही छिपी कड़ी ढूँढता है और उसे चित्रों, स्पर्श और 3 अलग-अलग तरीकों से पक्का करता है।'
+        : 'Maths is a chain. When a Class 7 or Class 9 student struggles with equations or fractions, the real gap often sits quietly back in Class 3 or Class 4. MathBridge finds that exact missing link and rebuilds it visually — step by step, in three different ways, without judgement.')));
+
+    var pillars = hi ? [
+      ['🌱', 'हमेशा के लिए मुफ़्त', 'कोई सब्सक्रिप्शन नहीं, कोई लॉक किए गए अध्याय नहीं, कोई विज्ञापन नहीं।'],
+      ['🧠', 'शोध-आधारित शिक्षा', 'कॉग्निटिव लोड थ्योरी, CRA (ठोस → चित्र → प्रतीक), स्पेस्ड रिव्यू और तनाव-मुक्त फीडबैक पर आधारित।'],
+      ['📵', 'ऑफ़लाइन-फर्स्ट PWA', 'एक बार खुलने के बाद बिना इंटरनेट या धीमे 2G/3G नेटवर्क पर भी सहजता से चलता है।'],
+      ['🇮🇳', 'द्विभाषी और NCERT संरेखित', 'कक्षा 1–10 (गणित प्रकाश, गणित मंजरी, मैथ्स मेला) के लिए अंग्रेज़ी और हिंदी में तैयार।']
+    ] : [
+      ['🌱', 'Free Forever, Non-Commercial', 'Zero paywalls, zero subscriptions, zero ads, and zero manipulative streaks or hearts lockouts.'],
+      ['🧠', 'Grounded in Cognitive Research', 'Built on Concrete-Representational-Abstract (CRA), Cognitive Load Theory, spaced retrieval, and anti-anxiety warm feedback.'],
+      ['📵', 'Offline-First Everywhere', 'Designed for real Indian phones and shared family laptops — installs as a PWA and works smoothly offline.'],
+      ['🇮🇳', 'Bilingual & NCERT-Aligned', 'English and Hindi learning across Classes 1–10 (Joyful Maths, Maths Mela, Ganita Prakash, Ganita Manjari & Class 10).']
+    ];
+    var grid = h('div', { class: 'legal-grid' });
+    pillars.forEach(function (p) {
+      grid.appendChild(h('div', { class: 'card legal-card' },
+        h('div', { style: 'font-size:1.6rem;margin-bottom:6px', 'aria-hidden': 'true' }, p[0]),
+        h('h3', { style: 'margin:0 0 4px' }, p[1]),
+        h('p', { class: 'muted small', style: 'margin:0' }, p[2])));
+    });
+    el.appendChild(grid);
+
+    el.appendChild(h('div', { class: 'card legal-card' },
+      h('h2', null, hi ? 'निर्माता और संपर्क' : 'Creator & Contact'),
+      h('p', { style: 'margin:0 0 8px' }, hi
+        ? 'MathBridge (pillalu.in) एक स्वतंत्र भारतीय शिक्षा पहल है, जिसे माता-पिता, शिक्षकों और विद्यार्थियों की मदद के लिए बनाया गया है।'
+        : 'MathBridge (pillalu.in) is an independent Indian educational project crafted to help students, parents, and teachers close foundational maths gaps peacefully.'),
+      h('p', { class: 'muted small', style: 'margin:0' }, hi
+        ? 'वेबसाइट: https://pillalu.in · अस्वीकरण और गोपनीयता नीति ऊपर दिए गए टैब में पढ़ें।'
+        : 'Website: https://pillalu.in · Read our Privacy Policy and Disclaimer using the tabs above.')));
+  };
+
+  V.disclaimer = function (el) {
+    var hi = MB.lang === 'hi';
+    el.appendChild(legalNav('disclaimer'));
+    el.appendChild(h('div', { class: 'card legal-card' },
+      h('h1', null, hi ? '⚖️ अस्वीकरण और NCERT सूचना' : '⚖️ Disclaimer & Legal Notice'),
+      h('p', { class: 'muted small' }, hi ? 'अंतिम अद्यतन: दिसंबर 2026 · pillalu.in' : 'Last updated: December 2026 · pillalu.in'),
+
+      h('h2', null, hi ? '1. स्वतंत्र शैक्षिक पहल (NCERT / CBSE से संबद्ध नहीं)' : '1. Independent Educational Initiative (No Official Affiliation)'),
+      h('p', null, hi
+        ? 'MathBridge by Pillalu (pillalu.in) एक स्वतंत्र, गैर-व्यावसायिक और मुफ़्त शैक्षिक वेबसाइट है। यह NCERT (राष्ट्रीय शैक्षिक अनुसंधान और प्रशिक्षण परिषद), CBSE, शिक्षा मंत्रालय या भारत सरकार से किसी भी प्रकार से संबद्ध, अनुमोदित या प्रायोजित नहीं है।'
+        : 'MathBridge by Pillalu (pillalu.in) is an independent, non-commercial, free educational resource. It is NOT affiliated with, endorsed by, sponsored by, or officially connected to NCERT, CBSE, the Ministry of Education, or any government body.'),
+
+      h('h2', null, hi ? '2. NCERT पाठ्यपुस्तक संदर्भ और कॉपीराइट' : '2. NCERT Textbooks, Chapter Titles & External Links'),
+      h('p', null, hi
+        ? 'इस ऐप में दिखाए गए पाठ्यपुस्तकों के नाम, अध्याय संरचना और बाहरी PDF लिंक सीधे आधिकारिक ncert.nic.in पोर्टल की ओर ले जाते हैं। सभी आधिकारिक NCERT पाठ्यपुस्तकों और PDF फ़ाइलों का संपूर्ण कॉपीराइट और स्वामित्व केवल NCERT के पास है।'
+        : 'Textbook titles, chapter structures, and external PDF links are provided strictly for student convenience and link directly to official ncert.nic.in resources. All copyrights and intellectual property rights to official NCERT textbooks belong exclusively to NCERT.'),
+
+      h('h2', null, hi ? '3. केवल सहायक अध्ययन सामग्री' : '3. Supplementary Educational Use & Accuracy'),
+      h('p', null, hi
+        ? 'हमने सभी गणितीय प्रश्नों, व्याख्याओं और हिंदी-अंग्रेज़ी अनुवाद की शुद्धता सुनिश्चित करने का पूरा प्रयास किया है। फिर भी, यह ऐप स्कूल की पढ़ाई, शिक्षकों के मार्गदर्शन और आधिकारिक पाठ्यपुस्तकों का केवल एक सहायक साधन है — किसी औपचारिक परीक्षा या मूल्यांकन का विकल्प नहीं।'
+        : 'While every effort is made to verify mathematical accuracy, bilingual clarity, and syllabus alignment, MathBridge is provided strictly as a supplementary learning aid alongside school teachers and official textbooks — not as a replacement for formal instruction or examinations.'),
+
+      h('h2', null, hi ? '4. कोई वारंटी नहीं' : '4. Limitation of Liability'),
+      h('p', { style: 'margin:0' }, hi
+        ? 'यह सेवा "जैसी है" (as-is) के आधार पर पूरी तरह मुफ़्त उपलब्ध कराई जाती है। वेबसाइट के उपयोग या बाहरी वेबसाइटों (जैसे ncert.nic.in) की उपलब्धता से होने वाली किसी भी प्रत्यक्ष या अप्रत्यक्ष हानि के लिए Pillalu उत्तरदायी नहीं होगा।'
+        : 'This platform is provided free of charge on an "as-is" and "as-available" basis without warranties of any kind. Pillalu is not responsible for the availability or content of external websites linked from the app (such as ncert.nic.in).')));
+  };
+
+  V.privacy = function (el) {
+    var hi = MB.lang === 'hi';
+    el.appendChild(legalNav('privacy'));
+    el.appendChild(h('div', { class: 'card legal-card' },
+      h('h1', null, hi ? '🛡️ गोपनीयता नीति और बाल सुरक्षा' : '🛡️ Privacy Policy & Child Safety'),
+      h('p', { class: 'muted small' }, hi ? 'अंतिम अद्यतन: दिसंबर 2026 · pillalu.in' : 'Last updated: December 2026 · pillalu.in'),
+
+      h('h2', null, hi ? '1. संक्षेप में (माता-पिता के लिए)' : '1. Plain-Language Summary for Parents'),
+      h('ul', { class: 'print-list' },
+        h('li', null, hi ? 'बच्चे की सारी प्रगति (तारे, अध्याय, उपनाम, कक्षा) केवल आपके अपने फ़ोन या कंप्यूटर के ब्राउज़र (localStorage) में रहती है।' : 'All learning progress (stars, chapters, optional nickname, class) stays strictly on your own phone or computer in browser localStorage.'),
+        h('li', null, hi ? 'कोई विज्ञापन नहीं, कोई थर्ड-पार्टी ट्रैकर नहीं, कोई कुकीज़ नहीं, कोई बाहरी फ़ॉन्ट या स्क्रिप्ट नहीं।' : 'Zero ads, zero third-party analytics/trackers, zero tracking cookies, and zero external scripts or fonts.'),
+        h('li', null, hi ? 'हम किसी भी बच्चे का ईमेल, फ़ोन नंबर, फ़ोटो, पता या लोकेशन नहीं माँगते और न ही सर्वर पर स्टोर करते हैं।' : 'We do not collect, transmit, or store any child’s email, phone number, photo, address, or location on our servers.')),
+
+      h('h2', null, hi ? '2. डेटा डिवाइस से कब बाहर जाता है?' : '2. When Information Leaves Your Device'),
+      h('p', null, hi
+        ? 'डेटा केवल तभी बाहर जाता है जब आप स्वयं कोई बटन दबाते हैं: (क) अभिभावक टैब में "WhatsApp पर भेजें" दबाकर साप्ताहिक रिपोर्ट साझा करना (आप बिना नाम के भी भेज सकते हैं), (ख) स्वयं बैकअप कोड (MB1-...) कॉपी करना, या (ग) आधिकारिक ncert.nic.in PDF लिंक खोलना।'
+        : 'Information leaves your device ONLY when you explicitly take action: (a) tapping "Share on WhatsApp" in the Family tab (an anonymous option without the child’s name is included), (b) manually copying an MB1-... backup code, or (c) opening an external ncert.nic.in PDF link.'),
+
+      h('h2', null, hi ? '3. बाल डेटा सुरक्षा (भारत का DPDP अधिनियम)' : '3. Children’s Privacy (India DPDP Act Aligned)'),
+      h('p', null, hi
+        ? 'चूँकि भारत में 18 वर्ष से कम आयु के सभी उपयोगकर्ता बच्चे माने जाते हैं, MathBridge को डिफ़ॉल्ट रूप से बिना खाते और बिना ट्रैकिंग के बनाया गया है। भविष्य में यदि कभी क्लाउड अभिभावक खाते जोड़े गए, तो उससे पहले स्पष्ट अभिभावक सहमति ली जाएगी।'
+        : 'Under India’s Digital Personal Data Protection (DPDP) framework, everyone under 18 is a child. MathBridge is architected to operate 100% locally with zero profiling, zero notifications, and zero server-side collection of children’s data. If optional cloud parent accounts are introduced in the future, verifiable parental consent will be requested first.'),
+
+      h('h2', null, hi ? '4. अपना डेटा कभी भी हटाएँ' : '4. Full Control & One-Tap Deletion'),
+      h('p', { style: 'margin:0' }, hi
+        ? 'आप 👪 परिवार (Family) टैब में जाकर एक क्लिक में इस डिवाइस पर सहेजी गई सारी प्रगति और प्रोफ़ाइल हमेशा के लिए मिटा सकते हैं, या अपने ब्राउज़र की साइट-डेटा सेटिंग्स से pillalu.in का डेटा साफ़ कर सकते हैं।'
+        : 'You can erase all saved progress and profiles from this device in one tap inside the 👪 Family tab, or clear site data for pillalu.in in your browser settings at any time.')));
   };
 })();

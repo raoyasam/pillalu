@@ -1,1 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4B3FD8"/><path d="M60 360 Q256 200 452 360" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".5"/><polygon points="256,92 299,196 411,205 326,278 352,388 256,329 160,388 186,278 101,205 213,196" fill="#FFD66B" stroke="#fff" stroke-width="12" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pillalu MathBridge Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="52%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="28%" cy="18%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arch" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="50%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#FDE047"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="45%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <!-- Squircle container -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#sheen)"/>
+  <rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="6"/>
+
+  <!-- Subtle math-grid sparkle dots -->
+  <g fill="#FFFFFF" opacity="0.22">
+    <circle cx="104" cy="112" r="6"/><circle cx="408" cy="112" r="6"/>
+    <circle cx="96" cy="240" r="5"/><circle cx="416" cy="240" r="5"/>
+  </g>
+
+  <!-- Foundation stepping stones & luminous bridge arch -->
+  <g filter="url(#glow)">
+    <path d="M96 368 Q256 206 416 368" fill="none" stroke="url(#arch)" stroke-width="34" stroke-linecap="round"/>
+    <path d="M138 386 Q256 276 374 386" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="12" stroke-linecap="round"/>
+    <!-- Left & Right foundation pillars (earlier class -> higher class) -->
+    <circle cx="96" cy="368" r="24" fill="#FFFFFF"/>
+    <circle cx="96" cy="368" r="12" fill="#10B981"/>
+    <circle cx="416" cy="368" r="24" fill="#FFFFFF"/>
+    <circle cx="416" cy="368" r="12" fill="#F59E0B"/>
+    <!-- Guiding spark star above the bridge -->
+    <path d="M256 76 L278 144 L348 166 L278 188 L256 256 L234 188 L164 166 L234 144 Z" fill="url(#star)" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+</svg>

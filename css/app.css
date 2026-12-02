@@ -1624,3 +1624,18 @@ html[data-theme="dark"] .badge.soon { background: rgba(148, 163, 184, .15); colo
 html[data-theme="dark"] .phone { background: #0B1222; border-color: rgba(255, 255, 255, .1); }
 html[data-theme="dark"] .bubble { background: #064E3B; color: #ECFDF5; }
 html[data-theme="dark"] .jtop .jprog, html[data-theme="dark"] .tprog { background: rgba(255, 255, 255, .08); }
+
+
+/* ================= v32: Brand Logo & Standards Pages (About / Disclaimer / Privacy) ================= */
+.brand-mark { width: 32px; height: 32px; border-radius: 9px; flex: none; box-shadow: 0 3px 10px -2px rgba(14, 165, 233, .4); }
+.legal-hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 20px; }
+.legal-logo { width: 76px; height: 76px; border-radius: 20px; flex: none; box-shadow: 0 12px 26px -6px rgba(14, 165, 233, .45); }
+.legal-card { padding: 20px; }
+.legal-card h1 { font-size: 1.45rem; margin-bottom: 6px; }
+.legal-card h2 { font-size: 1.05rem; margin: 16px 0 6px; color: var(--pri-t); }
+.legal-card p { line-height: 1.6; }
+.legal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.legal-grid .legal-card { margin: 0; padding: 16px; }
+.set-legal { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .84rem; font-weight: 700; }
+.set-legal a { color: var(--pri-t); text-decoration: none; }
+.set-legal a:hover { text-decoration: underline; }
