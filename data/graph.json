@@ -1,750 +1,750 @@
 {
- "_readme": "Concept graph. To add a concept: add an entry under 'concepts' (requires = prerequisite ids). Optionally add a probe in probes.json and a lesson in lessons.json. NCERT chapter refs are per edition so a new book edition = add an edition below + refs. ALL chapter refs are DRAFT (v:false) and must be checked by a human before release.",
- "version": 1,
- "chain": {
-  "id": "fractions",
-  "name": {
-   "en": "Number sense → Fractions → Ratio",
-   "hi": "संख्या-बोध → भिन्न → अनुपात"
-  }
- },
- "editions": {
-  "ncert_2023": {
-   "label": {
-    "en": "Older NCERT books (before 2024, draft refs)",
-    "hi": "पुरानी NCERT पुस्तकें (2024 से पहले, ड्राफ़्ट)"
-   }
+  "_readme": "Concept graph. To add a concept: add an entry under 'concepts' (requires = prerequisite ids). Optionally add a probe in probes.json and a lesson in lessons.json. NCERT chapter refs are per edition so a new book edition = add an edition below + refs. ALL chapter refs are DRAFT (v:false) and must be checked by a human before release.",
+  "version": 1,
+  "chain": {
+    "id": "fractions",
+    "name": {
+      "en": "Number sense → Fractions → Ratio",
+      "hi": "संख्या-बोध → भिन्न → अनुपात"
+    }
   },
-  "ganita_2024": {
-   "label": {
-    "en": "Current NCERT books (2026-27, verified)",
-    "hi": "वर्तमान NCERT पुस्तकें (2026-27, जाँची हुई)"
-   }
-  }
- },
- "concepts": {
-  "equal_share": {
-   "name": {
-    "en": "Sharing equally",
-    "hi": "बराबर बाँटना"
-   },
-   "short": {
-    "en": "Equal sharing",
-    "hi": "बराबर बाँटना"
-   },
-   "cls": 2,
-   "status": "live",
-   "requires": [],
-   "pos": [
-    70,
-    596
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
+  "editions": {
+    "ncert_2023": {
+      "label": {
+        "en": "Older NCERT books (before 2024, draft refs)",
+        "hi": "पुरानी NCERT पुस्तकें (2024 से पहले, ड्राफ़्ट)"
+      }
+    },
+    "ganita_2024": {
+      "label": {
+        "en": "Current NCERT books (2026-27, verified)",
+        "hi": "वर्तमान NCERT पुस्तकें (2026-27, जाँची हुई)"
+      }
+    }
+  },
+  "concepts": {
+    "equal_share": {
+      "name": {
+        "en": "Sharing equally",
+        "hi": "बराबर बाँटना"
+      },
+      "short": {
+        "en": "Equal sharing",
+        "hi": "बराबर बाँटना"
+      },
+      "cls": 2,
+      "status": "live",
+      "requires": [],
+      "pos": [
+        70,
+        596
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 3,
+            "book": "Math-Magic 3",
+            "ch": 12,
+            "title": "Can we Share?",
+            "v": false
+          }
+        ],
+        "ganita_2024": []
+      },
+      "tip": {
+        "en": "Share one roti equally between 2 people, then 4. Ask: are all the pieces the same size?",
+        "hi": "एक रोटी को पहले 2 लोगों में, फिर 4 लोगों में बराबर बाँटें। पूछें: क्या सब टुकड़े एक जैसे हैं?"
+      }
+    },
+    "mult_tables": {
+      "name": {
+        "en": "Multiplication tables",
+        "hi": "पहाड़े (गुणन सारणी)"
+      },
+      "short": {
+        "en": "Tables",
+        "hi": "पहाड़े"
+      },
       "cls": 3,
-      "book": "Math-Magic 3",
-      "ch": 12,
-      "title": "Can we Share?",
-      "v": false
-     }
-    ],
-    "ganita_2024": []
-   },
-   "tip": {
-    "en": "Share one roti equally between 2 people, then 4. Ask: are all the pieces the same size?",
-    "hi": "एक रोटी को पहले 2 लोगों में, फिर 4 लोगों में बराबर बाँटें। पूछें: क्या सब टुकड़े एक जैसे हैं?"
-   }
-  },
-  "mult_tables": {
-   "name": {
-    "en": "Multiplication tables",
-    "hi": "पहाड़े (गुणन सारणी)"
-   },
-   "short": {
-    "en": "Tables",
-    "hi": "पहाड़े"
-   },
-   "cls": 3,
-   "status": "live",
-   "requires": [],
-   "pos": [
-    285,
-    596
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
-      "cls": 3,
-      "book": "Math-Magic 3",
-      "ch": 9,
-      "title": "How Many Times?",
-      "v": false
-     }
-    ],
-    "ganita_2024": []
-   },
-   "tip": {
-    "en": "Find things in rows (eggs in a tray, tiles on the floor) and say the table together.",
-    "hi": "कतारों में रखी चीज़ें ढूँढें (अंडों की ट्रे, फ़र्श की टाइलें) और साथ में पहाड़ा बोलें।"
-   }
-  },
-  "division": {
-   "name": {
-    "en": "Division as sharing",
-    "hi": "भाग (बराबर बाँटना)"
-   },
-   "short": {
-    "en": "Division",
-    "hi": "भाग"
-   },
-   "cls": 4,
-   "status": "live",
-   "requires": [
-    "equal_share",
-    "mult_tables"
-   ],
-   "pos": [
-    200,
-    505
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
+      "status": "live",
+      "requires": [],
+      "pos": [
+        285,
+        596
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 3,
+            "book": "Math-Magic 3",
+            "ch": 9,
+            "title": "How Many Times?",
+            "v": false
+          }
+        ],
+        "ganita_2024": []
+      },
+      "tip": {
+        "en": "Find things in rows (eggs in a tray, tiles on the floor) and say the table together.",
+        "hi": "कतारों में रखी चीज़ें ढूँढें (अंडों की ट्रे, फ़र्श की टाइलें) और साथ में पहाड़ा बोलें।"
+      }
+    },
+    "division": {
+      "name": {
+        "en": "Division as sharing",
+        "hi": "भाग (बराबर बाँटना)"
+      },
+      "short": {
+        "en": "Division",
+        "hi": "भाग"
+      },
       "cls": 4,
-      "book": "Math-Magic 4",
-      "ch": 11,
-      "title": "Tables and Shares",
-      "v": false
-     }
-    ],
-    "ganita_2024": []
-   },
-   "tip": {
-    "en": "Give 24 pebbles and ask your child to share them equally on 4 plates. Then on 6 plates.",
-    "hi": "बच्चे को 24 कंकड़ दें और उन्हें 4 थालियों में बराबर बाँटने को कहें। फिर 6 थालियों में।"
-   }
-  },
-  "fraction_meaning": {
-   "name": {
-    "en": "What a fraction means",
-    "hi": "भिन्न का अर्थ"
-   },
-   "short": {
-    "en": "Fraction meaning",
-    "hi": "भिन्न का अर्थ"
-   },
-   "cls": 4,
-   "status": "live",
-   "requires": [
-    "equal_share"
-   ],
-   "pos": [
-    55,
-    500
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
+      "status": "live",
+      "requires": [
+        "equal_share",
+        "mult_tables"
+      ],
+      "pos": [
+        200,
+        505
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 4,
+            "book": "Math-Magic 4",
+            "ch": 11,
+            "title": "Tables and Shares",
+            "v": false
+          }
+        ],
+        "ganita_2024": []
+      },
+      "tip": {
+        "en": "Give 24 pebbles and ask your child to share them equally on 4 plates. Then on 6 plates.",
+        "hi": "बच्चे को 24 कंकड़ दें और उन्हें 4 थालियों में बराबर बाँटने को कहें। फिर 6 थालियों में।"
+      }
+    },
+    "fraction_meaning": {
+      "name": {
+        "en": "What a fraction means",
+        "hi": "भिन्न का अर्थ"
+      },
+      "short": {
+        "en": "Fraction meaning",
+        "hi": "भिन्न का अर्थ"
+      },
       "cls": 4,
-      "book": "Math-Magic 4",
-      "ch": 9,
-      "title": "Halves and Quarters",
-      "v": false
-     },
-     {
+      "status": "live",
+      "requires": [
+        "equal_share"
+      ],
+      "pos": [
+        55,
+        500
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 4,
+            "book": "Math-Magic 4",
+            "ch": 9,
+            "title": "Halves and Quarters",
+            "v": false
+          },
+          {
+            "cls": 5,
+            "book": "Math-Magic 5",
+            "ch": 4,
+            "title": "Parts and Wholes",
+            "v": false
+          }
+        ],
+        "ganita_2024": []
+      },
+      "tip": {
+        "en": "Cut a roti into 4 equal parts. If you eat 3, what fraction did you eat? What is left?",
+        "hi": "रोटी को 4 बराबर भागों में काटें। अगर 3 खा लिए, तो कितना भाग खाया? कितना बचा?"
+      }
+    },
+    "number_line_frac": {
+      "name": {
+        "en": "Fractions on a number line",
+        "hi": "संख्या रेखा पर भिन्न"
+      },
+      "short": {
+        "en": "Number line",
+        "hi": "संख्या रेखा"
+      },
       "cls": 5,
-      "book": "Math-Magic 5",
-      "ch": 4,
-      "title": "Parts and Wholes",
-      "v": false
-     }
-    ],
-    "ganita_2024": []
-   },
-   "tip": {
-    "en": "Cut a roti into 4 equal parts. If you eat 3, what fraction did you eat? What is left?",
-    "hi": "रोटी को 4 बराबर भागों में काटें। अगर 3 खा लिए, तो कितना भाग खाया? कितना बचा?"
-   }
-  },
-  "number_line_frac": {
-   "name": {
-    "en": "Fractions on a number line",
-    "hi": "संख्या रेखा पर भिन्न"
-   },
-   "short": {
-    "en": "Number line",
-    "hi": "संख्या रेखा"
-   },
-   "cls": 5,
-   "status": "live",
-   "requires": [
-    "fraction_meaning"
-   ],
-   "pos": [
-    40,
-    330
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
+      "status": "live",
+      "requires": [
+        "fraction_meaning"
+      ],
+      "pos": [
+        40,
+        330
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 5,
+            "book": "Math-Magic 5",
+            "ch": 4,
+            "title": "Parts and Wholes",
+            "v": false
+          }
+        ],
+        "ganita_2024": [
+          {
+            "cls": 6,
+            "book": "Ganita Prakash 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ]
+      },
+      "tip": {
+        "en": "Mark a string from 0 to 1. Fold it in halves, then quarters. Where is three-quarters?",
+        "hi": "एक धागे पर 0 से 1 तक निशान लगाएँ। उसे आधा, फिर चौथाई मोड़ें। तीन-चौथाई कहाँ है?"
+      }
+    },
+    "equiv_frac": {
+      "name": {
+        "en": "Equivalent fractions",
+        "hi": "बराबर (समतुल्य) भिन्न"
+      },
+      "short": {
+        "en": "Equivalent fractions",
+        "hi": "बराबर भिन्न"
+      },
       "cls": 5,
-      "book": "Math-Magic 5",
-      "ch": 4,
-      "title": "Parts and Wholes",
-      "v": false
-     }
-    ],
-    "ganita_2024": [
-     {
-      "cls": 6,
-      "book": "Ganita Prakash 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ]
-   },
-   "tip": {
-    "en": "Mark a string from 0 to 1. Fold it in halves, then quarters. Where is three-quarters?",
-    "hi": "एक धागे पर 0 से 1 तक निशान लगाएँ। उसे आधा, फिर चौथाई मोड़ें। तीन-चौथाई कहाँ है?"
-   }
-  },
-  "equiv_frac": {
-   "name": {
-    "en": "Equivalent fractions",
-    "hi": "बराबर (समतुल्य) भिन्न"
-   },
-   "short": {
-    "en": "Equivalent fractions",
-    "hi": "बराबर भिन्न"
-   },
-   "cls": 5,
-   "status": "live",
-   "requires": [
-    "fraction_meaning",
-    "mult_tables"
-   ],
-   "pos": [
-    160,
-    415
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
+      "status": "live",
+      "requires": [
+        "fraction_meaning",
+        "mult_tables"
+      ],
+      "pos": [
+        160,
+        415
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 5,
+            "book": "Math-Magic 5",
+            "ch": 4,
+            "title": "Parts and Wholes",
+            "v": false
+          },
+          {
+            "cls": 6,
+            "book": "Mathematics 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ],
+        "ganita_2024": [
+          {
+            "cls": 6,
+            "book": "Ganita Prakash 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ]
+      },
+      "tip": {
+        "en": "Fold a paper in half and colour one half. Fold again, and again. Count the coloured parts each time. The coloured area never changes!",
+        "hi": "कागज़ को आधा मोड़कर एक भाग रंगें। फिर मोड़ें, फिर मोड़ें। हर बार रंगे भाग गिनें। रंगा हुआ हिस्सा कभी नहीं बदलता!"
+      }
+    },
+    "add_like": {
+      "name": {
+        "en": "Adding fractions with the same bottom",
+        "hi": "समान हर वाली भिन्नों का जोड़"
+      },
+      "short": {
+        "en": "Add same-bottom",
+        "hi": "समान हर का जोड़"
+      },
       "cls": 5,
-      "book": "Math-Magic 5",
-      "ch": 4,
-      "title": "Parts and Wholes",
-      "v": false
-     },
-     {
-      "cls": 6,
-      "book": "Mathematics 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ],
-    "ganita_2024": [
-     {
-      "cls": 6,
-      "book": "Ganita Prakash 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ]
-   },
-   "tip": {
-    "en": "Fold a paper in half and colour one half. Fold again, and again. Count the coloured parts each time. The coloured area never changes!",
-    "hi": "कागज़ को आधा मोड़कर एक भाग रंगें। फिर मोड़ें, फिर मोड़ें। हर बार रंगे भाग गिनें। रंगा हुआ हिस्सा कभी नहीं बदलता!"
-   }
-  },
-  "add_like": {
-   "name": {
-    "en": "Adding fractions with the same bottom",
-    "hi": "समान हर वाली भिन्नों का जोड़"
-   },
-   "short": {
-    "en": "Add same-bottom",
-    "hi": "समान हर का जोड़"
-   },
-   "cls": 5,
-   "status": "live",
-   "requires": [
-    "fraction_meaning"
-   ],
-   "pos": [
-    55,
-    415
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
-      "cls": 6,
-      "book": "Mathematics 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ],
-    "ganita_2024": [
-     {
-      "cls": 6,
-      "book": "Ganita Prakash 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ]
-   },
-   "tip": {
-    "en": "Eat 2 slices of a pizza cut in 8, then 3 more. How many eighths in all?",
-    "hi": "8 टुकड़ों में कटे पिज़्ज़े के 2 टुकड़े खाएँ, फिर 3 और। कुल कितने आठवें भाग हुए?"
-   }
-  },
-  "factors_multiples": {
-   "name": {
-    "en": "Factors and multiples",
-    "hi": "गुणनखंड और गुणज"
-   },
-   "short": {
-    "en": "Factors & multiples",
-    "hi": "गुणनखंड-गुणज"
-   },
-   "cls": 5,
-   "status": "live",
-   "requires": [
-    "mult_tables",
-    "division"
-   ],
-   "pos": [
-    290,
-    415
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
+      "status": "live",
+      "requires": [
+        "fraction_meaning"
+      ],
+      "pos": [
+        55,
+        415
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 6,
+            "book": "Mathematics 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ],
+        "ganita_2024": [
+          {
+            "cls": 6,
+            "book": "Ganita Prakash 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ]
+      },
+      "tip": {
+        "en": "Eat 2 slices of a pizza cut in 8, then 3 more. How many eighths in all?",
+        "hi": "8 टुकड़ों में कटे पिज़्ज़े के 2 टुकड़े खाएँ, फिर 3 और। कुल कितने आठवें भाग हुए?"
+      }
+    },
+    "factors_multiples": {
+      "name": {
+        "en": "Factors and multiples",
+        "hi": "गुणनखंड और गुणज"
+      },
+      "short": {
+        "en": "Factors & multiples",
+        "hi": "गुणनखंड-गुणज"
+      },
       "cls": 5,
-      "book": "Math-Magic 5",
-      "ch": 6,
-      "title": "Be My Multiple, I'll be Your Factor",
-      "v": false
-     },
-     {
+      "status": "live",
+      "requires": [
+        "mult_tables",
+        "division"
+      ],
+      "pos": [
+        290,
+        415
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 5,
+            "book": "Math-Magic 5",
+            "ch": 6,
+            "title": "Be My Multiple, I'll be Your Factor",
+            "v": false
+          },
+          {
+            "cls": 6,
+            "book": "Mathematics 6",
+            "ch": 3,
+            "title": "Playing with Numbers",
+            "v": false
+          }
+        ],
+        "ganita_2024": [
+          {
+            "cls": 6,
+            "book": "Ganita Prakash 6",
+            "ch": 5,
+            "title": "Prime Time",
+            "v": false
+          }
+        ]
+      },
+      "tip": {
+        "en": "Count 4, 8, 12... aloud; your child counts 6, 12, 18... Clap when you both say the same number.",
+        "hi": "आप 4, 8, 12... बोलें; बच्चा 6, 12, 18... बोले। जब दोनों एक ही संख्या बोलें तो ताली बजाएँ।"
+      }
+    },
+    "compare_frac": {
+      "name": {
+        "en": "Comparing fractions",
+        "hi": "भिन्नों की तुलना"
+      },
+      "short": {
+        "en": "Compare",
+        "hi": "तुलना"
+      },
       "cls": 6,
-      "book": "Mathematics 6",
-      "ch": 3,
-      "title": "Playing with Numbers",
-      "v": false
-     }
-    ],
-    "ganita_2024": [
-     {
+      "status": "live",
+      "requires": [
+        "equiv_frac",
+        "number_line_frac"
+      ],
+      "pos": [
+        128,
+        330
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 6,
+            "book": "Mathematics 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ],
+        "ganita_2024": [
+          {
+            "cls": 6,
+            "book": "Ganita Prakash 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ]
+      },
+      "tip": {
+        "en": "Cut two equal chapatis, one in 3 parts and one in 5. Which piece is bigger: one-third or one-fifth?",
+        "hi": "दो बराबर चपातियाँ लें, एक को 3 और दूसरी को 5 भागों में काटें। कौन-सा टुकड़ा बड़ा है: एक-तिहाई भाग या पाँचवाँ भाग?"
+      }
+    },
+    "simplify_frac": {
+      "name": {
+        "en": "Simplest form of a fraction",
+        "hi": "भिन्न का सरलतम रूप"
+      },
+      "short": {
+        "en": "Simplify",
+        "hi": "सरलतम रूप"
+      },
       "cls": 6,
-      "book": "Ganita Prakash 6",
-      "ch": 5,
-      "title": "Prime Time",
-      "v": false
-     }
-    ]
-   },
-   "tip": {
-    "en": "Count 4, 8, 12... aloud; your child counts 6, 12, 18... Clap when you both say the same number.",
-    "hi": "आप 4, 8, 12... बोलें; बच्चा 6, 12, 18... बोले। जब दोनों एक ही संख्या बोलें तो ताली बजाएँ।"
-   }
-  },
-  "compare_frac": {
-   "name": {
-    "en": "Comparing fractions",
-    "hi": "भिन्नों की तुलना"
-   },
-   "short": {
-    "en": "Compare",
-    "hi": "तुलना"
-   },
-   "cls": 6,
-   "status": "live",
-   "requires": [
-    "equiv_frac",
-    "number_line_frac"
-   ],
-   "pos": [
-    128,
-    330
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
+      "status": "live",
+      "requires": [
+        "equiv_frac",
+        "factors_multiples"
+      ],
+      "pos": [
+        216,
+        330
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 6,
+            "book": "Mathematics 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ],
+        "ganita_2024": [
+          {
+            "cls": 6,
+            "book": "Ganita Prakash 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ]
+      },
+      "tip": {
+        "en": "Take 12 pebbles, 8 of them red. Make equal groups to say '8 out of 12' with the smallest numbers.",
+        "hi": "12 कंकड़ लें, उनमें 8 लाल हों। बराबर समूह बनाकर '12 में से 8' को सबसे छोटी संख्याओं में कहें।"
+      }
+    },
+    "mixed_improper": {
+      "name": {
+        "en": "Mixed and improper fractions",
+        "hi": "मिश्रित और अनुचित भिन्न"
+      },
+      "short": {
+        "en": "Mixed numbers",
+        "hi": "मिश्रित भिन्न"
+      },
+      "cls": 5,
+      "status": "live",
+      "requires": [
+        "fraction_meaning",
+        "division"
+      ],
+      "pos": [
+        303,
+        330
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 6,
+            "book": "Mathematics 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ],
+        "ganita_2024": [
+          {
+            "cls": 6,
+            "book": "Ganita Prakash 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ]
+      },
+      "tip": {
+        "en": "7 quarter-rotis: how many full rotis can you make, and how much is left over?",
+        "hi": "चौथाई रोटी के 7 टुकड़े लें: कितनी पूरी रोटियाँ बनीं, और कितना बचा?"
+      }
+    },
+    "add_unlike": {
+      "name": {
+        "en": "Adding fractions with different bottoms",
+        "hi": "अलग-अलग हर वाली भिन्नों का जोड़"
+      },
+      "short": {
+        "en": "Add unlike fractions",
+        "hi": "अलग हर का जोड़"
+      },
       "cls": 6,
-      "book": "Mathematics 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ],
-    "ganita_2024": [
-     {
-      "cls": 6,
-      "book": "Ganita Prakash 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ]
-   },
-   "tip": {
-    "en": "Cut two equal chapatis, one in 3 parts and one in 5. Which piece is bigger: one-third or one-fifth?",
-    "hi": "दो बराबर चपातियाँ लें, एक को 3 और दूसरी को 5 भागों में काटें। कौन-सा टुकड़ा बड़ा है: एक-तिहाई भाग या पाँचवाँ भाग?"
-   }
-  },
-  "simplify_frac": {
-   "name": {
-    "en": "Simplest form of a fraction",
-    "hi": "भिन्न का सरलतम रूप"
-   },
-   "short": {
-    "en": "Simplify",
-    "hi": "सरलतम रूप"
-   },
-   "cls": 6,
-   "status": "live",
-   "requires": [
-    "equiv_frac",
-    "factors_multiples"
-   ],
-   "pos": [
-    216,
-    330
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
-      "cls": 6,
-      "book": "Mathematics 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ],
-    "ganita_2024": [
-     {
-      "cls": 6,
-      "book": "Ganita Prakash 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ]
-   },
-   "tip": {
-    "en": "Take 12 pebbles, 8 of them red. Make equal groups to say '8 out of 12' with the smallest numbers.",
-    "hi": "12 कंकड़ लें, उनमें 8 लाल हों। बराबर समूह बनाकर '12 में से 8' को सबसे छोटी संख्याओं में कहें।"
-   }
-  },
-  "mixed_improper": {
-   "name": {
-    "en": "Mixed and improper fractions",
-    "hi": "मिश्रित और अनुचित भिन्न"
-   },
-   "short": {
-    "en": "Mixed numbers",
-    "hi": "मिश्रित भिन्न"
-   },
-   "cls": 5,
-   "status": "live",
-   "requires": [
-    "fraction_meaning",
-    "division"
-   ],
-   "pos": [
-    303,
-    330
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
-      "cls": 6,
-      "book": "Mathematics 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ],
-    "ganita_2024": [
-     {
-      "cls": 6,
-      "book": "Ganita Prakash 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ]
-   },
-   "tip": {
-    "en": "7 quarter-rotis: how many full rotis can you make, and how much is left over?",
-    "hi": "चौथाई रोटी के 7 टुकड़े लें: कितनी पूरी रोटियाँ बनीं, और कितना बचा?"
-   }
-  },
-  "add_unlike": {
-   "name": {
-    "en": "Adding fractions with different bottoms",
-    "hi": "अलग-अलग हर वाली भिन्नों का जोड़"
-   },
-   "short": {
-    "en": "Add unlike fractions",
-    "hi": "अलग हर का जोड़"
-   },
-   "cls": 6,
-   "status": "live",
-   "requires": [
-    "add_like",
-    "equiv_frac",
-    "factors_multiples"
-   ],
-   "pos": [
-    90,
-    240
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
-      "cls": 6,
-      "book": "Mathematics 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ],
-    "ganita_2024": [
-     {
-      "cls": 6,
-      "book": "Ganita Prakash 6",
-      "ch": 7,
-      "title": "Fractions",
-      "v": false
-     }
-    ]
-   },
-   "tip": {
-    "en": "Fold a paper strip into 6 equal parts. Colour 3 for one-half, then 2 more for one-third. How much is coloured?",
-    "hi": "कागज़ की पट्टी को 6 बराबर भागों में मोड़ें। आधे के लिए 3 रंगें, फिर एक-तिहाई के लिए 2 और। कुल कितना रंगा?"
-   }
-  },
-  "mult_frac": {
-   "name": {
-    "en": "Multiplying fractions",
-    "hi": "भिन्नों का गुणा"
-   },
-   "short": {
-    "en": "Multiply fractions",
-    "hi": "भिन्नों का गुणा"
-   },
-   "cls": 7,
-   "status": "live",
-   "requires": [
-    "fraction_meaning",
-    "mult_tables",
-    "simplify_frac",
-    "add_like",
-    "mixed_improper"
-   ],
-   "pos": [
-    225,
-    240
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
+      "status": "live",
+      "requires": [
+        "add_like",
+        "equiv_frac",
+        "factors_multiples"
+      ],
+      "pos": [
+        90,
+        240
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 6,
+            "book": "Mathematics 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ],
+        "ganita_2024": [
+          {
+            "cls": 6,
+            "book": "Ganita Prakash 6",
+            "ch": 7,
+            "title": "Fractions",
+            "v": false
+          }
+        ]
+      },
+      "tip": {
+        "en": "Fold a paper strip into 6 equal parts. Colour 3 for one-half, then 2 more for one-third. How much is coloured?",
+        "hi": "कागज़ की पट्टी को 6 बराबर भागों में मोड़ें। आधे के लिए 3 रंगें, फिर एक-तिहाई के लिए 2 और। कुल कितना रंगा?"
+      }
+    },
+    "mult_frac": {
+      "name": {
+        "en": "Multiplying fractions",
+        "hi": "भिन्नों का गुणा"
+      },
+      "short": {
+        "en": "Multiply fractions",
+        "hi": "भिन्नों का गुणा"
+      },
       "cls": 7,
-      "book": "Mathematics 7",
-      "ch": 2,
-      "title": "Fractions and Decimals",
-      "v": false
-     }
-    ],
-    "ganita_2024": [
-     {
-      "cls": 7,
-      "book": "Ganita Prakash 7 (Part 2)",
-      "ch": null,
-      "title": "Working with Fractions",
-      "v": false
-     }
-    ]
-   },
-   "tip": {
-    "en": "Fold a paper into 4 columns and colour 3. Fold across into 2 rows and colour 1. Count the double-coloured boxes.",
-    "hi": "कागज़ को 4 स्तंभों में मोड़कर 3 रंगें। फिर आड़ा मोड़कर 2 पंक्तियाँ बनाएँ और 1 रंगें। दोहरे रंगे खाने गिनें।"
-   }
-  },
-  "ratio_intro": {
-   "name": {
-    "en": "Ratio",
-    "hi": "अनुपात"
-   },
-   "short": {
-    "en": "Ratio",
-    "hi": "अनुपात"
-   },
-   "cls": 8,
-   "status": "live",
-   "requires": [
-    "equiv_frac",
-    "division",
-    "simplify_frac"
-   ],
-   "pos": [
-    312,
-    240
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
-      "cls": 6,
-      "book": "Mathematics 6",
-      "ch": 12,
-      "title": "Ratio and Proportion",
-      "v": false
-     }
-    ],
-    "ganita_2024": []
-   },
-   "tip": {
-    "en": "Making tea: 2 cups water to 1 cup milk. Make a bigger pot keeping the same ratio.",
-    "hi": "चाय बनाना: 2 कप पानी और 1 कप दूध। उसी अनुपात में बड़े बर्तन में चाय बनाएँ।"
-   }
-  },
-  "div_frac": {
-   "name": {
-    "en": "Dividing fractions",
-    "hi": "भिन्नों का भाग"
-   },
-   "short": {
-    "en": "Divide fractions",
-    "hi": "भिन्नों का भाग"
-   },
-   "cls": 7,
-   "status": "planned",
-   "requires": [
-    "mult_frac"
-   ],
-   "pos": [
-    225,
-    150
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
-      "cls": 7,
-      "book": "Mathematics 7",
-      "ch": 2,
-      "title": "Fractions and Decimals",
-      "v": false
-     }
-    ],
-    "ganita_2024": [
-     {
-      "cls": 7,
-      "book": "Ganita Prakash 7 (Part 2)",
-      "ch": null,
-      "title": "Working with Fractions",
-      "v": false
-     }
-    ]
-   },
-   "tip": {
-    "en": "How many quarter-glasses fit in half a glass of water? Pour and see.",
-    "hi": "आधे गिलास पानी में चौथाई गिलास कितनी बार आता है? उड़ेलकर देखें।"
-   }
-  },
-  "percentage": {
-   "name": {
-    "en": "Percentage",
-    "hi": "प्रतिशत"
-   },
-   "short": {
-    "en": "Percentage",
-    "hi": "प्रतिशत"
-   },
-   "cls": 8,
-   "status": "planned",
-   "requires": [
-    "ratio_intro",
-    "equiv_frac",
-    "compare_frac"
-   ],
-   "pos": [
-    312,
-    150
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
-      "cls": 7,
-      "book": "Mathematics 7",
-      "ch": 8,
-      "title": "Comparing Quantities",
-      "v": false
-     }
-    ],
-    "ganita_2024": []
-   },
-   "tip": {
-    "en": "A shop gives 10 rupees off on 100. What is the discount on 50?",
-    "hi": "दुकान 100 रुपये पर 10 रुपये की छूट देती है। 50 रुपये पर कितनी छूट होगी?"
-   }
-  },
-  "lin_eq_frac": {
-   "name": {
-    "en": "Equations with fractions",
-    "hi": "भिन्न वाले समीकरण"
-   },
-   "short": {
-    "en": "Equations with fractions",
-    "hi": "भिन्न वाले समीकरण"
-   },
-   "cls": 8,
-   "status": "planned",
-   "requires": [
-    "add_unlike",
-    "mult_frac"
-   ],
-   "pos": [
-    110,
-    150
-   ],
-   "ncert": {
-    "ncert_2023": [
-     {
+      "status": "live",
+      "requires": [
+        "fraction_meaning",
+        "mult_tables",
+        "simplify_frac",
+        "add_like",
+        "mixed_improper"
+      ],
+      "pos": [
+        225,
+        240
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 7,
+            "book": "Mathematics 7",
+            "ch": 2,
+            "title": "Fractions and Decimals",
+            "v": false
+          }
+        ],
+        "ganita_2024": [
+          {
+            "cls": 7,
+            "book": "Ganita Prakash 7 (Part 2)",
+            "ch": null,
+            "title": "Working with Fractions",
+            "v": false
+          }
+        ]
+      },
+      "tip": {
+        "en": "Fold a paper into 4 columns and colour 3. Fold across into 2 rows and colour 1. Count the double-coloured boxes.",
+        "hi": "कागज़ को 4 स्तंभों में मोड़कर 3 रंगें। फिर आड़ा मोड़कर 2 पंक्तियाँ बनाएँ और 1 रंगें। दोहरे रंगे खाने गिनें।"
+      }
+    },
+    "ratio_intro": {
+      "name": {
+        "en": "Ratio",
+        "hi": "अनुपात"
+      },
+      "short": {
+        "en": "Ratio",
+        "hi": "अनुपात"
+      },
       "cls": 8,
-      "book": "Mathematics 8",
-      "ch": 2,
-      "title": "Linear Equations in One Variable",
-      "v": false
-     }
-    ],
-    "ganita_2024": []
-   },
-   "tip": {
-    "en": "Half of a number plus 3 is 10. Ask your child to guess, then undo the steps backwards.",
-    "hi": "किसी संख्या का आधा और 3 जोड़ने पर 10 मिलता है। बच्चे से अनुमान लगवाएँ, फिर कदम उलटकर जाँचें।"
-   }
-  }
- },
- "entries": [
-  "division",
-  "fraction_meaning",
-  "equiv_frac",
-  "add_like",
-  "factors_multiples",
-  "simplify_frac",
-  "add_unlike",
-  "mult_frac",
-  "div_frac",
-  "lin_eq_frac",
-  "ratio_intro",
-  "percentage"
- ]
+      "status": "live",
+      "requires": [
+        "equiv_frac",
+        "division",
+        "simplify_frac"
+      ],
+      "pos": [
+        312,
+        240
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 6,
+            "book": "Mathematics 6",
+            "ch": 12,
+            "title": "Ratio and Proportion",
+            "v": false
+          }
+        ],
+        "ganita_2024": []
+      },
+      "tip": {
+        "en": "Making tea: 2 cups water to 1 cup milk. Make a bigger pot keeping the same ratio.",
+        "hi": "चाय बनाना: 2 कप पानी और 1 कप दूध। उसी अनुपात में बड़े बर्तन में चाय बनाएँ।"
+      }
+    },
+    "div_frac": {
+      "name": {
+        "en": "Dividing fractions",
+        "hi": "भिन्नों का भाग"
+      },
+      "short": {
+        "en": "Divide fractions",
+        "hi": "भिन्नों का भाग"
+      },
+      "cls": 7,
+      "status": "live",
+      "requires": [
+        "mult_frac"
+      ],
+      "pos": [
+        225,
+        150
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 7,
+            "book": "Mathematics 7",
+            "ch": 2,
+            "title": "Fractions and Decimals",
+            "v": false
+          }
+        ],
+        "ganita_2024": [
+          {
+            "cls": 7,
+            "book": "Ganita Prakash 7 (Part 2)",
+            "ch": null,
+            "title": "Working with Fractions",
+            "v": false
+          }
+        ]
+      },
+      "tip": {
+        "en": "How many quarter-glasses fit in half a glass of water? Pour and see.",
+        "hi": "आधे गिलास पानी में चौथाई गिलास कितनी बार आता है? उड़ेलकर देखें।"
+      }
+    },
+    "percentage": {
+      "name": {
+        "en": "Percentage",
+        "hi": "प्रतिशत"
+      },
+      "short": {
+        "en": "Percentage",
+        "hi": "प्रतिशत"
+      },
+      "cls": 8,
+      "status": "planned",
+      "requires": [
+        "ratio_intro",
+        "equiv_frac",
+        "compare_frac"
+      ],
+      "pos": [
+        312,
+        150
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 7,
+            "book": "Mathematics 7",
+            "ch": 8,
+            "title": "Comparing Quantities",
+            "v": false
+          }
+        ],
+        "ganita_2024": []
+      },
+      "tip": {
+        "en": "A shop gives 10 rupees off on 100. What is the discount on 50?",
+        "hi": "दुकान 100 रुपये पर 10 रुपये की छूट देती है। 50 रुपये पर कितनी छूट होगी?"
+      }
+    },
+    "lin_eq_frac": {
+      "name": {
+        "en": "Equations with fractions",
+        "hi": "भिन्न वाले समीकरण"
+      },
+      "short": {
+        "en": "Equations with fractions",
+        "hi": "भिन्न वाले समीकरण"
+      },
+      "cls": 8,
+      "status": "planned",
+      "requires": [
+        "add_unlike",
+        "mult_frac"
+      ],
+      "pos": [
+        110,
+        150
+      ],
+      "ncert": {
+        "ncert_2023": [
+          {
+            "cls": 8,
+            "book": "Mathematics 8",
+            "ch": 2,
+            "title": "Linear Equations in One Variable",
+            "v": false
+          }
+        ],
+        "ganita_2024": []
+      },
+      "tip": {
+        "en": "Half of a number plus 3 is 10. Ask your child to guess, then undo the steps backwards.",
+        "hi": "किसी संख्या का आधा और 3 जोड़ने पर 10 मिलता है। बच्चे से अनुमान लगवाएँ, फिर कदम उलटकर जाँचें।"
+      }
+    }
+  },
+  "entries": [
+    "division",
+    "fraction_meaning",
+    "equiv_frac",
+    "add_like",
+    "factors_multiples",
+    "simplify_frac",
+    "add_unlike",
+    "mult_frac",
+    "div_frac",
+    "lin_eq_frac",
+    "ratio_intro",
+    "percentage"
+  ]
 }

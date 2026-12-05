@@ -105,8 +105,12 @@
       ['print', '🖨️', hi() ? 'प्रिंट गैप शीट' : 'Print Gap Sheet'],
       ['family', '👪', hi() ? 'अभिभावक रिपोर्ट' : 'Parent & Report']
     ];
+    if (c >= 2 && c <= 10) {
+      items.splice(5, 0, ['challenge/' + (c - 1) + '/start', '🧭', hi() ? 'शुरुआत जाँचो (8 सवाल)' : 'Starting Check (8Q)']);
+    }
     items.forEach(function (it) {
-      nav.appendChild(h('a', { class: 'dl-link' + (routeName === it[0] ? ' on' : ''), href: '#/' + it[0] },
+      var active = routeName === it[0] || (it[0].indexOf('challenge/') === 0 && routeName === 'challenge');
+      nav.appendChild(h('a', { class: 'dl-link' + (active ? ' on' : ''), href: '#/' + it[0] },
         h('span', { class: 'ico', 'aria-hidden': 'true' }, it[1]), h('span', null, it[2])));
     });
     leftEl.appendChild(nav);

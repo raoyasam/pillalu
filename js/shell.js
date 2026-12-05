@@ -288,6 +288,59 @@
     return h('button', { class: 'iconbtn pad-trig', type: 'button', title: MB.lang === 'hi' ? 'रफ़ काम' : 'Scratchpad', 'aria-label': MB.lang === 'hi' ? 'रफ़ काम' : 'Scratchpad', onclick: openScratch }, '✏️');
   }
 
-  MB.shell = { path: path, dock: dock, checker: checker, scratchBtn: scratchBtn, clearScratch: clearScratch, parts: { t: t, st: st, R: R, shuffle: shuffle, sfx: sfx, speak: speak, stars: stars, jr: jr, md: md, weakMap: weakMap, foundations: foundations, passed: passed, progress: progress, minutes: minutes, daysThisWeek: daysThisWeek },
-     today: todayCard, foundations: foundationsBlock, nextClass: nextClassBlock, topicsOf: topicsOf, find: find, isUnlocked: isUnlocked, dueReviews: dueReviews, words: W };
+  /* ---------- Olympiad bites: a short puzzle, trick or fact for each NCERT chapter (data/bites.json, keyed by the NCERT pdf code).
+     Fetched only when a chapter summary or end screen shows one; the answer stays hidden until tapped. ---------- */
+  var BITES = null, bitesP = null;
+  function bite(pdf, which) {
+    var box = h('div', { class: 'card bite', hidden: 'hidden' });
+    if (!pdf) return box;
+    if (!bitesP) bitesP = fetch('data/bites.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { BITES = d; return d; }, function () { bitesP = null; return {}; });
+    bitesP.then(function (d) {
+      var list = d && d[pdf]; if (!list || !list.length) return;
+      var b = list[Math.min(which || 0, list.length - 1)], hi = MB.lang === 'hi';
+      var kind = { puzzle: ['🧩', 'Olympiad puzzle', 'ओलंपियाड पहेली'], trick: ['⚡', 'Quick trick', 'झटपट तरीका'], fact: ['🌟', 'Did you know?', 'क्या तुम जानते हो?'] }[b.k] || ['🧠', 'Olympiad bite', 'ओलंपियाड झलक'];
+      box.appendChild(h('div', { class: 'bite-tag' }, kind[0] + ' ' + (hi ? kind[2] : kind[1])));
+      box.appendChild(MB.hx('p', { class: 'bite-q' }, L(b.q)));
+      if (b.a) {
+        var ans = MB.hx('p', { class: 'bite-a', hidden: 'hidden' }, L(b.a));
+        var btn = h('button', { class: 'btn sm', type: 'button', 'aria-expanded': 'false', onclick: function () {
+          ans.hidden = !ans.hidden; btn.setAttribute('aria-expanded', ans.hidden ? 'false' : 'true');
+          btn.textContent = ans.hidden ? (hi ? '💡 उत्तर देखो' : '💡 Show answer') : (hi ? 'उत्तर छिपाओ' : 'Hide answer');
+          if (!ans.hidden) { sfx('pop'); if (MB.count) MB.count('bite', { c: st().cls }); }
+        } }, hi ? '💡 उत्तर देखो' : '💡 Show answer');
+        box.appendChild(btn); box.appendChild(ans);
+      }
+      box.hidden = false;
+    });
+    return box;
+  }
+
+  /* ---------- Starting-point check card on Home (for Classes 2-10 who skipped or haven't taken it yet) ---------- */
+  function startCheckCard(el, c) {
+    var s = st();
+    if (!(c >= 2 && c <= 10)) return;
+    var prev = c - 1;
+    if (s.startChecked && s.startChecked[prev]) return;
+    if (s.startSkipped && s.startSkipped[prev]) return;
+    var hi = MB.lang === 'hi';
+    var card = h('div', { class: 'card start-check-card' },
+      h('div', { class: 'sc-top' },
+        h('span', { class: 'pico c2', 'aria-hidden': 'true' }, '🧭'),
+        h('div', { class: 'grow' },
+          h('b', null, hi ? 'अपनी शुरुआत जाँचो (8 छोटे सवाल)' : 'Check your starting point (8 quick questions)'),
+          h('p', { class: 'muted small', style: 'margin:2px 0 0' }, hi
+            ? A.clsText(prev) + ' से 8 छोटे सवाल — पहले क्या मज़बूत करना है, बिना अंकों के जानो।'
+            : '8 quick questions from ' + A.clsText(prev) + ' to spot any gaps to fix first — no marks.'))),
+      h('div', { class: 'row', style: 'margin-top:10px' },
+        h('a', { class: 'btn pri sm', href: '#/challenge/' + prev + '/start' }, hi ? '🧭 शुरुआत जाँचो ▶' : '🧭 Start 8-question check ▶'),
+        h('button', { class: 'btn sm', type: 'button', onclick: function () {
+          if (!s.startSkipped || typeof s.startSkipped !== 'object') s.startSkipped = {};
+          s.startSkipped[prev] = 1; A.save();
+          if (card.parentNode) card.parentNode.removeChild(card);
+        } }, hi ? 'अभी नहीं' : 'Not now')));
+    el.appendChild(card);
+  }
+
+  MB.shell = { bite: bite, path: path, dock: dock, checker: checker, scratchBtn: scratchBtn, clearScratch: clearScratch, parts: { t: t, st: st, R: R, shuffle: shuffle, sfx: sfx, speak: speak, stars: stars, jr: jr, md: md, weakMap: weakMap, foundations: foundations, passed: passed, progress: progress, minutes: minutes, daysThisWeek: daysThisWeek },
+     today: todayCard, foundations: foundationsBlock, nextClass: nextClassBlock, startCheck: startCheckCard, topicsOf: topicsOf, find: find, isUnlocked: isUnlocked, dueReviews: dueReviews, words: W };
 })();

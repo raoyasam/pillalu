@@ -945,7 +945,12 @@
     secSoon: T('Secondary (Classes 9–10) lessons are coming next!', 'सेकेंडरी (कक्षा 9–10) के पाठ जल्द आ रहे हैं!'),
     secSub: T('Browse your official NCERT chapters below, or use the gap finder to strengthen Classes 6–8 foundations.', 'नीचे अपने आधिकारिक NCERT अध्याय देखो, या कक्षा 6–8 की बुनियाद जाँचो।'),
     hiSoon: T('Higher Secondary (Classes 11–12) is coming soon!', 'उच्च माध्यमिक (कक्षा 11–12) जल्द आ रहा है!'),
-    hiSub: T('Step-by-step worked solutions for Classes 11–12 are on the way. Meanwhile, explore Middle chapters or the gap finder.', 'कक्षा 11–12 के चरण-दर-चरण हल तैयार हो रहे हैं। तब तक माध्यमिक अध्याय या कमी-खोज आज़माओ।'),
+    hiSub: T('Step-by-step worked solutions for Classes 11–12 are on the way. Meanwhile, try free Exam Prep Karo for JEE/NEET, or explore Class 10 chapters.', 'कक्षा 11–12 के चरण-दर-चरण हल तैयार हो रहे हैं। तब तक JEE/NEET के लिए मुफ़्त Exam Prep Karo आज़माओ, या कक्षा 10 के अध्याय देखो।'),
+    examTitle: T('Free government exam prep', 'सरकार की मुफ़्त परीक्षा तैयारी'),
+    examCard: T('Exam Prep Karo · Class 9–10 aptitude, JEE and NEET practice (Ministry of Education)', 'Exam Prep Karo · कक्षा 9–10 अभिरुचि, JEE और NEET अभ्यास (शिक्षा मंत्रालय)'),
+    examHiTitle: T('JEE / NEET free crash course', 'JEE / NEET मुफ़्त क्रैश कोर्स'),
+    examHiCard: T('Exam Prep Karo by the Ministry of Education: videos, plans and mocks', 'शिक्षा मंत्रालय का Exam Prep Karo: वीडियो, योजना और मॉक'),
+    examNote: T('Opens in a new tab. Login and scores stay on their site — not in Pillalu.', 'नए टैब में खुलता है। लॉगिन और स्कोर उनकी साइट पर रहते हैं — Pillalu में नहीं।'),
     exploreMid: T('Explore Class 10 chapters', 'कक्षा 10 के अध्याय देखो'),
     next: T('Next ▶', 'आगे ▶'),
     finish: T('See results ▶', 'परिणाम देखो ▶'),
@@ -966,16 +971,29 @@
     var bookLbl = c === 9 ? mw('bookName9') : c === 10 ? mw('bookName10') : mw('bookName', { n: c });
     var grid = h('div', { class: 'home-grid' }), mainCol = h('div', { class: 'home-main' }), sideCol = h('div', { class: 'home-side' });
 
+    var hi = MB.lang === 'hi';
+    var needStartCheck = c >= 2 && !(st.startChecked && st.startChecked[c - 1]);
+    var catchLead = st.goal === 'catch' && needStartCheck && started === 0;
+    var heroCta = catchLead
+      ? h('button', { class: 'ub-go mcta', type: 'button', onclick: function () { sfx().tap(); A.go('challenge/' + (c - 1) + '/start'); } },
+          h('span', { class: 'ue', 'aria-hidden': 'true' }, '🧭'),
+          h('span', { class: 'grow' },
+            h('span', null, hi ? 'अपनी शुरुआत जाँचो (8 छोटे सवाल)' : 'Check my starting point'),
+            h('small', null, hi ? A.clsText(c - 1) + ' से 8 सवाल · पहले क्या मज़बूत करना है' : '8 quick questions from ' + A.clsText(c - 1) + ' to find what to fix first')),
+          h('span', { class: 'arrow', 'aria-hidden': 'true' }, '▶'))
+      : (nx ? h('button', { class: 'ub-go mcta', type: 'button', onclick: function () { sfx().tap(); A.go((mplayed(nx.id) ? 'mplay/' : 'mlearn/') + nx.id); } },
+          h('span', { class: 'ue', 'aria-hidden': 'true' }, nx.e),
+          h('span', { class: 'grow' }, h('span', null, mw(mplayed(nx.id) ? 'cont' : 'startCh', { n: nx.ch })), h('small', null, txt(nx.t))),
+          h('span', { class: 'arrow', 'aria-hidden': 'true' }, '▶')) : null);
+
     mainCol.appendChild(h('div', { class: 'unit-banner mhero' + (isSec ? ' sec-stage' : '') },
       h('div', { class: 'ub-top' },
         h('div', { class: 'grow' },
           h('span', { class: 'mbadge' }, bookLbl),
           h('h1', null, st.name ? mw('hello', { name: st.name }) : mw('hello0')),
           h('p', { class: 'ub-sub' }, mw('progress', { a: started, b: list.length, s: totalStars })))),
-      nx ? h('button', { class: 'ub-go mcta', type: 'button', onclick: function () { sfx().tap(); A.go((mplayed(nx.id) ? 'mplay/' : 'mlearn/') + nx.id); } },
-        h('span', { class: 'ue', 'aria-hidden': 'true' }, nx.e),
-        h('span', { class: 'grow' }, h('span', null, mw(mplayed(nx.id) ? 'cont' : 'startCh', { n: nx.ch })), h('small', null, txt(nx.t))),
-        h('span', { class: 'arrow', 'aria-hidden': 'true' }, '▶')) : null));
+      heroCta));
+    if (!catchLead && MB.shell && MB.shell.startCheck) MB.shell.startCheck(mainCol, c);
 
     function renderGroup(title, items) {
       if (!items.length) return;
@@ -999,6 +1017,7 @@
       h('span', { class: 'grow' }, h('b', null, mw('arenaTitle')), h('span', { class: 'd' }, mw('arenaSub'))),
       h('span', { 'aria-hidden': 'true', style: 'font-weight:900;color:#92400E' }, '›')));
     sideCol.appendChild(careerCard());
+    if (isSec) sideCol.appendChild(examPrepCard(false));
     sideCol.appendChild(h('div', { class: 'card mstuck-card' },
       h('h3', null, '🔎 ' + mw('stuckTitle')),
       h('p', { class: 'muted small' }, mw('stuckSub')),
@@ -1021,7 +1040,9 @@
       h('h3', null, (isHigher ? '🎓 ' : '📐 ') + mw(isHigher ? 'hiSoon' : 'secSoon')),
       h('p', { style: 'margin:0' }, mw(isHigher ? 'hiSub' : 'secSub'))));
 
+    if (isHigher) el.appendChild(examPrepCard(true));
     el.appendChild(careerCard());
+    if (!isHigher) el.appendChild(examPrepCard(false));
     el.appendChild(h('div', { class: 'row' },
       h('button', { class: 'btn pri', type: 'button', onclick: function () { A.go('stuck'); } }, '🔎 ' + MB.t('home.stuckTitle')),
       h('button', { class: 'btn', type: 'button', onclick: function () { st.cls = 10; A.save(); A.renderChrome(); A.go('home'); } }, '🧭 ' + mw('exploreMid'))));
@@ -1128,7 +1149,7 @@
             h('div', { class: 'jinfo big' }, h('span', { class: 'ji', 'aria-hidden': 'true' }, '💡'), h('div', null, h('b', null, mw('keyIdea')), MB.hx('p', null, ML(S.big)))),
             h('div', { class: 'jinfo life' }, h('span', { class: 'ji', 'aria-hidden': 'true' }, '🏠'), h('div', null, h('b', null, mw('inLife')), MB.hx('p', null, ML(S.life)))),
             h('div', { class: 'jinfo try' }, h('span', { class: 'ji', 'aria-hidden': 'true' }, '📌'), h('div', null, h('b', null, mw('remember')), MB.hx('p', null, ML(S.tip)))),
-            extra);
+            extra, MB.shell ? MB.shell.bite(tp.pdf, 0) : null);
           speak(ML(S.big), 400);
         }
         body.appendChild(card);
@@ -1194,6 +1215,7 @@
       });
       if (firstTodo) el.appendChild(h('button', { class: 'btn pri block', type: 'button', style: 'margin:10px 0', onclick: function () { A.go('mlearn/' + firstTodo.id); } }, '▶ ' + mw('carStart') + ': ' + txt(firstTodo.t)));
       el.appendChild(list);
+      if (c.id === 'doctor' || c.id === 'engineer') el.appendChild(examPrepCard(true));
       el.appendChild(h('p', { class: 'muted small', style: 'margin-top:14px' }, 'ℹ️ ' + ML(D.note)));
     }, function () { if (el.isConnected) { el.innerHTML = ''; el.appendChild(h('div', { class: 'card note' }, mw('labOff'))); } });
   };
@@ -1201,6 +1223,22 @@
     return h('a', { class: 'marena mcarcard', href: '#/careers' },
       h('span', { class: 'pico c5', 'aria-hidden': 'true' }, '🎯'),
       h('span', { class: 'grow' }, h('b', null, mw('carTitle')), h('span', { class: 'd' }, mw('carCard'))),
+      h('span', { 'aria-hidden': 'true', style: 'font-weight:900' }, '›'));
+  }
+  /* Outbound only: Exam Prep Karo cannot be framed (X-Frame-Options DENY). Scores and login stay on their site. */
+  function examPrepCard(isHigher) {
+    return h('a', {
+      class: 'marena mcarcard mexam',
+      href: 'https://examprepkaro.education.gov.in/',
+      target: '_blank',
+      rel: 'noopener',
+      'aria-label': mw(isHigher ? 'examHiTitle' : 'examTitle') + ' ↗'
+    },
+      h('span', { class: 'pico c1', 'aria-hidden': 'true' }, '📝'),
+      h('span', { class: 'grow' },
+        h('b', null, mw(isHigher ? 'examHiTitle' : 'examTitle') + ' ↗'),
+        h('span', { class: 'd' }, mw(isHigher ? 'examHiCard' : 'examCard')),
+        h('span', { class: 'd mexam-note' }, mw('examNote'))),
       h('span', { 'aria-hidden': 'true', style: 'font-weight:900' }, '›'));
   }
 
@@ -1314,6 +1352,7 @@
       m.p[tp.id] = e;
       if (A.syncChapterConcepts) A.syncChapterConcepts(tp.pdf, tp.lessons, got);
       if (A.addMinutes) A.addMinutes(3);
+      if (MB.count) MB.count('done', { t: tp.id, s: got, c: A.st().cls });
       A.save();
       top.innerHTML = ''; body.innerHTML = ''; body.className = 'jbody mbody';
       var stEl = mstars(0, 3, 'big');
@@ -1338,6 +1377,7 @@
       btns.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { A.go('mlearn/' + tp.id); } }, '📖 ' + mw('readAgain')));
       if (got >= 3) btns.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { A.route(); } }, '↻ ' + mw('tryAgainBtn')));
       btns.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { A.go('home'); } }, mw('allChapters')));
+      if (MB.shell) body.appendChild(MB.shell.bite(tp.pdf, 1));
       body.appendChild(btns);
       sfx().win();
       for (var i = 0; i < got; i++) (function (i) { setTimeout(function () { var k = stEl.children[i]; if (k) { k.className = 'on pop'; sfx().star(i); } }, 400 + i * 320); })(i);

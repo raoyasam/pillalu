@@ -22,6 +22,10 @@
     if (typeof j.sound !== 'boolean') j.sound = true;
     if (typeof j.story !== 'boolean') j.story = true;   // open the story before a game the child has never seen
     if (!j.seen || typeof j.seen !== 'object' || Array.isArray(j.seen)) j.seen = {};
+    if (j.p.c3_money) {   // Dec 2026: "Shopping and change" became part of NCERT Ch 12 "Give and take" (c3_addsub); keep the better stars
+      var o = j.p.c3_money, n = j.p.c3_addsub || { b: 0, n: 0 };
+      n.b = Math.max(n.b || 0, o.b || 0); n.n = (n.n || 0) + (o.n || 0); if (!n.at) n.at = o.at; j.p.c3_addsub = n; delete j.p.c3_money;
+    }
     return j;
   }
   function best(id) { var e = J().p[id]; return e && e.b >= 0 && e.b <= 3 ? Math.floor(e.b) : 0; }
@@ -756,6 +760,178 @@
     return Q(T('What number is hiding behind the ?', '? के पीछे कौन-सी संख्या छिपी है?'), bigText(str), numOpts(ans, 3, 0, 4, [ans + 1, ans - 1]), ans, why);
   };
 
+  /* ================= Class 3 toolbox (Dec 2026): a hands-on maker for each NCERT Maths Mela chapter that had no game.
+     Each one follows what that chapter asks children to do: tally marks (Ch 1), solid shapes (Ch 2), numbers to 200 (Ch 3),
+     Nani Maa's hidden-seeds trick (Ch 4), numbers to 1000 on a line (Ch 9), hand spans and a ruler (Ch 10), symmetric malas (Ch 14). */
+  function tallySVG(n) {
+    var groups = Math.floor(n / 5), rest = n % 5, w = 14, gw = 4 * w + 22, total = groups + (rest ? 1 : 0);
+    var g = s('svg', { viewBox: '0 0 ' + Math.max(60, total * gw + 6) + ' 70', class: 'jsvg jtally', role: 'img', 'aria-label': String(n) });
+    for (var k = 0; k < total; k++) {
+      var cnt = k < groups ? 4 : rest, x0 = k * gw + 12;
+      for (var i = 0; i < cnt; i++) g.appendChild(s('line', { x1: x0 + i * w, y1: 10, x2: x0 + i * w, y2: 60, stroke: '#1F2340', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      if (k < groups) g.appendChild(s('line', { x1: x0 - 8, y1: 52, x2: x0 + 3 * w + 8, y2: 18, stroke: '#E4577F', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    }
+    return g;
+  }
+  GEN.tally = function () {
+    var v = R(3), n = ri(6, 23), g5 = Math.floor(n / 5), r5 = n % 5;
+    var why = T(g5 + ' bundles of 5 make ' + g5 * 5 + (r5 ? ', and ' + r5 + ' more make ' + n : '') + '. Count the bundles in fives: 5, 10, 15…', g5 + ' गट्ठर (हर एक में 5) = ' + g5 * 5 + (r5 ? ', और ' + r5 + ' मिलाकर ' + n : '') + '। गट्ठरों को 5-5 करके गिनो: 5, 10, 15…');
+    if (v === 0) return Q(T('Deba made one mark for each cow that went out. How many cows?', 'देबा ने बाहर गई हर गाय के लिए एक निशान बनाया। कितनी गायें?'), tallySVG(n), numOpts(n, 3, 1, 4, [n + 1, n - 1, g5 * 4 + r5]), n, why);
+    if (v === 1) {
+      var m = ri(6, 12), item = pick([['🍎', 'apples', 'सेब'], ['🐄', 'cows', 'गायें'], ['🪁', 'kites', 'पतंगें'], ['🌸', 'flowers', 'फूल']]);
+      return Q(T('Which tally shows how many ' + item[1] + ' there are?', 'कौन-से निशान बताते हैं कि कितने ' + item[2] + ' हैं?'), objs(item[0], m, false, 'small'), shuffle([m, m + 1, m - 1]), m,
+        T('Count them: ' + m + '. Every fifth mark goes across the other four.', 'गिनो: ' + m + '। हर पाँचवाँ निशान बाकी चार के ऊपर से तिरछा जाता है।'),
+        { show: function (k) { return tallySVG(k); }, label: function (k) { return String(k); }, wide: true });
+    }
+    var goal = (g5 + 1) * 5, more = goal - n;
+    return Q(T('How many more marks to reach ' + goal + '?', goal + ' तक पहुँचने के लिए और कितने निशान?'), tallySVG(n), numOpts(more, 2, 1, 4, [more + 1, 5]), more,
+      T(n + ' + ' + more + ' = ' + goal + '. ' + (r5 ? 'The last bundle needs ' + more + ' more to make 5.' : 'Start a new bundle of 5.'), n + ' + ' + more + ' = ' + goal + '। ' + (r5 ? 'आख़िरी गट्ठर को 5 बनने के लिए ' + more + ' और चाहिए।' : '5 का नया गट्ठर शुरू करो।')));
+  };
+
+  var SOLIDS = {
+    cube: [T('cube', 'घन'), ['🎲', '🎁'], 1], cuboid: [T('cuboid', 'घनाभ'), ['📦', '📕'], 1],
+    cylinder: [T('cylinder', 'बेलन'), ['🥫', '🔋'], 0], cone: [T('cone', 'शंकु'), ['🍦', '🎉'], 0], sphere: [T('sphere', 'गोला'), ['⚽', '🏀', '🍊'], 0]
+  };
+  GEN.solid = function () {
+    var v = R(3), names = Object.keys(SOLIDS);
+    if (v === 0) {
+      var k = pick(names), opts = shuffle([k].concat(shuffle(names.filter(function (x) { return x !== k; })).slice(0, 3)));
+      return Q(T('Jaya is building a toy. What shape is this?', 'जया खिलौना बना रही है। यह किस आकार का है?'), h('div', { class: 'jemoji' }, pick(SOLIDS[k][1])), opts, k,
+        T('A ' + SOLIDS[k][0].en + (k === 'sphere' ? ' is round all over, like a ball.' : k === 'cone' ? ' has one round flat face and a point on top.' : k === 'cylinder' ? ' has two round flat faces and a curved side.' : k === 'cube' ? ' has 6 square faces, all the same size.' : ' is like a box: 6 flat faces, some longer than others.'),
+          SOLIDS[k][0].hi + (k === 'sphere' ? ' गेंद की तरह पूरा गोल होता है।' : k === 'cone' ? ' की एक गोल सपाट सतह और ऊपर एक नोक होती है।' : k === 'cylinder' ? ' की दो गोल सपाट सतहें और एक घुमावदार किनारा होता है।' : k === 'cube' ? ' की 6 वर्गाकार सतहें होती हैं, सब एक जैसी।' : ' डिब्बे जैसा होता है: 6 सपाट सतहें, कुछ लंबी।')),
+        { label: function (x) { return txt(SOLIDS[x][0]); }, wide: true });
+    }
+    var roll = v === 1, good = roll ? pick(['sphere', 'cylinder']) : pick(['cube', 'cuboid']), bad = shuffle(roll ? ['cube', 'cuboid'] : ['sphere', 'cylinder', 'cone']).slice(0, 2);
+    var items = shuffle([good].concat(bad)).map(function (k) { return [k, pick(SOLIDS[k][1])]; }), ansE = items.filter(function (x) { return x[0] === good; })[0][1];
+    return Q(roll ? T('Which one can roll?', 'कौन-सी चीज़ लुढ़क सकती है?') : T('Which one has only flat faces?', 'किसकी सारी सतहें सपाट हैं?'), null, items.map(function (x) { return x[1]; }), ansE,
+      roll ? T('Things with a curved side can roll. Flat faces only slide.', 'घुमावदार सतह वाली चीज़ें लुढ़कती हैं। सपाट सतहें बस फिसलती हैं।') : T('Boxes and dice have only flat faces, so they can be stacked.', 'डिब्बे और पासे की सारी सतहें सपाट होती हैं, इसलिए वे एक के ऊपर एक रखे जा सकते हैं।'),
+      { big: true });
+  };
+
+  /* tap a number on a number line: 7 points, labels only at the two ends, so the child has to count the jumps */
+  function lineTap(lo, step, want, say, why) {
+    var W = 6, u = 300 / W, chosen = null, marks = {}, g = s('svg', { viewBox: '-14 0 352 96', class: 'jsvg jline', role: 'group', 'aria-label': lo + ' – ' + (lo + W * step) });
+    g.appendChild(s('line', { x1: 2, y1: 60, x2: 322, y2: 60, stroke: '#1F2340', 'stroke-width': 3 }));
+    for (var i = 0; i <= W; i++) (function (i) {
+      var val = lo + i * step, x = 12 + i * u, end = i === 0 || i === W, grp = s('g', { class: 'jpt', tabindex: 0, role: 'button', 'aria-label': String(val) });
+      grp.appendChild(s('rect', { x: x - u / 2, y: 30, width: u, height: 64, fill: 'transparent' }));
+      grp.appendChild(s('line', { x1: x, y1: 50, x2: x, y2: 70, stroke: '#1F2340', 'stroke-width': 2 }));
+      var c = s('circle', { cx: x, cy: 60, r: 8, fill: '#FFB020', stroke: '#4B3FD8', 'stroke-width': 2, opacity: 0 });
+      grp.appendChild(c);
+      grp.appendChild(s('text', { x: x, y: 90, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: end ? '#1F2340' : 'transparent', class: 'jlbl' }, String(val)));
+      function sel() { if (chosen != null) marks[chosen].setAttribute('opacity', 0); chosen = val; c.setAttribute('opacity', 1); SFX.hop(); }
+      grp.addEventListener('click', sel);
+      grp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel(); } });
+      marks[val] = c; g.appendChild(grp);
+    })(i);
+    return Q(say, g, null, want, why, { val: function () { return chosen; }, onReveal: function () { [].forEach.call(g.querySelectorAll('.jlbl'), function (t) { t.setAttribute('fill', '#5A5E7C'); }); } });
+  }
+  GEN.n200 = function () {
+    var v = R(3);
+    if (v === 0) {
+      var lo = ri(9, 13) * 10, k = ri(1, 5), want = lo + k * 10;
+      return lineTap(lo, 10, want, T('Each jump is 10. Tap where ' + want + ' goes.', 'हर छलाँग 10 की है। ' + want + ' कहाँ आएगा, उसे छुओ।'),
+        T('From ' + lo + ', count in tens: ' + [1, 2, 3, 4, 5].slice(0, k).map(function (j) { return lo + j * 10; }).join(', ') + '.', lo + ' से दस-दस करके गिनो: ' + [1, 2, 3, 4, 5].slice(0, k).map(function (j) { return lo + j * 10; }).join(', ') + '।'));
+    }
+    if (v === 1) {
+      var tt = ri(0, 9), oo = ri(0, 9), n = 100 + tt * 10 + oo;
+      return Q(T('What number do the bundles show?', 'गट्ठर कौन-सी संख्या दिखाते हैं?'), blocks(1, tt, oo), numOpts(n, 3, 100, 4, [100 + oo * 10 + tt, n + 10, n - 10].filter(function (x) { return x !== n && x <= 199; })), n,
+        T('1 hundred, ' + tt + ' tens and ' + oo + ' ones make ' + n + '.', '1 सैकड़ा, ' + tt + ' दहाई और ' + oo + ' इकाई मिलकर ' + n + ' बनते हैं।'));
+    }
+    var a = ri(101, 198), after = R(2) === 0, ans = after ? a + 1 : a - 1;
+    return Q(after ? T('Which number comes just after ' + a + '?', a + ' के ठीक बाद कौन-सी संख्या आती है?') : T('Which number comes just before ' + a + '?', a + ' के ठीक पहले कौन-सी संख्या आती है?'),
+      bigText(after ? a + ', ?' : '?, ' + a), numOpts(ans, 2, 100, 4, [after ? a - 1 : a + 1, ans + 10]), ans,
+      T((after ? 'One more than ' : 'One less than ') + a + ' is ' + ans + '.', a + (after ? ' से एक ज़्यादा ' : ' से एक कम ') + ans + ' है।'));
+  };
+  GEN.n1000 = function () {
+    var v = R(3);
+    if (v === 0) {
+      var lo = ri(0, 3) * 100, k = ri(1, 5), want = lo + k * 100;
+      return lineTap(lo, 100, want, T('Each jump is 100. Tap where ' + want + ' goes.', 'हर छलाँग 100 की है। ' + want + ' कहाँ आएगा, उसे छुओ।'),
+        T('Count in hundreds from ' + lo + ' until you reach ' + want + '.', lo + ' से सौ-सौ करके ' + want + ' तक गिनो।'));
+    }
+    if (v === 1) {
+      var n = ri(101, 989), lower = Math.floor(n / 100) * 100, upper = lower + 100, near = n - lower < upper - n ? lower : upper;
+      if (n - lower === 50) n += 1, near = upper;
+      return Q(T('Birbal counts about ' + n + ' crows. Is that nearer to ' + lower + ' or ' + upper + '?', 'बीरबल लगभग ' + n + ' कौवे गिनता है। यह ' + lower + ' के पास है या ' + upper + ' के?'), bigText(lower + ' ← ' + n + ' → ' + upper), [lower, upper], near,
+        T(n + ' is ' + (n - lower) + ' away from ' + lower + ' and ' + (upper - n) + ' away from ' + upper + '.', n + ', ' + lower + ' से ' + (n - lower) + ' दूर है और ' + upper + ' से ' + (upper - n) + ' दूर।'), { big: true });
+    }
+    var hh = ri(1, 9), t2 = ri(0, 9), o2 = ri(0, 9), m = hh * 100 + t2 * 10 + o2, ask = pick(['h', 't', 'o']), ans = ask === 'h' ? hh : ask === 't' ? t2 : o2;
+    return Q(ask === 'h' ? T('How many hundreds are in ' + m + '?', m + ' में कितने सैकड़े हैं?') : ask === 't' ? T('How many tens (after the hundreds) are in ' + m + '?', m + ' में (सैकड़ों के बाद) कितनी दहाइयाँ हैं?') : T('How many ones are in ' + m + '?', m + ' में कितनी इकाइयाँ हैं?'),
+      bigText(String(m)), numOpts(ans, 3, 0, 4, [hh, t2, o2].filter(function (x) { return x !== ans; })), ans,
+      T(m + ' = ' + hh + ' hundreds + ' + t2 + ' tens + ' + o2 + ' ones.', m + ' = ' + hh + ' सैकड़े + ' + t2 + ' दहाई + ' + o2 + ' इकाई।'));
+  };
+
+  GEN.hidden = function () {
+    if (R(3) === 0) {
+      var tgt = pick([10, 20]), said = ri(1, tgt - 1);
+      return Q(T('Nani Maa says ' + said + '. Say the number that makes ' + tgt + '.', 'नानी माँ ' + said + ' बोलती हैं। वह संख्या बोलो जिससे ' + tgt + ' बने।'), bigText(said + ' + ? = ' + tgt), numOpts(tgt - said, 3, 0, 4, [tgt - said + 1, tgt - said - 1]), tgt - said,
+        T(said + ' + ' + (tgt - said) + ' = ' + tgt + '. Count on from ' + said + ' to ' + tgt + '.', said + ' + ' + (tgt - said) + ' = ' + tgt + '। ' + said + ' से ' + tgt + ' तक आगे गिनो।'));
+    }
+    var total = ri(10, 30), shown = ri(4, total - 2), hid = total - shown;
+    var pic = h('div', { class: 'jcol' }, shown <= 12 ? objs('🌰', shown, false, 'small') : bigText(shown + ' 🌰'), h('div', { class: 'jemoji', 'aria-hidden': 'true' }, '🧣 = ?'));
+    return Q(T('There were ' + total + ' seeds. ' + shown + ' are on the table. How many are hidden under the handkerchief?', 'कुल ' + total + ' बीज थे। ' + shown + ' मेज़ पर हैं। रूमाल के नीचे कितने छिपे हैं?'), pic, numOpts(hid, 3, 1, 4, [hid + 1, hid - 1, total]), hid,
+      T(total + ' − ' + shown + ' = ' + hid + '. Or count on from ' + shown + ' to ' + total + '.', total + ' − ' + shown + ' = ' + hid + '। या ' + shown + ' से ' + total + ' तक आगे गिनो।'));
+  };
+
+  GEN.span = function () {
+    var v = R(3);
+    if (v === 2) return GEN.measure(4);   // a real ruler, sometimes not starting at 0
+    if (v === 0) {
+      var who = shuffle([['Leena', 'लीना'], ['Adi', 'आदि'], ['Shelly', 'शेली'], ['Ravi', 'रवि']]).slice(0, 2), a = ri(5, 8), b = a + ri(1, 3), longer = who[0];
+      return Q(T(who[0][0] + ' measures the table: ' + a + ' hand spans. ' + who[1][0] + ' gets ' + b + ' hand spans. Whose hand span is longer?', who[0][1] + ' ने मेज़ नापी: ' + a + ' बालिश्त। ' + who[1][1] + ' को ' + b + ' बालिश्त मिले। किसकी बालिश्त लंबी है?'),
+        h('div', { class: 'jemoji', 'aria-hidden': 'true' }, '✋ 📏'), shuffle([who[0], who[1]]).map(function (x) { return x[0]; }), longer[0],
+        T('Same table, fewer spans: each span must be longer. So ' + longer[0] + '’s hand span is longer.', 'मेज़ एक ही है; कम बालिश्त मतलब हर बालिश्त लंबी है। इसलिए ' + longer[1] + ' की बालिश्त लंबी है।'),
+        { label: function (x) { return MB.lang === 'hi' ? who.filter(function (w) { return w[0] === x; })[0][1] : x; }, show: function (x) { return MB.lang === 'hi' ? who.filter(function (w) { return w[0] === x; })[0][1] : x; }, wide: true });
+    }
+    var door = ri(5, 9), win = ri(2, door - 2), diff = door - win;
+    return Q(T('The door is ' + door + ' paper strips tall. The window is ' + win + ' strips tall. How many strips taller is the door?', 'दरवाज़ा ' + door + ' काग़ज़ की पट्टियाँ ऊँचा है। खिड़की ' + win + ' पट्टियाँ ऊँची है। दरवाज़ा कितनी पट्टियाँ ज़्यादा ऊँचा है?'),
+      h('div', { class: 'jemoji', 'aria-hidden': 'true' }, '🚪 🖼️'), numOpts(diff, 2, 1, 4, [door + win]), diff,
+      T(door + ' − ' + win + ' = ' + diff + ' strips.', door + ' − ' + win + ' = ' + diff + ' पट्टियाँ।'));
+  };
+
+  /* bead malas from the Surajkund fair: make it the same on both sides of the knot */
+  var BEAD = { P: '#E4577F', T: '#19B6C8' };
+  function malaSVG(str) {
+    var g = s('svg', { viewBox: '0 0 260 48', class: 'jsvg jmalas', role: 'img', 'aria-label': str });
+    var sp = 236 / str.length;
+    g.appendChild(s('line', { x1: 6, y1: 24, x2: 254, y2: 24, stroke: '#8A6A1E', 'stroke-width': 2 }));
+    str.split('').forEach(function (c, i) { g.appendChild(s('circle', { cx: 12 + sp / 2 + i * sp + (i >= str.length / 2 ? 12 : 0), cy: 24, r: 14, fill: BEAD[c], stroke: '#1F2340', 'stroke-width': 2 })); });
+    g.appendChild(s('line', { x1: 130, y1: 4, x2: 130, y2: 44, stroke: '#4B3FD8', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+    return g;
+  }
+  function rev(x) { return x.split('').reverse().join(''); }
+  function randLeft() { var l; do { l = ''; for (var i = 0; i < 3; i++) l += R(2) ? 'P' : 'T'; } while (l === 'PPP' || l === 'TTT'); return l; }   // 3 + 3 beads: all the same size and fits a 320 px phone
+  GEN.mala = function () {
+    var left = randLeft(), want = rev(left);
+    if (R(2) === 0) {
+      var good = left + want, bad1 = left + rev(want.slice(1) + want[0]) , bad2 = left + left;
+      if (bad1 === good) bad1 = left + (want[0] === 'P' ? 'T' : 'P') + want.slice(1);
+      if (bad2 === good) bad2 = left + rev(left).replace(/^./, function (c) { return c === 'P' ? 'T' : 'P'; });
+      var items = shuffle([good, bad1, bad2].filter(function (x, i, a) { return a.indexOf(x) === i; }));
+      return Q(T('Which mala looks the same on both sides of the blue line?', 'कौन-सी माला नीली लाइन के दोनों तरफ़ एक जैसी दिखती है?'), null, items, good,
+        T('Fold it at the line in your mind: each bead must meet a bead of the same colour.', 'मन में लाइन पर मोड़ो: हर मोती को उसी रंग का मोती मिलना चाहिए।'),
+        { show: function (x) { return malaSVG(x); }, label: function (x) { return String(items.indexOf(x) + 1); }, wide: true });
+    }
+    var right = ['T', 'T', 'T']; if (right.join('') === want) right = ['P', 'P', 'P'];
+    var wrap = h('div', { class: 'jbuild jmala' }), row1 = h('div', { class: 'jmalarow' });
+    function bead(c, tap, i) {
+      var dot = h('i', { style: 'background:' + BEAD[c] });
+      var b = h(tap ? 'button' : 'span', tap ? { class: 'jbead', type: 'button', 'aria-label': txt(T('bead ', 'मोती ')) + (i + 4), 'aria-pressed': c === 'P' ? 'true' : 'false' } : { class: 'jbead fixed', 'aria-hidden': 'true' }, dot);
+      if (tap) b.addEventListener('click', function () { right[i] = right[i] === 'P' ? 'T' : 'P'; dot.style.background = BEAD[right[i]]; b.setAttribute('aria-pressed', right[i] === 'P' ? 'true' : 'false'); SFX.pop(); });
+      b.paint = function (k) { dot.style.background = BEAD[k]; b.setAttribute('aria-pressed', k === 'P' ? 'true' : 'false'); };
+      return b;
+    }
+    left.split('').forEach(function (c) { row1.appendChild(bead(c, false)); });
+    row1.appendChild(h('span', { class: 'jknot', 'aria-hidden': 'true' }));
+    var tapBeads = right.map(function (c, i) { var b = bead(c, true, i); row1.appendChild(b); return b; });
+    wrap.appendChild(row1);
+    wrap.appendChild(h('p', { class: 'muted small' }, txt(T('Tap a bead on the right to change its colour.', 'दाईं ओर के मोती को छूकर उसका रंग बदलो।'))));
+    return Q(T('Colour the right half so the mala is the same on both sides.', 'दाईं आधी माला को रंगो, ताकि माला दोनों तरफ़ एक जैसी हो।'), wrap, null, want,
+      T('Mirror it: the bead next to the knot matches the bead on the other side of the knot, and so on outwards.', 'शीशे की तरह: गाँठ के पास वाला मोती गाँठ के दूसरी तरफ़ वाले मोती से मिलता है, फिर बाहर की ओर ऐसे ही।'),
+      { val: function () { return right.join(''); }, onReveal: function () { want.split('').forEach(function (c, i) { right[i] = c; tapBeads[i].paint(c); }); } });
+  };
+
   function genFor(tp) { var g = Array.isArray(tp.g) ? pick(tp.g) : tp.g; return GEN[g](tp.lv); }
 
   /* ================= topics, class by class (NCERT 2026-27 books; `pdf` only where the chapter title clearly matches) ================= */
@@ -779,14 +955,21 @@
     { id: 'c2_money', cls: 2, e: '💰', t: T('Money', 'पैसे'), g: ['money', 'pay'], lv: 2 },
     { id: 'c2_data', cls: 2, e: '📊', t: T('Data handling', 'आँकड़े'), g: 'data', lv: 2, pdf: 'bejm111' },
     // Class 3: Textbook of Mathematics
-    { id: 'c3_place', cls: 3, e: '🏠', t: T('House of hundreds', 'सैकड़ों का घर'), g: ['place', 'place', 'sign'], lv: 3, pdf: 'cemm106' },
-    { id: 'c3_addsub', cls: 3, e: '➕', t: T('Add and subtract big numbers', 'बड़ी संख्याएँ जोड़ो-घटाओ'), g: 'addsub', lv: 3 },
-    { id: 'c3_times', cls: 3, e: '✖️', t: T('Times tables', 'पहाड़े'), g: ['groups', 'array', 'missing'], lv: 3 },
-    { id: 'c3_share', cls: 3, e: '🍬', t: T('Fair share', 'बराबर बाँटो'), g: 'share', lv: 3, pdf: 'cemm108' },
+    // Class 3: Maths Mela, in NCERT chapter order (Dec 2026: every chapter has its own game)
+    { id: 'c3_name', cls: 3, e: '🐄', t: T('What’s in a name? (tally marks)', 'नाम में क्या है? (मिलान निशान)'), g: 'tally', lv: 3, pdf: 'cemm101' },
+    { id: 'c3_toys', cls: 3, e: '🧸', t: T('Toy joy (solid shapes)', 'खिलौनों का मज़ा (ठोस आकार)'), g: 'solid', lv: 3, pdf: 'cemm102' },
+    { id: 'c3_200', cls: 3, e: '💯', t: T('Double century (numbers to 200)', 'दोहरा शतक (200 तक संख्याएँ)'), g: 'n200', lv: 3, pdf: 'cemm103' },
+    { id: 'c3_nani', cls: 3, e: '👵', t: T('Vacation with Nani Maa', 'नानी माँ के साथ छुट्टियाँ'), g: ['hidden', 'hidden', 'addsub'], lv: 2, pdf: 'cemm104' },
     { id: 'c3_shapes', cls: 3, e: '🔷', t: T('Fun with shapes', 'आकारों के साथ मज़ा'), g: 'shapes', lv: 3, pdf: 'cemm105' },
-    { id: 'c3_time', cls: 3, e: '🕒', t: T('Time goes on', 'समय चलता रहता है'), g: ['clock', 'setclock'], lv: 1, pdf: 'cemm113' },
+    { id: 'c3_place', cls: 3, e: '🏠', t: T('House of hundreds', 'सैकड़ों का घर'), g: ['place', 'place', 'sign'], lv: 3, pdf: 'cemm106' },
+    { id: 'c3_times', cls: 3, e: '🎀', t: T('Raksha Bandhan (times)', 'रक्षा बंधन (गुणा)'), g: ['groups', 'array', 'missing'], lv: 3, pdf: 'cemm107' },
+    { id: 'c3_share', cls: 3, e: '🍬', t: T('Fair share', 'बराबर बाँटो'), g: 'share', lv: 3, pdf: 'cemm108' },
+    { id: 'c3_h2', cls: 3, e: '🐦', t: T('House of hundreds II (to 1000)', 'सैकड़ों का घर II (1000 तक)'), g: 'n1000', lv: 3, pdf: 'cemm109' },
+    { id: 'c3_party', cls: 3, e: '✋', t: T('Fun at class party (length)', 'कक्षा की पार्टी (लंबाई)'), g: 'span', lv: 3, pdf: 'cemm110' },
     { id: 'c3_lift', cls: 3, e: '🏋️', t: T('Filling and lifting', 'भरना और उठाना'), g: 'measure', lv: 3, pdf: 'cemm111' },
-    { id: 'c3_money', cls: 3, e: '💰', t: T('Shopping and change', 'ख़रीदारी और छुट्टे'), g: ['money', 'pay'], lv: 3 },
+    { id: 'c3_addsub', cls: 3, e: '🌱', t: T('Give and take', 'लेना और देना'), g: ['addsub', 'addsub', 'money', 'pay'], lv: 3, pdf: 'cemm112' },
+    { id: 'c3_time', cls: 3, e: '🕒', t: T('Time goes on', 'समय चलता रहता है'), g: ['clock', 'setclock'], lv: 1, pdf: 'cemm113' },
+    { id: 'c3_fair', cls: 3, e: '📿', t: T('The Surajkund fair (symmetry)', 'सूरजकुंड मेला (सममिति)'), g: ['mala', 'mala', 'symmetry'], lv: 3, pdf: 'cemm114' },
     // Class 4: Maths Mela
     { id: 'c4_thou', cls: 4, e: '🔢', t: T('Thousands around us', 'हमारे आस-पास हज़ार'), g: ['thousands', 'thousands', 'sign'], lv: 4, pdf: 'demm104' },
     { id: 'c4_times', cls: 4, e: '✖️', t: T('Equal groups', 'बराबर समूह'), g: ['groups', 'array', 'missing'], lv: 4, pdf: 'demm109' },
@@ -816,20 +999,20 @@
      before it in its first chain: question 1 of every game is a warm-up from it, and a child who finds a game hard
      is sent back across that bridge first. */
   var CHAINS = [
-    { e: '🔢', t: T('Numbers and place value', 'संख्याएँ और स्थानीय मान'), ids: ['c1_count', 'c1_more', 'c2_count', 'c2_place', 'c3_place', 'c4_thou', 'c5_big'] },
-    { e: '➕', t: T('Adding and taking away', 'जोड़ना और घटाना'), ids: ['c1_add', 'c1_sub', 'c1_make10', 'c2_addsub', 'c3_addsub', 'c5_big'] },
+    { e: '🔢', t: T('Numbers and place value', 'संख्याएँ और स्थानीय मान'), ids: ['c1_count', 'c1_more', 'c2_count', 'c3_name', 'c2_place', 'c3_200', 'c3_place', 'c3_h2', 'c4_thou', 'c5_big'] },
+    { e: '➕', t: T('Adding and taking away', 'जोड़ना और घटाना'), ids: ['c1_add', 'c1_sub', 'c1_make10', 'c2_addsub', 'c3_nani', 'c3_addsub', 'c5_big'] },
     { e: '✖️', t: T('Groups, times and sharing', 'समूह, गुणा और बाँटना'), ids: ['c2_groups', 'c3_times', 'c4_times', 'c5_times'] },
     { e: '🍕', t: T('Sharing to fractions', 'बाँटने से भिन्न तक'), ids: ['c3_share', 'c4_share', 'c4_frac', 'c5_frac'] },
-    { e: '🔷', t: T('Shapes, symmetry and turns', 'आकार, सममिति और घुमाव'), ids: ['c2_shapes', 'c3_shapes', 'c4_sym', 'c5_sym', 'c5_angle'] },
-    { e: '📏', t: T('Measuring', 'नापना'), ids: ['c1_long', 'c3_lift', 'c4_ruler', 'c4_area', 'c5_area', 'c5_weight'] },
+    { e: '🔷', t: T('Shapes, symmetry and turns', 'आकार, सममिति और घुमाव'), ids: ['c2_shapes', 'c3_toys', 'c3_shapes', 'c3_fair', 'c4_sym', 'c5_sym', 'c5_angle'] },
+    { e: '📏', t: T('Measuring', 'नापना'), ids: ['c1_long', 'c3_party', 'c3_lift', 'c4_ruler', 'c4_area', 'c5_area', 'c5_weight'] },
     { e: '⏰', t: T('Time', 'समय'), ids: ['c3_time', 'c4_clock', 'c5_secs'] },
-    { e: '💰', t: T('Money', 'पैसे'), ids: ['c1_money', 'c2_money', 'c3_money'] },
+    { e: '💰', t: T('Money', 'पैसे'), ids: ['c1_money', 'c2_money', 'c3_addsub'] },
     { e: '🔁', t: T('Patterns and data', 'पैटर्न और आँकड़े'), ids: ['c1_pattern', 'c2_pattern', 'c4_pattern', 'c2_data', 'c4_data', 'c5_data'] }
   ];
   CHAINS.forEach(function (ch) {
     ch.ids.forEach(function (id, i) { var tp = BY[id]; if (tp && i > 0 && !tp.needs && BY[ch.ids[i - 1]].cls <= tp.cls) tp.needs = ch.ids[i - 1]; });
   });
-  BY.c3_times.needs = 'c2_groups'; BY.c3_share.needs = 'c2_groups'; BY.c2_data.needs = 'c2_count'; BY.c3_money.needs = 'c2_money';
+  BY.c3_times.needs = 'c2_groups'; BY.c3_share.needs = 'c2_groups'; BY.c2_data.needs = 'c2_count'; 
   BY.c4_share.needs = 'c3_share'; BY.c5_big.needs = 'c3_addsub';
   BY.c1_add.needs = 'c1_count'; BY.c2_groups.needs = 'c2_count'; BY.c2_shapes.needs = 'c1_long'; BY.c1_money.needs = 'c1_count'; BY.c4_clock.needs = 'c3_time';
   function leadsTo(tp) {
@@ -917,17 +1100,29 @@
   function playHome(el) {
     var st = A.st(), c = st.cls, list = topicsFor(c), nx = nextTopic(c);
     var grid = h('div', { class: 'home-grid' }), mainCol = h('div', { class: 'home-main' }), sideCol = h('div', { class: 'home-side' });
+    var startedJ = 0;
+    list.forEach(function (tp) { if (best(tp.id)) startedJ++; });
+    var catchLeadJ = c >= 2 && st.goal === 'catch' && !(st.startChecked && st.startChecked[c - 1]) && startedJ === 0;
+    var bannerCta = catchLeadJ
+      ? h('button', { class: 'ub-go jcta', type: 'button', onclick: function () { SFX.tap(); A.go('challenge/' + (c - 1) + '/start'); } },
+          h('span', { class: 'ue', 'aria-hidden': 'true' }, '🧭'),
+          h('span', { class: 'grow' },
+            h('span', null, MB.lang === 'hi' ? 'अपनी शुरुआत जाँचो (8 सवाल)' : 'Check my starting point'),
+            h('small', null, MB.lang === 'hi' ? A.clsText(c - 1) + ' से 8 छोटे सवाल' : '8 quick questions from ' + A.clsText(c - 1))),
+          h('span', { class: 'arrow', 'aria-hidden': 'true' }, '▶'))
+      : (nx ? h('button', { class: 'ub-go jcta', type: 'button', onclick: function () { SFX.tap(); A.go((played(nx.id) ? 'play/' : 'learn/') + nx.id); } },
+          h('span', { class: 'ue', 'aria-hidden': 'true' }, nx.e),
+          h('span', { class: 'grow' }, h('span', null, w('playNext') + ': ' + txt(nx.t))),
+          h('span', { class: 'arrow', 'aria-hidden': 'true' }, '▶')) : null);
     var banner = h('div', { class: 'unit-banner primary' },
       h('div', { class: 'ub-top' }, mascot('bob'),
         h('div', { class: 'grow' },
           h('span', { class: 'mbadge' }, A.clsText(c)),
           h('h1', null, st.name ? w('hello', { name: st.name }) : w('hello0')),
           h('p', { class: 'ub-sub' }, w('sub')))),
-      nx ? h('button', { class: 'ub-go jcta', type: 'button', onclick: function () { SFX.tap(); A.go((played(nx.id) ? 'play/' : 'learn/') + nx.id); } },
-        h('span', { class: 'ue', 'aria-hidden': 'true' }, nx.e),
-        h('span', { class: 'grow' }, h('span', null, w('playNext') + ': ' + txt(nx.t))),
-        h('span', { class: 'arrow', 'aria-hidden': 'true' }, '▶')) : null);
+      bannerCta);
     mainCol.appendChild(banner);
+    if (!catchLeadJ && MB.shell && MB.shell.startCheck) MB.shell.startCheck(mainCol, c);
     if (!nx) mainCol.appendChild(h('div', { class: 'card note' }, w('allDone')));
     mainCol.appendChild(h('div', { class: 'jhead' }, h('h2', null, w('games', { n: c })), toggles()));
     MB.shell.path(mainCol, list.map(function (tp) { return { id: tp.id, e: tp.e, t: tp.t, best: best(tp.id) }; }), nx && nx.id, function (it) { A.go('play/' + it.id); }, 0, c);
@@ -1084,6 +1279,7 @@
       if (A.syncChapterConcepts) A.syncChapterConcepts(tp.pdf, tp.lessons, got);
       if (A.addMinutes) A.addMinutes(2);
       A.save();
+      if (MB.count) MB.count('done', { t: tp.id, s: got, c: A.st().cls });
       top.innerHTML = ''; body.innerHTML = ''; body.className = 'jbody';
       var st = stars(0, 3, 'big');
       var msg = w(got === 3 ? 'end3' : got === 2 ? 'end2' : 'end1'); speak(msg, 900, 'praise');
@@ -1100,6 +1296,7 @@
       if (got <= 2) row2.appendChild(storyBtn(tp));
       row2.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { A.route(); } }, '↻ ' + w('again')));
       row2.appendChild(h('button', { class: 'btn block', type: 'button', onclick: function () { A.go('home'); } }, w('map')));
+      if (MB.shell) body.appendChild(MB.shell.bite(tp.pdf, 1));
       body.appendChild(row2);
       SFX.win(); confetti(60);
       for (var i = 0; i < got; i++) (function (i) { setTimeout(function () { var k = st.children[i]; if (k) { k.className = 'on pop'; SFX.star(i); } }, 500 + i * 380); })(i);
@@ -1186,7 +1383,8 @@
           card = h('div', { class: 'card jpanel jsum ' + (dir < 0 ? 'back' : 'fwd') },
             h('div', { class: 'jinfo big' }, h('span', { class: 'ji', 'aria-hidden': 'true' }, '💡'), h('div', null, h('b', null, w('bigIdea')), MB.hx('p', null, LT(S.big)))),
             h('div', { class: 'jinfo life' }, h('span', { class: 'ji', 'aria-hidden': 'true' }, '🏠'), h('div', null, h('b', null, w('inLife')), MB.hx('p', null, LT(S.life)))),
-            h('div', { class: 'jinfo try' }, h('span', { class: 'ji', 'aria-hidden': 'true' }, '🧪'), h('div', null, h('b', null, w('tryHome')), MB.hx('p', null, LT(S.try)))));
+            h('div', { class: 'jinfo try' }, h('span', { class: 'ji', 'aria-hidden': 'true' }, '🧪'), h('div', null, h('b', null, w('tryHome')), MB.hx('p', null, LT(S.try)))),
+            MB.shell ? MB.shell.bite(tp.pdf, 0) : null);
           speak(LT(S.big), 450);
         }
         body.appendChild(card);

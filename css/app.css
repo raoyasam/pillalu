@@ -891,6 +891,10 @@ body[data-stage="secondary"] .mvisual { background: linear-gradient(135deg, #EEF
 .mroad .sn { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--pri, #4B3FD8); color: #fff; display: grid; place-items: center; font-weight: 900; }
 .mroad li.goal .sn { background: #FFC53D; }
 .mcarcard { text-decoration: none; color: inherit; }
+.mexam { border-color: #BAE6FD; background: linear-gradient(135deg, #F0F9FF, #E0F2FE); box-shadow: 0 4px 12px rgba(14, 116, 144, .08); }
+.mexam b { color: #0C4A6E; }
+.mexam span.d { color: #075985; }
+.mexam-note { margin-top: 4px; opacity: .9; font-size: .78rem !important; }
 @media (prefers-reduced-motion: reduce) { .ltile, .lborder, .lunroll, .mcareer, .mroad li, .mwhy-scene { animation: none; } }
 /* panels slide in from 40px to the right; clip that so phones never widen the page (no scroll container, so sticky still works) */
 .jlearn, .jstories, .mcareers, .mroad { overflow-x: clip; }
@@ -1120,7 +1124,7 @@ html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] h3 { letter-spacing: 0; 
 .btn:active:not([disabled]) { transform: translateY(1px) scale(.985); box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
 
 .btn.pri {
-  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+  background: linear-gradient(rgba(8, 20, 50, .3), rgba(8, 20, 50, .3)), linear-gradient(135deg, var(--cta-from), var(--cta-to));   /* the shade keeps white words readable (4.5:1) on the bright sky-blue */
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, .24);
   box-shadow: 0 8px 22px -6px color-mix(in srgb, var(--pri) 58%, transparent), 0 2px 4px rgba(15, 23, 42, .08), inset 0 1.5px 0 rgba(255, 255, 255, .42);
@@ -1248,7 +1252,7 @@ body[data-stage="primary"] .jopt { min-height: 66px; font-size: 1.22rem; }
   box-shadow: 0 2px 8px rgba(15, 23, 42, .05), inset 0 1px 0 rgba(255, 255, 255, .7);
 }
 .stat-pill.fire { color: #C2410C; background: linear-gradient(135deg, #FFF7ED, #FFEDD5); border: 1px solid rgba(251, 146, 60, .35); }
-.stat-pill.star { color: #A16207; background: linear-gradient(135deg, #FEFCE8, #FEF08A); border: 1px solid rgba(250, 204, 21, .45); }
+.stat-pill.star { color: #854D0E; background: linear-gradient(135deg, #FEFCE8, #FEF08A); border: 1px solid rgba(250, 204, 21, .45); }
 #hdr .langbtn, #hdr .iconbtn {
   border: 1px solid rgba(255, 255, 255, .9); border-radius: 14px;
   background: linear-gradient(180deg, #FFFFFF, #F8FAFC);
@@ -1272,7 +1276,7 @@ body[data-stage="primary"] .jopt { min-height: 66px; font-size: 1.22rem; }
   box-shadow: 0 12px 34px -8px rgba(15, 23, 42, .16), 0 2px 8px rgba(15, 23, 42, .06), inset 0 1px 0 rgba(255, 255, 255, .95);
 }
 #tabs .nav-brand { display: none; }
-#tabs a { min-height: 54px; gap: 2px; padding: 5px 4px; color: var(--muted); font-weight: 800; font-size: 11.5px; border-radius: 20px; transition: background .15s ease, color .15s ease; }
+#tabs a { min-height: 54px; gap: 2px; padding: 5px 4px; color: var(--muted); font-weight: 800; font-size: 13px; border-radius: 20px; transition: background .15s ease, color .15s ease; }   /* 13 px: our floor for tab labels (B-036) */
 #tabs .tab-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; }
 #tabs .tab-ico {
   width: 38px; height: 30px; border-radius: 14px; display: grid; place-items: center; font-size: 1.2rem;
@@ -1283,7 +1287,7 @@ body[data-stage="primary"] .jopt { min-height: 66px; font-size: 1.22rem; }
 @media (max-width: 359px) {
   /* Five learner tabs on a 320 px phone: keep labels on one line, never "Practi / e". */
   #tabs { left: 8px; right: 8px; padding: 3px 4px; }
-  #tabs a { font-size: 10px; padding: 4px 1px; min-height: 52px; }
+  #tabs a { font-size: 13px; padding: 4px 0; min-height: 52px; letter-spacing: -.2px; }
   #tabs .tab-ico { width: 34px; height: 28px; font-size: 1.05rem; }
 }
 #app { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
@@ -1294,17 +1298,18 @@ body[data-stage="primary"] .jopt { min-height: 66px; font-size: 1.22rem; }
   border-radius: 28px; padding: 20px; margin: 0 0 18px; color: #FFFFFF;
   background-color: var(--cta-from);
   background-image:
-    radial-gradient(280px circle at 92% 10%, rgba(255, 255, 255, .28), transparent 60%),
-    radial-gradient(220px circle at 8% 92%, rgba(255, 255, 255, .16), transparent 60%),
+    linear-gradient(rgba(8, 20, 50, .26), rgba(8, 20, 50, .26)),   /* a light shade so white words stay readable on the brightest stage colour */
+    radial-gradient(280px circle at 92% 10%, rgba(255, 255, 255, .22), transparent 60%),
+    radial-gradient(220px circle at 8% 92%, rgba(255, 255, 255, .12), transparent 60%),
     linear-gradient(135deg, var(--cta-from), var(--cta-to));
   border: 1px solid rgba(255, 255, 255, .3);
   box-shadow: 0 16px 36px -12px color-mix(in srgb, var(--pri) 48%, transparent), inset 0 1.5px 0 rgba(255, 255, 255, .45);
 }
 .unit-banner.primary {
   background-image:
-    radial-gradient(280px circle at 92% 10%, rgba(254, 240, 138, .28), transparent 60%),
-    radial-gradient(220px circle at 8% 92%, rgba(255, 255, 255, .15), transparent 60%),
-    linear-gradient(135deg, #10B981, #06B6D4);
+    radial-gradient(280px circle at 92% 10%, rgba(254, 240, 138, .18), transparent 60%),
+    radial-gradient(220px circle at 8% 92%, rgba(255, 255, 255, .1), transparent 60%),
+    linear-gradient(135deg, #047857, #0E7490);   /* deeper green to teal: white words readable (Dec 2026) */
 }
 .unit-banner .ub-top { display: flex; align-items: center; gap: 12px; }
 .unit-banner .ub-top .grow { flex: 1; min-width: 0; }
@@ -1389,7 +1394,7 @@ body[data-stage="primary"] .jopt { min-height: 66px; font-size: 1.22rem; }
   background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); color: var(--pri-t);
   border: 1px solid rgba(255, 255, 255, .95);
   box-shadow: 0 6px 16px -4px rgba(15, 23, 42, .16);
-  font-size: 11.5px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap;
+  font-size: 12px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap;
   animation: pfloat 1.8s ease-in-out infinite;
 }
 @keyframes pfloat { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -5px); } }
@@ -1451,7 +1456,7 @@ body[data-stage="primary"] .jopt { min-height: 66px; font-size: 1.22rem; }
 .chaprow .chappdf { flex: none; color: var(--ink); margin: 0; padding: 0 12px; border: 1px solid rgba(15, 23, 42, .08); border-radius: 16px; background: linear-gradient(180deg, #FFFFFF, #F8FAFC); box-shadow: var(--elev-1); text-decoration: none; font-weight: 800; font-size: .88rem; white-space: nowrap; }
 .pdfnote { margin: 0 0 12px; padding: 10px 14px; border-radius: 16px; background: rgba(224, 242, 254, .78); border: 1px solid rgba(186, 230, 253, .8); color: #0C4A6E; font-weight: 700; font-size: .9rem; }
 .onb-clsbtn:not(.on) { border-color: var(--line); }
-.mefield input { border-color: var(--line); }
+.mefield input { border-color: #8A8A8A; }   /* 3:1 against white so the box can be seen */
 
 /* Tablet-only (960px-1023px) bridge layout */
 @media (min-width: 960px) and (max-width: 1023px) {
@@ -1476,7 +1481,7 @@ body[data-stage="primary"] .jopt { min-height: 66px; font-size: 1.22rem; }
   color: var(--ink); background: var(--card-solid); border: 1.5px solid var(--field); border-radius: 14px; padding: 0 4px;
 }
 .st-inp:focus { outline: none; border-color: var(--pri); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pri) 20%, transparent); }
-.st-jump { width: 42px; height: 42px; font-size: .95rem; background: var(--bg); }
+.st-jump { width: 44px; height: 44px; font-size: .95rem; background: var(--bg); }
 @media (max-height: 700px) {
   body.in-lesson .bar-svg { max-height: 156px; }
   body.in-lesson .wprompt { font-size: .95rem; margin-bottom: 6px; }
@@ -1663,7 +1668,7 @@ html[data-theme="dark"] .jtop .jprog, html[data-theme="dark"] .tprog { backgroun
 .subj-pill {
   display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
   font-size: .74rem; font-weight: 800; letter-spacing: .02em; color: #fff;
-  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+  background: #1E293B;   /* dark, so the small white word is readable on any stage colour */
   box-shadow: 0 3px 10px -2px color-mix(in srgb, var(--pri) 42%, transparent), inset 0 1px 0 rgba(255, 255, 255, .4);
 }
 .subj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 8px; }
@@ -2022,3 +2027,51 @@ html[data-theme="dark"] .chip:not(.on) {
     transform: none !important;
   }
 }
+
+/* Olympiad bites (Dec 2026): a puzzle, trick or fact after each NCERT chapter */
+.card.bite { margin: 12px 0; padding: 14px; border: 2px dashed #C4B5FD; background: #F7F4FF; text-align: left; }
+.card.bite[hidden] { display: none; }
+.bite-tag { display: inline-block; font-size: .8rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: #5B21B6; background: #EDE9FE; border-radius: 999px; padding: 3px 10px; }
+.bite-q { margin: 8px 0; font-weight: 700; line-height: 1.45; }
+.bite-a { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff; border-left: 4px solid #7C3AED; line-height: 1.45; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card.bite { background: #1E1B2E; border-color: #6D5BD0; } :root:not([data-theme="light"]) .bite-tag { background: #2E2650; color: #D8CCFF; } :root:not([data-theme="light"]) .bite-a { background: #151321; } }
+:root[data-theme="dark"] .card.bite { background: #1E1B2E; border-color: #6D5BD0; } :root[data-theme="dark"] .bite-tag { background: #2E2650; color: #D8CCFF; } :root[data-theme="dark"] .bite-a { background: #151321; }
+.stagetitle .num { background: var(--pri-d); }   /* white digit readable on every stage colour */
+.onb-rec {
+  display: inline-block; align-self: flex-start; margin-bottom: 3px;
+  font-size: .72rem; font-weight: 800; letter-spacing: .02em;
+  padding: 2px 9px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+  color: #fff;
+}
+.start-check-card {
+  padding: 15px 16px; margin-bottom: 14px;
+  border-color: color-mix(in srgb, var(--pri) 36%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pri) 7%, #FFFFFF), color-mix(in srgb, var(--cta-to) 6%, #FFFFFF));
+}
+.start-check-card .sc-top { display: flex; align-items: center; gap: 12px; }
+html[data-theme="dark"] .start-check-card {
+  background: linear-gradient(135deg, rgba(37, 99, 235, .18), rgba(6, 182, 212, .12)) !important;
+  border-color: rgba(56, 189, 248, .35) !important;
+}
+
+/* Class 3 toolbox (Dec 2026): tally marks, bead malas, number line labels */
+.jpic .jsvg.jtally { max-width: 260px; margin: 0 auto; }
+.jmala { align-items: center; }
+.jmalarow { display: flex; align-items: center; justify-content: center; gap: 3px; flex-wrap: nowrap; max-width: 100%; }
+.jbead { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.jbead i { display: block; width: 36px; height: 36px; border-radius: 50%; border: 3px solid #1F2340; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18); }
+button.jbead { cursor: pointer; }   /* every bead is the same size (it is a symmetry puzzle); the tappable ones are a full finger wide */
+.jknot { width: 4px; height: 40px; margin: 0 3px; flex: none; border-radius: 2px; background: repeating-linear-gradient(#4B3FD8 0 5px, transparent 5px 9px); }
+.jopts .jsvg.jmalas { max-width: 100%; }
+@media (max-width: 359px) { .jmalarow { gap: 1px; } }
+/* sideways phones: the mala and the number line need the whole width, not half */
+@media (orientation: landscape) and (max-height: 500px) {
+  .jbody.haspic > .jpic:has(.jmala), .jbody.haspic > .jpic:has(.jline) { grid-column: 1 / -1; grid-row: auto; }
+  .jbody.haspic:has(.jmala) > *, .jbody.haspic:has(.jline) > * { grid-column: 1 / -1; }
+  .jdock { margin-top: 4px; padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }   /* a short bar, so it does not hide the picture */
+  .jdock .jfeed:empty { display: none; }
+}
+
+/* Classes 1-5: a deeper green-to-teal so white words on banners and buttons stay readable (4.5:1) */
+body[data-stage="primary"] { --cta-from: #059669; --cta-to: #0E7490; --cta-shadow: #065F46; }

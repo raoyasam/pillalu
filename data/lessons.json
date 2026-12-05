@@ -1,38 +1,85 @@
 {
   "_readme": "Lessons all follow ONE pattern: hook -> touch -> draw -> symbols -> methods (3 ways) -> like. Stages use widgets from js/widgets.js (bars, cutbars, grid, fill, methods). A new lesson that reuses those widgets is JSON-only. Text is {en, hi}; add a language by adding a key. {a/b} renders a stacked fraction; [n] style tokens are task variables.",
-
   "fraction_meaning": {
-    "title": { "en": "What is a fraction?", "hi": "भिन्न क्या है?" },
+    "title": {
+      "en": "What is a fraction?",
+      "hi": "भिन्न क्या है?"
+    },
     "hook": {
       "scene": "slab_share",
-      "title": { "en": "One chikki, four friends", "hi": "एक चिक्की, चार दोस्त" },
+      "title": {
+        "en": "One chikki, four friends",
+        "hi": "एक चिक्की, चार दोस्त"
+      },
       "text": {
         "en": "Meena has one slab of chikki. She wants to share it with 3 friends so everyone gets a fair piece. How should she cut it?",
         "hi": "मीना के पास चिक्की की एक पट्टी है। वह उसे 3 दोस्तों के साथ बाँटना चाहती है ताकि सबको बराबर हिस्सा मिले। उसे कैसे काटना चाहिए?"
       },
       "guess": {
-        "q": { "en": "One piece is huge and one is tiny. Is that a fair share?", "hi": "एक टुकड़ा बहुत बड़ा है और एक बहुत छोटा। क्या यह बराबर बँटवारा है?" },
-        "options": [ { "en": "Fair", "hi": "बराबर" }, { "en": "Not fair", "hi": "बराबर नहीं" } ],
+        "q": {
+          "en": "One piece is huge and one is tiny. Is that a fair share?",
+          "hi": "एक टुकड़ा बहुत बड़ा है और एक बहुत छोटा। क्या यह बराबर बँटवारा है?"
+        },
+        "options": [
+          {
+            "en": "Fair",
+            "hi": "बराबर"
+          },
+          {
+            "en": "Not fair",
+            "hi": "बराबर नहीं"
+          }
+        ],
         "answer": 1,
-        "reveal": { "en": "A fair share needs EQUAL pieces. That is the big idea of fractions.", "hi": "बराबर बँटवारे के लिए टुकड़े बराबर होने चाहिए। भिन्न का यही मुख्य विचार है।" }
+        "reveal": {
+          "en": "A fair share needs EQUAL pieces. That is the big idea of fractions.",
+          "hi": "बराबर बँटवारे के लिए टुकड़े बराबर होने चाहिए। भिन्न का यही मुख्य विचार है।"
+        }
       }
     },
     "touch": {
       "widget": "bars",
       "cfg": {
-        "prompt": { "en": "Drag the slider to cut the chikki. Then drag your finger on the bar to colour some pieces. Try 'Cut unevenly' too!", "hi": "स्लाइडर खींचकर चिक्की काटो। फिर पट्टी पर उँगली घुमाकर कुछ टुकड़े रंगो। 'बेढंगा काटो' भी आज़माओ!" },
-        "min": 1, "max": 8, "start": 2, "wonky": true, "minActions": 5
+        "prompt": {
+          "en": "Drag the slider to cut the chikki. Then drag your finger on the bar to colour some pieces. Try 'Cut unevenly' too!",
+          "hi": "स्लाइडर खींचकर चिक्की काटो। फिर पट्टी पर उँगली घुमाकर कुछ टुकड़े रंगो। 'बेढंगा काटो' भी आज़माओ!"
+        },
+        "min": 1,
+        "max": 8,
+        "start": 2,
+        "wonky": true,
+        "minActions": 5
       }
     },
     "draw": {
       "widget": "bars",
       "cfg": {
-        "prompt": { "en": "Draw it: colour {[n]/[d]} of the ribbon.", "hi": "खुद बनाओ: रिबन का {[n]/[d]} भाग रंगो।" },
-        "min": 1, "max": 8, "start": 2,
-        "tasks": [ { "n": 3, "d": 5 }, { "n": 2, "d": 3 } ],
+        "prompt": {
+          "en": "Draw it: colour {[n]/[d]} of the ribbon.",
+          "hi": "खुद बनाओ: रिबन का {[n]/[d]} भाग रंगो।"
+        },
+        "min": 1,
+        "max": 8,
+        "start": 2,
+        "tasks": [
+          {
+            "n": 3,
+            "d": 5
+          },
+          {
+            "n": 2,
+            "d": 3
+          }
+        ],
         "hints": {
-          "parts": { "en": "The bottom number says how many EQUAL pieces make the whole. Cut the ribbon into [d] pieces.", "hi": "नीचे की संख्या बताती है कि पूरे के कितने बराबर टुकड़े हैं। रिबन को [d] टुकड़ों में काटो।" },
-          "shaded": { "en": "The top number says how many pieces to colour. Colour [n] pieces.", "hi": "ऊपर की संख्या बताती है कि कितने टुकड़े रंगने हैं। [n] टुकड़े रंगो।" }
+          "parts": {
+            "en": "The bottom number says how many EQUAL pieces make the whole. Cut the ribbon into [d] pieces.",
+            "hi": "नीचे की संख्या बताती है कि पूरे के कितने बराबर टुकड़े हैं। रिबन को [d] टुकड़ों में काटो।"
+          },
+          "shaded": {
+            "en": "The top number says how many pieces to colour. Colour [n] pieces.",
+            "hi": "ऊपर की संख्या बताती है कि कितने टुकड़े रंगने हैं। [n] टुकड़े रंगो।"
+          }
         }
       }
     },
@@ -41,97 +88,311 @@
       "cfg": {
         "items": [
           {
-            "say": { "en": "Write the fraction for the coloured part.", "hi": "रंगे हुए भाग को भिन्न के रूप में लिखो।" },
-            "pic": { "kind": "bar", "d": 8, "n": 3 },
-            "expr": "{?/?}", "ans": [3, 8],
-            "labels": [ { "en": "Top", "hi": "ऊपर" }, { "en": "Bottom", "hi": "नीचे" } ],
-            "hint": { "en": "Look at the picture. Count the coloured pieces: that goes on top. Then count ALL the equal pieces: that goes on the bottom.", "hi": "चित्र देखो। रंगे हुए टुकड़े गिनो: वह ऊपर आएगा। फिर सभी बराबर टुकड़े गिनो: वह नीचे आएगा।" }
+            "say": {
+              "en": "Write the fraction for the coloured part.",
+              "hi": "रंगे हुए भाग को भिन्न के रूप में लिखो।"
+            },
+            "pic": {
+              "kind": "bar",
+              "d": 8,
+              "n": 3
+            },
+            "expr": "{?/?}",
+            "ans": [
+              3,
+              8
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              },
+              {
+                "en": "Bottom",
+                "hi": "नीचे"
+              }
+            ],
+            "hint": {
+              "en": "Look at the picture. Count the coloured pieces: that goes on top. Then count ALL the equal pieces: that goes on the bottom.",
+              "hi": "चित्र देखो। रंगे हुए टुकड़े गिनो: वह ऊपर आएगा। फिर सभी बराबर टुकड़े गिनो: वह नीचे आएगा।"
+            }
           },
           {
-            "say": { "en": "Again: write the fraction.", "hi": "फिर से: भिन्न लिखो।" },
-            "pic": { "kind": "bar", "d": 6, "n": 5 },
-            "expr": "{?/?}", "ans": [5, 6],
-            "labels": [ { "en": "Top", "hi": "ऊपर" }, { "en": "Bottom", "hi": "नीचे" } ],
-            "hint": { "en": "Count the coloured pieces for the top, all the pieces for the bottom.", "hi": "ऊपर के लिए रंगे टुकड़े गिनो, नीचे के लिए सभी टुकड़े।" }
+            "say": {
+              "en": "Again: write the fraction.",
+              "hi": "फिर से: भिन्न लिखो।"
+            },
+            "pic": {
+              "kind": "bar",
+              "d": 6,
+              "n": 5
+            },
+            "expr": "{?/?}",
+            "ans": [
+              5,
+              6
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              },
+              {
+                "en": "Bottom",
+                "hi": "नीचे"
+              }
+            ],
+            "hint": {
+              "en": "Count the coloured pieces for the top, all the pieces for the bottom.",
+              "hi": "ऊपर के लिए रंगे टुकड़े गिनो, नीचे के लिए सभी टुकड़े।"
+            }
           }
         ],
-        "note": { "en": "Top number = numerator. Bottom number = denominator (how many equal parts in the whole).", "hi": "ऊपर की संख्या = अंश। नीचे की संख्या = हर (पूरे में कितने बराबर भाग)।" }
+        "note": {
+          "en": "Top number = numerator. Bottom number = denominator (how many equal parts in the whole).",
+          "hi": "ऊपर की संख्या = अंश। नीचे की संख्या = हर (पूरे में कितने बराबर भाग)।"
+        }
       }
     },
     "methods": {
       "items": [
         {
-          "id": "pie", "name": { "en": "Roti circle", "hi": "रोटी (गोला)" },
-          "viz": { "kind": "pie", "d": 4, "n": 3 },
+          "id": "pie",
+          "name": {
+            "en": "Roti circle",
+            "hi": "रोटी (गोला)"
+          },
+          "viz": {
+            "kind": "pie",
+            "d": 4,
+            "n": 3
+          },
           "captions": [
-            { "en": "One whole roti.", "hi": "एक पूरी रोटी।" },
-            { "en": "Cut it into 4 equal slices.", "hi": "इसे 4 बराबर टुकड़ों में काटो।" },
-            { "en": "Take 3 slices.", "hi": "3 टुकड़े लो।" },
-            { "en": "3 out of 4 equal slices = {3/4}.", "hi": "4 बराबर टुकड़ों में से 3 = {3/4}।" }
+            {
+              "en": "One whole roti.",
+              "hi": "एक पूरी रोटी।"
+            },
+            {
+              "en": "Cut it into 4 equal slices.",
+              "hi": "इसे 4 बराबर टुकड़ों में काटो।"
+            },
+            {
+              "en": "Take 3 slices.",
+              "hi": "3 टुकड़े लो।"
+            },
+            {
+              "en": "3 out of 4 equal slices = {3/4}.",
+              "hi": "4 बराबर टुकड़ों में से 3 = {3/4}।"
+            }
           ]
         },
         {
-          "id": "line", "name": { "en": "Number line", "hi": "संख्या रेखा" },
-          "viz": { "kind": "numberline", "lines": [ { "d": 4, "hops": [ { "a": 0, "b": 1 }, { "a": 1, "b": 2 }, { "a": 2, "b": 3, "label": "3/4" } ] } ] },
+          "id": "line",
+          "name": {
+            "en": "Number line",
+            "hi": "संख्या रेखा"
+          },
+          "viz": {
+            "kind": "numberline",
+            "lines": [
+              {
+                "d": 4,
+                "hops": [
+                  {
+                    "a": 0,
+                    "b": 1
+                  },
+                  {
+                    "a": 1,
+                    "b": 2
+                  },
+                  {
+                    "a": 2,
+                    "b": 3,
+                    "label": "3/4"
+                  }
+                ]
+              }
+            ]
+          },
           "captions": [
-            { "en": "0 to 1 is one whole.", "hi": "0 से 1 तक एक पूरा है।" },
-            { "en": "Cut it into 4 equal steps.", "hi": "इसे 4 बराबर कदमों में बाँटो।" },
-            { "en": "Hop 1 step: {1/4}.", "hi": "1 कदम चलो: {1/4}।" },
-            { "en": "Hop 2 steps: {2/4}.", "hi": "2 कदम चलो: {2/4}।" },
-            { "en": "Hop 3 steps: {3/4}.", "hi": "3 कदम चलो: {3/4}।" }
+            {
+              "en": "0 to 1 is one whole.",
+              "hi": "0 से 1 तक एक पूरा है।"
+            },
+            {
+              "en": "Cut it into 4 equal steps.",
+              "hi": "इसे 4 बराबर कदमों में बाँटो।"
+            },
+            {
+              "en": "Hop 1 step: {1/4}.",
+              "hi": "1 कदम चलो: {1/4}।"
+            },
+            {
+              "en": "Hop 2 steps: {2/4}.",
+              "hi": "2 कदम चलो: {2/4}।"
+            },
+            {
+              "en": "Hop 3 steps: {3/4}.",
+              "hi": "3 कदम चलो: {3/4}।"
+            }
           ]
         },
         {
-          "id": "set", "name": { "en": "Group of laddoos", "hi": "लड्डुओं का समूह" },
-          "viz": { "kind": "set", "total": 12, "groups": 4, "take": 3 },
+          "id": "set",
+          "name": {
+            "en": "Group of laddoos",
+            "hi": "लड्डुओं का समूह"
+          },
+          "viz": {
+            "kind": "set",
+            "total": 12,
+            "groups": 4,
+            "take": 3
+          },
           "captions": [
-            { "en": "12 laddoos.", "hi": "12 लड्डू।" },
-            { "en": "Make 4 equal groups of 3.", "hi": "3-3 के 4 बराबर समूह बनाओ।" },
-            { "en": "Take 3 of the 4 groups.", "hi": "4 में से 3 समूह लो।" },
-            { "en": "{3/4} of 12 = 3 groups × 3 = 9 laddoos.", "hi": "12 का {3/4} = 3 समूह × 3 = 9 लड्डू।" }
+            {
+              "en": "12 laddoos.",
+              "hi": "12 लड्डू।"
+            },
+            {
+              "en": "Make 4 equal groups of 3.",
+              "hi": "3-3 के 4 बराबर समूह बनाओ।"
+            },
+            {
+              "en": "Take 3 of the 4 groups.",
+              "hi": "4 में से 3 समूह लो।"
+            },
+            {
+              "en": "{3/4} of 12 = 3 groups × 3 = 9 laddoos.",
+              "hi": "12 का {3/4} = 3 समूह × 3 = 9 लड्डू।"
+            }
           ]
         }
       ]
     }
   },
-
   "equiv_frac": {
-    "title": { "en": "Same amount, different pieces", "hi": "मात्रा वही, टुकड़े अलग" },
+    "title": {
+      "en": "Same amount, different pieces",
+      "hi": "मात्रा वही, टुकड़े अलग"
+    },
     "hook": {
       "scene": "two_chikki",
-      "labels": { "en": ["Asha", "Ravi", "ate 1 of 2", "ate 3 of 6"], "hi": ["आशा", "रवि", "2 में से 1 खाया", "6 में से 3 खाए"] },
-      "title": { "en": "Who ate more?", "hi": "किसने ज़्यादा खाया?" },
+      "labels": {
+        "en": [
+          "Asha",
+          "Ravi",
+          "ate 1 of 2",
+          "ate 3 of 6"
+        ],
+        "hi": [
+          "आशा",
+          "रवि",
+          "2 में से 1 खाया",
+          "6 में से 3 खाए"
+        ]
+      },
+      "title": {
+        "en": "Who ate more?",
+        "hi": "किसने ज़्यादा खाया?"
+      },
       "text": {
         "en": "Asha and Ravi have chikki slabs of the same size. Asha cut hers into 2 pieces and ate 1. Ravi cut his into 6 pieces and ate 3. Ravi says: \"I ate 3 pieces, you ate only 1. I ate more!\"",
         "hi": "आशा और रवि के पास चिक्की की एक ही आकार की पट्टियाँ हैं। आशा ने अपनी 2 टुकड़ों में काटकर 1 खाया। रवि ने अपनी 6 टुकड़ों में काटकर 3 खाए। रवि कहता है: \"मैंने 3 टुकड़े खाए, तुमने सिर्फ़ 1। मैंने ज़्यादा खाया!\""
       },
       "guess": {
-        "q": { "en": "Who really ate more chikki?", "hi": "सच में किसने ज़्यादा चिक्की खाई?" },
-        "options": [ { "en": "Asha", "hi": "आशा" }, { "en": "Ravi", "hi": "रवि" }, { "en": "Same amount", "hi": "बराबर" } ],
+        "q": {
+          "en": "Who really ate more chikki?",
+          "hi": "सच में किसने ज़्यादा चिक्की खाई?"
+        },
+        "options": [
+          {
+            "en": "Asha",
+            "hi": "आशा"
+          },
+          {
+            "en": "Ravi",
+            "hi": "रवि"
+          },
+          {
+            "en": "Same amount",
+            "hi": "बराबर"
+          }
+        ],
         "answer": 2,
-        "reveal": { "en": "Same amount! {1/2} and {3/6} are two names for one amount.", "hi": "बराबर! {1/2} और {3/6} एक ही मात्रा के दो नाम हैं।" }
+        "reveal": {
+          "en": "Same amount! {1/2} and {3/6} are two names for one amount.",
+          "hi": "बराबर! {1/2} और {3/6} एक ही मात्रा के दो नाम हैं।"
+        }
       }
     },
     "touch": {
       "widget": "cutbars",
       "cfg": {
         "mode": "refine",
-        "prompt": { "en": "Pick a fraction. Drag the slider to cut every piece into smaller equal pieces. Does the coloured amount change?", "hi": "एक भिन्न चुनो। स्लाइडर खींचकर हर टुकड़े को छोटे बराबर टुकड़ों में काटो। क्या रंगी हुई मात्रा बदलती है?" },
-        "bases": [ { "n": 1, "d": 2 }, { "n": 2, "d": 3 }, { "n": 3, "d": 4 } ],
-        "max": 6, "minActions": 3
+        "prompt": {
+          "en": "Pick a fraction. Drag the slider to cut every piece into smaller equal pieces. Does the coloured amount change?",
+          "hi": "एक भिन्न चुनो। स्लाइडर खींचकर हर टुकड़े को छोटे बराबर टुकड़ों में काटो। क्या रंगी हुई मात्रा बदलती है?"
+        },
+        "bases": [
+          {
+            "n": 1,
+            "d": 2
+          },
+          {
+            "n": 2,
+            "d": 3
+          },
+          {
+            "n": 3,
+            "d": 4
+          }
+        ],
+        "max": 6,
+        "minActions": 3
       }
     },
     "draw": {
       "widget": "bars",
       "cfg": {
         "refMode": true,
-        "prompt": { "en": "Draw it: colour the same amount as {[rn]/[rd]}, using [p] pieces.", "hi": "खुद बनाओ: {[rn]/[rd]} के बराबर मात्रा रंगो, [p] टुकड़ों में।" },
-        "min": 1, "max": 12, "start": 2,
-        "tasks": [ { "ref": { "n": 2, "d": 3 }, "parts": 9 }, { "ref": { "n": 3, "d": 4 }, "parts": 8 } ],
+        "prompt": {
+          "en": "Draw it: colour the same amount as {[rn]/[rd]}, using [p] pieces.",
+          "hi": "खुद बनाओ: {[rn]/[rd]} के बराबर मात्रा रंगो, [p] टुकड़ों में।"
+        },
+        "min": 1,
+        "max": 12,
+        "start": 2,
+        "tasks": [
+          {
+            "ref": {
+              "n": 2,
+              "d": 3
+            },
+            "parts": 9
+          },
+          {
+            "ref": {
+              "n": 3,
+              "d": 4
+            },
+            "parts": 8
+          }
+        ],
         "hints": {
-          "parts": { "en": "Cut the bar into [p] equal pieces first.", "hi": "पहले पट्टी को [p] बराबर टुकड़ों में काटो।" },
-          "amount": { "en": "Not the same amount yet. Slide your colour until it ends at the pink dotted line.", "hi": "अभी मात्रा बराबर नहीं है। रंग को गुलाबी बिंदीदार रेखा तक ले जाओ।" },
-          "same": { "en": "That is the same cut as the top bar. Cut it a different way!", "hi": "यह ऊपर वाली पट्टी जैसा ही कटा है। किसी और तरह काटो!" }
+          "parts": {
+            "en": "Cut the bar into [p] equal pieces first.",
+            "hi": "पहले पट्टी को [p] बराबर टुकड़ों में काटो।"
+          },
+          "amount": {
+            "en": "Not the same amount yet. Slide your colour until it ends at the pink dotted line.",
+            "hi": "अभी मात्रा बराबर नहीं है। रंग को गुलाबी बिंदीदार रेखा तक ले जाओ।"
+          },
+          "same": {
+            "en": "That is the same cut as the top bar. Cut it a different way!",
+            "hi": "यह ऊपर वाली पट्टी जैसा ही कटा है। किसी और तरह काटो!"
+          }
         }
       }
     },
@@ -140,110 +401,350 @@
       "cfg": {
         "items": [
           {
-            "say": { "en": "Multiply the top and the bottom by the same number.", "hi": "ऊपर और नीचे को एक ही संख्या से गुणा करो।" },
-            "expr": "{2/3} = {2×3/3×3} = {?/9}", "ans": [6],
-            "labels": [ { "en": "Top", "hi": "ऊपर" } ],
-            "hint": { "en": "Look at the bottoms, 3 and 9. What do you multiply 3 by to get 9? What should happen to the top?", "hi": "नीचे की संख्याएँ देखो, 3 और 9। 3 को किससे गुणा करें कि 9 मिले? तो ऊपर की संख्या का क्या करना होगा?" }
+            "say": {
+              "en": "Multiply the top and the bottom by the same number.",
+              "hi": "ऊपर और नीचे को एक ही संख्या से गुणा करो।"
+            },
+            "expr": "{2/3} = {2×3/3×3} = {?/9}",
+            "ans": [
+              6
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              }
+            ],
+            "hint": {
+              "en": "Look at the bottoms, 3 and 9. What do you multiply 3 by to get 9? What should happen to the top?",
+              "hi": "नीचे की संख्याएँ देखो, 3 और 9। 3 को किससे गुणा करें कि 9 मिले? तो ऊपर की संख्या का क्या करना होगा?"
+            }
           },
           {
-            "say": { "en": "Find the missing top number.", "hi": "ऊपर की छूटी संख्या ढूँढो।" },
-            "expr": "{3/4} = {?/8}", "ans": [6],
-            "labels": [ { "en": "Top", "hi": "ऊपर" } ],
-            "hint": { "en": "Look at the bottoms, 4 and 8. How many times bigger is 8? What should happen to the top?", "hi": "नीचे की संख्याएँ देखो, 4 और 8। 8, 4 से कितने गुना बड़ा है? तो ऊपर की संख्या का क्या करना होगा?" }
+            "say": {
+              "en": "Find the missing top number.",
+              "hi": "ऊपर की छूटी संख्या ढूँढो।"
+            },
+            "expr": "{3/4} = {?/8}",
+            "ans": [
+              6
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              }
+            ],
+            "hint": {
+              "en": "Look at the bottoms, 4 and 8. How many times bigger is 8? What should happen to the top?",
+              "hi": "नीचे की संख्याएँ देखो, 4 और 8। 8, 4 से कितने गुना बड़ा है? तो ऊपर की संख्या का क्या करना होगा?"
+            }
           },
           {
-            "say": { "en": "Find the missing bottom number.", "hi": "नीचे की छूटी संख्या ढूँढो।" },
-            "expr": "{1/2} = {5/?}", "ans": [10],
-            "labels": [ { "en": "Bottom", "hi": "नीचे" } ],
-            "hint": { "en": "Look at the tops, 1 and 5. How many times bigger is 5? What should happen to the bottom?", "hi": "ऊपर की संख्याएँ देखो, 1 और 5। 5, 1 से कितने गुना बड़ा है? तो नीचे की संख्या का क्या करना होगा?" }
+            "say": {
+              "en": "Find the missing bottom number.",
+              "hi": "नीचे की छूटी संख्या ढूँढो।"
+            },
+            "expr": "{1/2} = {5/?}",
+            "ans": [
+              10
+            ],
+            "labels": [
+              {
+                "en": "Bottom",
+                "hi": "नीचे"
+              }
+            ],
+            "hint": {
+              "en": "Look at the tops, 1 and 5. How many times bigger is 5? What should happen to the bottom?",
+              "hi": "ऊपर की संख्याएँ देखो, 1 और 5। 5, 1 से कितने गुना बड़ा है? तो नीचे की संख्या का क्या करना होगा?"
+            }
           }
         ],
-        "note": { "en": "Multiplying top and bottom by the same number is like multiplying by {3/3} = 1. The amount does not change.", "hi": "ऊपर और नीचे को एक ही संख्या से गुणा करना {3/3} = 1 से गुणा करने जैसा है। मात्रा नहीं बदलती।" }
+        "note": {
+          "en": "Multiplying top and bottom by the same number is like multiplying by {3/3} = 1. The amount does not change.",
+          "hi": "ऊपर और नीचे को एक ही संख्या से गुणा करना {3/3} = 1 से गुणा करने जैसा है। मात्रा नहीं बदलती।"
+        }
       }
     },
     "methods": {
       "items": [
         {
-          "id": "cut", "name": { "en": "Cut the bar", "hi": "पट्टी काटो" },
-          "viz": { "kind": "barseq", "frames": [
-            { "rows": [ { "parts": 2, "segs": [ { "n": 1, "c": 0 } ], "label": "1/2" } ] },
-            { "rows": [ { "parts": 2, "segs": [ { "n": 1, "c": 0 } ], "label": "1/2" }, { "parts": 6, "segs": [ { "n": 3, "c": 0 } ], "every": 3, "label": "3/6" } ] },
-            { "mark": 0.5, "rows": [ { "parts": 2, "segs": [ { "n": 1, "c": 0 } ], "label": "1/2" }, { "parts": 6, "segs": [ { "n": 3, "c": 0 } ], "every": 3, "label": "3/6" } ] }
-          ] },
+          "id": "cut",
+          "name": {
+            "en": "Cut the bar",
+            "hi": "पट्टी काटो"
+          },
+          "viz": {
+            "kind": "barseq",
+            "frames": [
+              {
+                "rows": [
+                  {
+                    "parts": 2,
+                    "segs": [
+                      {
+                        "n": 1,
+                        "c": 0
+                      }
+                    ],
+                    "label": "1/2"
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "parts": 2,
+                    "segs": [
+                      {
+                        "n": 1,
+                        "c": 0
+                      }
+                    ],
+                    "label": "1/2"
+                  },
+                  {
+                    "parts": 6,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 0
+                      }
+                    ],
+                    "every": 3,
+                    "label": "3/6"
+                  }
+                ]
+              },
+              {
+                "mark": 0.5,
+                "rows": [
+                  {
+                    "parts": 2,
+                    "segs": [
+                      {
+                        "n": 1,
+                        "c": 0
+                      }
+                    ],
+                    "label": "1/2"
+                  },
+                  {
+                    "parts": 6,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 0
+                      }
+                    ],
+                    "every": 3,
+                    "label": "3/6"
+                  }
+                ]
+              }
+            ]
+          },
           "captions": [
-            { "en": "{1/2} of the chikki.", "hi": "चिक्की का {1/2}।" },
-            { "en": "Cut every piece into 3 smaller equal pieces: now 6 pieces, 3 coloured.", "hi": "हर टुकड़े को 3 छोटे बराबर टुकड़ों में काटो: अब 6 टुकड़े, 3 रंगे।" },
-            { "en": "Same coloured amount: {1/2} = {3/6}.", "hi": "रंगी हुई मात्रा वही: {1/2} = {3/6}।" }
+            {
+              "en": "{1/2} of the chikki.",
+              "hi": "चिक्की का {1/2}।"
+            },
+            {
+              "en": "Cut every piece into 3 smaller equal pieces: now 6 pieces, 3 coloured.",
+              "hi": "हर टुकड़े को 3 छोटे बराबर टुकड़ों में काटो: अब 6 टुकड़े, 3 रंगे।"
+            },
+            {
+              "en": "Same coloured amount: {1/2} = {3/6}.",
+              "hi": "रंगी हुई मात्रा वही: {1/2} = {3/6}।"
+            }
           ]
         },
         {
-          "id": "line", "name": { "en": "Number line", "hi": "संख्या रेखा" },
-          "viz": { "kind": "numberline", "link": true, "lines": [ { "d": 2, "dot": 1, "label": "1/2" }, { "d": 6, "dot": 3, "label": "3/6" } ] },
+          "id": "line",
+          "name": {
+            "en": "Number line",
+            "hi": "संख्या रेखा"
+          },
+          "viz": {
+            "kind": "numberline",
+            "link": true,
+            "lines": [
+              {
+                "d": 2,
+                "dot": 1,
+                "label": "1/2"
+              },
+              {
+                "d": 6,
+                "dot": 3,
+                "label": "3/6"
+              }
+            ]
+          },
           "captions": [
-            { "en": "Two number lines from 0 to 1.", "hi": "0 से 1 तक दो संख्या रेखाएँ।" },
-            { "en": "Top: 2 equal steps. Bottom: 6 equal steps.", "hi": "ऊपर: 2 बराबर कदम। नीचे: 6 बराबर कदम।" },
-            { "en": "Top dot: {1/2}.", "hi": "ऊपर का बिंदु: {1/2}।" },
-            { "en": "Bottom dot: {3/6}.", "hi": "नीचे का बिंदु: {3/6}।" },
-            { "en": "The same spot on the line! {1/2} = {3/6}.", "hi": "रेखा पर एक ही जगह! {1/2} = {3/6}।" }
+            {
+              "en": "Two number lines from 0 to 1.",
+              "hi": "0 से 1 तक दो संख्या रेखाएँ।"
+            },
+            {
+              "en": "Top: 2 equal steps. Bottom: 6 equal steps.",
+              "hi": "ऊपर: 2 बराबर कदम। नीचे: 6 बराबर कदम।"
+            },
+            {
+              "en": "Top dot: {1/2}.",
+              "hi": "ऊपर का बिंदु: {1/2}।"
+            },
+            {
+              "en": "Bottom dot: {3/6}.",
+              "hi": "नीचे का बिंदु: {3/6}।"
+            },
+            {
+              "en": "The same spot on the line! {1/2} = {3/6}.",
+              "hi": "रेखा पर एक ही जगह! {1/2} = {3/6}।"
+            }
           ]
         },
         {
-          "id": "sym", "name": { "en": "Multiply top & bottom", "hi": "ऊपर-नीचे गुणा" },
-          "viz": { "kind": "symsteps", "lines": [
-            "{1/2}",
-            "= {1×3/2×3} &nbsp;<small>(multiply top and bottom by 3)</small>",
-            "= {3/6}",
-            "<small>Multiplying by {3/3} = 1 keeps the amount the same.</small>"
-          ], "lines_hi": [
-            "{1/2}",
-            "= {1×3/2×3} &nbsp;<small>(ऊपर और नीचे को 3 से गुणा)</small>",
-            "= {3/6}",
-            "<small>{3/3} = 1 से गुणा करने पर मात्रा नहीं बदलती।</small>"
-          ] }
+          "id": "sym",
+          "name": {
+            "en": "Multiply top & bottom",
+            "hi": "ऊपर-नीचे गुणा"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "{1/2}",
+              "= {1×3/2×3} &nbsp;<small>(multiply top and bottom by 3)</small>",
+              "= {3/6}",
+              "<small>Multiplying by {3/3} = 1 keeps the amount the same.</small>"
+            ],
+            "lines_hi": [
+              "{1/2}",
+              "= {1×3/2×3} &nbsp;<small>(ऊपर और नीचे को 3 से गुणा)</small>",
+              "= {3/6}",
+              "<small>{3/3} = 1 से गुणा करने पर मात्रा नहीं बदलती।</small>"
+            ]
+          }
         }
       ]
     }
   },
-
   "add_unlike": {
-    "title": { "en": "Adding unlike fractions", "hi": "अलग-अलग हर वाली भिन्नों का जोड़" },
+    "title": {
+      "en": "Adding unlike fractions",
+      "hi": "अलग-अलग हर वाली भिन्नों का जोड़"
+    },
     "hook": {
       "scene": "ribbon",
-      "labels": { "en": ["1 metre", "diya", "gift", "?"], "hi": ["1 मीटर", "दीया", "तोहफ़ा", "?"] },
-      "title": { "en": "Ribbon for the diya and the gift", "hi": "दीये और तोहफ़े के लिए रिबन" },
+      "labels": {
+        "en": [
+          "1 metre",
+          "diya",
+          "gift",
+          "?"
+        ],
+        "hi": [
+          "1 मीटर",
+          "दीया",
+          "तोहफ़ा",
+          "?"
+        ]
+      },
+      "title": {
+        "en": "Ribbon for the diya and the gift",
+        "hi": "दीये और तोहफ़े के लिए रिबन"
+      },
       "text": {
         "en": "Meena needs {1/2} metre of ribbon to tie her Diwali diya and {1/3} metre to wrap a gift. How much ribbon does she need in all?",
         "hi": "मीना को दिवाली का दीया सजाने के लिए {1/2} मीटर रिबन और तोहफ़ा लपेटने के लिए {1/3} मीटर रिबन चाहिए। कुल कितना रिबन चाहिए?"
       },
       "guess": {
-        "q": { "en": "What is the total ribbon?", "hi": "कुल रिबन कितना है?" },
-        "options": [ "{2/5} m", "{5/6} m", { "en": "Not sure", "hi": "पता नहीं" } ],
+        "q": {
+          "en": "What is the total ribbon?",
+          "hi": "कुल रिबन कितना है?"
+        },
+        "options": [
+          "{2/5} m",
+          "{5/6} m",
+          {
+            "en": "Not sure",
+            "hi": "पता नहीं"
+          }
+        ],
         "answer": 1,
-        "reveal": { "en": "{5/6} m. {2/5} can't be right: it is smaller than {1/2} alone, and a total can't be smaller than one of its parts!", "hi": "{5/6} मीटर। उत्तर {2/5} नहीं हो सकता: वह तो अकेले {1/2} से भी छोटा है, और कुल अपने किसी भाग से छोटा नहीं हो सकता!" }
+        "reveal": {
+          "en": "{5/6} m. {2/5} can't be right: it is smaller than {1/2} alone, and a total can't be smaller than one of its parts!",
+          "hi": "{5/6} मीटर। उत्तर {2/5} नहीं हो सकता: वह तो अकेले {1/2} से भी छोटा है, और कुल अपने किसी भाग से छोटा नहीं हो सकता!"
+        }
       }
     },
     "touch": {
       "widget": "cutbars",
       "cfg": {
         "mode": "common",
-        "prompt": { "en": "Drag the slider to cut both ribbons into the same number of equal pieces. Which numbers work for BOTH?", "hi": "स्लाइडर खींचकर दोनों रिबन को बराबर टुकड़ों की एक ही संख्या में काटो। कौन-सी संख्याएँ दोनों के लिए चलती हैं?" },
-        "rows": [ { "n": 1, "d": 2 }, { "n": 1, "d": 3 } ],
-        "max": 12, "minActions": 4
+        "prompt": {
+          "en": "Drag the slider to cut both ribbons into the same number of equal pieces. Which numbers work for BOTH?",
+          "hi": "स्लाइडर खींचकर दोनों रिबन को बराबर टुकड़ों की एक ही संख्या में काटो। कौन-सी संख्याएँ दोनों के लिए चलती हैं?"
+        },
+        "rows": [
+          {
+            "n": 1,
+            "d": 2
+          },
+          {
+            "n": 1,
+            "d": 3
+          }
+        ],
+        "max": 12,
+        "minActions": 4
       }
     },
     "draw": {
       "widget": "cutbars",
       "cfg": {
         "mode": "common",
-        "prompt": { "en": "Draw it: add {[a]} and {[b]}. First cut both ribbons into same-size pieces, then colour the total.", "hi": "खुद बनाओ: {[a]} और {[b]} जोड़ो। पहले दोनों रिबन को एक जैसे टुकड़ों में काटो, फिर कुल रंगो।" },
+        "prompt": {
+          "en": "Draw it: add {[a]} and {[b]}. First cut both ribbons into same-size pieces, then colour the total.",
+          "hi": "खुद बनाओ: {[a]} और {[b]} जोड़ो। पहले दोनों रिबन को एक जैसे टुकड़ों में काटो, फिर कुल रंगो।"
+        },
         "max": 12,
         "tasks": [
-          { "rows": [ { "n": 1, "d": 4 }, { "n": 2, "d": 3 } ] },
-          { "rows": [ { "n": 1, "d": 6 }, { "n": 1, "d": 2 } ] }
+          {
+            "rows": [
+              {
+                "n": 1,
+                "d": 4
+              },
+              {
+                "n": 2,
+                "d": 3
+              }
+            ]
+          },
+          {
+            "rows": [
+              {
+                "n": 1,
+                "d": 6
+              },
+              {
+                "n": 1,
+                "d": 2
+              }
+            ]
+          }
         ],
         "hints": {
-          "common": { "en": "Both ribbons need pieces of the same size first. Look for a number with a ✓ on both ribbons.", "hi": "पहले दोनों रिबन के टुकड़े एक आकार के होने चाहिए। ऐसी संख्या ढूँढो जिस पर दोनों रिबन में ✓ दिखे।" },
-          "sum": { "en": "Count the coloured pieces of both ribbons together, then colour that many in the Total bar.", "hi": "दोनों रिबन के रंगे टुकड़े साथ गिनो, फिर कुल वाली पट्टी में उतने ही रंगो।" }
+          "common": {
+            "en": "Both ribbons need pieces of the same size first. Look for a number with a ✓ on both ribbons.",
+            "hi": "पहले दोनों रिबन के टुकड़े एक आकार के होने चाहिए। ऐसी संख्या ढूँढो जिस पर दोनों रिबन में ✓ दिखे।"
+          },
+          "sum": {
+            "en": "Count the coloured pieces of both ribbons together, then colour that many in the Total bar.",
+            "hi": "दोनों रिबन के रंगे टुकड़े साथ गिनो, फिर कुल वाली पट्टी में उतने ही रंगो।"
+          }
         }
       }
     },
@@ -252,110 +753,339 @@
       "cfg": {
         "items": [
           {
-            "say": { "en": "{1/3} + {1/4}. First find a common piece size. Multiples of 3: 3, 6, 9, 12 … Multiples of 4: 4, 8, 12 … Find the SMALLEST common bottom.", "hi": "{1/3} + {1/4}। पहले टुकड़ों का एक जैसा आकार ढूँढो। 3 के गुणज: 3, 6, 9, 12 … 4 के गुणज: 4, 8, 12 … सबसे छोटा उभयनिष्ठ हर ढूँढो।" },
-            "expr": "{1/3} + {1/4} → ?", "ans": [12],
-            "labels": [ { "en": "Bottom", "hi": "नीचे" } ],
-            "hint": { "en": "24 would work too, but we want the SMALLEST. The first number you meet in both lists is 12.", "hi": "24 भी चलेगा, पर हमें सबसे छोटा चाहिए। दोनों सूचियों में सबसे पहले मिलने वाली संख्या 12 है।" }
+            "say": {
+              "en": "{1/3} + {1/4}. First find a common piece size. Multiples of 3: 3, 6, 9, 12 … Multiples of 4: 4, 8, 12 … Find the SMALLEST common bottom.",
+              "hi": "{1/3} + {1/4}। पहले टुकड़ों का एक जैसा आकार ढूँढो। 3 के गुणज: 3, 6, 9, 12 … 4 के गुणज: 4, 8, 12 … सबसे छोटा उभयनिष्ठ हर ढूँढो।"
+            },
+            "expr": "{1/3} + {1/4} → ?",
+            "ans": [
+              12
+            ],
+            "labels": [
+              {
+                "en": "Bottom",
+                "hi": "नीचे"
+              }
+            ],
+            "hint": {
+              "en": "24 would work too, but we want the SMALLEST. The first number you meet in both lists is 12.",
+              "hi": "24 भी चलेगा, पर हमें सबसे छोटा चाहिए। दोनों सूचियों में सबसे पहले मिलने वाली संख्या 12 है।"
+            }
           },
           {
-            "say": { "en": "Rewrite {1/3} with bottom 12.", "hi": "{1/3} को हर 12 के साथ लिखो।" },
-            "expr": "{1/3} = {?/12}", "ans": [4],
-            "labels": [ { "en": "Top", "hi": "ऊपर" } ],
-            "hint": { "en": "3 × 4 = 12, so 1 × 4 on top.", "hi": "3 × 4 = 12, तो ऊपर 1 × 4।" }
+            "say": {
+              "en": "Rewrite {1/3} with bottom 12.",
+              "hi": "{1/3} को हर 12 के साथ लिखो।"
+            },
+            "expr": "{1/3} = {?/12}",
+            "ans": [
+              4
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              }
+            ],
+            "hint": {
+              "en": "3 × 4 = 12, so 1 × 4 on top.",
+              "hi": "3 × 4 = 12, तो ऊपर 1 × 4।"
+            }
           },
           {
-            "say": { "en": "Rewrite {1/4} with bottom 12.", "hi": "{1/4} को हर 12 के साथ लिखो।" },
-            "expr": "{1/4} = {?/12}", "ans": [3],
-            "labels": [ { "en": "Top", "hi": "ऊपर" } ],
-            "hint": { "en": "4 × 3 = 12, so 1 × 3 on top.", "hi": "4 × 3 = 12, तो ऊपर 1 × 3।" }
+            "say": {
+              "en": "Rewrite {1/4} with bottom 12.",
+              "hi": "{1/4} को हर 12 के साथ लिखो।"
+            },
+            "expr": "{1/4} = {?/12}",
+            "ans": [
+              3
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              }
+            ],
+            "hint": {
+              "en": "4 × 3 = 12, so 1 × 3 on top.",
+              "hi": "4 × 3 = 12, तो ऊपर 1 × 3।"
+            }
           },
           {
-            "say": { "en": "Same-size pieces now! Add the tops, keep the bottom.", "hi": "अब टुकड़े एक जैसे हैं! ऊपर वाली संख्याएँ जोड़ो, नीचे वही रखो।" },
-            "expr": "{4/12} + {3/12} = {?/12}", "ans": [7],
-            "labels": [ { "en": "Top", "hi": "ऊपर" } ],
-            "hint": { "en": "The pieces are the same size now, so add the two top numbers: 4 and 3.", "hi": "अब टुकड़े एक आकार के हैं, इसलिए ऊपर की दोनों संख्याएँ जोड़ो: 4 और 3।" }
+            "say": {
+              "en": "Same-size pieces now! Add the tops, keep the bottom.",
+              "hi": "अब टुकड़े एक जैसे हैं! ऊपर वाली संख्याएँ जोड़ो, नीचे वही रखो।"
+            },
+            "expr": "{4/12} + {3/12} = {?/12}",
+            "ans": [
+              7
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              }
+            ],
+            "hint": {
+              "en": "The pieces are the same size now, so add the two top numbers: 4 and 3.",
+              "hi": "अब टुकड़े एक आकार के हैं, इसलिए ऊपर की दोनों संख्याएँ जोड़ो: 4 और 3।"
+            }
           }
         ],
-        "note": { "en": "You can only add pieces that are the same size. So: make the bottoms equal first, then add the tops.", "hi": "सिर्फ़ एक आकार के टुकड़े ही जोड़े जा सकते हैं। इसलिए पहले हर बराबर करो, फिर ऊपर वाली संख्याएँ जोड़ो।" }
+        "note": {
+          "en": "You can only add pieces that are the same size. So: make the bottoms equal first, then add the tops.",
+          "hi": "सिर्फ़ एक आकार के टुकड़े ही जोड़े जा सकते हैं। इसलिए पहले हर बराबर करो, फिर ऊपर वाली संख्याएँ जोड़ो।"
+        }
       }
     },
     "methods": {
       "items": [
         {
-          "id": "ribbon", "name": { "en": "Cut the ribbons", "hi": "रिबन काटो" },
-          "viz": { "kind": "barseq", "frames": [
-            { "rows": [ { "parts": 2, "segs": [ { "n": 1, "c": 0 } ], "label": "1/2 m" }, { "parts": 3, "segs": [ { "n": 1, "c": 1 } ], "label": "1/3 m" } ] },
-            { "rows": [ { "parts": 6, "segs": [ { "n": 3, "c": 0 } ], "every": 3, "label": "3/6 m" }, { "parts": 6, "segs": [ { "n": 2, "c": 1 } ], "every": 2, "label": "2/6 m" } ] },
-            { "rows": [ { "parts": 6, "segs": [ { "n": 3, "c": 0 }, { "n": 2, "c": 1 } ], "label": "3/6 + 2/6 = 5/6 m" } ] }
-          ] },
+          "id": "ribbon",
+          "name": {
+            "en": "Cut the ribbons",
+            "hi": "रिबन काटो"
+          },
+          "viz": {
+            "kind": "barseq",
+            "frames": [
+              {
+                "rows": [
+                  {
+                    "parts": 2,
+                    "segs": [
+                      {
+                        "n": 1,
+                        "c": 0
+                      }
+                    ],
+                    "label": "1/2 m"
+                  },
+                  {
+                    "parts": 3,
+                    "segs": [
+                      {
+                        "n": 1,
+                        "c": 1
+                      }
+                    ],
+                    "label": "1/3 m"
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "parts": 6,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 0
+                      }
+                    ],
+                    "every": 3,
+                    "label": "3/6 m"
+                  },
+                  {
+                    "parts": 6,
+                    "segs": [
+                      {
+                        "n": 2,
+                        "c": 1
+                      }
+                    ],
+                    "every": 2,
+                    "label": "2/6 m"
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "parts": 6,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 0
+                      },
+                      {
+                        "n": 2,
+                        "c": 1
+                      }
+                    ],
+                    "label": "3/6 + 2/6 = 5/6 m"
+                  }
+                ]
+              }
+            ]
+          },
           "captions": [
-            { "en": "{1/2} m and {1/3} m: different-size pieces.", "hi": "{1/2} मी और {1/3} मी: अलग-अलग आकार के टुकड़े।" },
-            { "en": "Cut both into 6 equal pieces: {3/6} and {2/6}.", "hi": "दोनों को 6 बराबर टुकड़ों में काटो: {3/6} और {2/6}।" },
-            { "en": "Join them: 3 + 2 = 5 pieces of 6. Total {5/6} m.", "hi": "जोड़ो: 6 में से 3 + 2 = 5 टुकड़े। कुल {5/6} मी।" }
+            {
+              "en": "{1/2} m and {1/3} m: different-size pieces.",
+              "hi": "{1/2} मी और {1/3} मी: अलग-अलग आकार के टुकड़े।"
+            },
+            {
+              "en": "Cut both into 6 equal pieces: {3/6} and {2/6}.",
+              "hi": "दोनों को 6 बराबर टुकड़ों में काटो: {3/6} और {2/6}।"
+            },
+            {
+              "en": "Join them: 3 + 2 = 5 pieces of 6. Total {5/6} m.",
+              "hi": "जोड़ो: 6 में से 3 + 2 = 5 टुकड़े। कुल {5/6} मी।"
+            }
           ]
         },
         {
-          "id": "line", "name": { "en": "Number line", "hi": "संख्या रेखा" },
-          "viz": { "kind": "numberline", "lines": [ { "d": 6, "hops": [ { "a": 0, "b": 3, "label": "1/2" }, { "a": 3, "b": 5, "label": "+1/3", "end": "5/6" } ] } ] },
+          "id": "line",
+          "name": {
+            "en": "Number line",
+            "hi": "संख्या रेखा"
+          },
+          "viz": {
+            "kind": "numberline",
+            "lines": [
+              {
+                "d": 6,
+                "hops": [
+                  {
+                    "a": 0,
+                    "b": 3,
+                    "label": "1/2"
+                  },
+                  {
+                    "a": 3,
+                    "b": 5,
+                    "label": "+1/3",
+                    "end": "5/6"
+                  }
+                ]
+              }
+            ]
+          },
           "captions": [
-            { "en": "A number line from 0 to 1.", "hi": "0 से 1 तक संख्या रेखा।" },
-            { "en": "Cut it into sixths: both 2 and 3 fit into 6.", "hi": "इसे छठे भागों में बाँटो: 6 में 2 और 3 दोनों पूरे-पूरे आते हैं।" },
-            { "en": "Hop {1/2} = {3/6}: 3 steps.", "hi": "{1/2} = {3/6} तक चलो: 3 कदम।" },
-            { "en": "Then hop {1/3} = {2/6}: 2 more steps. We land on {5/6}.", "hi": "फिर {1/3} = {2/6}, यानी 2 कदम और चलो। हम {5/6} पर पहुँचे।" }
+            {
+              "en": "A number line from 0 to 1.",
+              "hi": "0 से 1 तक संख्या रेखा।"
+            },
+            {
+              "en": "Cut it into sixths: both 2 and 3 fit into 6.",
+              "hi": "इसे छठे भागों में बाँटो: 6 में 2 और 3 दोनों पूरे-पूरे आते हैं।"
+            },
+            {
+              "en": "Hop {1/2} = {3/6}: 3 steps.",
+              "hi": "{1/2} = {3/6} तक चलो: 3 कदम।"
+            },
+            {
+              "en": "Then hop {1/3} = {2/6}: 2 more steps. We land on {5/6}.",
+              "hi": "फिर {1/3} = {2/6}, यानी 2 कदम और चलो। हम {5/6} पर पहुँचे।"
+            }
           ]
         },
         {
-          "id": "sym", "name": { "en": "Common multiple", "hi": "उभयनिष्ठ गुणज" },
-          "viz": { "kind": "symsteps", "lines": [
-            "{1/2} + {1/3}",
-            "<small>Multiples of 2: 2, 4, <b>6</b> &nbsp;·&nbsp; Multiples of 3: 3, <b>6</b> → common bottom 6</small>",
-            "= {3/6} + {2/6}",
-            "= {5/6}"
-          ], "lines_hi": [
-            "{1/2} + {1/3}",
-            "<small>2 के गुणज: 2, 4, <b>6</b> &nbsp;·&nbsp; 3 के गुणज: 3, <b>6</b> → उभयनिष्ठ हर 6</small>",
-            "= {3/6} + {2/6}",
-            "= {5/6}"
-          ] }
+          "id": "sym",
+          "name": {
+            "en": "Common multiple",
+            "hi": "उभयनिष्ठ गुणज"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "{1/2} + {1/3}",
+              "<small>Multiples of 2: 2, 4, <b>6</b> &nbsp;·&nbsp; Multiples of 3: 3, <b>6</b> → common bottom 6</small>",
+              "= {3/6} + {2/6}",
+              "= {5/6}"
+            ],
+            "lines_hi": [
+              "{1/2} + {1/3}",
+              "<small>2 के गुणज: 2, 4, <b>6</b> &nbsp;·&nbsp; 3 के गुणज: 3, <b>6</b> → उभयनिष्ठ हर 6</small>",
+              "= {3/6} + {2/6}",
+              "= {5/6}"
+            ]
+          }
         }
       ]
     }
   },
-
   "mult_frac": {
-    "title": { "en": "A fraction of a fraction", "hi": "भिन्न की भिन्न" },
+    "title": {
+      "en": "A fraction of a fraction",
+      "hi": "भिन्न की भिन्न"
+    },
     "hook": {
       "scene": "field",
-      "title": { "en": "Kamla's field", "hi": "कमला का खेत" },
+      "title": {
+        "en": "Kamla's field",
+        "hi": "कमला का खेत"
+      },
       "text": {
         "en": "Kamla's field: {3/4} of it grows wheat. She plants a new seed in {1/2} of the wheat part. What fraction of the WHOLE field has the new seed?",
         "hi": "कमला के खेत का {3/4} भाग गेहूँ का है। वह गेहूँ वाले भाग के {1/2} में नया बीज बोती है। पूरे खेत का कितना भाग नए बीज वाला है?"
       },
       "guess": {
-        "q": { "en": "What fraction of the whole field has the new seed?", "hi": "पूरे खेत का कितना भाग नए बीज वाला है?" },
-        "options": [ "{3/8}", "{1/2}", "{3/4}" ],
+        "q": {
+          "en": "What fraction of the whole field has the new seed?",
+          "hi": "पूरे खेत का कितना भाग नए बीज वाला है?"
+        },
+        "options": [
+          "{3/8}",
+          "{1/2}",
+          "{3/4}"
+        ],
         "answer": 0,
-        "reveal": { "en": "{3/8}. Half of a part is smaller than that part, so the answer must be smaller than {3/4}.", "hi": "{3/8}। किसी भाग का आधा उस भाग से छोटा होता है, इसलिए उत्तर {3/4} से छोटा होना चाहिए।" }
+        "reveal": {
+          "en": "{3/8}. Half of a part is smaller than that part, so the answer must be smaller than {3/4}.",
+          "hi": "{3/8}। किसी भाग का आधा उस भाग से छोटा होता है, इसलिए उत्तर {3/4} से छोटा होना चाहिए।"
+        }
       }
     },
     "touch": {
       "widget": "grid",
       "cfg": {
-        "prompt": { "en": "Choose 'across' and drag on the field to colour columns. Then choose 'down' and colour rows. The double-coloured part is a fraction OF a fraction. Change the cuts with the sliders.", "hi": "'आड़ा' चुनो और खेत पर उँगली घुमाकर स्तंभ रंगो। फिर 'खड़ा' चुनो और पंक्तियाँ रंगो। दोहरा रंगा भाग भिन्न की भिन्न है। स्लाइडर से कटाई बदलो।" },
+        "prompt": {
+          "en": "Choose 'across' and drag on the field to colour columns. Then choose 'down' and colour rows. The double-coloured part is a fraction OF a fraction. Change the cuts with the sliders.",
+          "hi": "'आड़ा' चुनो और खेत पर उँगली घुमाकर स्तंभ रंगो। फिर 'खड़ा' चुनो और पंक्तियाँ रंगो। दोहरा रंगा भाग भिन्न की भिन्न है। स्लाइडर से कटाई बदलो।"
+        },
         "minActions": 6
       }
     },
     "draw": {
       "widget": "grid",
       "cfg": {
-        "prompt": { "en": "Draw it: show {[bn]/[bd]} of {[an]/[ad]} of the field. Colour {[an]/[ad]} across first, then {[bn]/[bd]} down.", "hi": "खुद बनाओ: खेत के {[an]/[ad]} का {[bn]/[bd]} दिखाओ। पहले {[an]/[ad]} आड़ा रंगो, फिर {[bn]/[bd]} खड़ा।" },
+        "prompt": {
+          "en": "Draw it: show {[bn]/[bd]} of {[an]/[ad]} of the field. Colour {[an]/[ad]} across first, then {[bn]/[bd]} down.",
+          "hi": "खुद बनाओ: खेत के {[an]/[ad]} का {[bn]/[bd]} दिखाओ। पहले {[an]/[ad]} आड़ा रंगो, फिर {[bn]/[bd]} खड़ा।"
+        },
         "tasks": [
-          { "a": { "n": 3, "d": 4 }, "b": { "n": 2, "d": 3 } },
-          { "a": { "n": 1, "d": 2 }, "b": { "n": 3, "d": 5 } }
+          {
+            "a": {
+              "n": 3,
+              "d": 4
+            },
+            "b": {
+              "n": 2,
+              "d": 3
+            }
+          },
+          {
+            "a": {
+              "n": 1,
+              "d": 2
+            },
+            "b": {
+              "n": 3,
+              "d": 5
+            }
+          }
         ],
         "hints": {
-          "across": { "en": "Across: cut into [ad] columns and colour [an] of them.", "hi": "आड़ा: [ad] स्तंभ बनाओ और उनमें से [an] रंगो।" },
-          "down": { "en": "Down: cut into [bd] rows and colour [bn] of them.", "hi": "खड़ा: [bd] पंक्तियाँ बनाओ और उनमें से [bn] रंगो।" }
+          "across": {
+            "en": "Across: cut into [ad] columns and colour [an] of them.",
+            "hi": "आड़ा: [ad] स्तंभ बनाओ और उनमें से [an] रंगो।"
+          },
+          "down": {
+            "en": "Down: cut into [bd] rows and colour [bn] of them.",
+            "hi": "खड़ा: [bd] पंक्तियाँ बनाओ और उनमें से [bn] रंगो।"
+          }
         }
       }
     },
@@ -364,75 +1094,236 @@
       "cfg": {
         "items": [
           {
-            "say": { "en": "{2/3} × {3/4}. Multiply the tops.", "hi": "{2/3} × {3/4}। ऊपर वाली संख्याएँ गुणा करो।" },
-            "expr": "2 × 3 = ?", "ans": [6],
-            "labels": [ { "en": "Number", "hi": "संख्या" } ],
-            "hint": { "en": "Think of the picture. How many double-coloured boxes did you count? Which two top numbers make that?", "hi": "चित्र को याद करो। दोनों रंगों वाले कितने खाने गिने थे? ऊपर की कौन-सी दो संख्याओं को गुणा करने से वह मिलता है?" }
+            "say": {
+              "en": "{2/3} × {3/4}. Multiply the tops.",
+              "hi": "{2/3} × {3/4}। ऊपर वाली संख्याएँ गुणा करो।"
+            },
+            "expr": "2 × 3 = ?",
+            "ans": [
+              6
+            ],
+            "labels": [
+              {
+                "en": "Number",
+                "hi": "संख्या"
+              }
+            ],
+            "hint": {
+              "en": "Think of the picture. How many double-coloured boxes did you count? Which two top numbers make that?",
+              "hi": "चित्र को याद करो। दोनों रंगों वाले कितने खाने गिने थे? ऊपर की कौन-सी दो संख्याओं को गुणा करने से वह मिलता है?"
+            }
           },
           {
-            "say": { "en": "Multiply the bottoms.", "hi": "नीचे वाली संख्याएँ गुणा करो।" },
-            "expr": "3 × 4 = ?", "ans": [12],
-            "labels": [ { "en": "Number", "hi": "संख्या" } ],
-            "hint": { "en": "Think of the whole field. How many rows are there, and how many boxes in each row?", "hi": "पूरे खेत को सोचो। कितनी पंक्तियाँ हैं? और हर पंक्ति में कितने खाने?" }
+            "say": {
+              "en": "Multiply the bottoms.",
+              "hi": "नीचे वाली संख्याएँ गुणा करो।"
+            },
+            "expr": "3 × 4 = ?",
+            "ans": [
+              12
+            ],
+            "labels": [
+              {
+                "en": "Number",
+                "hi": "संख्या"
+              }
+            ],
+            "hint": {
+              "en": "Think of the whole field. How many rows are there, and how many boxes in each row?",
+              "hi": "पूरे खेत को सोचो। कितनी पंक्तियाँ हैं? और हर पंक्ति में कितने खाने?"
+            }
           },
           {
-            "say": { "en": "Now simplify {6/12}.", "hi": "अब {6/12} को सरल करो।" },
-            "expr": "{6/12} = {1/?}", "ans": [2],
-            "labels": [ { "en": "Bottom", "hi": "नीचे" } ],
-            "hint": { "en": "Which number divides both 6 and 12? Try the biggest one.", "hi": "कौन-सी संख्या 6 और 12, दोनों को पूरा-पूरा भाग देती है? उनमें सबसे बड़ी वाली आज़माओ।" }
+            "say": {
+              "en": "Now simplify {6/12}.",
+              "hi": "अब {6/12} को सरल करो।"
+            },
+            "expr": "{6/12} = {1/?}",
+            "ans": [
+              2
+            ],
+            "labels": [
+              {
+                "en": "Bottom",
+                "hi": "नीचे"
+              }
+            ],
+            "hint": {
+              "en": "Which number divides both 6 and 12? Try the biggest one.",
+              "hi": "कौन-सी संख्या 6 और 12, दोनों को पूरा-पूरा भाग देती है? उनमें सबसे बड़ी वाली आज़माओ।"
+            }
           }
         ],
-        "note": { "en": "Tops × tops, bottoms × bottoms. Then simplify.", "hi": "ऊपर × ऊपर, नीचे × नीचे। फिर सरल करो।" }
+        "note": {
+          "en": "Tops × tops, bottoms × bottoms. Then simplify.",
+          "hi": "ऊपर × ऊपर, नीचे × नीचे। फिर सरल करो।"
+        }
       }
     },
     "methods": {
       "items": [
         {
-          "id": "grid", "name": { "en": "Field grid", "hi": "खेत की जाली" },
-          "viz": { "kind": "gridviz", "q": 4, "p": 3, "s": 3, "r": 2 },
+          "id": "grid",
+          "name": {
+            "en": "Field grid",
+            "hi": "खेत की जाली"
+          },
+          "viz": {
+            "kind": "gridviz",
+            "q": 4,
+            "p": 3,
+            "s": 3,
+            "r": 2
+          },
           "captions": [
-            { "en": "The whole field is one square.", "hi": "पूरा खेत एक वर्ग है।" },
-            { "en": "Colour {3/4} across: 3 of 4 columns.", "hi": "{3/4} आड़ा रंगो: 4 में से 3 स्तंभ।" },
-            { "en": "Now colour {2/3} down: 2 of 3 rows.", "hi": "अब {2/3} खड़ा रंगो: 3 में से 2 पंक्तियाँ।" },
-            { "en": "Double-coloured: 6 of 12 boxes = {6/12} = {1/2}.", "hi": "दोहरे रंगे: 12 में से 6 खाने = {6/12} = {1/2}।" }
+            {
+              "en": "The whole field is one square.",
+              "hi": "पूरा खेत एक वर्ग है।"
+            },
+            {
+              "en": "Colour {3/4} across: 3 of 4 columns.",
+              "hi": "{3/4} आड़ा रंगो: 4 में से 3 स्तंभ।"
+            },
+            {
+              "en": "Now colour {2/3} down: 2 of 3 rows.",
+              "hi": "अब {2/3} खड़ा रंगो: 3 में से 2 पंक्तियाँ।"
+            },
+            {
+              "en": "Double-coloured: 6 of 12 boxes = {6/12} = {1/2}.",
+              "hi": "दोहरे रंगे: 12 में से 6 खाने = {6/12} = {1/2}।"
+            }
           ]
         },
         {
-          "id": "bar", "name": { "en": "Part of a part", "hi": "भाग का भाग" },
-          "viz": { "kind": "barseq", "frames": [
-            { "rows": [ { "parts": 4, "segs": [ { "n": 3, "c": 0 } ], "label": "3/4" } ] },
-            { "rows": [ { "parts": 4, "segs": [ { "n": 3, "c": 0 } ], "label": "3/4" }, { "parts": 12, "segs": [ { "n": 9, "c": 0 } ], "every": 3, "label": "9/12" } ] },
-            { "rows": [ { "parts": 4, "segs": [ { "n": 3, "c": 0 } ], "label": "3/4" }, { "parts": 12, "segs": [ { "n": 6, "c": 1 }, { "n": 3, "c": 0 } ], "every": 3, "label": "6/12 = 1/2" } ] }
-          ] },
+          "id": "bar",
+          "name": {
+            "en": "Part of a part",
+            "hi": "भाग का भाग"
+          },
+          "viz": {
+            "kind": "barseq",
+            "frames": [
+              {
+                "rows": [
+                  {
+                    "parts": 4,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 0
+                      }
+                    ],
+                    "label": "3/4"
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "parts": 4,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 0
+                      }
+                    ],
+                    "label": "3/4"
+                  },
+                  {
+                    "parts": 12,
+                    "segs": [
+                      {
+                        "n": 9,
+                        "c": 0
+                      }
+                    ],
+                    "every": 3,
+                    "label": "9/12"
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "parts": 4,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 0
+                      }
+                    ],
+                    "label": "3/4"
+                  },
+                  {
+                    "parts": 12,
+                    "segs": [
+                      {
+                        "n": 6,
+                        "c": 1
+                      },
+                      {
+                        "n": 3,
+                        "c": 0
+                      }
+                    ],
+                    "every": 3,
+                    "label": "6/12 = 1/2"
+                  }
+                ]
+              }
+            ]
+          },
           "captions": [
-            { "en": "Start with {3/4} of the bar.", "hi": "पट्टी के {3/4} से शुरू करो।" },
-            { "en": "Cut each quarter into 3 pieces: the coloured part is 9 of 12 pieces.", "hi": "हर चौथाई को 3 टुकड़ों में काटो: रंगा भाग 12 में से 9 टुकड़े।" },
-            { "en": "Take {2/3} of those 9 pieces = 6 pieces. 6 of 12 = {1/2}.", "hi": "उन 9 टुकड़ों का {2/3} = 6 टुकड़े। 12 में से 6 = {1/2}।" }
+            {
+              "en": "Start with {3/4} of the bar.",
+              "hi": "पट्टी के {3/4} से शुरू करो।"
+            },
+            {
+              "en": "Cut each quarter into 3 pieces: the coloured part is 9 of 12 pieces.",
+              "hi": "हर चौथाई को 3 टुकड़ों में काटो: रंगा भाग 12 में से 9 टुकड़े।"
+            },
+            {
+              "en": "Take {2/3} of those 9 pieces = 6 pieces. 6 of 12 = {1/2}.",
+              "hi": "उन 9 टुकड़ों का {2/3} = 6 टुकड़े। 12 में से 6 = {1/2}।"
+            }
           ]
         },
         {
-          "id": "sym", "name": { "en": "Symbols and simplifying", "hi": "लिखो और सरल करो" },
-          "viz": { "kind": "symsteps", "lines": [
-            "{2/3} × {3/4}",
-            "= {2×3/3×4} &nbsp;<small>(tops × tops, bottoms × bottoms)</small>",
-            "= {6/12} = {1/2}",
-            "<small>Shortcut: 3 ÷ 3 = 1, so we can divide the top 3 and the bottom 3 by 3 before multiplying. The amount does not change → {2×1/1×4} = {2/4} = {1/2}</small>"
-          ], "lines_hi": [
-            "{2/3} × {3/4}",
-            "= {2×3/3×4} &nbsp;<small>(ऊपर × ऊपर, नीचे × नीचे)</small>",
-            "= {6/12} = {1/2}",
-            "<small>छोटा रास्ता: 3 ÷ 3 = 1, इसलिए गुणा करने से पहले ऊपर के 3 और नीचे के 3 को 3 से भाग दे सकते हैं। मात्रा नहीं बदलती → {2×1/1×4} = {2/4} = {1/2}</small>"
-          ] }
+          "id": "sym",
+          "name": {
+            "en": "Symbols and simplifying",
+            "hi": "लिखो और सरल करो"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "{2/3} × {3/4}",
+              "= {2×3/3×4} &nbsp;<small>(tops × tops, bottoms × bottoms)</small>",
+              "= {6/12} = {1/2}",
+              "<small>Shortcut: 3 ÷ 3 = 1, so we can divide the top 3 and the bottom 3 by 3 before multiplying. The amount does not change → {2×1/1×4} = {2/4} = {1/2}</small>"
+            ],
+            "lines_hi": [
+              "{2/3} × {3/4}",
+              "= {2×3/3×4} &nbsp;<small>(ऊपर × ऊपर, नीचे × नीचे)</small>",
+              "= {6/12} = {1/2}",
+              "<small>छोटा रास्ता: 3 ÷ 3 = 1, इसलिए गुणा करने से पहले ऊपर के 3 और नीचे के 3 को 3 से भाग दे सकते हैं। मात्रा नहीं बदलती → {2×1/1×4} = {2/4} = {1/2}</small>"
+            ]
+          }
         }
       ]
     }
   },
-
   "factors_multiples": {
-    "title": { "en": "Groups and jumps", "hi": "समूह और छलाँग" },
+    "title": {
+      "en": "Groups and jumps",
+      "hi": "समूह और छलाँग"
+    },
     "hook": {
       "scene": "slab_share",
-      "title": { "en": "Who can share 12 pieces?", "hi": "12 टुकड़े कितने बच्चों में बँटेंगे?" },
+      "title": {
+        "en": "Who can share 12 pieces?",
+        "hi": "12 टुकड़े कितने बच्चों में बँटेंगे?"
+      },
       "text": {
         "en": "Meena and her 3 friends share 12 pieces of chikki equally: 3 pieces each, none left over. Then one more friend arrives, so there are 5 children.",
         "hi": "मीना और उसकी 3 सहेलियाँ चिक्की के 12 टुकड़े बराबर बाँटती हैं। हर एक को 3 टुकड़े मिलते हैं, कोई टुकड़ा नहीं बचता। फिर एक और सहेली आ जाती है। अब 5 बच्चे हैं।"
@@ -442,7 +1333,16 @@
           "en": "Can the 12 pieces still be shared equally among 5 children, with none left over?",
           "hi": "क्या अब 12 टुकड़े 5 बच्चों में बराबर बँट सकते हैं? कोई टुकड़ा बचना नहीं चाहिए।"
         },
-        "options": [ { "en": "Yes", "hi": "हाँ" }, { "en": "No", "hi": "नहीं" } ],
+        "options": [
+          {
+            "en": "Yes",
+            "hi": "हाँ"
+          },
+          {
+            "en": "No",
+            "hi": "नहीं"
+          }
+        ],
         "answer": 1,
         "reveal": {
           "en": "No. 5 children would get 2 pieces each and 2 pieces would be left over. 12 can be shared with none left over among 1, 2, 3, 4, 6 or 12 children. Those numbers are the FACTORS of 12.",
@@ -458,7 +1358,16 @@
           "en": "Both ribbons are 1 metre long. One is marked in 4 equal parts, the other in 6. Drag the slider to cut BOTH into the same number of equal pieces. Which numbers work for both?",
           "hi": "दोनों रिबन 1 मीटर लंबे हैं। एक पर 4 बराबर भाग बने हैं, दूसरे पर 6। स्लाइडर खींचकर दोनों को बराबर टुकड़ों की एक ही संख्या में काटो। कौन-सी संख्याएँ दोनों के लिए चलती हैं?"
         },
-        "rows": [ { "n": 1, "d": 4 }, { "n": 1, "d": 6 } ],
+        "rows": [
+          {
+            "n": 1,
+            "d": 4
+          },
+          {
+            "n": 1,
+            "d": 6
+          }
+        ],
         "max": 24,
         "minActions": 5
       }
@@ -472,7 +1381,32 @@
           "hi": "खुद बनाओ: बराबर टुकड़ों की ऐसी संख्या ढूँढो जो {[a]} और {[b]} दोनों के लिए चले, फिर कुल रंगो।"
         },
         "max": 24,
-        "tasks": [ { "rows": [ { "n": 1, "d": 2 }, { "n": 1, "d": 6 } ] }, { "rows": [ { "n": 1, "d": 6 }, { "n": 1, "d": 9 } ] } ],
+        "tasks": [
+          {
+            "rows": [
+              {
+                "n": 1,
+                "d": 2
+              },
+              {
+                "n": 1,
+                "d": 6
+              }
+            ]
+          },
+          {
+            "rows": [
+              {
+                "n": 1,
+                "d": 6
+              },
+              {
+                "n": 1,
+                "d": 9
+              }
+            ]
+          }
+        ],
         "hints": {
           "common": {
             "en": "Find a number that is in BOTH tables (a multiple of both bottom numbers). Look for a ✓ on both ribbons.",
@@ -490,18 +1424,44 @@
       "cfg": {
         "items": [
           {
-            "say": { "en": "Count in 4s. Fill in the missing multiple of 4.", "hi": "4-4 करके गिनो। 4 का छूटा हुआ गुणज भरो।" },
+            "say": {
+              "en": "Count in 4s. Fill in the missing multiple of 4.",
+              "hi": "4-4 करके गिनो। 4 का छूटा हुआ गुणज भरो।"
+            },
             "expr": "4, 8, ?, 16, 20",
-            "ans": [ 12 ],
-            "labels": [ { "en": "Number", "hi": "संख्या" } ],
-            "hint": { "en": "What comes after 8 when you count in 4s?", "hi": "4-4 से गिनने पर 8 के बाद कौन-सी संख्या आती है?" }
+            "ans": [
+              12
+            ],
+            "labels": [
+              {
+                "en": "Number",
+                "hi": "संख्या"
+              }
+            ],
+            "hint": {
+              "en": "What comes after 8 when you count in 4s?",
+              "hi": "4-4 से गिनने पर 8 के बाद कौन-सी संख्या आती है?"
+            }
           },
           {
-            "say": { "en": "Now count in 6s.", "hi": "अब 6-6 करके गिनो।" },
+            "say": {
+              "en": "Now count in 6s.",
+              "hi": "अब 6-6 करके गिनो।"
+            },
             "expr": "6, 12, ?, 24",
-            "ans": [ 18 ],
-            "labels": [ { "en": "Number", "hi": "संख्या" } ],
-            "hint": { "en": "What comes after 12 when you count in 6s?", "hi": "6-6 से गिनने पर 12 के बाद कौन-सी संख्या आती है?" }
+            "ans": [
+              18
+            ],
+            "labels": [
+              {
+                "en": "Number",
+                "hi": "संख्या"
+              }
+            ],
+            "hint": {
+              "en": "What comes after 12 when you count in 6s?",
+              "hi": "6-6 से गिनने पर 12 के बाद कौन-सी संख्या आती है?"
+            }
           },
           {
             "say": {
@@ -509,8 +1469,15 @@
               "hi": "4 के गुणज: 4, 8, 12, 16, 20, 24। 6 के गुणज: 6, 12, 18, 24। वह सबसे छोटी संख्या ढूँढो जो दोनों सूचियों में है।"
             },
             "expr": "(4, 6) → ?",
-            "ans": [ 12 ],
-            "labels": [ { "en": "Smallest common multiple", "hi": "सबसे छोटा उभयनिष्ठ गुणज" } ],
+            "ans": [
+              12
+            ],
+            "labels": [
+              {
+                "en": "Smallest common multiple",
+                "hi": "सबसे छोटा उभयनिष्ठ गुणज"
+              }
+            ],
             "hint": {
               "en": "24 is in both lists too, but we want the SMALLEST. Which number do you meet first in both lists?",
               "hi": "24 भी दोनों सूचियों में है, पर हमें सबसे छोटी चाहिए। दोनों सूचियों में सबसे पहले कौन-सी संख्या मिलती है?"
@@ -522,9 +1489,19 @@
               "hi": "12 के गुणनखंड वे संख्याएँ हैं जो 12 को पूरा-पूरा भाग देती हैं, कुछ नहीं बचता। आख़िरी भरो।"
             },
             "expr": "1, 2, 3, 4, 6, ?",
-            "ans": [ 12 ],
-            "labels": [ { "en": "Number", "hi": "संख्या" } ],
-            "hint": { "en": "Which number times 1 gives 12?", "hi": "कौन-सी संख्या को 1 से गुणा करने पर 12 मिलता है?" }
+            "ans": [
+              12
+            ],
+            "labels": [
+              {
+                "en": "Number",
+                "hi": "संख्या"
+              }
+            ],
+            "hint": {
+              "en": "Which number times 1 gives 12?",
+              "hi": "कौन-सी संख्या को 1 से गुणा करने पर 12 मिलता है?"
+            }
           },
           {
             "say": {
@@ -532,8 +1509,15 @@
               "hi": "12 के गुणनखंड: 1, 2, 3, 4, 6, 12। 18 के गुणनखंड: 1, 2, 3, 6, 9, 18। वह सबसे बड़ी संख्या ढूँढो जो दोनों सूचियों में है।"
             },
             "expr": "(12, 18) → ?",
-            "ans": [ 6 ],
-            "labels": [ { "en": "Biggest common factor", "hi": "सबसे बड़ा उभयनिष्ठ गुणनखंड" } ],
+            "ans": [
+              6
+            ],
+            "labels": [
+              {
+                "en": "Biggest common factor",
+                "hi": "सबसे बड़ा उभयनिष्ठ गुणनखंड"
+              }
+            ],
             "hint": {
               "en": "1, 2, 3 and 6 are in both lists. Which one is the biggest?",
               "hi": "1, 2, 3 और 6 दोनों सूचियों में हैं। इनमें सबसे बड़ी कौन-सी है?"
@@ -550,29 +1534,127 @@
       "items": [
         {
           "id": "jump",
-          "name": { "en": "Jumps on a strip", "hi": "पट्टी पर छलाँग" },
+          "name": {
+            "en": "Jumps on a strip",
+            "hi": "पट्टी पर छलाँग"
+          },
           "viz": {
             "kind": "barseq",
             "frames": [
-              { "rows": [ { "parts": 24, "segs": [ { "n": 4, "c": 0 } ], "every": 4, "label": { "en": "Jumps of 4", "hi": "4-4 की छलाँग" } } ] },
               {
                 "rows": [
-                  { "parts": 24, "segs": [ { "n": 4, "c": 0 } ], "every": 4, "label": { "en": "Jumps of 4", "hi": "4-4 की छलाँग" } },
-                  { "parts": 24, "segs": [ { "n": 6, "c": 1 } ], "every": 6, "label": { "en": "Jumps of 6", "hi": "6-6 की छलाँग" } }
+                  {
+                    "parts": 24,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 0
+                      }
+                    ],
+                    "every": 4,
+                    "label": {
+                      "en": "Jumps of 4",
+                      "hi": "4-4 की छलाँग"
+                    }
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "parts": 24,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 0
+                      }
+                    ],
+                    "every": 4,
+                    "label": {
+                      "en": "Jumps of 4",
+                      "hi": "4-4 की छलाँग"
+                    }
+                  },
+                  {
+                    "parts": 24,
+                    "segs": [
+                      {
+                        "n": 6,
+                        "c": 1
+                      }
+                    ],
+                    "every": 6,
+                    "label": {
+                      "en": "Jumps of 6",
+                      "hi": "6-6 की छलाँग"
+                    }
+                  }
                 ]
               },
               {
                 "mark": 0.5,
                 "rows": [
-                  { "parts": 24, "segs": [ { "n": 4, "c": 0 } ], "every": 4, "label": { "en": "Jumps of 4", "hi": "4-4 की छलाँग" } },
-                  { "parts": 24, "segs": [ { "n": 6, "c": 1 } ], "every": 6, "label": { "en": "Jumps of 6", "hi": "6-6 की छलाँग" } }
+                  {
+                    "parts": 24,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 0
+                      }
+                    ],
+                    "every": 4,
+                    "label": {
+                      "en": "Jumps of 4",
+                      "hi": "4-4 की छलाँग"
+                    }
+                  },
+                  {
+                    "parts": 24,
+                    "segs": [
+                      {
+                        "n": 6,
+                        "c": 1
+                      }
+                    ],
+                    "every": 6,
+                    "label": {
+                      "en": "Jumps of 6",
+                      "hi": "6-6 की छलाँग"
+                    }
+                  }
                 ]
               },
               {
                 "mark": 1,
                 "rows": [
-                  { "parts": 24, "segs": [ { "n": 4, "c": 0 } ], "every": 4, "label": { "en": "Jumps of 4", "hi": "4-4 की छलाँग" } },
-                  { "parts": 24, "segs": [ { "n": 6, "c": 1 } ], "every": 6, "label": { "en": "Jumps of 6", "hi": "6-6 की छलाँग" } }
+                  {
+                    "parts": 24,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 0
+                      }
+                    ],
+                    "every": 4,
+                    "label": {
+                      "en": "Jumps of 4",
+                      "hi": "4-4 की छलाँग"
+                    }
+                  },
+                  {
+                    "parts": 24,
+                    "segs": [
+                      {
+                        "n": 6,
+                        "c": 1
+                      }
+                    ],
+                    "every": 6,
+                    "label": {
+                      "en": "Jumps of 6",
+                      "hi": "6-6 की छलाँग"
+                    }
+                  }
                 ]
               }
             ]
@@ -598,11 +1680,25 @@
         },
         {
           "id": "groups",
-          "name": { "en": "Equal groups", "hi": "बराबर समूह" },
-          "viz": { "kind": "set", "total": 12, "groups": 4, "take": 1 },
+          "name": {
+            "en": "Equal groups",
+            "hi": "बराबर समूह"
+          },
+          "viz": {
+            "kind": "set",
+            "total": 12,
+            "groups": 4,
+            "take": 1
+          },
           "captions": [
-            { "en": "12 counters.", "hi": "12 गोटियाँ।" },
-            { "en": "Make 4 equal groups: 3 in each group and none left over.", "hi": "4 बराबर समूह बनाओ: हर समूह में 3 गोटियाँ, एक भी गोटी नहीं बचती।" },
+            {
+              "en": "12 counters.",
+              "hi": "12 गोटियाँ।"
+            },
+            {
+              "en": "Make 4 equal groups: 3 in each group and none left over.",
+              "hi": "4 बराबर समूह बनाओ: हर समूह में 3 गोटियाँ, एक भी गोटी नहीं बचती।"
+            },
             {
               "en": "One group has 3 counters. 4 × 3 = 12, so 4 and 3 are factors of 12.",
               "hi": "एक समूह में 3 गोटियाँ हैं। 4 × 3 = 12, इसलिए 4 और 3 दोनों 12 के गुणनखंड हैं।"
@@ -615,7 +1711,10 @@
         },
         {
           "id": "lists",
-          "name": { "en": "Write the lists", "hi": "सूचियाँ लिखो" },
+          "name": {
+            "en": "Write the lists",
+            "hi": "सूचियाँ लिखो"
+          },
           "viz": {
             "kind": "symsteps",
             "lines": [
@@ -639,13 +1738,31 @@
       ]
     }
   },
-
   "simplify_frac": {
-    "title": { "en": "Smaller numbers, same amount", "hi": "छोटी संख्याएँ, वही मात्रा" },
+    "title": {
+      "en": "Smaller numbers, same amount",
+      "hi": "छोटी संख्याएँ, वही मात्रा"
+    },
     "hook": {
       "scene": "two_chikki",
-      "labels": { "en": [ "Asha", "Ravi", "ate 1 of 2", "ate 3 of 6" ], "hi": [ "आशा", "रवि", "2 में से 1 खाया", "6 में से 3 खाए" ] },
-      "title": { "en": "Say it the short way", "hi": "छोटी संख्याओं में कहो" },
+      "labels": {
+        "en": [
+          "Asha",
+          "Ravi",
+          "ate 1 of 2",
+          "ate 3 of 6"
+        ],
+        "hi": [
+          "आशा",
+          "रवि",
+          "2 में से 1 खाया",
+          "6 में से 3 खाए"
+        ]
+      },
+      "title": {
+        "en": "Say it the short way",
+        "hi": "छोटी संख्याओं में कहो"
+      },
       "text": {
         "en": "Ravi ate 3 of 6 pieces. Asha ate 1 of 2 pieces. Same amount! Asha says: \"Say it my way, with smaller numbers.\"",
         "hi": "रवि ने 6 में से 3 टुकड़े खाए। आशा ने 2 में से 1 टुकड़ा खाया। दोनों ने बराबर खाया! आशा कहती है: \"मेरी तरह कहो, छोटी संख्याओं में।\""
@@ -655,7 +1772,11 @@
           "en": "Which is {3/6} with the SMALLEST numbers?",
           "hi": "{3/6} के बराबर, सबसे छोटी संख्याओं वाली भिन्न कौन-सी है?"
         },
-        "options": [ "{3/6}", "{2/4}", "{1/2}" ],
+        "options": [
+          "{3/6}",
+          "{2/4}",
+          "{1/2}"
+        ],
         "answer": 2,
         "reveal": {
           "en": "{1/2}! {3/6}, {2/4} and {1/2} are all the same amount. {1/2} uses the smallest numbers, so it is the simplest form.",
@@ -671,7 +1792,20 @@
           "en": "Pick a fraction. The top bar shows the amount with the smallest numbers. Drag the slider to cut every piece smaller: the bottom bar shows the same amount with bigger numbers. To simplify, go back: divide the top number and the bottom number by the same number.",
           "hi": "एक भिन्न चुनो। ऊपर वाली पट्टी वही मात्रा सबसे छोटी संख्याओं में बताती है। स्लाइडर खींचकर हर टुकड़े को छोटा काटो: नीचे वाली पट्टी वही मात्रा बड़ी संख्याओं में बताती है। सरल करने के लिए वापस चलो: ऊपर की संख्या और नीचे की संख्या को एक ही संख्या से भाग दो।"
         },
-        "bases": [ { "n": 2, "d": 3 }, { "n": 3, "d": 4 }, { "n": 3, "d": 5 } ],
+        "bases": [
+          {
+            "n": 2,
+            "d": 3
+          },
+          {
+            "n": 3,
+            "d": 4
+          },
+          {
+            "n": 3,
+            "d": 5
+          }
+        ],
         "max": 4,
         "minActions": 4
       }
@@ -687,9 +1821,27 @@
         "min": 1,
         "max": 12,
         "start": 2,
-        "tasks": [ { "ref": { "n": 6, "d": 8 }, "parts": 4 }, { "ref": { "n": 8, "d": 12 }, "parts": 3 } ],
+        "tasks": [
+          {
+            "ref": {
+              "n": 6,
+              "d": 8
+            },
+            "parts": 4
+          },
+          {
+            "ref": {
+              "n": 8,
+              "d": 12
+            },
+            "parts": 3
+          }
+        ],
         "hints": {
-          "parts": { "en": "Cut your bar into [p] equal pieces first.", "hi": "पहले अपनी पट्टी को [p] बराबर टुकड़ों में काटो।" },
+          "parts": {
+            "en": "Cut your bar into [p] equal pieces first.",
+            "hi": "पहले अपनी पट्टी को [p] बराबर टुकड़ों में काटो।"
+          },
           "amount": {
             "en": "Not the same amount yet. Slide your colour until it ends at the pink dotted line.",
             "hi": "अभी मात्रा बराबर नहीं है। रंग को गुलाबी बिंदीदार रेखा तक ले जाओ।"
@@ -706,11 +1858,24 @@
       "cfg": {
         "items": [
           {
-            "say": { "en": "Divide the top and the bottom by the same number.", "hi": "ऊपर और नीचे को एक ही संख्या से भाग दो।" },
+            "say": {
+              "en": "Divide the top and the bottom by the same number.",
+              "hi": "ऊपर और नीचे को एक ही संख्या से भाग दो।"
+            },
             "expr": "{6/9} = {6÷3/9÷3} = {?/3}",
-            "ans": [ 2 ],
-            "labels": [ { "en": "Top", "hi": "ऊपर" } ],
-            "hint": { "en": "Divide the top, 6, by 3.", "hi": "ऊपर की संख्या 6 को 3 से भाग दो।" }
+            "ans": [
+              2
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              }
+            ],
+            "hint": {
+              "en": "Divide the top, 6, by 3.",
+              "hi": "ऊपर की संख्या 6 को 3 से भाग दो।"
+            }
           },
           {
             "say": {
@@ -718,9 +1883,19 @@
               "hi": "{12/18}: दोनों को 2 से भाग देने पर {6/9} मिलता है। अभी काम पूरा नहीं हुआ! 6 और 9 को अब भी 3 से भाग दे सकते हैं।"
             },
             "expr": "{12/18} = {6/9} = {?/3}",
-            "ans": [ 2 ],
-            "labels": [ { "en": "Top", "hi": "ऊपर" } ],
-            "hint": { "en": "Divide the top, 6, by 3 again.", "hi": "ऊपर की संख्या 6 को फिर से 3 से भाग दो।" }
+            "ans": [
+              2
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              }
+            ],
+            "hint": {
+              "en": "Divide the top, 6, by 3 again.",
+              "hi": "ऊपर की संख्या 6 को फिर से 3 से भाग दो।"
+            }
           },
           {
             "say": {
@@ -728,19 +1903,39 @@
               "hi": "तेज़ तरीका: वह सबसे बड़ी संख्या लो जो दोनों को भाग दे। 12 के गुणनखंड: 1, 2, 3, 4, 6, 12। 18 के गुणनखंड: 1, 2, 3, 6, 9, 18।"
             },
             "expr": "(12, 18) → ?",
-            "ans": [ 6 ],
-            "labels": [ { "en": "Biggest common factor", "hi": "सबसे बड़ा उभयनिष्ठ गुणनखंड" } ],
+            "ans": [
+              6
+            ],
+            "labels": [
+              {
+                "en": "Biggest common factor",
+                "hi": "सबसे बड़ा उभयनिष्ठ गुणनखंड"
+              }
+            ],
             "hint": {
               "en": "Look for the biggest number that is in both lists of factors.",
               "hi": "गुणनखंडों की दोनों सूचियों में आने वाली सबसे बड़ी संख्या ढूँढो।"
             }
           },
           {
-            "say": { "en": "Simplify {15/20}. Both 15 and 20 are in the 5 table.", "hi": "{15/20} को सरल करो। 15 और 20 दोनों 5 के पहाड़े में हैं।" },
+            "say": {
+              "en": "Simplify {15/20}. Both 15 and 20 are in the 5 table.",
+              "hi": "{15/20} को सरल करो। 15 और 20 दोनों 5 के पहाड़े में हैं।"
+            },
             "expr": "{15/20} = {?/4}",
-            "ans": [ 3 ],
-            "labels": [ { "en": "Top", "hi": "ऊपर" } ],
-            "hint": { "en": "Divide the top, 15, by 5.", "hi": "ऊपर की संख्या 15 को 5 से भाग दो।" }
+            "ans": [
+              3
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              }
+            ],
+            "hint": {
+              "en": "Divide the top, 15, by 5.",
+              "hi": "ऊपर की संख्या 15 को 5 से भाग दो।"
+            }
           },
           {
             "say": {
@@ -748,9 +1943,19 @@
               "hi": "कुछ भिन्नें पहले से ही सबसे सरल होती हैं। {7/10} को देखो।"
             },
             "expr": "{7/10} → ?",
-            "ans": [ 1 ],
-            "labels": [ { "en": "The only number that divides both", "hi": "वह अकेली संख्या जो दोनों को भाग देती है" } ],
-            "hint": { "en": "7 has only two factors: 1 and 7. Does 7 divide 10?", "hi": "7 के सिर्फ़ दो गुणनखंड हैं: 1 और 7। क्या 7, 10 को भाग देता है?" }
+            "ans": [
+              1
+            ],
+            "labels": [
+              {
+                "en": "The only number that divides both",
+                "hi": "वह अकेली संख्या जो दोनों को भाग देती है"
+              }
+            ],
+            "hint": {
+              "en": "7 has only two factors: 1 and 7. Does 7 divide 10?",
+              "hi": "7 के सिर्फ़ दो गुणनखंड हैं: 1 और 7। क्या 7, 10 को भाग देता है?"
+            }
           }
         ],
         "note": {
@@ -763,12 +1968,29 @@
       "items": [
         {
           "id": "group",
-          "name": { "en": "Group the pieces", "hi": "टुकड़ों के समूह बनाओ" },
-          "viz": { "kind": "set", "total": 12, "groups": 3, "take": 2 },
+          "name": {
+            "en": "Group the pieces",
+            "hi": "टुकड़ों के समूह बनाओ"
+          },
+          "viz": {
+            "kind": "set",
+            "total": 12,
+            "groups": 3,
+            "take": 2
+          },
           "captions": [
-            { "en": "12 pebbles. 8 of them are coloured.", "hi": "12 कंकड़। इनमें 8 रंगे हुए हैं।" },
-            { "en": "Put them in 3 equal groups of 4.", "hi": "इन्हें 4-4 के 3 बराबर समूहों में रखो।" },
-            { "en": "The coloured pebbles fill exactly 2 of the 3 groups.", "hi": "रंगे हुए कंकड़ 3 में से ठीक 2 समूह भर देते हैं।" },
+            {
+              "en": "12 pebbles. 8 of them are coloured.",
+              "hi": "12 कंकड़। इनमें 8 रंगे हुए हैं।"
+            },
+            {
+              "en": "Put them in 3 equal groups of 4.",
+              "hi": "इन्हें 4-4 के 3 बराबर समूहों में रखो।"
+            },
+            {
+              "en": "The coloured pebbles fill exactly 2 of the 3 groups.",
+              "hi": "रंगे हुए कंकड़ 3 में से ठीक 2 समूह भर देते हैं।"
+            },
             {
               "en": "8 out of 12 is the same as 2 groups out of 3 groups: {8/12} = {2/3}.",
               "hi": "12 में से 8 वही है जो 3 समूहों में से 2 समूह: {8/12} = {2/3}।"
@@ -777,7 +1999,10 @@
         },
         {
           "id": "divide",
-          "name": { "en": "Divide top and bottom", "hi": "ऊपर-नीचे को भाग दो" },
+          "name": {
+            "en": "Divide top and bottom",
+            "hi": "ऊपर-नीचे को भाग दो"
+          },
           "viz": {
             "kind": "symsteps",
             "lines": [
@@ -796,36 +2021,132 @@
         },
         {
           "id": "bars",
-          "name": { "en": "Fewer, bigger pieces", "hi": "कम, बड़े टुकड़े" },
+          "name": {
+            "en": "Fewer, bigger pieces",
+            "hi": "कम, बड़े टुकड़े"
+          },
           "viz": {
             "kind": "barseq",
             "frames": [
-              { "rows": [ { "parts": 18, "segs": [ { "n": 12, "c": 0 } ], "label": "12/18" } ] },
               {
                 "rows": [
-                  { "parts": 18, "segs": [ { "n": 12, "c": 0 } ], "every": 2, "label": "12/18" },
-                  { "parts": 9, "segs": [ { "n": 6, "c": 0 } ], "label": "6/9" }
+                  {
+                    "parts": 18,
+                    "segs": [
+                      {
+                        "n": 12,
+                        "c": 0
+                      }
+                    ],
+                    "label": "12/18"
+                  }
                 ]
               },
               {
                 "rows": [
-                  { "parts": 18, "segs": [ { "n": 12, "c": 0 } ], "every": 6, "label": "12/18" },
-                  { "parts": 9, "segs": [ { "n": 6, "c": 0 } ], "every": 3, "label": "6/9" },
-                  { "parts": 3, "segs": [ { "n": 2, "c": 0 } ], "label": "2/3" }
+                  {
+                    "parts": 18,
+                    "segs": [
+                      {
+                        "n": 12,
+                        "c": 0
+                      }
+                    ],
+                    "every": 2,
+                    "label": "12/18"
+                  },
+                  {
+                    "parts": 9,
+                    "segs": [
+                      {
+                        "n": 6,
+                        "c": 0
+                      }
+                    ],
+                    "label": "6/9"
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "parts": 18,
+                    "segs": [
+                      {
+                        "n": 12,
+                        "c": 0
+                      }
+                    ],
+                    "every": 6,
+                    "label": "12/18"
+                  },
+                  {
+                    "parts": 9,
+                    "segs": [
+                      {
+                        "n": 6,
+                        "c": 0
+                      }
+                    ],
+                    "every": 3,
+                    "label": "6/9"
+                  },
+                  {
+                    "parts": 3,
+                    "segs": [
+                      {
+                        "n": 2,
+                        "c": 0
+                      }
+                    ],
+                    "label": "2/3"
+                  }
                 ]
               },
               {
                 "mark": 0.6666667,
                 "rows": [
-                  { "parts": 18, "segs": [ { "n": 12, "c": 0 } ], "every": 6, "label": "12/18" },
-                  { "parts": 9, "segs": [ { "n": 6, "c": 0 } ], "every": 3, "label": "6/9" },
-                  { "parts": 3, "segs": [ { "n": 2, "c": 0 } ], "label": "2/3" }
+                  {
+                    "parts": 18,
+                    "segs": [
+                      {
+                        "n": 12,
+                        "c": 0
+                      }
+                    ],
+                    "every": 6,
+                    "label": "12/18"
+                  },
+                  {
+                    "parts": 9,
+                    "segs": [
+                      {
+                        "n": 6,
+                        "c": 0
+                      }
+                    ],
+                    "every": 3,
+                    "label": "6/9"
+                  },
+                  {
+                    "parts": 3,
+                    "segs": [
+                      {
+                        "n": 2,
+                        "c": 0
+                      }
+                    ],
+                    "label": "2/3"
+                  }
                 ]
               }
             ]
           },
           "captions": [
-            { "en": "{12/18} of a bar: 12 small pieces coloured out of 18.", "hi": "पट्टी का {12/18}: 18 छोटे टुकड़ों में से 12 रंगे।" },
+            {
+              "en": "{12/18} of a bar: 12 small pieces coloured out of 18.",
+              "hi": "पट्टी का {12/18}: 18 छोटे टुकड़ों में से 12 रंगे।"
+            },
             {
               "en": "Join the pieces in pairs: 9 bigger pieces, 6 coloured. Same amount: {6/9}.",
               "hi": "टुकड़ों को दो-दो करके जोड़ो: 9 बड़े टुकड़े, 6 रंगे। वही मात्रा: {6/9}।"
@@ -843,19 +2164,31 @@
       ]
     }
   },
-
   "division": {
-    "title": { "en": "Sharing equally: division", "hi": "बराबर बाँटना: भाग" },
+    "title": {
+      "en": "Sharing equally: division",
+      "hi": "बराबर बाँटना: भाग"
+    },
     "hook": {
       "scene": "field",
-      "title": { "en": "Kamla's plants in rows", "hi": "कमला के पौधे कतारों में" },
+      "title": {
+        "en": "Kamla's plants in rows",
+        "hi": "कमला के पौधे कतारों में"
+      },
       "text": {
         "en": "Kamla has 40 plants. In her field they stand in 5 equal rows, 8 plants in each row. Next month she will plant the same 40 plants in 4 equal rows instead.",
         "hi": "कमला के पास 40 पौधे हैं। उसके खेत में वे 5 बराबर कतारों में हैं, हर कतार में 8 पौधे। अगले महीने वह इन्हीं 40 पौधों को 4 बराबर कतारों में लगाएगी।"
       },
       "guess": {
-        "q": { "en": "How many plants will be in each row?", "hi": "हर कतार में कितने पौधे होंगे?" },
-        "options": [ "8", "10", "36" ],
+        "q": {
+          "en": "How many plants will be in each row?",
+          "hi": "हर कतार में कितने पौधे होंगे?"
+        },
+        "options": [
+          "8",
+          "10",
+          "36"
+        ],
         "answer": 1,
         "reveal": {
           "en": "10 plants in each row. 40 shared equally into 4 rows is 40 ÷ 4 = 10, because 4 × 10 = 40.",
@@ -886,13 +2219,25 @@
         "min": 1,
         "max": 8,
         "start": 2,
-        "tasks": [ { "n": 1, "d": 3 }, { "n": 3, "d": 4 } ],
+        "tasks": [
+          {
+            "n": 1,
+            "d": 3
+          },
+          {
+            "n": 3,
+            "d": 4
+          }
+        ],
         "hints": {
           "parts": {
             "en": "Cut the ribbon into [d] equal shares first: one share for each child.",
             "hi": "पहले रिबन को [d] बराबर हिस्सों में काटो: हर बच्चे के लिए एक हिस्सा।"
           },
-          "shaded": { "en": "Now colour [n] of the shares.", "hi": "अब [n] हिस्से रंगो।" }
+          "shaded": {
+            "en": "Now colour [n] of the shares.",
+            "hi": "अब [n] हिस्से रंगो।"
+          }
         }
       }
     },
@@ -906,8 +2251,15 @@
               "hi": "12 लड्डू 4 थालियों में बराबर बाँटो। हर थाली में कितने लड्डू?"
             },
             "expr": "12 ÷ 4 = ?",
-            "ans": [ 3 ],
-            "labels": [ { "en": "Number", "hi": "संख्या" } ],
+            "ans": [
+              3
+            ],
+            "labels": [
+              {
+                "en": "Number",
+                "hi": "संख्या"
+              }
+            ],
             "hint": {
               "en": "Put one laddoo on each plate, again and again. How many rounds until the 12 are gone?",
               "hi": "हर थाली में एक-एक लड्डू रखो, बार-बार। 12 ख़त्म होने तक कितने चक्कर लगे?"
@@ -919,8 +2271,15 @@
               "hi": "भाग और पहाड़े साथी हैं। कौन-सी संख्या इसे सही बनाती है?"
             },
             "expr": "6 × ? = 48",
-            "ans": [ 8 ],
-            "labels": [ { "en": "Number", "hi": "संख्या" } ],
+            "ans": [
+              8
+            ],
+            "labels": [
+              {
+                "en": "Number",
+                "hi": "संख्या"
+              }
+            ],
             "hint": {
               "en": "Say the 6 table until you reach 48. Which number in the table is 48?",
               "hi": "6 का पहाड़ा बोलते जाओ, जब तक 48 न आ जाए। तब तक कितनी बार बोला?"
@@ -932,9 +2291,19 @@
               "hi": "कितने समूह? 20 मोती हैं। हर कंगन में 5 मोती पिरोने हैं। कितने कंगन बनेंगे?"
             },
             "expr": "20 ÷ 5 = ?",
-            "ans": [ 4 ],
-            "labels": [ { "en": "Number", "hi": "संख्या" } ],
-            "hint": { "en": "Count in 5s until you reach 20. How many counts did it take?", "hi": "5-5 करके 20 तक गिनो। कितनी बार गिनना पड़ा?" }
+            "ans": [
+              4
+            ],
+            "labels": [
+              {
+                "en": "Number",
+                "hi": "संख्या"
+              }
+            ],
+            "hint": {
+              "en": "Count in 5s until you reach 20. How many counts did it take?",
+              "hi": "5-5 करके 20 तक गिनो। कितनी बार गिनना पड़ा?"
+            }
           },
           {
             "say": {
@@ -942,8 +2311,15 @@
               "hi": "कभी-कभी कुछ बच जाता है। 14 लड्डू हैं, हर डिब्बे में 4 रखने हैं। 4 × 3 = 12, इसलिए 3 डिब्बे भर गए। कितने लड्डू बच गए?"
             },
             "expr": "14 = 4 × 3 + ?",
-            "ans": [ 2 ],
-            "labels": [ { "en": "Number", "hi": "संख्या" } ],
+            "ans": [
+              2
+            ],
+            "labels": [
+              {
+                "en": "Number",
+                "hi": "संख्या"
+              }
+            ],
             "hint": {
               "en": "How many laddoos are left after the 12 are packed? 14 take away 12.",
               "hi": "12 लड्डू पैक होने के बाद कितने बचे? 14 में से 12 घटाओ।"
@@ -960,38 +2336,151 @@
       "items": [
         {
           "id": "share",
-          "name": { "en": "Share one by one", "hi": "एक-एक करके बाँटो" },
-          "viz": { "kind": "set", "total": 12, "groups": 4, "take": 1 },
+          "name": {
+            "en": "Share one by one",
+            "hi": "एक-एक करके बाँटो"
+          },
+          "viz": {
+            "kind": "set",
+            "total": 12,
+            "groups": 4,
+            "take": 1
+          },
           "captions": [
-            { "en": "12 laddoos.", "hi": "12 लड्डू।" },
-            { "en": "4 plates. Give one laddoo to each plate, again and again.", "hi": "4 थालियाँ। हर थाली में एक-एक लड्डू रखो, बार-बार।" },
-            { "en": "When the 12 are gone, look at one plate: it has 3 laddoos.", "hi": "12 ख़त्म होने पर एक थाली देखो: उसमें 3 लड्डू हैं।" },
-            { "en": "12 ÷ 4 = 3 laddoos on each plate.", "hi": "12 ÷ 4 = 3, यानी हर थाली में 3 लड्डू।" }
+            {
+              "en": "12 laddoos.",
+              "hi": "12 लड्डू।"
+            },
+            {
+              "en": "4 plates. Give one laddoo to each plate, again and again.",
+              "hi": "4 थालियाँ। हर थाली में एक-एक लड्डू रखो, बार-बार।"
+            },
+            {
+              "en": "When the 12 are gone, look at one plate: it has 3 laddoos.",
+              "hi": "12 ख़त्म होने पर एक थाली देखो: उसमें 3 लड्डू हैं।"
+            },
+            {
+              "en": "12 ÷ 4 = 3 laddoos on each plate.",
+              "hi": "12 ÷ 4 = 3, यानी हर थाली में 3 लड्डू।"
+            }
           ]
         },
         {
           "id": "takeaway",
-          "name": { "en": "Take away groups", "hi": "बार-बार घटाओ" },
+          "name": {
+            "en": "Take away groups",
+            "hi": "बार-बार घटाओ"
+          },
           "viz": {
             "kind": "barseq",
             "frames": [
-              { "rows": [ { "parts": 12, "segs": [ { "n": 12, "c": 0 } ], "every": 4, "label": { "en": "12 laddoos", "hi": "12 लड्डू" } } ] },
               {
                 "rows": [
-                  { "parts": 12, "segs": [ { "n": 12, "c": 0 } ], "every": 4, "label": { "en": "12 laddoos", "hi": "12 लड्डू" } },
-                  { "parts": 12, "segs": [ { "n": 8, "c": 0 } ], "every": 4, "label": { "en": "take 4 away: 8 left", "hi": "4 घटाओ: 8 बचे" } }
+                  {
+                    "parts": 12,
+                    "segs": [
+                      {
+                        "n": 12,
+                        "c": 0
+                      }
+                    ],
+                    "every": 4,
+                    "label": {
+                      "en": "12 laddoos",
+                      "hi": "12 लड्डू"
+                    }
+                  }
                 ]
               },
               {
                 "rows": [
-                  { "parts": 12, "segs": [ { "n": 8, "c": 0 } ], "every": 4, "label": { "en": "8 left", "hi": "8 बचे" } },
-                  { "parts": 12, "segs": [ { "n": 4, "c": 0 } ], "every": 4, "label": { "en": "take 4 away: 4 left", "hi": "4 घटाओ: 4 बचे" } }
+                  {
+                    "parts": 12,
+                    "segs": [
+                      {
+                        "n": 12,
+                        "c": 0
+                      }
+                    ],
+                    "every": 4,
+                    "label": {
+                      "en": "12 laddoos",
+                      "hi": "12 लड्डू"
+                    }
+                  },
+                  {
+                    "parts": 12,
+                    "segs": [
+                      {
+                        "n": 8,
+                        "c": 0
+                      }
+                    ],
+                    "every": 4,
+                    "label": {
+                      "en": "take 4 away: 8 left",
+                      "hi": "4 घटाओ: 8 बचे"
+                    }
+                  }
                 ]
               },
               {
                 "rows": [
-                  { "parts": 12, "segs": [ { "n": 4, "c": 0 } ], "every": 4, "label": { "en": "4 left", "hi": "4 बचे" } },
-                  { "parts": 12, "segs": [], "every": 4, "label": { "en": "take 4 away: none left", "hi": "4 घटाओ: कुछ नहीं बचा" } }
+                  {
+                    "parts": 12,
+                    "segs": [
+                      {
+                        "n": 8,
+                        "c": 0
+                      }
+                    ],
+                    "every": 4,
+                    "label": {
+                      "en": "8 left",
+                      "hi": "8 बचे"
+                    }
+                  },
+                  {
+                    "parts": 12,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 0
+                      }
+                    ],
+                    "every": 4,
+                    "label": {
+                      "en": "take 4 away: 4 left",
+                      "hi": "4 घटाओ: 4 बचे"
+                    }
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "parts": 12,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 0
+                      }
+                    ],
+                    "every": 4,
+                    "label": {
+                      "en": "4 left",
+                      "hi": "4 बचे"
+                    }
+                  },
+                  {
+                    "parts": 12,
+                    "segs": [],
+                    "every": 4,
+                    "label": {
+                      "en": "take 4 away: none left",
+                      "hi": "4 घटाओ: कुछ नहीं बचा"
+                    }
+                  }
                 ]
               }
             ]
@@ -1001,14 +2490,26 @@
               "en": "12 laddoos. Take them away 4 at a time and count how many times you can.",
               "hi": "12 लड्डू। इन्हें 4-4 करके घटाओ और गिनो कि कितनी बार घटा सकते हो।"
             },
-            { "en": "Take 4 away: 8 are left. That is 1 group.", "hi": "4 घटाओ: 8 बचे। यह 1 समूह हुआ।" },
-            { "en": "Take 4 away again: 4 are left. That is 2 groups.", "hi": "फिर 4 घटाओ: 4 बचे। यह 2 समूह हुए।" },
-            { "en": "Take the last 4: none left. 3 groups of 4, so 12 ÷ 4 = 3.", "hi": "आख़िरी 4 घटाओ: कुछ नहीं बचा। 4 के 3 समूह, इसलिए 12 ÷ 4 = 3।" }
+            {
+              "en": "Take 4 away: 8 are left. That is 1 group.",
+              "hi": "4 घटाओ: 8 बचे। यह 1 समूह हुआ।"
+            },
+            {
+              "en": "Take 4 away again: 4 are left. That is 2 groups.",
+              "hi": "फिर 4 घटाओ: 4 बचे। यह 2 समूह हुए।"
+            },
+            {
+              "en": "Take the last 4: none left. 3 groups of 4, so 12 ÷ 4 = 3.",
+              "hi": "आख़िरी 4 घटाओ: कुछ नहीं बचा। 4 के 3 समूह, इसलिए 12 ÷ 4 = 3।"
+            }
           ]
         },
         {
           "id": "table",
-          "name": { "en": "Use the table", "hi": "पहाड़े से" },
+          "name": {
+            "en": "Use the table",
+            "hi": "पहाड़े से"
+          },
           "viz": {
             "kind": "symsteps",
             "lines": [
@@ -1030,20 +2531,45 @@
       ]
     }
   },
-
   "add_like": {
-    "title": { "en": "Adding same-size pieces", "hi": "एक जैसे टुकड़े जोड़ना" },
+    "title": {
+      "en": "Adding same-size pieces",
+      "hi": "एक जैसे टुकड़े जोड़ना"
+    },
     "hook": {
       "scene": "two_chikki",
-      "labels": { "en": ["Rani", "Kabir", "2 of 5", "1 of 5"], "hi": ["रानी", "कबीर", "5 में से 2", "5 में से 1"] },
-      "title": { "en": "Two friends, one chikki", "hi": "दो दोस्त, एक चिक्की" },
+      "labels": {
+        "en": [
+          "Rani",
+          "Kabir",
+          "2 of 5",
+          "1 of 5"
+        ],
+        "hi": [
+          "रानी",
+          "कबीर",
+          "5 में से 2",
+          "5 में से 1"
+        ]
+      },
+      "title": {
+        "en": "Two friends, one chikki",
+        "hi": "दो दोस्त, एक चिक्की"
+      },
       "text": {
         "en": "One chikki is cut into 5 equal pieces. Rani eats 2 pieces ({2/5}) and Kabir eats 1 piece ({1/5}). Together, how much of the chikki did they eat?",
         "hi": "एक चिक्की 5 बराबर टुकड़ों में कटी है। रानी ने 2 टुकड़े ({2/5}) खाए और कबीर ने 1 टुकड़ा ({1/5}) खाया। दोनों ने मिलकर चिक्की का कितना भाग खाया?"
       },
       "guess": {
-        "q": { "en": "What is {2/5} + {1/5}?", "hi": "{2/5} + {1/5} कितना होगा?" },
-        "options": [ "{3/5}", "{3/10}", "{2/10}" ],
+        "q": {
+          "en": "What is {2/5} + {1/5}?",
+          "hi": "{2/5} + {1/5} कितना होगा?"
+        },
+        "options": [
+          "{3/5}",
+          "{3/10}",
+          "{2/10}"
+        ],
         "answer": 0,
         "reveal": {
           "en": "{3/5}! Each piece is still one-fifth of the chikki. Only the count of pieces changes (2 + 1 = 3), not the size of the pieces.",
@@ -1054,19 +2580,45 @@
     "touch": {
       "widget": "bars",
       "cfg": {
-        "prompt": { "en": "Cut the ribbon into 5 equal pieces. Colour 2 pieces, then colour 1 more. Notice the bottom number stays 5!", "hi": "रिबन को 5 बराबर टुकड़ों में काटो। पहले 2 टुकड़े रंगो, फिर 1 और रंगो। देखो नीचे की संख्या 5 ही रहती है!" },
-        "min": 2, "max": 8, "start": 5, "minActions": 4
+        "prompt": {
+          "en": "Cut the ribbon into 5 equal pieces. Colour 2 pieces, then colour 1 more. Notice the bottom number stays 5!",
+          "hi": "रिबन को 5 बराबर टुकड़ों में काटो। पहले 2 टुकड़े रंगो, फिर 1 और रंगो। देखो नीचे की संख्या 5 ही रहती है!"
+        },
+        "min": 2,
+        "max": 8,
+        "start": 5,
+        "minActions": 4
       }
     },
     "draw": {
       "widget": "bars",
       "cfg": {
-        "prompt": { "en": "Show the total by colouring {[n]/[d]} of the ribbon.", "hi": "रिबन का {[n]/[d]} भाग रंगकर कुल दिखाओ।" },
-        "min": 2, "max": 8, "start": 6,
-        "tasks": [ { "n": 4, "d": 6 }, { "n": 5, "d": 8 } ],
+        "prompt": {
+          "en": "Show the total by colouring {[n]/[d]} of the ribbon.",
+          "hi": "रिबन का {[n]/[d]} भाग रंगकर कुल दिखाओ।"
+        },
+        "min": 2,
+        "max": 8,
+        "start": 6,
+        "tasks": [
+          {
+            "n": 4,
+            "d": 6
+          },
+          {
+            "n": 5,
+            "d": 8
+          }
+        ],
         "hints": {
-          "parts": { "en": "Keep the bottom number the same: cut the ribbon into [d] equal pieces.", "hi": "नीचे की संख्या वही रखो: रिबन को [d] बराबर टुकड़ों में काटो।" },
-          "shaded": { "en": "Add the top numbers and colour [n] pieces.", "hi": "ऊपर की संख्याएँ जोड़ो और [n] टुकड़े रंगो।" }
+          "parts": {
+            "en": "Keep the bottom number the same: cut the ribbon into [d] equal pieces.",
+            "hi": "नीचे की संख्या वही रखो: रिबन को [d] बराबर टुकड़ों में काटो।"
+          },
+          "shaded": {
+            "en": "Add the top numbers and colour [n] pieces.",
+            "hi": "ऊपर की संख्याएँ जोड़ो और [n] टुकड़े रंगो।"
+          }
         }
       }
     },
@@ -1075,51 +2627,171 @@
       "cfg": {
         "items": [
           {
-            "say": { "en": "Same bottom (7): add the tops, keep the bottom.", "hi": "नीचे की संख्या एक जैसी (7): ऊपर जोड़ो, नीचे वही रखो।" },
-            "expr": "{2/7} + {3/7} = {?/?}", "ans": [5, 7],
-            "labels": [ { "en": "Top", "hi": "ऊपर" }, { "en": "Bottom", "hi": "नीचे" } ],
-            "hint": { "en": "2 + 3 = 5 pieces, and each piece is still a seventh (7).", "hi": "2 + 3 = 5 टुकड़े, और हर टुकड़ा अब भी सातवाँ भाग (7) है।" }
+            "say": {
+              "en": "Same bottom (7): add the tops, keep the bottom.",
+              "hi": "नीचे की संख्या एक जैसी (7): ऊपर जोड़ो, नीचे वही रखो।"
+            },
+            "expr": "{2/7} + {3/7} = {?/?}",
+            "ans": [
+              5,
+              7
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              },
+              {
+                "en": "Bottom",
+                "hi": "नीचे"
+              }
+            ],
+            "hint": {
+              "en": "2 + 3 = 5 pieces, and each piece is still a seventh (7).",
+              "hi": "2 + 3 = 5 टुकड़े, और हर टुकड़ा अब भी सातवाँ भाग (7) है।"
+            }
           },
           {
-            "say": { "en": "Try another one!", "hi": "एक और आज़माओ!" },
-            "expr": "{1/8} + {4/8} = {?/?}", "ans": [5, 8],
-            "labels": [ { "en": "Top", "hi": "ऊपर" }, { "en": "Bottom", "hi": "नीचे" } ],
-            "hint": { "en": "Add 1 + 4 for the top. The bottom stays 8.", "hi": "ऊपर के लिए 1 + 4 जोड़ो। नीचे 8 ही रहेगा।" }
+            "say": {
+              "en": "Try another one!",
+              "hi": "एक और आज़माओ!"
+            },
+            "expr": "{1/8} + {4/8} = {?/?}",
+            "ans": [
+              5,
+              8
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              },
+              {
+                "en": "Bottom",
+                "hi": "नीचे"
+              }
+            ],
+            "hint": {
+              "en": "Add 1 + 4 for the top. The bottom stays 8.",
+              "hi": "ऊपर के लिए 1 + 4 जोड़ो। नीचे 8 ही रहेगा।"
+            }
           },
           {
-            "say": { "en": "One more: {3/9} + {4/9}.", "hi": "एक और: {3/9} + {4/9}।" },
-            "expr": "{3/9} + {4/9} = {?/?}", "ans": [7, 9],
-            "labels": [ { "en": "Top", "hi": "ऊपर" }, { "en": "Bottom", "hi": "नीचे" } ],
-            "hint": { "en": "3 + 4 = 7 on top, and 9 stays on the bottom.", "hi": "ऊपर 3 + 4 = 7 और नीचे 9 ही रहेगा।" }
+            "say": {
+              "en": "One more: {3/9} + {4/9}.",
+              "hi": "एक और: {3/9} + {4/9}।"
+            },
+            "expr": "{3/9} + {4/9} = {?/?}",
+            "ans": [
+              7,
+              9
+            ],
+            "labels": [
+              {
+                "en": "Top",
+                "hi": "ऊपर"
+              },
+              {
+                "en": "Bottom",
+                "hi": "नीचे"
+              }
+            ],
+            "hint": {
+              "en": "3 + 4 = 7 on top, and 9 stays on the bottom.",
+              "hi": "ऊपर 3 + 4 = 7 और नीचे 9 ही रहेगा।"
+            }
           }
         ],
-        "note": { "en": "When bottom numbers match, the pieces are the same size: add the numerators and keep the denominator.", "hi": "जब हर (नीचे की संख्या) बराबर हो, तो टुकड़े एक ही आकार के होते हैं: अंश जोड़ो और हर वही रखो।" }
+        "note": {
+          "en": "When bottom numbers match, the pieces are the same size: add the numerators and keep the denominator.",
+          "hi": "जब हर (नीचे की संख्या) बराबर हो, तो टुकड़े एक ही आकार के होते हैं: अंश जोड़ो और हर वही रखो।"
+        }
       }
     },
     "methods": {
       "items": [
         {
-          "id": "pie", "name": { "en": "Roti slices", "hi": "रोटी के टुकड़े" },
-          "viz": { "kind": "pie", "d": 5, "n": 3 },
+          "id": "pie",
+          "name": {
+            "en": "Roti slices",
+            "hi": "रोटी के टुकड़े"
+          },
+          "viz": {
+            "kind": "pie",
+            "d": 5,
+            "n": 3
+          },
           "captions": [
-            { "en": "One whole roti.", "hi": "एक पूरी रोटी।" },
-            { "en": "Cut into 5 equal slices (fifths).", "hi": "5 बराबर टुकड़ों में काटो।" },
-            { "en": "2 slices + 1 slice = 3 slices.", "hi": "2 टुकड़े + 1 टुकड़ा = 3 टुकड़े।" },
-            { "en": "So {2/5} + {1/5} = {3/5}.", "hi": "इसलिए {2/5} + {1/5} = {3/5}।" }
+            {
+              "en": "One whole roti.",
+              "hi": "एक पूरी रोटी।"
+            },
+            {
+              "en": "Cut into 5 equal slices (fifths).",
+              "hi": "5 बराबर टुकड़ों में काटो।"
+            },
+            {
+              "en": "2 slices + 1 slice = 3 slices.",
+              "hi": "2 टुकड़े + 1 टुकड़ा = 3 टुकड़े।"
+            },
+            {
+              "en": "So {2/5} + {1/5} = {3/5}.",
+              "hi": "इसलिए {2/5} + {1/5} = {3/5}।"
+            }
           ]
         },
         {
-          "id": "line", "name": { "en": "Number line hops", "hi": "संख्या रेखा पर छलाँग" },
-          "viz": { "kind": "numberline", "lines": [ { "d": 5, "hops": [ { "a": 0, "b": 2, "label": "+2/5" }, { "a": 2, "b": 3, "label": "+1/5", "end": "3/5" } ] } ] },
+          "id": "line",
+          "name": {
+            "en": "Number line hops",
+            "hi": "संख्या रेखा पर छलाँग"
+          },
+          "viz": {
+            "kind": "numberline",
+            "lines": [
+              {
+                "d": 5,
+                "hops": [
+                  {
+                    "a": 0,
+                    "b": 2,
+                    "label": "+2/5"
+                  },
+                  {
+                    "a": 2,
+                    "b": 3,
+                    "label": "+1/5",
+                    "end": "3/5"
+                  }
+                ]
+              }
+            ]
+          },
           "captions": [
-            { "en": "0 to 1 is one whole.", "hi": "0 से 1 तक एक पूरा है।" },
-            { "en": "Divide it into 5 equal steps.", "hi": "इसे 5 बराबर कदमों में बाँटो।" },
-            { "en": "Hop 2 steps forward to {2/5}.", "hi": "2 कदम आगे कूदो: {2/5}।" },
-            { "en": "Hop 1 more step to land on {3/5}!", "hi": "1 कदम और कूदो: {3/5} पर पहुँच गए!" }
+            {
+              "en": "0 to 1 is one whole.",
+              "hi": "0 से 1 तक एक पूरा है।"
+            },
+            {
+              "en": "Divide it into 5 equal steps.",
+              "hi": "इसे 5 बराबर कदमों में बाँटो।"
+            },
+            {
+              "en": "Hop 2 steps forward to {2/5}.",
+              "hi": "2 कदम आगे कूदो: {2/5}।"
+            },
+            {
+              "en": "Hop 1 more step to land on {3/5}!",
+              "hi": "1 कदम और कूदो: {3/5} पर पहुँच गए!"
+            }
           ]
         },
         {
-          "id": "rule", "name": { "en": "Same-size rule", "hi": "एक-सा हर नियम" },
+          "id": "rule",
+          "name": {
+            "en": "Same-size rule",
+            "hi": "एक-सा हर नियम"
+          },
           "viz": {
             "kind": "symsteps",
             "lines": [
@@ -1141,20 +2813,54 @@
       ]
     }
   },
-
   "ratio_intro": {
-    "title": { "en": "Keeping the same balance", "hi": "वही संतुलन बनाए रखना" },
+    "title": {
+      "en": "Keeping the same balance",
+      "hi": "वही संतुलन बनाए रखना"
+    },
     "hook": {
       "scene": "two_chikki",
-      "labels": { "en": ["Small pot", "Big pot", "2 water : 1 milk", "4 water : ? milk"], "hi": ["छोटा बर्तन", "बड़ा बर्तन", "2 पानी : 1 दूध", "4 पानी : ? दूध"] },
-      "title": { "en": "Same chai taste, bigger pot", "hi": "चाय का वही स्वाद, बड़ा बर्तन" },
+      "labels": {
+        "en": [
+          "Small pot",
+          "Big pot",
+          "2 water : 1 milk",
+          "4 water : ? milk"
+        ],
+        "hi": [
+          "छोटा बर्तन",
+          "बड़ा बर्तन",
+          "2 पानी : 1 दूध",
+          "4 पानी : ? दूध"
+        ]
+      },
+      "title": {
+        "en": "Same chai taste, bigger pot",
+        "hi": "चाय का वही स्वाद, बड़ा बर्तन"
+      },
       "text": {
         "en": "Amma makes chai with 2 cups of water and 1 cup of milk (ratio 2 : 1). Guests arrive, so she pours 4 cups of water. How much milk keeps the exact same taste?",
         "hi": "अम्मा 2 कप पानी और 1 कप दूध से चाय बनाती हैं (अनुपात 2 : 1)। मेहमान आ गए, तो उन्होंने 4 कप पानी डाला। वही स्वाद रखने के लिए कितना दूध डालना होगा?"
       },
       "guess": {
-        "q": { "en": "For 4 cups of water, how many cups of milk?", "hi": "4 कप पानी के लिए कितने कप दूध?" },
-        "options": [ { "en": "1 cup", "hi": "1 कप" }, { "en": "2 cups", "hi": "2 कप" }, { "en": "3 cups", "hi": "3 कप" } ],
+        "q": {
+          "en": "For 4 cups of water, how many cups of milk?",
+          "hi": "4 कप पानी के लिए कितने कप दूध?"
+        },
+        "options": [
+          {
+            "en": "1 cup",
+            "hi": "1 कप"
+          },
+          {
+            "en": "2 cups",
+            "hi": "2 कप"
+          },
+          {
+            "en": "3 cups",
+            "hi": "3 कप"
+          }
+        ],
         "answer": 1,
         "reveal": {
           "en": "2 cups! Water doubled (2 → 4), so milk must also double (1 → 2). 2 : 1 and 4 : 2 are equivalent ratios.",
@@ -1166,20 +2872,57 @@
       "widget": "cutbars",
       "cfg": {
         "mode": "refine",
-        "prompt": { "en": "A ratio compares parts of a whole. Drag the slider to multiply BOTH numbers by the same factor — watch the balance stay identical!", "hi": "अनुपात भागों की तुलना करता है। स्लाइडर खींचकर दोनों संख्याओं को एक ही संख्या से गुणा करो — देखो संतुलन बिल्कुल वही रहता है!" },
-        "bases": [ { "n": 1, "d": 2 }, { "n": 2, "d": 3 }, { "n": 3, "d": 4 } ],
-        "max": 5, "minActions": 3
+        "prompt": {
+          "en": "A ratio compares parts of a whole. Drag the slider to multiply BOTH numbers by the same factor — watch the balance stay identical!",
+          "hi": "अनुपात भागों की तुलना करता है। स्लाइडर खींचकर दोनों संख्याओं को एक ही संख्या से गुणा करो — देखो संतुलन बिल्कुल वही रहता है!"
+        },
+        "bases": [
+          {
+            "n": 1,
+            "d": 2
+          },
+          {
+            "n": 2,
+            "d": 3
+          },
+          {
+            "n": 3,
+            "d": 4
+          }
+        ],
+        "max": 5,
+        "minActions": 3
       }
     },
     "draw": {
       "widget": "bars",
       "cfg": {
-        "prompt": { "en": "A mix has [d] total equal parts. Colour the first part ({[n]/[d]} of the whole).", "hi": "मिश्रण में कुल [d] बराबर भाग हैं। पहला हिस्सा ({[n]/[d]}) रंगो।" },
-        "min": 2, "max": 8, "start": 3,
-        "tasks": [ { "n": 2, "d": 3 }, { "n": 3, "d": 5 } ],
+        "prompt": {
+          "en": "A mix has [d] total equal parts. Colour the first part ({[n]/[d]} of the whole).",
+          "hi": "मिश्रण में कुल [d] बराबर भाग हैं। पहला हिस्सा ({[n]/[d]}) रंगो।"
+        },
+        "min": 2,
+        "max": 8,
+        "start": 3,
+        "tasks": [
+          {
+            "n": 2,
+            "d": 3
+          },
+          {
+            "n": 3,
+            "d": 5
+          }
+        ],
         "hints": {
-          "parts": { "en": "Add both ratio numbers to get the total parts ([d]).", "hi": "कुल भाग पाने के लिए अनुपात की दोनों संख्याएँ जोड़ो ([d])।" },
-          "shaded": { "en": "Colour [n] parts for the first quantity.", "hi": "पहली मात्रा के लिए [n] भाग रंगो।" }
+          "parts": {
+            "en": "Add both ratio numbers to get the total parts ([d]).",
+            "hi": "कुल भाग पाने के लिए अनुपात की दोनों संख्याएँ जोड़ो ([d])।"
+          },
+          "shaded": {
+            "en": "Colour [n] parts for the first quantity.",
+            "hi": "पहली मात्रा के लिए [n] भाग रंगो।"
+          }
         }
       }
     },
@@ -1188,63 +2931,236 @@
       "cfg": {
         "items": [
           {
-            "say": { "en": "Keep the chai ratio 2 : 1. Water was multiplied by 3 (2 × 3 = 6). Multiply milk by 3 too!", "hi": "चाय का अनुपात 2 : 1 रखो। पानी 3 गुना हुआ (2 × 3 = 6)। दूध को भी 3 से गुणा करो!" },
-            "expr": "2 : 1 = 6 : ?", "ans": [3],
-            "labels": [ { "en": "Milk cups", "hi": "दूध के कप" } ],
-            "hint": { "en": "1 × 3 = 3 cups of milk.", "hi": "1 × 3 = 3 कप दूध।" }
+            "say": {
+              "en": "Keep the chai ratio 2 : 1. Water was multiplied by 3 (2 × 3 = 6). Multiply milk by 3 too!",
+              "hi": "चाय का अनुपात 2 : 1 रखो। पानी 3 गुना हुआ (2 × 3 = 6)। दूध को भी 3 से गुणा करो!"
+            },
+            "expr": "2 : 1 = 6 : ?",
+            "ans": [
+              3
+            ],
+            "labels": [
+              {
+                "en": "Milk cups",
+                "hi": "दूध के कप"
+              }
+            ],
+            "hint": {
+              "en": "1 × 3 = 3 cups of milk.",
+              "hi": "1 × 3 = 3 कप दूध।"
+            }
           },
           {
-            "say": { "en": "Scale the ratio 3 : 2 up so the second number becomes 8 (2 × 4 = 8).", "hi": "अनुपात 3 : 2 को बढ़ाओ ताकि दूसरी संख्या 8 हो जाए (2 × 4 = 8)।" },
-            "expr": "3 : 2 = ? : 8", "ans": [12],
-            "labels": [ { "en": "First number", "hi": "पहली संख्या" } ],
-            "hint": { "en": "Multiply the first number by 4 too: 3 × 4 = 12.", "hi": "पहली संख्या को भी 4 से गुणा करो: 3 × 4 = 12।" }
+            "say": {
+              "en": "Scale the ratio 3 : 2 up so the second number becomes 8 (2 × 4 = 8).",
+              "hi": "अनुपात 3 : 2 को बढ़ाओ ताकि दूसरी संख्या 8 हो जाए (2 × 4 = 8)।"
+            },
+            "expr": "3 : 2 = ? : 8",
+            "ans": [
+              12
+            ],
+            "labels": [
+              {
+                "en": "First number",
+                "hi": "पहली संख्या"
+              }
+            ],
+            "hint": {
+              "en": "Multiply the first number by 4 too: 3 × 4 = 12.",
+              "hi": "पहली संख्या को भी 4 से गुणा करो: 3 × 4 = 12।"
+            }
           },
           {
-            "say": { "en": "Simplify 6 : 9 by dividing both numbers by 3.", "hi": "दोनों संख्याओं को 3 से भाग देकर 6 : 9 को सरल करो।" },
-            "expr": "6 : 9 = 2 : ?", "ans": [3],
-            "labels": [ { "en": "Second number", "hi": "दूसरी संख्या" } ],
-            "hint": { "en": "6 ÷ 3 = 2, and 9 ÷ 3 = 3.", "hi": "6 ÷ 3 = 2, और 9 ÷ 3 = 3।" }
+            "say": {
+              "en": "Simplify 6 : 9 by dividing both numbers by 3.",
+              "hi": "दोनों संख्याओं को 3 से भाग देकर 6 : 9 को सरल करो।"
+            },
+            "expr": "6 : 9 = 2 : ?",
+            "ans": [
+              3
+            ],
+            "labels": [
+              {
+                "en": "Second number",
+                "hi": "दूसरी संख्या"
+              }
+            ],
+            "hint": {
+              "en": "6 ÷ 3 = 2, and 9 ÷ 3 = 3.",
+              "hi": "6 ÷ 3 = 2, और 9 ÷ 3 = 3।"
+            }
           }
         ],
-        "note": { "en": "A ratio stays the same when you multiply or divide BOTH numbers by the same non-zero number — never by adding.", "hi": "दोनों संख्याओं को एक ही संख्या से गुणा या भाग करने पर अनुपात वही रहता है — जोड़ने से नहीं।" }
+        "note": {
+          "en": "A ratio stays the same when you multiply or divide BOTH numbers by the same non-zero number — never by adding.",
+          "hi": "दोनों संख्याओं को एक ही संख्या से गुणा या भाग करने पर अनुपात वही रहता है — जोड़ने से नहीं।"
+        }
       }
     },
     "methods": {
       "items": [
         {
-          "id": "bars", "name": { "en": "Tape bar", "hi": "पट्टी चित्र" },
+          "id": "bars",
+          "name": {
+            "en": "Tape bar",
+            "hi": "पट्टी चित्र"
+          },
           "viz": {
             "kind": "barseq",
             "frames": [
-              { "rows": [ { "label": { "en": "2 : 1 (3 parts)", "hi": "2 : 1 (3 भाग)" }, "parts": 3, "segs": [ { "n": 2, "c": 0 }, { "n": 1, "c": 1 } ] } ] },
-              { "rows": [
-                { "label": { "en": "2 : 1", "hi": "2 : 1" }, "parts": 3, "segs": [ { "n": 2, "c": 0 }, { "n": 1, "c": 1 } ] },
-                { "label": { "en": "Double both → 4 : 2", "hi": "दोनों दोगुने → 4 : 2" }, "parts": 6, "segs": [ { "n": 4, "c": 0 }, { "n": 2, "c": 1 } ], "every": 2 }
-              ] },
-              { "rows": [
-                { "label": { "en": "2 : 1", "hi": "2 : 1" }, "parts": 3, "segs": [ { "n": 2, "c": 0 }, { "n": 1, "c": 1 } ] },
-                { "label": { "en": "Triple both → 6 : 3", "hi": "दोनों तिगुने → 6 : 3" }, "parts": 9, "segs": [ { "n": 6, "c": 0 }, { "n": 3, "c": 1 } ], "every": 3 }
-              ] }
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "2 : 1 (3 parts)",
+                      "hi": "2 : 1 (3 भाग)"
+                    },
+                    "parts": 3,
+                    "segs": [
+                      {
+                        "n": 2,
+                        "c": 0
+                      },
+                      {
+                        "n": 1,
+                        "c": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "2 : 1",
+                      "hi": "2 : 1"
+                    },
+                    "parts": 3,
+                    "segs": [
+                      {
+                        "n": 2,
+                        "c": 0
+                      },
+                      {
+                        "n": 1,
+                        "c": 1
+                      }
+                    ]
+                  },
+                  {
+                    "label": {
+                      "en": "Double both → 4 : 2",
+                      "hi": "दोनों दोगुने → 4 : 2"
+                    },
+                    "parts": 6,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 0
+                      },
+                      {
+                        "n": 2,
+                        "c": 1
+                      }
+                    ],
+                    "every": 2
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "2 : 1",
+                      "hi": "2 : 1"
+                    },
+                    "parts": 3,
+                    "segs": [
+                      {
+                        "n": 2,
+                        "c": 0
+                      },
+                      {
+                        "n": 1,
+                        "c": 1
+                      }
+                    ]
+                  },
+                  {
+                    "label": {
+                      "en": "Triple both → 6 : 3",
+                      "hi": "दोनों तिगुने → 6 : 3"
+                    },
+                    "parts": 9,
+                    "segs": [
+                      {
+                        "n": 6,
+                        "c": 0
+                      },
+                      {
+                        "n": 3,
+                        "c": 1
+                      }
+                    ],
+                    "every": 3
+                  }
+                ]
+              }
             ]
           },
           "captions": [
-            { "en": "2 parts water and 1 part milk make 3 equal parts.", "hi": "2 भाग पानी और 1 भाग दूध मिलाकर 3 बराबर भाग बनते हैं।" },
-            { "en": "Double each part: 4 : 2 keeps the exact same split.", "hi": "हर भाग दोगुना करो: 4 : 2 में बँटवारा बिल्कुल वही है।" },
-            { "en": "Triple each part: 6 : 3 is still the same ratio 2 : 1!", "hi": "हर भाग तिगुना करो: 6 : 3 भी वही अनुपात 2 : 1 है!" }
+            {
+              "en": "2 parts water and 1 part milk make 3 equal parts.",
+              "hi": "2 भाग पानी और 1 भाग दूध मिलाकर 3 बराबर भाग बनते हैं।"
+            },
+            {
+              "en": "Double each part: 4 : 2 keeps the exact same split.",
+              "hi": "हर भाग दोगुना करो: 4 : 2 में बँटवारा बिल्कुल वही है।"
+            },
+            {
+              "en": "Triple each part: 6 : 3 is still the same ratio 2 : 1!",
+              "hi": "हर भाग तिगुना करो: 6 : 3 भी वही अनुपात 2 : 1 है!"
+            }
           ]
         },
         {
-          "id": "set", "name": { "en": "Equal groups", "hi": "बराबर समूह" },
-          "viz": { "kind": "set", "total": 12, "groups": 3, "take": 2 },
+          "id": "set",
+          "name": {
+            "en": "Equal groups",
+            "hi": "बराबर समूह"
+          },
+          "viz": {
+            "kind": "set",
+            "total": 12,
+            "groups": 3,
+            "take": 2
+          },
           "captions": [
-            { "en": "12 cups of chai to share in ratio 2 : 1.", "hi": "12 कप को 2 : 1 के अनुपात में बाँटना है।" },
-            { "en": "2 + 1 = 3 equal groups of 4 cups each.", "hi": "2 + 1 = 3 बराबर समूह, हर समूह में 4 कप।" },
-            { "en": "Give 2 groups to water (8 cups) and 1 group to milk (4 cups).", "hi": "पानी को 2 समूह (8 कप) और दूध को 1 समूह (4 कप)।" },
-            { "en": "8 : 4 simplifies right back to 2 : 1!", "hi": "8 : 4 सरल होकर फिर से 2 : 1 बनता है!" }
+            {
+              "en": "12 cups of chai to share in ratio 2 : 1.",
+              "hi": "12 कप को 2 : 1 के अनुपात में बाँटना है।"
+            },
+            {
+              "en": "2 + 1 = 3 equal groups of 4 cups each.",
+              "hi": "2 + 1 = 3 बराबर समूह, हर समूह में 4 कप।"
+            },
+            {
+              "en": "Give 2 groups to water (8 cups) and 1 group to milk (4 cups).",
+              "hi": "पानी को 2 समूह (8 कप) और दूध को 1 समूह (4 कप)।"
+            },
+            {
+              "en": "8 : 4 simplifies right back to 2 : 1!",
+              "hi": "8 : 4 सरल होकर फिर से 2 : 1 बनता है!"
+            }
           ]
         },
         {
-          "id": "rule", "name": { "en": "Multiply or divide both", "hi": "दोनों को गुणा या भाग" },
+          "id": "rule",
+          "name": {
+            "en": "Multiply or divide both",
+            "hi": "दोनों को गुणा या भाग"
+          },
           "viz": {
             "kind": "symsteps",
             "lines": [
@@ -1260,6 +3176,1160 @@
               "दूसरी तरफ़ भी वही करो: 1 × <b>3</b> = 3",
               "इसलिए 2 : 1 = <b>6 : 3</b>",
               "<small>6 : 9 को सरल करने के लिए दोनों को उनके म.स. (3) से भाग दो → 2 : 3।</small>"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "div_frac": {
+    "title": {
+      "en": "How many pieces fit inside?",
+      "hi": "अंदर कितने टुकड़े समाते हैं?"
+    },
+    "hook": {
+      "scene": "ribbon",
+      "labels": {
+        "en": [
+          "Half a metre ribbon",
+          "Quarter-metre pieces",
+          "½ ÷ ¼ = ?"
+        ],
+        "hi": [
+          "आधा मीटर रिबन",
+          "चौथाई के टुकड़े",
+          "½ ÷ ¼ = ?"
+        ]
+      },
+      "title": {
+        "en": "Cutting a ribbon into smaller pieces",
+        "hi": "रिबन को छोटे टुकड़ों में काटना"
+      },
+      "text": {
+        "en": "Meera has {1/2} metre of ribbon. Each badge needs {1/4} metre. How many badges can she make?",
+        "hi": "मीरा के पास {1/2} मीटर रिबन है। हर बैज के लिए {1/4} मीटर चाहिए। वह कितने बैज बना सकती है?"
+      },
+      "guess": {
+        "q": {
+          "en": "How many {1/4}-metre pieces fit in {1/2} metre?",
+          "hi": "{1/2} मीटर में {1/4} मीटर के कितने टुकड़े आएँगे?"
+        },
+        "options": [
+          {
+            "en": "{1/8} piece",
+            "hi": "{1/8} टुकड़ा"
+          },
+          {
+            "en": "2 pieces",
+            "hi": "2 टुकड़े"
+          },
+          {
+            "en": "4 pieces",
+            "hi": "4 टुकड़े"
+          }
+        ],
+        "answer": 1,
+        "reveal": {
+          "en": "2 pieces! Dividing by a small fraction asks 'how many of those fit inside?' — so the answer can be BIGGER than what you started with!",
+          "hi": "2 टुकड़े! छोटी भिन्न से भाग देने का मतलब है 'अंदर ऐसे कितने टुकड़े समाएँगे?' — इसलिए उत्तर शुरुआती संख्या से बड़ा हो सकता है!"
+        }
+      }
+    },
+    "touch": {
+      "widget": "cutbars",
+      "cfg": {
+        "mode": "refine",
+        "prompt": {
+          "en": "Drag the slider to split a fraction into smaller equal parts — count how many tiny pieces fit inside the shaded part!",
+          "hi": "स्लाइडर खींचकर भिन्न को छोटे बराबर टुकड़ों में बाँटो — गिनो कि रंगे हिस्से में कितने छोटे टुकड़े समाते हैं!"
+        },
+        "bases": [
+          {
+            "n": 1,
+            "d": 2
+          },
+          {
+            "n": 2,
+            "d": 3
+          },
+          {
+            "n": 3,
+            "d": 4
+          }
+        ],
+        "max": 4,
+        "minActions": 3
+      }
+    },
+    "draw": {
+      "widget": "bars",
+      "cfg": {
+        "prompt": {
+          "en": "Cut the bar into [d] equal parts and shade [n] parts to see {[n]/[d]} clearly.",
+          "hi": "पट्टी को [d] बराबर भागों में काटो और {[n]/[d]} देखने के लिए [n] भाग रंगो।"
+        },
+        "min": 2,
+        "max": 8,
+        "start": 2,
+        "tasks": [
+          {
+            "n": 2,
+            "d": 4
+          },
+          {
+            "n": 6,
+            "d": 8
+          }
+        ],
+        "hints": {
+          "parts": {
+            "en": "Set the denominator (total equal parts) to [d].",
+            "hi": "कुल बराबर भाग [d] रखो।"
+          },
+          "shaded": {
+            "en": "Shade [n] pieces to show how many fit.",
+            "hi": "कितने टुकड़े समाते हैं, दिखाने के लिए [n] भाग रंगो।"
+          }
+        }
+      }
+    },
+    "symbols": {
+      "widget": "fill",
+      "cfg": {
+        "items": [
+          {
+            "say": {
+              "en": "{1/2} ÷ {1/4} = {1/2} × {4/1} = ?",
+              "hi": "{1/2} ÷ {1/4} = {1/2} × {4/1} = ?"
+            },
+            "expr": "{1/2} ÷ {1/4} = ?",
+            "ans": [
+              2
+            ],
+            "labels": [
+              {
+                "en": "Whole number",
+                "hi": "पूर्ण संख्या"
+              }
+            ],
+            "hint": {
+              "en": "How many quarters fit inside one half? 2!",
+              "hi": "एक आधे में कितने चौथाई आते हैं? 2!"
+            }
+          },
+          {
+            "say": {
+              "en": "Flip the second fraction and multiply: {2/3} ÷ {1/3} = ?",
+              "hi": "दूसरी भिन्न को उलटकर गुणा करो: {2/3} ÷ {1/3} = ?"
+            },
+            "expr": "{2/3} ÷ {1/3} = ?",
+            "ans": [
+              2
+            ],
+            "labels": [
+              {
+                "en": "Answer",
+                "hi": "उत्तर"
+              }
+            ],
+            "hint": {
+              "en": "Two thirds has 2 pieces of one third each!",
+              "hi": "दो तिहाई में एक तिहाई के 2 टुकड़े होते हैं!"
+            }
+          },
+          {
+            "say": {
+              "en": "{3/4} ÷ {1/8}: rewrite {3/4} as {6/8}, then count the eighths!",
+              "hi": "{3/4} ÷ {1/8}: {3/4} को {6/8} लिखो, फिर आठवें गिनो!"
+            },
+            "expr": "{3/4} ÷ {1/8} = ?",
+            "ans": [
+              6
+            ],
+            "labels": [
+              {
+                "en": "Answer",
+                "hi": "उत्तर"
+              }
+            ],
+            "hint": {
+              "en": "{6/8} ÷ {1/8} = 6.",
+              "hi": "{6/8} ÷ {1/8} = 6।"
+            }
+          }
+        ]
+      }
+    },
+    "methods": {
+      "title": {
+        "en": "Three ways to divide fractions",
+        "hi": "भिन्नों को भाग देने के तीन तरीके"
+      },
+      "items": [
+        {
+          "id": "bar",
+          "name": {
+            "en": "Count how many fit",
+            "hi": "गिनो कितने समाते हैं"
+          },
+          "viz": {
+            "kind": "barseq",
+            "frames": [
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "Start with {1/2}",
+                      "hi": "{1/2} से शुरू करो"
+                    },
+                    "parts": 2,
+                    "segs": [
+                      {
+                        "n": 1,
+                        "c": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "{1/2}",
+                      "hi": "{1/2}"
+                    },
+                    "parts": 2,
+                    "segs": [
+                      {
+                        "n": 1,
+                        "c": 0
+                      }
+                    ]
+                  },
+                  {
+                    "label": {
+                      "en": "Measure in {1/4}s → 2 fit!",
+                      "hi": "{1/4} से नापो → 2 समाए!"
+                    },
+                    "parts": 4,
+                    "segs": [
+                      {
+                        "n": 2,
+                        "c": 1
+                      }
+                    ],
+                    "every": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "captions": [
+            {
+              "en": "You have {1/2} of a bar.",
+              "hi": "तुम्हारे पास {1/2} पट्टी है।"
+            },
+            {
+              "en": "Two {1/4} pieces fit inside {1/2} — so {1/2} ÷ {1/4} = 2.",
+              "hi": "{1/2} के अंदर {1/4} के 2 टुकड़े समाते हैं — इसलिए {1/2} ÷ {1/4} = 2।"
+            }
+          ]
+        },
+        {
+          "id": "same_den",
+          "name": {
+            "en": "Same denominator first",
+            "hi": "पहले हर बराबर करो"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "<b>{3/4} ÷ {1/8}</b>",
+              "Make same-size pieces: {3/4} = <b>{6/8}</b>",
+              "Now ask: 6 eighths ÷ 1 eighth = <b>6</b>",
+              "<small>When denominators match, just divide the top numbers!</small>"
+            ],
+            "lines_hi": [
+              "<b>{3/4} ÷ {1/8}</b>",
+              "टुकड़े बराबर करो: {3/4} = <b>{6/8}</b>",
+              "अब पूछो: 6 आठवें ÷ 1 आठवाँ = <b>6</b>",
+              "<small>जब हर बराबर हों, तो बस ऊपर की संख्याओं को भाग दो!</small>"
+            ]
+          }
+        },
+        {
+          "id": "reciprocal",
+          "name": {
+            "en": "Multiply by the reciprocal",
+            "hi": "व्युत्क्रम से गुणा करो"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "<b>{2/3} ÷ {4/5}</b>",
+              "Keep the first fraction: {2/3}",
+              "Flip the second (its reciprocal): {5/4}",
+              "Multiply: {2/3} × {5/4} = {10/12} = <b>{5/6}</b>"
+            ],
+            "lines_hi": [
+              "<b>{2/3} ÷ {4/5}</b>",
+              "पहली भिन्न वैसे ही रखो: {2/3}",
+              "दूसरी भिन्न उलटो (व्युत्क्रम): {5/4}",
+              "गुणा करो: {2/3} × {5/4} = {10/12} = <b>{5/6}</b>"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "compare_frac": {
+    "title": {
+      "en": "Which fraction is bigger?",
+      "hi": "कौन-सी भिन्न बड़ी है?"
+    },
+    "hook": {
+      "scene": "two_chikki",
+      "labels": {
+        "en": [
+          "Riya: 2/3",
+          "Kabir: 3/5",
+          "Who got more?"
+        ],
+        "hi": [
+          "रिया: 2/3",
+          "कबीर: 3/5",
+          "किसे ज़्यादा मिला?"
+        ]
+      },
+      "title": {
+        "en": "Who got the bigger piece of chikki?",
+        "hi": "किसे चिक्की का बड़ा हिस्सा मिला?"
+      },
+      "text": {
+        "en": "Riya ate {2/3} of a chikki bar. Kabir ate {3/5} of an identical bar. Both are more than half — who ate more?",
+        "hi": "रिया ने चिक्की का {2/3} खाया। कबीर ने वैसी ही चिक्की का {3/5} खाया। दोनों आधे से ज़्यादा हैं — किसने ज़्यादा खाया?"
+      },
+      "guess": {
+        "q": {
+          "en": "Which is larger: {2/3} or {3/5}?",
+          "hi": "कौन बड़ा है: {2/3} या {3/5}?"
+        },
+        "options": [
+          {
+            "en": "{2/3} (Riya)",
+            "hi": "{2/3} (रिया)"
+          },
+          {
+            "en": "{3/5} (Kabir)",
+            "hi": "{3/5} (कबीर)"
+          },
+          {
+            "en": "Both are equal",
+            "hi": "दोनों बराबर हैं"
+          }
+        ],
+        "answer": 0,
+        "reveal": {
+          "en": "{2/3} is larger! As fifteenths, {2/3} = {10/15} while {3/5} = {9/15}. Never compare just the top or bottom alone!",
+          "hi": "{2/3} बड़ा है! 15 बराबर हिस्सों में {2/3} = {10/15} और {3/5} = {9/15}। कभी सिर्फ़ ऊपर या नीचे की संख्या देखकर तय न करो!"
+        }
+      }
+    },
+    "touch": {
+      "widget": "cutbars",
+      "cfg": {
+        "mode": "refine",
+        "prompt": {
+          "en": "Slide to cut both fractions into smaller pieces until you can compare them directly on the same size!",
+          "hi": "स्लाइडर से भिन्नों को छोटे बराबर टुकड़ों में बाँटो ताकि एक ही आकार पर सीधी तुलना कर सको!"
+        },
+        "bases": [
+          {
+            "n": 2,
+            "d": 3
+          },
+          {
+            "n": 3,
+            "d": 4
+          },
+          {
+            "n": 3,
+            "d": 5
+          }
+        ],
+        "max": 4,
+        "minActions": 3
+      }
+    },
+    "draw": {
+      "widget": "bars",
+      "cfg": {
+        "prompt": {
+          "en": "Build {[n]/[d]} on the bar and notice how close it is to half ({1/2}) or a whole (1).",
+          "hi": "पट्टी पर {[n]/[d]} बनाओ और देखो यह आधे ({1/2}) या पूरे (1) के कितना पास है।"
+        },
+        "min": 2,
+        "max": 10,
+        "start": 4,
+        "tasks": [
+          {
+            "n": 3,
+            "d": 4
+          },
+          {
+            "n": 5,
+            "d": 8
+          }
+        ],
+        "hints": {
+          "parts": {
+            "en": "Split the bar into [d] equal parts.",
+            "hi": "पट्टी को [d] बराबर भागों में बाँटो।"
+          },
+          "shaded": {
+            "en": "Colour [n] parts.",
+            "hi": "[n] भाग रंगो।"
+          }
+        }
+      }
+    },
+    "symbols": {
+      "widget": "fill",
+      "cfg": {
+        "items": [
+          {
+            "say": {
+              "en": "Turn {2/3} into fifteenths to compare with {3/5}: {2/3} = {?/15}",
+              "hi": "{3/5} से तुलना के लिए {2/3} को 15वें में बदलो: {2/3} = {?/15}"
+            },
+            "expr": "{2/3} = {?/15}",
+            "ans": [
+              10
+            ],
+            "labels": [
+              {
+                "en": "Numerator",
+                "hi": "अंश"
+              }
+            ],
+            "hint": {
+              "en": "3 × 5 = 15, so multiply 2 × 5 = 10.",
+              "hi": "3 × 5 = 15, तो 2 × 5 = 10।"
+            }
+          },
+          {
+            "say": {
+              "en": "Now turn {3/5} into fifteenths: {3/5} = {?/15}",
+              "hi": "अब {3/5} को 15वें में बदलो: {3/5} = {?/15}"
+            },
+            "expr": "{3/5} = {?/15}",
+            "ans": [
+              9
+            ],
+            "labels": [
+              {
+                "en": "Numerator",
+                "hi": "अंश"
+              }
+            ],
+            "hint": {
+              "en": "5 × 3 = 15, so multiply 3 × 3 = 9.",
+              "hi": "5 × 3 = 15, तो 3 × 3 = 9।"
+            }
+          }
+        ]
+      }
+    },
+    "methods": {
+      "title": {
+        "en": "Three ways to compare fractions",
+        "hi": "भिन्नों की तुलना के तीन तरीके"
+      },
+      "items": [
+        {
+          "id": "bench",
+          "name": {
+            "en": "Compare with half ({1/2})",
+            "hi": "आधे ({1/2}) से तुलना"
+          },
+          "viz": {
+            "kind": "barseq",
+            "frames": [
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "{3/8} (less than {1/2})",
+                      "hi": "{3/8} (आधे से कम)"
+                    },
+                    "parts": 8,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 0
+                      }
+                    ]
+                  },
+                  {
+                    "label": {
+                      "en": "{4/6} (more than {1/2})",
+                      "hi": "{4/6} (आधे से ज़्यादा)"
+                    },
+                    "parts": 6,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "{1/2} benchmark",
+                      "hi": "{1/2} मानक"
+                    },
+                    "parts": 2,
+                    "segs": [
+                      {
+                        "n": 1,
+                        "c": 2
+                      }
+                    ]
+                  },
+                  {
+                    "label": {
+                      "en": "{4/6} > {1/2} > {3/8}",
+                      "hi": "{4/6} > {1/2} > {3/8}"
+                    },
+                    "parts": 6,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "captions": [
+            {
+              "en": "Half of 8 is 4, so {3/8} is under half. Half of 6 is 3, so {4/6} is over half.",
+              "hi": "8 का आधा 4 है, तो {3/8} आधे से कम है। 6 का आधा 3 है, तो {4/6} आधे से ज़्यादा है।"
+            },
+            {
+              "en": "Without any calculation, {4/6} > {3/8}!",
+              "hi": "बिना लंबी गणना के ही {4/6} > {3/8}!"
+            }
+          ]
+        },
+        {
+          "id": "common",
+          "name": {
+            "en": "Common denominator",
+            "hi": "समान हर बनाओ"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "Compare <b>{2/3}</b> and <b>{3/5}</b>",
+              "LCM of 3 and 5 is <b>15</b>",
+              "{2/3} = {10/15}   and   {3/5} = {9/15}",
+              "10 > 9, so <b>{2/3} > {3/5}</b>"
+            ],
+            "lines_hi": [
+              "तुलना करो: <b>{2/3}</b> और <b>{3/5}</b>",
+              "3 और 5 का ल.स. <b>15</b> है",
+              "{2/3} = {10/15}   और   {3/5} = {9/15}",
+              "10 > 9, इसलिए <b>{2/3} > {3/5}</b>"
+            ]
+          }
+        },
+        {
+          "id": "missing",
+          "name": {
+            "en": "Gap to 1 whole",
+            "hi": "1 पूरे से कितनी दूरी"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "Compare <b>{7/8}</b> and <b>{5/6}</b>",
+              "{7/8} is missing {1/8} from 1 whole",
+              "{5/6} is missing {1/6} from 1 whole",
+              "Since {1/8} is a smaller missing piece, <b>{7/8} > {5/6}</b>!"
+            ],
+            "lines_hi": [
+              "तुलना करो: <b>{7/8}</b> और <b>{5/6}</b>",
+              "{7/8} पूरे 1 से {1/8} कम है",
+              "{5/6} पूरे 1 से {1/6} कम है",
+              "चूँकि {1/8} छोटा टुकड़ा है, इसलिए <b>{7/8} > {5/6}</b>!"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "mixed_improper": {
+    "title": {
+      "en": "Whole rotis and extra slices",
+      "hi": "पूरी रोटियाँ और बचे टुकड़े"
+    },
+    "hook": {
+      "scene": "slab_share",
+      "labels": {
+        "en": [
+          "7 quarter-rotis",
+          "4 quarters = 1 whole",
+          "7/4 = 1 ¾"
+        ],
+        "hi": [
+          "7 चौथाई टुकड़े",
+          "4 चौथाई = 1 पूरा",
+          "7/4 = 1 ¾"
+        ]
+      },
+      "title": {
+        "en": "Packing 7 quarter-slices into whole rotis",
+        "hi": "7 चौथाई टुकड़ों से पूरी रोटियाँ बनाना"
+      },
+      "text": {
+        "en": "Each roti is cut into 4 quarters. On the plate there are 7 quarter-slices ({7/4}). How many whole rotis can you pack, and how many quarters are left over?",
+        "hi": "हर रोटी 4 चौथाई टुकड़ों में कटी है। थाली में 7 चौथाई टुकड़े ({7/4}) हैं। कितनी पूरी रोटियाँ बनेंगी और कितने चौथाई बचेंगे?"
+      },
+      "guess": {
+        "q": {
+          "en": "What is {7/4} written as a mixed fraction?",
+          "hi": "{7/4} को मिश्रित भिन्न में कैसे लिखेंगे?"
+        },
+        "options": [
+          {
+            "en": "1 {1/4}",
+            "hi": "1 {1/4}"
+          },
+          {
+            "en": "1 {3/4}",
+            "hi": "1 {3/4}"
+          },
+          {
+            "en": "2 {1/4}",
+            "hi": "2 {1/4}"
+          }
+        ],
+        "answer": 1,
+        "reveal": {
+          "en": "1 {3/4}! Four quarters make 1 whole roti, leaving 3 quarters left over.",
+          "hi": "1 {3/4}! चार चौथाई से 1 पूरी रोटी बनती है, और 3 चौथाई बचते हैं।"
+        }
+      }
+    },
+    "touch": {
+      "widget": "cutbars",
+      "cfg": {
+        "mode": "refine",
+        "prompt": {
+          "en": "Explore how 1 whole equals {2/2}, {3/3}, {4/4}… Any fraction with a bigger top than bottom is MORE than 1 whole!",
+          "hi": "देखो कि 1 पूरा {2/2}, {3/3}, {4/4} के बराबर होता है… जब अंश हर से बड़ा हो तो भिन्न 1 से बड़ी होती है!"
+        },
+        "bases": [
+          {
+            "n": 1,
+            "d": 2
+          },
+          {
+            "n": 2,
+            "d": 3
+          },
+          {
+            "n": 3,
+            "d": 4
+          }
+        ],
+        "max": 4,
+        "minActions": 3
+      }
+    },
+    "draw": {
+      "widget": "bars",
+      "cfg": {
+        "prompt": {
+          "en": "Shade the leftover fraction part ({[n]/[d]}) after packing the whole rotis!",
+          "hi": "पूरी रोटियाँ अलग करने के बाद बचा हुआ हिस्सा ({[n]/[d]}) रंगो!"
+        },
+        "min": 2,
+        "max": 8,
+        "start": 4,
+        "tasks": [
+          {
+            "n": 3,
+            "d": 4
+          },
+          {
+            "n": 2,
+            "d": 5
+          }
+        ],
+        "hints": {
+          "parts": {
+            "en": "Keep the same denominator [d].",
+            "hi": "हर वही [d] रखो।"
+          },
+          "shaded": {
+            "en": "Colour the [n] leftover slices.",
+            "hi": "बचे हुए [n] टुकड़े रंगो।"
+          }
+        }
+      }
+    },
+    "symbols": {
+      "widget": "fill",
+      "cfg": {
+        "items": [
+          {
+            "say": {
+              "en": "Convert 2 {1/3} to an improper fraction: 2 wholes = {6/3}, plus {1/3} = {?/3}",
+              "hi": "2 {1/3} को विषम भिन्न में बदलो: 2 पूरे = {6/3}, और {1/3} मिलाकर = {?/3}"
+            },
+            "expr": "2 {1/3} = {?/3}",
+            "ans": [
+              7
+            ],
+            "labels": [
+              {
+                "en": "Numerator",
+                "hi": "अंश"
+              }
+            ],
+            "hint": {
+              "en": "2 × 3 + 1 = 7 thirds.",
+              "hi": "2 × 3 + 1 = 7 तिहाई।"
+            }
+          },
+          {
+            "say": {
+              "en": "How many whole ones are inside {11/4}? (Divide 11 by 4)",
+              "hi": "{11/4} में कितने पूरे 1 हैं? (11 को 4 से भाग दो)"
+            },
+            "expr": "{11/4} = ? {3/4}",
+            "ans": [
+              2
+            ],
+            "labels": [
+              {
+                "en": "Whole number",
+                "hi": "पूर्ण संख्या"
+              }
+            ],
+            "hint": {
+              "en": "4 × 2 = 8, with 3 quarters left over → 2 {3/4}.",
+              "hi": "4 × 2 = 8, और 3 चौथाई बचे → 2 {3/4}।"
+            }
+          }
+        ]
+      }
+    },
+    "methods": {
+      "title": {
+        "en": "Three ways to switch between mixed and improper",
+        "hi": "मिश्रित और विषम भिन्न बदलने के तीन तरीके"
+      },
+      "items": [
+        {
+          "id": "pack",
+          "name": {
+            "en": "Pack full bars",
+            "hi": "पूरी पट्टियाँ बनाओ"
+          },
+          "viz": {
+            "kind": "barseq",
+            "frames": [
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "4 quarters = 1 whole",
+                      "hi": "4 चौथाई = 1 पूरा"
+                    },
+                    "parts": 4,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 0
+                      }
+                    ]
+                  },
+                  {
+                    "label": {
+                      "en": "+ 3 quarters left",
+                      "hi": "+ 3 चौथाई बचे"
+                    },
+                    "parts": 4,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "Total = {7/4} = 1 {3/4}",
+                      "hi": "कुल = {7/4} = 1 {3/4}"
+                    },
+                    "parts": 4,
+                    "segs": [
+                      {
+                        "n": 4,
+                        "c": 0
+                      }
+                    ]
+                  },
+                  {
+                    "label": {
+                      "en": "Same amount!",
+                      "hi": "बिल्कुल बराबर!"
+                    },
+                    "parts": 4,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "captions": [
+            {
+              "en": "Every 4 quarters pack into 1 whole bar.",
+              "hi": "हर 4 चौथाई से 1 पूरी पट्टी बनती है।"
+            },
+            {
+              "en": "So {7/4} and 1 {3/4} are two names for the exact same amount!",
+              "hi": "इसलिए {7/4} और 1 {3/4} एक ही मात्रा के दो नाम हैं!"
+            }
+          ]
+        },
+        {
+          "id": "div",
+          "name": {
+            "en": "Divide with remainder",
+            "hi": "भाग और शेषफल"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "Turn <b>{11/4}</b> into a mixed fraction:",
+              "11 ÷ 4 = <b>2</b> remainder <b>3</b>",
+              "Quotient (2) = whole part, Remainder (3) = new top",
+              "So {11/4} = <b>2 {3/4}</b>"
+            ],
+            "lines_hi": [
+              "<b>{11/4}</b> को मिश्रित भिन्न बनाओ:",
+              "11 ÷ 4 = <b>2</b> और शेषफल <b>3</b>",
+              "भागफल (2) = पूरा भाग, शेषफल (3) = नया अंश",
+              "इसलिए {11/4} = <b>2 {3/4}</b>"
+            ]
+          }
+        },
+        {
+          "id": "back",
+          "name": {
+            "en": "Unpack wholes back into slices",
+            "hi": "पूरे को फिर टुकड़ों में खोलो"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "Turn <b>2 {3/4}</b> back into an improper fraction:",
+              "Each whole has 4 quarters → 2 wholes = 2 × 4 = <b>8</b> quarters",
+              "Add the extra 3 quarters: 8 + 3 = <b>11</b> quarters",
+              "So 2 {3/4} = <b>{11/4}</b>"
+            ],
+            "lines_hi": [
+              "<b>2 {3/4}</b> को वापस विषम भिन्न बनाओ:",
+              "हर पूरे में 4 चौथाई → 2 पूरे = 2 × 4 = <b>8</b> चौथाई",
+              "बचे 3 चौथाई जोड़ो: 8 + 3 = <b>11</b> चौथाई",
+              "इसलिए 2 {3/4} = <b>{11/4}</b>"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "number_line_frac": {
+    "title": {
+      "en": "Fractions live between whole numbers",
+      "hi": "भिन्न पूर्ण संख्याओं के बीच रहते हैं"
+    },
+    "hook": {
+      "scene": "ribbon",
+      "labels": {
+        "en": [
+          "Start: 0",
+          "End: 1",
+          "4 equal hops → 3/4"
+        ],
+        "hi": [
+          "शुरुआत: 0",
+          "अंत: 1",
+          "4 बराबर छलाँग → 3/4"
+        ]
+      },
+      "title": {
+        "en": "A frog hopping from 0 to 1",
+        "hi": "0 से 1 तक मेंढक की छलाँग"
+      },
+      "text": {
+        "en": "A frog needs 4 equal hops to jump from 0 to 1. After 3 hops, what number is it sitting on?",
+        "hi": "एक मेंढक को 0 से 1 पहुँचने में 4 बराबर छलाँगें लगती हैं। 3 छलाँगों के बाद वह किस संख्या पर बैठा है?"
+      },
+      "guess": {
+        "q": {
+          "en": "3 hops out of 4 equal hops between 0 and 1 lands on…",
+          "hi": "0 से 1 के बीच 4 बराबर छलाँगों में से 3 छलाँगें कहाँ पहुँचती हैं…"
+        },
+        "options": [
+          {
+            "en": "{1/3}",
+            "hi": "{1/3}"
+          },
+          {
+            "en": "{3/4}",
+            "hi": "{3/4}"
+          },
+          {
+            "en": "{4/3}",
+            "hi": "{4/3}"
+          }
+        ],
+        "answer": 1,
+        "reveal": {
+          "en": "{3/4}! Always count the equal GAPS (hops) between 0 and 1 — not the tick marks!",
+          "hi": "{3/4}! हमेशा 0 से 1 के बीच के बराबर अंतराल (छलाँगें) गिनो — सिर्फ़ निशान नहीं!"
+        }
+      }
+    },
+    "touch": {
+      "widget": "cutbars",
+      "cfg": {
+        "mode": "refine",
+        "prompt": {
+          "en": "Drag the slider to divide the strip from 0 to 1 into finer ticks — notice that {1/2}, {2/4}, and {3/6} sit at the EXACT same spot!",
+          "hi": "स्लाइडर खींचकर 0 से 1 की पट्टी को छोटे निशानों में बाँटो — देखो {1/2}, {2/4} और {3/6} बिल्कुल एक ही जगह पर हैं!"
+        },
+        "bases": [
+          {
+            "n": 1,
+            "d": 2
+          },
+          {
+            "n": 1,
+            "d": 3
+          },
+          {
+            "n": 3,
+            "d": 4
+          }
+        ],
+        "max": 4,
+        "minActions": 3
+      }
+    },
+    "draw": {
+      "widget": "bars",
+      "cfg": {
+        "prompt": {
+          "en": "Divide 0 to 1 into [d] equal hops and colour [n] hops to mark {[n]/[d]}.",
+          "hi": "0 से 1 को [d] बराबर छलाँगों में बाँटो और {[n]/[d]} दिखाने के लिए [n] छलाँगें रंगो।"
+        },
+        "min": 2,
+        "max": 8,
+        "start": 3,
+        "tasks": [
+          {
+            "n": 2,
+            "d": 5
+          },
+          {
+            "n": 5,
+            "d": 6
+          }
+        ],
+        "hints": {
+          "parts": {
+            "en": "Make [d] equal hops between 0 and 1.",
+            "hi": "0 और 1 के बीच [d] बराबर हिस्से बनाओ।"
+          },
+          "shaded": {
+            "en": "Hop [n] steps from 0.",
+            "hi": "0 से [n] कदम आगे बढ़ो।"
+          }
+        }
+      }
+    },
+    "symbols": {
+      "widget": "fill",
+      "cfg": {
+        "items": [
+          {
+            "say": {
+              "en": "0 to 1 is split into 5 equal hops. After 4 hops from 0, the numerator is ?",
+              "hi": "0 से 1 को 5 बराबर छलाँगों में बाँटा है। 0 से 4 छलाँग के बाद अंश क्या होगा?"
+            },
+            "expr": "4 hops of {1/5} = {?/5}",
+            "ans": [
+              4
+            ],
+            "labels": [
+              {
+                "en": "Numerator",
+                "hi": "अंश"
+              }
+            ],
+            "hint": {
+              "en": "Each hop is {1/5}, so 4 hops land on {4/5}.",
+              "hi": "हर छलाँग {1/5} है, तो 4 छलाँगें {4/5} पर पहुँचती हैं।"
+            }
+          },
+          {
+            "say": {
+              "en": "How many {1/3}-hops take you from 0 all the way to 1?",
+              "hi": "0 से पूरे 1 तक पहुँचने में {1/3} की कितनी छलाँगें लगेंगी?"
+            },
+            "expr": "1 = {?/3}",
+            "ans": [
+              3
+            ],
+            "labels": [
+              {
+                "en": "Hops",
+                "hi": "छलाँगें"
+              }
+            ],
+            "hint": {
+              "en": "3 thirds make 1 whole ({3/3} = 1).",
+              "hi": "3 तिहाई से 1 पूरा बनता है ({3/3} = 1)।"
+            }
+          }
+        ]
+      }
+    },
+    "methods": {
+      "title": {
+        "en": "Three ways to read a fraction on a number line",
+        "hi": "संख्या रेखा पर भिन्न पढ़ने के तीन तरीके"
+      },
+      "items": [
+        {
+          "id": "hops",
+          "name": {
+            "en": "Count hops, not ticks",
+            "hi": "निशान नहीं, छलाँगें गिनो"
+          },
+          "viz": {
+            "kind": "barseq",
+            "frames": [
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "0 to 1 split into 4 hops",
+                      "hi": "0 से 1 में 4 छलाँगें"
+                    },
+                    "parts": 4,
+                    "segs": [
+                      {
+                        "n": 1,
+                        "c": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rows": [
+                  {
+                    "label": {
+                      "en": "3 hops from 0 → {3/4}",
+                      "hi": "0 से 3 छलाँग → {3/4}"
+                    },
+                    "parts": 4,
+                    "segs": [
+                      {
+                        "n": 3,
+                        "c": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "captions": [
+            {
+              "en": "Count the equal gaps between 0 and 1: that is the denominator (4).",
+              "hi": "0 से 1 के बीच के बराबर अंतराल गिनो: यही हर (4) है।"
+            },
+            {
+              "en": "Count how many hops you took from 0: that is the numerator (3 → {3/4}).",
+              "hi": "0 से कितनी छलाँगें लीं, गिनो: यही अंश (3 → {3/4}) है।"
+            }
+          ]
+        },
+        {
+          "id": "fold",
+          "name": {
+            "en": "Fold a paper strip",
+            "hi": "कागज़ की पट्टी मोड़ो"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "Take a strip from <b>0</b> to <b>1</b>",
+              "Fold in half once → mark <b>{1/2}</b>",
+              "Fold in half again → marks appear at <b>{1/4}, {2/4}, {3/4}</b>",
+              "<small>Notice {2/4} lands right on top of {1/2}!</small>"
+            ],
+            "lines_hi": [
+              "<b>0</b> से <b>1</b> तक एक कागज़ की पट्टी लो",
+              "एक बार आधा मोड़ो → निशान बना <b>{1/2}</b>",
+              "एक बार फिर आधा मोड़ो → निशान बने <b>{1/4}, {2/4}, {3/4}</b>",
+              "<small>देखो {2/4} ठीक {1/2} के ऊपर आता है!</small>"
+            ]
+          }
+        },
+        {
+          "id": "past1",
+          "name": {
+            "en": "Going past 1",
+            "hi": "1 से आगे बढ़ना"
+          },
+          "viz": {
+            "kind": "symsteps",
+            "lines": [
+              "Every hop is {1/3}",
+              "3 hops = {3/3} = <b>1</b>",
+              "4 hops = {4/3} = <b>1 {1/3}</b> (just past 1!)",
+              "6 hops = {6/3} = <b>2</b>"
+            ],
+            "lines_hi": [
+              "हर छलाँग {1/3} की है",
+              "3 छलाँगें = {3/3} = <b>1</b>",
+              "4 छलाँगें = {4/3} = <b>1 {1/3}</b> (1 से थोड़ा आगे!)",
+              "6 छलाँगें = {6/3} = <b>2</b>"
             ]
           }
         }

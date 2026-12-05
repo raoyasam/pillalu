@@ -2,13 +2,16 @@
    Strategy:
    - Audio clips (/audio/*): cache-first in a persistent cache that survives app updates (capped at 250 clips).
    - App shell & data: network with a 3-second timeout, falling back immediately to cache (fast on flaky 2G/3G). */
-var CACHE = 'mathbridge-v35';
-var AUDIO_CACHE = 'mathbridge-audio-v1';
+var CACHE = 'mathbridge-v41';
+var AUDIO_CACHE = 'mathbridge-audio-v2';   /* bumped Dec 2026: energetic female rate; male clips retired */
 var MAX_AUDIO = 250;
+/* Precache the shell only. Stage JS/JSON (junior/middle/secondary/learn) and voice clips load on demand
+   and are cached by the fetch handler — a Class 2 install must not pull Class 9 chapters or male audio. */
 var FILES = [
-  './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/desktop.css',
-  'js/core.js', 'js/graph.js', 'js/scenes.js', 'js/widgets.js', 'js/app.js', 'js/roles.js', 'js/stages.js', 'js/shell.js', 'js/tabs.js', 'js/junior.js', 'js/middle.js', 'js/secondary.js', 'js/voice.js', 'js/install.js', 'js/labs.js', 'js/desktop.js',
-  'data/graph.json', 'data/lessons.json', 'data/probes.json', 'data/ui.json', 'data/ncert.json', 'data/learn.json', 'data/middle.json', 'data/secondary.json', 'data/careers.json', 'data/voice/f-en.json', 'data/voice/f-hi.json', 'data/voice/m-en.json', 'data/voice/m-hi.json',
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css',
+  'js/core.js', 'js/graph.js', 'js/app.js', 'js/roles.js', 'js/stages.js', 'js/shell.js', 'js/voice.js', 'js/install.js', 'js/analytics.js',
+  'data/graph.json', 'data/probes.json', 'data/ui.json', 'data/ncert.json', 'data/bites.json', 'data/analytics.json',
+  'data/voice/f-en.json', 'data/voice/f-hi.json',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
 ];
 
@@ -48,6 +51,8 @@ function fetchRace(req, ms) {
 self.addEventListener('fetch', function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
+  /* Umami dashboard + tracker API: never hijack — let Caddy proxy to Docker */
+  if (url.pathname.indexOf('/umami') === 0 || url.pathname === '/admin' || url.pathname.indexOf('/admin/') === 0) return;
   var key = url.origin + url.pathname;
 
   /* Voice audio clips: cache-first in persistent AUDIO_CACHE so updates never wipe saved clips */

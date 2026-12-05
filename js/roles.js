@@ -91,6 +91,7 @@
       function finish(mode) {
         if (!pick) return;
         s.cls = pick; s.goal = goal || 'keep'; s.daily = daily || 10; A.save(); A.renderChrome();
+        if (MB.count) MB.count('start', { c: pick, g: s.goal, m: mode, l: MB.lang });
         if (mode === 'check' && pick > 1) { A.go('challenge/' + (pick - 1) + '/start'); return; }
         var need = pick <= 5 ? ['js/junior.js'] : pick <= 8 ? ['js/middle.js'] : ['js/middle.js', 'js/secondary.js'];
         A.ensure(need).then(function () {
@@ -100,16 +101,23 @@
       }
       function crumbs() {
         var sg = pickStage && MB.stages ? MB.stages.get(pickStage) : null;
+        var gObj = null;
+        GOALS.forEach(function (g) { if (g[0] === goal) gObj = g; });
         var bits = [];
         if (sg) bits.push(sg.e + ' ' + L(sg.name));
         if (pick) bits.push(A.clsText(pick));
+        if (gObj) bits.push(gObj[1] + ' ' + gObj[2]);
         if (daily) bits.push('⏱️ ' + daily + 'm');
         if (!bits.length) return null;
         return h('div', { class: 'onb-crumbs', 'aria-live': 'polite' }, bits.join(' · '));
       }
-      function choice(cls, emo, title, sub, on, onclick) {
+      function choice(cls, emo, title, sub, on, onclick, badgeText) {
         return h('button', { class: 'mstage-card' + (on ? ' on' : '') + (cls ? ' ' + cls : ''), type: 'button', onclick: onclick },
-          h('span', { class: 'pico c1', 'aria-hidden': 'true' }, emo), h('span', { class: 'grow' }, h('b', null, title), sub ? h('span', { class: 'd' }, sub) : null),
+          h('span', { class: 'pico c1', 'aria-hidden': 'true' }, emo),
+          h('span', { class: 'grow' },
+            badgeText ? h('span', { class: 'onb-rec' }, badgeText) : null,
+            h('b', null, title),
+            sub ? h('span', { class: 'd' }, sub) : null),
           h('span', { class: 'muted', 'aria-hidden': 'true' }, '›'));
       }
       function draw() {
@@ -154,9 +162,31 @@
           DAILY.forEach(function (d) { cards.appendChild(choice('', '⏱️', d[1], d[2], daily === d[0], function () { daily = d[0]; step = 4; draw(); })); });
           wrap.appendChild(cards);
         } else {
-          wrap.appendChild(h('div', { class: 'onb-head' }, h('h1', null, TT('Where shall we start?', 'कहाँ से शुरू करें?')), h('p', null, TT('No sign-up needed. Your progress stays on this phone.', 'साइन-अप की ज़रूरत नहीं। तुम्हारी प्रगति इसी फ़ोन पर रहती है।'))));
-          cards.appendChild(choice('onb-go', '▶', TT('Start Chapter 1 of ', 'शुरू करो: ') + A.clsText(pick), TT('Begin with the first chapter of your class', 'अपनी कक्षा के पहले अध्याय से'), false, function () { finish('start'); }));
-          if (pick > 1) cards.appendChild(choice('onb-check', '🧭', TT('Check my starting point', 'मेरी शुरुआत जाँचो'), TT('8 quick questions from ', '8 छोटे सवाल: ') + A.clsText(pick - 1) + TT(' to find what to fix first', ', पहले क्या मज़बूत करना है'), false, function () { finish('check'); }));
+          var preferCheck = goal === 'catch' && pick > 1;
+          wrap.appendChild(h('div', { class: 'onb-head' },
+            h('h1', null, TT('Where shall we start?', 'कहाँ से शुरू करें?')),
+            h('p', null, preferCheck
+              ? TT('Since you chose Catch up, start with 8 quick questions to spot any gaps first.', 'तुमने पीछे छूटा पूरा करना चुना है — पहले 8 छोटे सवालों से कमियाँ ढूँढो।')
+              : TT('No sign-up needed. Your progress stays on this phone.', 'साइन-अप की ज़रूरत नहीं। तुम्हारी प्रगति इसी फ़ोन पर रहती है।'))));
+          var goCard = choice('onb-go', '▶',
+            TT('Start Chapter 1 of ', 'शुरू करो: ') + A.clsText(pick),
+            TT('Begin with the first chapter of your class', 'अपनी कक्षा के पहले अध्याय से'),
+            !preferCheck,
+            function () { finish('start'); },
+            !preferCheck ? TT('Recommended', 'सुझाया गया') : null);
+          var checkCard = pick > 1 ? choice('onb-check', '🧭',
+            TT('Check my starting point', 'मेरी शुरुआत जाँचो'),
+            TT('8 quick questions from ', '8 छोटे सवाल: ') + A.clsText(pick - 1) + TT(' to find what to fix first', ', पहले क्या मज़बूत करना है'),
+            preferCheck,
+            function () { finish('check'); },
+            preferCheck ? TT('Recommended for Catch up', 'पीछे छूटा पूरा करने के लिए सही') : null) : null;
+          if (preferCheck && checkCard) {
+            cards.appendChild(checkCard);
+            cards.appendChild(goCard);
+          } else {
+            cards.appendChild(goCard);
+            if (checkCard) cards.appendChild(checkCard);
+          }
           wrap.appendChild(cards);
         }
       }

@@ -57,7 +57,7 @@
     fWeak: T('🧱 {n} ideas to strengthen', '🧱 {n} विचार मज़बूत करने हैं'),
     fAcc: T('👪 Parent account: coming soon', '👪 अभिभावक खाता: जल्द आ रहा है'),
     fAccSub: T('Soon a parent can sign in with Google or email to keep progress safe across phones and add more children. Today everything stays only on this phone.', 'जल्द ही अभिभावक Google या ईमेल से साइन इन करके प्रगति हर फ़ोन पर सुरक्षित रख सकेंगे और और बच्चे जोड़ सकेंगे। अभी सब कुछ सिर्फ़ इसी फ़ोन पर रहता है।'),
-    fPriv: T('No ads, no trackers, no ranks. We never sell or share a child’s data.', 'कोई विज्ञापन नहीं, कोई ट्रैकर नहीं, कोई रैंक नहीं। हम बच्चे का डेटा कभी बेचते या साझा नहीं करते।'),
+    fPriv: T('No ads, no Google trackers, no ranks. Progress stays on this phone. We never sell a child’s data.', 'कोई विज्ञापन नहीं, कोई Google ट्रैकर नहीं, कोई रैंक नहीं। प्रगति इसी फ़ोन पर रहती है। हम बच्चे का डेटा कभी नहीं बेचते।'),
     meName: T('My name (optional)', 'मेरा नाम (वैकल्पिक)'),
     meAvatar: T('Pick your buddy', 'अपना साथी चुनो'),
     meClass: T('Change class', 'कक्षा बदलो'),
@@ -149,13 +149,20 @@
       Object.keys(res).forEach(function (id) { var x = find(id); if (!x) return; (res[id] > 0 ? strongL : weakL).push(x); });
       if (mode === 'start') {
         var w = weakMap(); weakL.forEach(function (x) { w[x.id] = 1; }); strongL.forEach(function (x) { delete w[x.id]; });
+        if (!s.startChecked || typeof s.startChecked !== 'object') s.startChecked = {};
+        s.startChecked[c] = Date.now();
+        if (s.startSkipped) delete s.startSkipped[c];
       } else if (right >= 8) { if (!s.passed || typeof s.passed !== 'object') s.passed = {}; s.passed[c] = 1; }
       if (A.addMinutes) A.addMinutes(3);
       A.save();
       var won = mode === 'chal' && right >= 8;
+      var hi = MB.lang === 'hi';
+      var startSummary = weakL.length
+        ? (hi ? 'नीचे "पहले मज़बूत करो" वाले विचारों से शुरू करो — हमने इन्हें तुम्हारे होम पर भी सहेज दिया है।' : 'Start with the ideas under “Fix first” below — we also saved them to your Home screen.')
+        : (hi ? 'बुनियाद बहुत अच्छी है! तुम सीधे अपनी कक्षा के अध्यायों से शुरू कर सकते हो।' : 'Great foundation! You are ready to jump straight into your class chapters.');
       body.appendChild(h('div', { class: 'card jend' }, h('div', { class: 'tbig', 'aria-hidden': 'true' }, won ? '🔓' : mode === 'start' ? '🧭' : '💪'),
         h('h1', null, t(W.score, { a: right, b: N })),
-        h('p', null, mode === 'start' ? '' : won ? t(W.pass, { m: c + 1 }) : t(W.fail))));
+        h('p', null, mode === 'start' ? startSummary : won ? t(W.pass, { m: c + 1 }) : t(W.fail))));
       function listOf(title, arr) {
         if (!arr.length) return;
         var box = h('div', { class: 'card' }, h('h2', null, title)), row = h('div', { class: 'tfrow' });
@@ -197,6 +204,15 @@
       h('b', null, MB.lang === 'hi' ? 'मैथ्स प्लेग्राउंड' : 'Maths Playground'),
       h('span', { class: 'muted small' }, MB.lang === 'hi' ? 'भिन्न दीवार और लैब्स' : 'Fraction Wall & Labs')));
     if (weak) quick.appendChild(h('a', { class: 'pcard', href: '#/' + weak.quiz }, h('span', { class: 'pico c3', 'aria-hidden': 'true' }, '🔁'), h('b', null, t(W.replay)), h('span', { class: 'muted small' }, weak.e + ' ' + L(weak.t))));
+    if (c >= 2 && c <= 10) {
+      var scDone = !!(st().startChecked && st().startChecked[c - 1]);
+      quick.appendChild(h('a', { class: 'pcard', href: '#/challenge/' + (c - 1) + '/start' },
+        h('span', { class: 'pico c2', 'aria-hidden': 'true' }, '🧭'),
+        h('b', null, MB.lang === 'hi' ? 'शुरुआत जाँचो' : 'Starting-point check'),
+        h('span', { class: 'muted small' }, scDone
+          ? (MB.lang === 'hi' ? '✓ पूरा · फिर से जाँचो' : '✓ Done · retake anytime')
+          : (MB.lang === 'hi' ? A.clsText(c - 1) + ' से 8 सवाल' : '8 questions from ' + A.clsText(c - 1)))));
+    }
     if (c < 12 && ts.length) quick.appendChild(h('a', { class: 'pcard', href: '#/challenge/' + c }, h('span', { class: 'pico c2', 'aria-hidden': 'true' }, '🏆'), h('b', null, t(W.takeChal, { n: c }).replace('🏆 ', '')), h('span', { class: 'muted small' }, passed(c) ? '✓' : t(W.tenQ))));
     if (c <= 5) quick.appendChild(h('a', { class: 'pcard', href: '#/learn' }, h('span', { class: 'pico c1', 'aria-hidden': 'true' }, '📖'), h('b', null, t(W.pStories).replace('📖 ', ''))));
     else {
@@ -328,7 +344,7 @@
         A.copyText(code, e.target);
         bkMsg.textContent = MB.lang === 'hi' ? 'कोड कॉपी हो गया! इसे WhatsApp या Notes में सेव कर लें।' : 'Backup code copied! Save it in WhatsApp or Notes.';
       } }, MB.lang === 'hi' ? '📋 बैकअप कोड कॉपी करें' : '📋 Copy backup code');
-      var restoreIn = h('input', { type: 'text', class: 'backup-inp', placeholder: 'MB1-...', 'aria-label': 'Backup code' });
+      var restoreIn = h('input', { type: 'text', class: 'backup-inp', placeholder: 'MB1-...', 'aria-label': MB.lang === 'hi' ? 'बैकअप कोड' : 'Backup code' });
       var restoreBtn = h('button', { class: 'btn', type: 'button', onclick: function () {
         if (A.importCode(restoreIn.value)) {
           bkMsg.textContent = MB.lang === 'hi' ? '✓ प्रगति वापस आ गई!' : '✓ Progress restored!';
@@ -853,20 +869,25 @@
         ? 'Pillalu (pillalu.in) एक स्वतंत्र, गैर-व्यावसायिक और मुफ़्त शैक्षिक वेबसाइट है। यह NCERT (राष्ट्रीय शैक्षिक अनुसंधान और प्रशिक्षण परिषद), CBSE, शिक्षा मंत्रालय या भारत सरकार से किसी भी प्रकार से संबद्ध, अनुमोदित या प्रायोजित नहीं है।'
         : 'Pillalu (pillalu.in) is an independent, non-commercial, free educational resource. It is NOT affiliated with, endorsed by, sponsored by, or officially connected to NCERT, CBSE, the Ministry of Education, or any government body.'),
 
-      h('h2', null, hi ? '2. NCERT पाठ्यपुस्तक संदर्भ और कॉपीराइट' : '2. NCERT Textbooks, Chapter Titles & External Links'),
+      h('h2', null, hi ? '2. NCERT पाठ्यपुस्तक संदर्भ और बाहरी लिंक' : '2. NCERT Textbooks, Chapter Titles & External Links'),
       h('p', null, hi
-        ? 'इस ऐप में दिखाए गए पाठ्यपुस्तकों के नाम, अध्याय संरचना और बाहरी PDF लिंक सीधे आधिकारिक ncert.nic.in पोर्टल की ओर ले जाते हैं। सभी आधिकारिक NCERT पाठ्यपुस्तकों और PDF फ़ाइलों का संपूर्ण कॉपीराइट और स्वामित्व केवल NCERT के पास है।'
-        : 'Textbook titles, chapter structures, and external PDF links are provided strictly for student convenience and link directly to official ncert.nic.in resources. All copyrights and intellectual property rights to official NCERT textbooks belong exclusively to NCERT.'),
+        ? 'इस ऐप में दिखाए गए पाठ्यपुस्तकों के नाम, अध्याय संरचना और बाहरी PDF लिंक सीधे आधिकारिक ncert.nic.in पोर्टल की ओर ले जाते हैं। कक्षा 9–12 पर Exam Prep Karo का लिंक शिक्षा मंत्रालय की आधिकारिक साइट (examprepkaro.education.gov.in) खोलता है — हम उसे ऐप में एम्बेड नहीं करते। सभी आधिकारिक NCERT पाठ्यपुस्तकों और PDF फ़ाइलों का संपूर्ण कॉपीराइट और स्वामित्व केवल NCERT के पास है।'
+        : 'Textbook titles, chapter structures, and external PDF links are provided strictly for student convenience and link directly to official ncert.nic.in resources. On Classes 9–12, the Exam Prep Karo button opens the Ministry of Education site (examprepkaro.education.gov.in) in a new tab — we do not embed or host their content. All copyrights and intellectual property rights to official NCERT textbooks belong exclusively to NCERT.'),
 
       h('h2', null, hi ? '3. केवल सहायक अध्ययन सामग्री' : '3. Supplementary Educational Use & Accuracy'),
       h('p', null, hi
         ? 'हमने सभी प्रश्नों, व्याख्याओं और हिंदी-अंग्रेज़ी अनुवाद की शुद्धता सुनिश्चित करने का पूरा प्रयास किया है। फिर भी, Pillalu स्कूल की पढ़ाई, शिक्षकों के मार्गदर्शन और आधिकारिक पाठ्यपुस्तकों का केवल एक सहायक साधन है — किसी औपचारिक परीक्षा या मूल्यांकन का विकल्प नहीं।'
         : 'While every effort is made to verify accuracy, bilingual clarity, and syllabus alignment, Pillalu is provided strictly as a supplementary learning aid alongside school teachers and official textbooks — not as a replacement for formal instruction or examinations.'),
 
-      h('h2', null, hi ? '4. कोई वारंटी नहीं' : '4. Limitation of Liability'),
+      h('h2', null, hi ? '4. माप और डैशबोर्ड (संचालक)' : '4. Measurement & Owner Dashboard'),
+      h('p', null, hi
+        ? 'Pillalu अपने सर्वर पर गुमनाम उपयोग गिनती (/c) और स्वयं होस्ट किया Umami (स्क्रीन व्यू) चला सकता है। यह विज्ञापन या Google Analytics नहीं है। संचालक लॉगिन केवल https://pillalu.in/umami पर है (https://pillalu.in/admin भी वहीं ले जाता है) — बच्चे या अभिभावक मेनू में नहीं। विवरण गोपनीयता नीति में है।'
+        : 'Pillalu may run anonymous usage counts (/c) and self-hosted Umami (screen views) on our own server. This is not advertising or Google Analytics. The owner login is only at https://pillalu.in/umami (https://pillalu.in/admin redirects there) — not in the child or parent menus. Details are in the Privacy Policy.'),
+
+      h('h2', null, hi ? '5. कोई वारंटी नहीं' : '5. Limitation of Liability'),
       h('p', { style: 'margin:0' }, hi
-        ? 'यह सेवा "जैसी है" (as-is) के आधार पर पूरी तरह मुफ़्त उपलब्ध कराई जाती है। वेबसाइट के उपयोग या बाहरी वेबसाइटों (जैसे ncert.nic.in) की उपलब्धता से होने वाली किसी भी प्रत्यक्ष या अप्रत्यक्ष हानि के लिए Pillalu उत्तरदायी नहीं होगा।'
-        : 'This platform is provided free of charge on an "as-is" and "as-available" basis without warranties of any kind. Pillalu is not responsible for the availability or content of external websites linked from the app (such as ncert.nic.in).')));
+        ? 'यह सेवा "जैसी है" (as-is) के आधार पर पूरी तरह मुफ़्त उपलब्ध कराई जाती है। वेबसाइट के उपयोग या बाहरी वेबसाइटों (जैसे ncert.nic.in या examprepkaro.education.gov.in) की उपलब्धता से होने वाली किसी भी प्रत्यक्ष या अप्रत्यक्ष हानि के लिए Pillalu उत्तरदायी नहीं होगा।'
+        : 'This platform is provided free of charge on an "as-is" and "as-available" basis without warranties of any kind. Pillalu is not responsible for the availability or content of external websites linked from the app (such as ncert.nic.in or examprepkaro.education.gov.in).')));
   };
 
   V.privacy = function (el) {
@@ -880,22 +901,29 @@
       h('h2', null, hi ? '1. संक्षेप में (माता-पिता के लिए)' : '1. Plain-Language Summary for Parents'),
       h('ul', { class: 'print-list' },
         h('li', null, hi ? 'बच्चे की सारी प्रगति (तारे, अध्याय, उपनाम, कक्षा) केवल आपके अपने फ़ोन या कंप्यूटर के ब्राउज़र (localStorage) में रहती है।' : 'All learning progress (stars, chapters, optional nickname, class) stays strictly on your own phone or computer in browser localStorage.'),
-        h('li', null, hi ? 'कोई विज्ञापन नहीं, कोई थर्ड-पार्टी ट्रैकर नहीं, कोई कुकीज़ नहीं, कोई बाहरी फ़ॉन्ट या स्क्रिप्ट नहीं।' : 'Zero ads, zero third-party analytics/trackers, zero tracking cookies, and zero external scripts or fonts.'),
+        h('li', null, hi ? 'कोई विज्ञापन नहीं, कोई Google/Meta एनालिटिक्स नहीं, कोई ट्रैकिंग कुकी नहीं, कोई बाहरी विज्ञापन स्क्रिप्ट नहीं।' : 'Zero ads, zero Google/Meta analytics, zero tracking cookies, and zero third-party ad scripts.'),
+        h('li', null, hi ? 'दो तरह की अपनी (first-party) माप: (1) गुमनाम /c गिनती — क्या हुआ, कौन नहीं; (2) स्वयं होस्ट किया Umami — स्क्रीन व्यू चार्ट, कुकी के बिना। Do Not Track चालू हो तो दोनों बंद।' : 'Two first-party measurements: (1) anonymous /c counts — what happened, never who; (2) self-hosted Umami — screen-view charts, no tracking cookies. Both stay off when Do Not Track / Global Privacy Control is on.'),
+        h('li', null, hi ? 'कुकी सहमति पॉपअप नहीं: हम एनालिटिक्स कुकी नहीं लगाते। प्रगति localStorage में रहती है ताकि ऐप उसी फ़ोन पर चले।' : 'No cookie-consent popup: we do not set analytics cookies. Progress stays in localStorage so the app can work on that phone offline.'),
         h('li', null, hi ? 'हम किसी भी बच्चे का ईमेल, फ़ोन नंबर, फ़ोटो, पता या लोकेशन नहीं माँगते और न ही सर्वर पर स्टोर करते हैं।' : 'We do not collect, transmit, or store any child’s email, phone number, photo, address, or location on our servers.')),
 
       h('h2', null, hi ? '2. डेटा डिवाइस से कब बाहर जाता है?' : '2. When Information Leaves Your Device'),
       h('p', null, hi
-        ? 'डेटा केवल तभी बाहर जाता है जब आप स्वयं कोई बटन दबाते हैं: (क) अभिभावक टैब में "WhatsApp पर भेजें" दबाकर साप्ताहिक रिपोर्ट साझा करना (आप बिना नाम के भी भेज सकते हैं), (ख) स्वयं बैकअप कोड (MB1-...) कॉपी करना, या (ग) आधिकारिक ncert.nic.in PDF लिंक खोलना।'
-        : 'Information leaves your device ONLY when you explicitly take action: (a) tapping "Share on WhatsApp" in the Family tab (an anonymous option without the child’s name is included), (b) manually copying an MB1-... backup code, or (c) opening an external ncert.nic.in PDF link.'),
+        ? 'सीखने की प्रगति सर्वर पर नहीं जाती। स्वतः: गुमनाम /c पिंग और (चालू हो तो) Umami स्क्रीन व्यू हमारे अपने सर्वर पर। आपकी क्रिया से: (क) WhatsApp पर साझा, (ख) बैकअप कोड कॉपी, (ग) ncert.nic.in PDF, (घ) Exam Prep Karo।'
+        : 'Learning progress does not go to our servers. Automatically: anonymous /c pings and (when enabled) Umami screen views to our own server. By your action: (a) WhatsApp share, (b) copy backup code, (c) ncert.nic.in PDF, (d) Exam Prep Karo.'),
 
       h('h2', null, hi ? '3. बाल डेटा सुरक्षा (भारत का DPDP अधिनियम)' : '3. Children’s Privacy (India DPDP Act Aligned)'),
       h('p', null, hi
-        ? 'चूँकि भारत में 18 वर्ष से कम आयु के सभी उपयोगकर्ता बच्चे माने जाते हैं, Pillalu को डिफ़ॉल्ट रूप से बिना खाते और बिना ट्रैकिंग के बनाया गया है। भविष्य में यदि कभी क्लाउड अभिभावक खाते जोड़े गए, तो उससे पहले स्पष्ट अभिभावक सहमति ली जाएगी।'
-        : 'Under India’s Digital Personal Data Protection (DPDP) framework, everyone under 18 is a child. Pillalu is architected to operate 100% locally with zero profiling, zero notifications, and zero server-side collection of children’s data. If optional cloud parent accounts are introduced in the future, verifiable parental consent will be requested first.'),
+        ? 'भारत में 18 वर्ष से कम आयु के सभी उपयोगकर्ता बच्चे माने जाते हैं। प्रगति डिवाइस पर रहती है; माप नाम या खाते के बिना है। Umami डैशबोर्ड केवल संचालक के लिए है (pillalu.in/umami), बच्चे के मेनू में नहीं। भविष्य के क्लाउड अभिभावक खातों से पहले स्पष्ट अभिभावक सहमति ली जाएगी।'
+        : 'Under India’s DPDP framework, everyone under 18 is a child. Progress stays on-device; measurements carry no name or account. The Umami dashboard is owner-only (pillalu.in/umami), not in the child menu. If cloud parent accounts arrive later, verifiable parental consent will come first.'),
 
       h('h2', null, hi ? '4. अपना डेटा कभी भी हटाएँ' : '4. Full Control & One-Tap Deletion'),
-      h('p', { style: 'margin:0' }, hi
+      h('p', null, hi
         ? 'आप 👪 परिवार (Family) टैब में जाकर एक क्लिक में इस डिवाइस पर सहेजी गई सारी प्रगति और प्रोफ़ाइल हमेशा के लिए मिटा सकते हैं, या अपने ब्राउज़र की साइट-डेटा सेटिंग्स से pillalu.in का डेटा साफ़ कर सकते हैं।'
-        : 'You can erase all saved progress and profiles from this device in one tap inside the 👪 Family tab, or clear site data for pillalu.in in your browser settings at any time.')));
+        : 'You can erase all saved progress and profiles from this device in one tap inside the 👪 Family tab, or clear site data for pillalu.in in your browser settings at any time.'),
+
+      h('h2', null, hi ? '5. कुकी सहमति' : '5. Cookie Consent'),
+      h('p', { style: 'margin:0' }, hi
+        ? 'हम एनालिटिक्स/विज्ञापन कुकी नहीं लगाते, इसलिए कुकी सहमति पॉपअप नहीं दिखाते। ब्राउज़र में Do Not Track या Global Privacy Control चालू करने पर /c और Umami दोनों बंद रहेंगे।'
+        : 'We do not set analytics or advertising cookies, so we do not show a cookie-consent popup. Turn on Do Not Track or Global Privacy Control in the browser to keep both /c and Umami silent.')));
   };
 })();
