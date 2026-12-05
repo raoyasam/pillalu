@@ -203,6 +203,9 @@
     quick.appendChild(h('a', { class: 'pcard', href: '#/playground' }, h('span', { class: 'pico c1', 'aria-hidden': 'true' }, '🧱'),
       h('b', null, MB.lang === 'hi' ? 'मैथ्स प्लेग्राउंड' : 'Maths Playground'),
       h('span', { class: 'muted small' }, MB.lang === 'hi' ? 'भिन्न दीवार और लैब्स' : 'Fraction Wall & Labs')));
+    quick.appendChild(h('a', { class: 'pcard', href: '#/concepts' }, h('span', { class: 'pico c4', 'aria-hidden': 'true' }, '📘'),
+      h('b', null, MB.lang === 'hi' ? 'कॉन्सेप्ट गाइड' : 'Concept Deep-Dives'),
+      h('span', { class: 'muted small' }, MB.lang === 'hi' ? 'लाइव चित्र और सूत्र शीट' : 'Interactive guides & formulas')));
     if (weak) quick.appendChild(h('a', { class: 'pcard', href: '#/' + weak.quiz }, h('span', { class: 'pico c3', 'aria-hidden': 'true' }, '🔁'), h('b', null, t(W.replay)), h('span', { class: 'muted small' }, weak.e + ' ' + L(weak.t))));
     if (c >= 2 && c <= 10) {
       var scDone = !!(st().startChecked && st().startChecked[c - 1]);

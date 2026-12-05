@@ -2055,6 +2055,72 @@ html[data-theme="dark"] .start-check-card {
   border-color: rgba(56, 189, 248, .35) !important;
 }
 
+/* ================= v42: Dedicated Concept Deep-Dive Library (#/concepts & #/concept/<slug>) ================= */
+.cd-search {
+  width: 100%; box-sizing: border-box; padding: 12px 16px; margin: 0 0 12px;
+  border-radius: 16px; border: 1.5px solid var(--line); background: var(--glass);
+  color: var(--ink); font: 600 .96rem inherit;
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, .04);
+}
+.cd-search:focus { outline: none; border-color: var(--pri); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pri) 22%, transparent); }
+.cd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.cd-card { display: flex; align-items: flex-start; gap: 12px; padding: 16px !important; text-decoration: none; color: inherit; }
+.cd-ico { font-size: 1.9rem; line-height: 1; flex: none; margin-top: 2px; }
+.cd-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cd-ctrls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+.cd-ctrl { display: flex; flex-direction: column; gap: 4px; font-size: .84rem; font-weight: 700; color: var(--ink); }
+.cd-ctrl .cd-val { color: var(--pri-t); font-variant-numeric: tabular-nums; }
+.cd-ctrl input[type="range"] { width: 100%; margin-top: 8px; accent-color: var(--pri); cursor: pointer; }
+.cd-viz {
+  background: linear-gradient(180deg, rgba(248, 250, 252, .9), rgba(241, 245, 249, .85));
+  border: 1px solid var(--line); border-radius: 16px; padding: 10px; margin-bottom: 10px;
+  display: grid; place-items: center;
+}
+.cd-svg { width: 100%; max-width: 440px; height: auto; display: block; color: var(--ink); }
+.cd-steps { display: flex; flex-direction: column; gap: 6px; }
+.cd-step {
+  padding: 9px 12px; border-radius: 12px; font-size: .9rem; font-weight: 700;
+  background: rgba(148, 163, 184, .1); border: 1px solid rgba(148, 163, 184, .18);
+  font-variant-numeric: tabular-nums;
+}
+.cd-step.ans {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pri) 14%, #fff), color-mix(in srgb, var(--cta-to) 10%, #fff));
+  border-color: color-mix(in srgb, var(--pri) 42%, transparent);
+  color: var(--pri-t); font-weight: 900;
+}
+.cd-flist { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.cd-formula {
+  padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
+  background: rgba(248, 250, 252, .75);
+}
+.cd-fhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: .88rem; }
+.cd-fexpr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; font-size: .95rem;
+  color: var(--pri-t); padding: 7px 10px; border-radius: 10px;
+  background: color-mix(in srgb, var(--pri) 9%, #fff);
+}
+.cd-ex { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); margin-bottom: 10px; background: rgba(248, 250, 252, .65); }
+.cd-ex:last-child { margin-bottom: 0; }
+.cd-ans { font-weight: 900; color: #047857; font-size: .94rem; }
+.cd-mistake { padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(245, 158, 11, .35); background: rgba(254, 243, 199, .38); margin-bottom: 10px; }
+.cd-mistake:last-child { margin-bottom: 0; }
+.cd-trap { font-weight: 800; color: #92400E; margin-bottom: 4px; }
+.cd-fix { font-size: .9rem; color: var(--ink); }
+.cd-qitem { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cd-qitem:last-child { border-bottom: 0; padding-bottom: 0; }
+.cd-qopts { display: flex; flex-wrap: wrap; gap: 8px; }
+.cd-ok { background: #10B981 !important; color: #fff !important; border-color: #059669 !important; }
+.cd-try { background: #F59E0B !important; color: #fff !important; border-color: #D97706 !important; }
+html[data-theme="dark"] .cd-viz,
+html[data-theme="dark"] .cd-formula,
+html[data-theme="dark"] .cd-ex { background: rgba(15, 23, 42, .75); border-color: rgba(255, 255, 255, .09); }
+html[data-theme="dark"] .cd-fexpr { background: rgba(37, 99, 235, .2); color: #BAE6FD; }
+html[data-theme="dark"] .cd-step.ans { background: linear-gradient(135deg, rgba(37, 99, 235, .26), rgba(6, 182, 212, .18)); color: #E0F2FE; }
+html[data-theme="dark"] .cd-ans { color: #6EE7B7; }
+html[data-theme="dark"] .cd-mistake { background: rgba(69, 26, 3, .42); border-color: rgba(245, 158, 11, .35); }
+html[data-theme="dark"] .cd-trap { color: #FDE68A; }
+html[data-theme="dark"] .cd-search { background: rgba(15, 23, 42, .82); border-color: rgba(255, 255, 255, .12); color: #F1F5F9; }
+
 /* Class 3 toolbox (Dec 2026): tally marks, bead malas, number line labels */
 .jpic .jsvg.jtally { max-width: 260px; margin: 0 auto; }
 .jmala { align-items: center; }

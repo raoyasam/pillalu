@@ -395,6 +395,7 @@
   function setTitle(name, args) {
     var part = '';
     if (name === 'lesson' && args[0] && hasLesson(args[0])) part = L(D.lessons[args[0]].title);
+    else if (name === 'concepts') part = MB.lang === 'hi' ? 'कॉन्सेप्ट गाइड' : 'Concept Guides';
     else if (own(TITLES, name)) part = t(TITLES[name]);
     document.title = part ? part + ' · Pillalu Maths' : 'Pillalu · Maths';
   }
@@ -410,13 +411,14 @@
      Order matters: junior.js before middle.js before secondary.js (later files wrap earlier views). The service worker
      still keeps every file for offline use. */
   var LOADED = {}, LOADING = {};
-  var ORDER = ['data/lessons.json', 'js/junior.js', 'js/middle.js', 'js/secondary.js', 'js/scenes.js', 'js/widgets.js', 'js/tabs.js'];
+  var ORDER = ['data/lessons.json', 'data/concepts.json', 'js/junior.js', 'js/middle.js', 'js/secondary.js', 'js/scenes.js', 'js/widgets.js', 'js/tabs.js', 'js/concepts.js'];
   var JR = ['js/junior.js'], MID = ['js/middle.js'], SEC = ['js/middle.js', 'js/secondary.js'], DRAW = ['js/scenes.js', 'js/widgets.js'];
   var ALL = JR.concat(SEC);   // a chapter needs junior.js too (sound effects, warm-ups from Primary ideas); any chapter id may be Class 9-10
   var TAB = ['js/tabs.js'];   // Practice, Family, Me and the Class challenge
   var LES = ['data/lessons.json'];   // the Class 6+ hands-on lessons: only where a screen lists or opens them
+  var CON = ['data/concepts.json', 'js/concepts.js'];   // dedicated concept deep-dive pages + interactive SVG sandboxes
   var VIEW_NEEDS = { play: JR, learn: JR, stickers: JR, bridges: JR, mlearn: ALL.concat(LES), mplay: ALL, mistake: ALL, careers: SEC,
-    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB), gym: TAB, playground: ALL.concat(TAB), about: TAB, disclaimer: TAB, privacy: TAB };
+    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB), gym: TAB, playground: ALL.concat(TAB), about: TAB, disclaimer: TAB, privacy: TAB, concepts: CON, concept: CON };
   function loadScript(src) {
     if (LOADED[src]) return Promise.resolve();
     if (!LOADING[src]) LOADING[src] = new Promise(function (res, rej) {
@@ -437,7 +439,7 @@
   function loadOne(src) {
     if (/\.json$/.test(src)) {
       if (LOADED[src]) return Promise.resolve();
-      if (!LOADING[src]) LOADING[src] = getJSON(src).then(function (d) { if (src === 'data/lessons.json') D.lessons = d; LOADED[src] = 1; }, function (e) { delete LOADING[src]; throw e; });
+      if (!LOADING[src]) LOADING[src] = getJSON(src).then(function (d) { if (src === 'data/lessons.json') D.lessons = d; if (src === 'data/concepts.json') D.concepts = d; LOADED[src] = 1; }, function (e) { delete LOADING[src]; throw e; });
       return LOADING[src];
     }
     return loadScript(src);
@@ -447,6 +449,7 @@
       .then(function () { if (MB.defs) MB.defs(); });
   }
   var UNDER = { stickers: 'me', map: 'me', careers: 'me', learn: 'home', stuck: 'practice' };   // which tab a deeper screen belongs to
+  var lastCounted = null;
   function route() {
     var p = location.hash.replace(/^#\/?/, '').split('/');
     var need = needsFor(p[0] || 'home', state.cls);
@@ -477,6 +480,8 @@
     closeSheet(false); sheetOpener = null;
     main.innerHTML = '';
     try { VIEWS[name](main, p.slice(1)); } catch (err) { showProblem(err); return; }
+    if (MB.count && name !== lastCounted) { lastCounted = name; MB.count('v', { p: name, c: state.cls, l: MB.lang }); }   // screen name only, not the address or anything typed
+    if (MB.analytics && MB.analytics.trackScreen) { try { MB.analytics.trackScreen(); } catch (e) {} }   // Umami pageview for this hash route (cookieless; off when umamiId empty)
     if (MB.afterRoute) { try { MB.afterRoute(name, main); } catch (e) {} }   // e.g. the install banner (js/install.js), whatever drew the screen
     setTitle(name, p.slice(1));
     var tabs = tabsEl.querySelectorAll('a');
@@ -1251,10 +1256,12 @@
       MB.lang = state.lang || 'en'; document.documentElement.lang = MB.lang;
       renderChrome();
       window.addEventListener('hashchange', route);
-      // an NCERT PDF link with no internet: say so instead of opening a browser error page
+      // NCERT PDF or Exam Prep Karo with no internet: say so instead of a browser error page
       document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest && e.target.closest('a[href*="ncert.nic.in"]');
-        if (a && navigator.onLine === false) { e.preventDefault(); toast('pdf.off'); }
+        var a = e.target && e.target.closest && e.target.closest('a[href*="ncert.nic.in"], a[href*="examprepkaro.education.gov.in"]');
+        if (!a) return;
+        if (navigator.onLine === false) { e.preventDefault(); toast('pdf.off'); }
+        else if (MB.count) MB.count(a.href.indexOf('examprepkaro') >= 0 ? 'examprep' : 'pdf', { c: state.cls });
       });
       // another tab deleted the saved data (B-019): this tab must not write its old copy back
       window.addEventListener('storage', function (e) { if (e.storageArea === window.localStorage && (e.key === null || e.key === KEY) && e.newValue === null) erasedElsewhere(); });

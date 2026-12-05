@@ -1,0 +1,554 @@
+{
+  "_readme": "Pillalu Dedicated Concept Deep-Dive Pages (bilingual EN+HI, NCERT Classes 4-10, 100% offline).",
+  "concepts": [
+    {
+      "id": "fractions",
+      "branch": "numbers",
+      "icon": "🍕",
+      "classes": "Classes 4–7",
+      "ncert": "Ganita Prakash · Fractions",
+      "title": { "en": "Fractions & Operations", "hi": "भिन्न और उनकी संक्रियाएँ" },
+      "tagline": {
+        "en": "Understand equal parts, equivalent fractions, and how to add, subtract, multiply, and divide any two fractions.",
+        "hi": "बराबर हिस्से, समतुल्य भिन्न, और किन्हीं भी दो भिन्नों को जोड़ना, घटाना, गुणा और भाग करना समझें।"
+      },
+      "intuition": {
+        "en": "A fraction has two jobs: the bottom number (denominator) tells you the SIZE of each equal piece (how many pieces make 1 whole), and the top number (numerator) tells you HOW MANY of those pieces you have. You can only add or subtract pieces when they are the exact same size!",
+        "hi": "भिन्न के दो काम हैं: नीचे की संख्या (हर) बताती है कि हर बराबर टुकड़े का आकार क्या है (1 पूरे में कितने टुकड़े), और ऊपर की संख्या (अंश) बताती है कि तुम्हारे पास ऐसे कितने टुकड़े हैं। तुम टुकड़ों को तभी जोड़ या घटा सकते हो जब उनका आकार बिल्कुल बराबर हो!"
+      },
+      "formulas": [
+        { "expr": "a/b = (a × k) / (b × k)", "name": { "en": "Equivalent Fractions", "hi": "समतुल्य भिन्न" }, "note": { "en": "Multiply or divide top and bottom by the same non-zero number k.", "hi": "अंश और हर दोनों को एक ही संख्या k से गुणा या भाग करें।" } },
+        { "expr": "a/b ± c/d = (ad ± bc) / bd", "name": { "en": "Add / Subtract Fractions", "hi": "भिन्न जोड़ / घटाव" }, "note": { "en": "First make denominators equal (using LCM of b and d), then add or subtract tops.", "hi": "पहले हर बराबर करें (b और d का ल.स.), फिर अंश जोड़ें या घटाएँ।" } },
+        { "expr": "a/b × c/d = (a × c) / (b × d)", "name": { "en": "Multiply Fractions", "hi": "भिन्नों का गुणा" }, "note": { "en": "Multiply numerators together and denominators together; simplify by HCF.", "hi": "अंश को अंश से और हर को हर से गुणा करें; फिर सरल करें।" } },
+        { "expr": "a/b ÷ c/d = a/b × d/c", "name": { "en": "Divide Fractions", "hi": "भिन्नों का भाग" }, "note": { "en": "Keep the first fraction, flip the second (reciprocal), and multiply.", "hi": "पहली भिन्न वैसी ही रखें, दूसरी उलटें (व्युत्क्रम) और गुणा करें।" } }
+      ],
+      "examples": [
+        {
+          "q": { "en": "Add {2/3} + {1/4}", "hi": "{2/3} + {1/4} जोड़ो" },
+          "steps": [
+            { "en": "Find LCM of 3 and 4 → 12.", "hi": "3 और 4 का ल.स. = 12।" },
+            { "en": "Convert both: {2/3} = {8/12} and {1/4} = {3/12}.", "hi": "दोनों को बदलें: {2/3} = {8/12} और {1/4} = {3/12}।" },
+            { "en": "Add the numerators: (8 + 3) / 12 = {11/12}.", "hi": "अंश जोड़ें: (8 + 3) / 12 = {11/12}।" }
+          ],
+          "ans": { "en": "{11/12}", "hi": "{11/12}" }
+        },
+        {
+          "q": { "en": "Divide {3/4} ÷ {3/8}", "hi": "{3/4} ÷ {3/8} हल करो" },
+          "steps": [
+            { "en": "Flip the second fraction ({3/8} → {8/3}) and multiply.", "hi": "दूसरी भिन्न उलटें ({3/8} → {8/3}) और गुणा करें।" },
+            { "en": "{3/4} × {8/3} = {24/12}.", "hi": "{3/4} × {8/3} = {24/12}।" },
+            { "en": "Simplify: 24 ÷ 12 = 2.", "hi": "सरल करें: 24 ÷ 12 = 2।" }
+          ],
+          "ans": { "en": "2", "hi": "2" }
+        }
+      ],
+      "mistakes": [
+        {
+          "trap": { "en": "Adding denominators directly: {1/2} + {1/3} ≠ {2/5}", "hi": "हर सीधे जोड़ देना: {1/2} + {1/3} ≠ {2/5}" },
+          "fix": { "en": "{2/5} is actually LESS than {1/2}! Always make the piece size (denominator) equal first: {3/6} + {2/6} = {5/6}.", "hi": "{2/5} तो {1/2} से भी कम है! पहले हर बराबर करें: {3/6} + {2/6} = {5/6}।" }
+        },
+        {
+          "trap": { "en": "Flipping the first fraction when dividing", "hi": "भाग में पहली भिन्न उलट देना" },
+          "fix": { "en": "Only flip the divisor (the fraction AFTER the ÷ sign).", "hi": "केवल ÷ चिह्न के बाद वाली भिन्न (भाजक) को ही उलटें।" }
+        }
+      ],
+      "quiz": [
+        {
+          "q": { "en": "What is {1/2} + {1/4}?", "hi": "{1/2} + {1/4} कितना होगा?" },
+          "opts": ["{2/6}", "{3/4}", "{1/6}", "{2/4}"],
+          "a": 1,
+          "why": { "en": "{1/2} = {2/4}, and {2/4} + {1/4} = {3/4}.", "hi": "{1/2} = {2/4}, और {2/4} + {1/4} = {3/4}।" }
+        },
+        {
+          "q": { "en": "How many {1/4}-cup scoops fill {3/4} cup?", "hi": "{3/4} कप में {1/4} कप के कितने स्कूप आएँगे?" },
+          "opts": ["2", "3", "4", "12"],
+          "a": 1,
+          "why": { "en": "{3/4} ÷ {1/4} = 3 scoops.", "hi": "{3/4} ÷ {1/4} = 3 स्कूप।" }
+        }
+      ],
+      "links": [
+        { "href": "#/lesson/add_unlike", "label": { "en": "Hands-on: Adding Unlike Fractions", "hi": "इंटरैक्टिव पाठ: असमान भिन्नों का जोड़" } },
+        { "href": "#/lesson/div_frac", "label": { "en": "Hands-on: Dividing Fractions", "hi": "इंटरैक्टिव पाठ: भिन्नों का भाग" } },
+        { "href": "#/playground", "label": { "en": "Open Fraction Wall Playground", "hi": "भिन्न दीवार प्लेग्राउंड खोलो" } }
+      ]
+    },
+    {
+      "id": "integers",
+      "branch": "numbers",
+      "icon": "🌡️",
+      "classes": "Classes 6–7",
+      "ncert": "Ganita Prakash · Integers",
+      "title": { "en": "Integers & Negative Numbers", "hi": "पूर्णांक और ऋणात्मक संख्याएँ" },
+      "tagline": {
+        "en": "See positive and negative numbers as steps right or left on a number line — like lift floors or winter temperatures.",
+        "hi": "धनात्मक और ऋणात्मक संख्याओं को संख्या रेखा पर दाएँ-बाएँ कदमों की तरह समझें — जैसे लिफ्ट की मंज़िलें या तापमान।"
+      },
+      "intuition": {
+        "en": "Integers are all whole numbers plus their mirror opposites below zero (…, −3, −2, −1, 0, +1, +2, +3, …). Adding a positive moves RIGHT; adding a negative moves LEFT. Subtracting a negative means removing a debt — which pushes you RIGHT!",
+        "hi": "पूर्णांक वे सभी पूर्ण संख्याएँ और शून्य के नीचे उनके विपरीत अंक (…, −3, −2, −1, 0, +1, +2, +3, …) हैं। धनात्मक जोड़ने पर दाएँ जाते हैं; ऋणात्मक जोड़ने पर बाएँ। ऋणात्मक घटाना यानी कर्ज़ हटाना — जिससे आप दाएँ बढ़ते हैं!"
+      },
+      "formulas": [
+        { "expr": "a + (−b) = a − b", "name": { "en": "Adding a Negative", "hi": "ऋणात्मक जोड़ना" }, "note": { "en": "Move b steps to the LEFT on the number line.", "hi": "संख्या रेखा पर b कदम बाएँ जाएँ।" } },
+        { "expr": "a − (−b) = a + b", "name": { "en": "Subtracting a Negative", "hi": "ऋणात्मक घटाना" }, "note": { "en": "Two minus signs together flip direction → move b steps RIGHT.", "hi": "दो ऋण चिह्न मिलकर दिशा बदल देते हैं → b कदम दाएँ जाएँ।" } },
+        { "expr": "(+)×(−) = (−),  (−)×(−) = (+)", "name": { "en": "Sign Rules (× and ÷)", "hi": "गुणा और भाग के चिह्न नियम" }, "note": { "en": "Same signs give positive (+); different signs give negative (−).", "hi": "समान चिह्न धनात्मक (+) देते हैं; अलग चिह्न ऋणात्मक (−)।" } },
+        { "expr": "|−a| = a", "name": { "en": "Absolute Value", "hi": "निरपेक्ष मान" }, "note": { "en": "Distance from 0 — always zero or positive.", "hi": "0 से दूरी — हमेशा शून्य या धनात्मक।" } }
+      ],
+      "examples": [
+        {
+          "q": { "en": "Calculate (−4) + 7", "hi": "(−4) + 7 का मान निकालो" },
+          "steps": [
+            { "en": "Start at −4 on the number line.", "hi": "संख्या रेखा पर −4 से शुरू करें।" },
+            { "en": "Move 7 steps to the RIGHT (4 steps reach 0, then 3 more reach +3).", "hi": "7 कदम दाएँ चलें (4 कदम में 0, फिर 3 और कदम में +3)।" }
+          ],
+          "ans": { "en": "+3", "hi": "+3" }
+        },
+        {
+          "q": { "en": "Calculate 5 − (−3)", "hi": "5 − (−3) हल करो" },
+          "steps": [
+            { "en": "Subtracting −3 is the same as adding +3.", "hi": "−3 घटाना, +3 जोड़ने के बराबर है।" },
+            { "en": "5 + 3 = 8.", "hi": "5 + 3 = 8।" }
+          ],
+          "ans": { "en": "8", "hi": "8" }
+        }
+      ],
+      "mistakes": [
+        {
+          "trap": { "en": "Thinking −8 is greater than −3 because 8 > 3", "hi": "यह सोचना कि −8, −3 से बड़ा है क्योंकि 8 > 3" },
+          "fix": { "en": "On a number line, numbers to the RIGHT are always larger. −3°C is warmer than −8°C, so −3 > −8.", "hi": "संख्या रेखा पर दाईं ओर की संख्या हमेशा बड़ी होती है। −3°C, −8°C से ज़्यादा गर्म है, इसलिए −3 > −8।" }
+        },
+        {
+          "trap": { "en": "Confusing (−3) + (−4) with (−3) × (−4)", "hi": "(−3) + (−4) को (−3) × (−4) समझ लेना" },
+          "fix": { "en": "Adding two negatives goes further left: (−3) + (−4) = −7. Only multiplying/dividing two negatives gives +12!", "hi": "दो ऋणात्मक जोड़ने पर और बाएँ जाते हैं: −7। केवल गुणा/भाग में दो ऋण मिलकर +12 बनते हैं!" }
+        }
+      ],
+      "quiz": [
+        {
+          "q": { "en": "What is (−6) − (−2)?", "hi": "(−6) − (−2) कितना होगा?" },
+          "opts": ["−8", "−4", "+4", "+8"],
+          "a": 1,
+          "why": { "en": "−6 − (−2) = −6 + 2 = −4.", "hi": "−6 − (−2) = −6 + 2 = −4।" }
+        },
+        {
+          "q": { "en": "Which temperature is colder: −2°C or −9°C?", "hi": "कौन-सा तापमान ज़्यादा ठंडा है: −2°C या −9°C?" },
+          "opts": ["−2°C", "−9°C", "Both equal", "Cannot tell"],
+          "a": 1,
+          "why": { "en": "−9 is further left of 0, so −9°C is colder.", "hi": "−9 शून्य से ज़्यादा बाएँ है, इसलिए −9°C ज़्यादा ठंडा है।" }
+        }
+      ],
+      "links": [
+        { "href": "#/mlearn/m6_ch10", "label": { "en": "Class 6: The Other Side of Zero", "hi": "कक्षा 6: शून्य के दूसरी ओर" } },
+        { "href": "#/mlearn/m7_p2_ch1", "label": { "en": "Class 7: Operations with Integers", "hi": "कक्षा 7: पूर्णांकों की संक्रियाएँ" } }
+      ]
+    },
+    {
+      "id": "percentages",
+      "branch": "numbers",
+      "icon": "💯",
+      "classes": "Classes 6–8",
+      "ncert": "Comparing Quantities · Percentages",
+      "title": { "en": "Percentages, Discounts & GST", "hi": "प्रतिशत, छूट और जीएसटी" },
+      "tagline": {
+        "en": "Per-cent simply means 'out of 100'. Master exam scores, shop discounts, profit/loss, and mental shortcuts.",
+        "hi": "प्रतिशत का सीधा अर्थ है '100 में से'। परीक्षा के अंक, दुकान की छूट, लाभ-हानि और झटपट तरीके सीखें।"
+      },
+      "intuition": {
+        "en": "Think of a 100-square grid. 25% simply means 25 squares shaded out of 100 — which is the same as {1/4} or 0.25! Because 10% is always just dividing by 10, you can build almost any percentage mentally in seconds.",
+        "hi": "100 खानों की एक ग्रिड सोचो। 25% का मतलब है 100 में से 25 खाने रंगे हुए — यानी {1/4} या 0.25! चूँकि 10% निकालने के लिए बस 10 से भाग देना होता है, आप लगभग कोई भी प्रतिशत मन में निकाल सकते हैं।"
+      },
+      "formulas": [
+        { "expr": "x% of Y = (x / 100) × Y", "name": { "en": "Finding a Percentage", "hi": "प्रतिशत निकालना" }, "note": { "en": "Turn % into 'divided by 100', then multiply by the total Y.", "hi": "% को '/100' लिखें और कुल संख्या Y से गुणा करें।" } },
+        { "expr": "% = (Part / Whole) × 100", "name": { "en": "Marks / Fraction to %", "hi": "अंक या भिन्न से %" }, "note": { "en": "Example: 36 out of 40 = (36/40) × 100 = 90%.", "hi": "उदाहरण: 40 में से 36 = (36/40) × 100 = 90%।" } },
+        { "expr": "Sale Price = MP × (1 − d/100)", "name": { "en": "Discounted Price", "hi": "छूट के बाद मूल्य" }, "note": { "en": "A 20% discount means you pay 80% of the Marked Price (MP).", "hi": "20% छूट का मतलब है आप अंकित मूल्य का 80% देते हैं।" } },
+        { "expr": "% Change = (Change / Original) × 100", "name": { "en": "Percentage Increase / Decrease", "hi": "प्रतिशत वृद्धि / कमी" }, "note": { "en": "Always divide by the ORIGINAL value, never the new value!", "hi": "हमेशा मूल (पुराने) मान से भाग दें, नए मान से नहीं!" } }
+      ],
+      "examples": [
+        {
+          "q": { "en": "Find 15% of ₹400 mentally", "hi": "₹400 का 15% मन में निकालो" },
+          "steps": [
+            { "en": "10% of 400 = 400 ÷ 10 = ₹40.", "hi": "400 का 10% = 400 ÷ 10 = ₹40।" },
+            { "en": "5% is half of 10% = ₹20.", "hi": "5%, 10% का आधा है = ₹20।" },
+            { "en": "15% = 10% + 5% = 40 + 20 = ₹60.", "hi": "15% = 10% + 5% = 40 + 20 = ₹60।" }
+          ],
+          "ans": { "en": "₹60", "hi": "₹60" }
+        },
+        {
+          "q": { "en": "A ₹500 bag has a 20% discount. What do you pay?", "hi": "₹500 के बैग पर 20% छूट है। कितना देना होगा?" },
+          "steps": [
+            { "en": "Discount = 20% of 500 = (20/100) × 500 = ₹100.", "hi": "छूट = 500 का 20% = ₹100।" },
+            { "en": "Sale Price = 500 − 100 = ₹400.", "hi": "विक्रय मूल्य = 500 − 100 = ₹400।" }
+          ],
+          "ans": { "en": "₹400", "hi": "₹400" }
+        }
+      ],
+      "mistakes": [
+        {
+          "trap": { "en": "Thinking a 20% rise followed by a 20% drop returns to the start", "hi": "यह सोचना कि 20% बढ़कर 20% घटने पर वही संख्या वापस आएगी" },
+          "fix": { "en": "₹100 + 20% = ₹120. Now 20% of ₹120 is ₹24, leaving ₹96 — because the base changed!", "hi": "₹100 + 20% = ₹120। अब ₹120 का 20% = ₹24, तो बचे ₹96 — क्योंकि आधार बदल गया!" }
+        },
+        {
+          "trap": { "en": "Dividing by the new price instead of the original cost price", "hi": "पुराने क्रय मूल्य के बजाय नए मूल्य से भाग देना" },
+          "fix": { "en": "Profit % and Loss % are ALWAYS calculated on the Cost Price (CP).", "hi": "लाभ % और हानि % हमेशा क्रय मूल्य (CP) पर निकाले जाते हैं।" }
+        }
+      ],
+      "quiz": [
+        {
+          "q": { "en": "What is 25% of 80?", "hi": "80 का 25% कितना होगा?" },
+          "opts": ["15", "20", "25", "40"],
+          "a": 1,
+          "why": { "en": "25% = {1/4}, and 80 ÷ 4 = 20.", "hi": "25% = {1/4}, और 80 ÷ 4 = 20।" }
+        },
+        {
+          "q": { "en": "Ananya scored 18 out of 20. What is her percentage?", "hi": "अनन्या को 20 में से 18 अंक मिले। उसका प्रतिशत क्या है?" },
+          "opts": ["80%", "85%", "90%", "95%"],
+          "a": 2,
+          "why": { "en": "(18 / 20) × 100 = 18 × 5 = 90%.", "hi": "(18 / 20) × 100 = 18 × 5 = 90%।" }
+        }
+      ],
+      "links": [
+        { "href": "#/lesson/ratio_intro", "label": { "en": "Hands-on: Ratios & Balance", "hi": "इंटरैक्टिव पाठ: अनुपात और संतुलन" } },
+        { "href": "#/mlearn/m8_p1_ch7", "label": { "en": "Class 8: Proportional Reasoning", "hi": "कक्षा 8: समानुपातिक तर्क" } }
+      ]
+    },
+    {
+      "id": "linear-equations",
+      "branch": "algebra",
+      "icon": "⚖️",
+      "classes": "Classes 7–8",
+      "ncert": "Ganita Prakash · Simple Equations",
+      "title": { "en": "Linear Equations (Balance Scale)", "hi": "रैखिक समीकरण (तराज़ू नियम)" },
+      "tagline": {
+        "en": "Treat every equation like a balanced weighing scale: do the exact same operation to both sides until x stands alone.",
+        "hi": "हर समीकरण को संतुलित तराज़ू की तरह देखें: दोनों तरफ़ एक ही क्रिया करें जब तक x अकेला न बच जाए।"
+      },
+      "intuition": {
+        "en": "The '=' sign is not a command to compute — it is the centre pivot of a weighing scale! Both pans weigh the exact same amount. Whatever you add, subtract, multiply, or divide on the left pan, do the exact same to the right pan so it stays level.",
+        "hi": "'=' का निशान तराज़ू का बीच का काँटा है! दोनों पलड़ों का वज़न बिल्कुल बराबर है। बाएँ पलड़े में जो भी जोड़ें, घटाएँ, गुणा या भाग करें, ठीक वही दाएँ पलड़े में भी करें ताकि तराज़ू संतुलित रहे।"
+      },
+      "formulas": [
+        { "expr": "ax + b = c  ⇒  x = (c − b) / a", "name": { "en": "Standard Linear Equation", "hi": "मानक रैखिक समीकरण" }, "note": { "en": "Undo +/− first, then undo ×/÷ (reverse order of operations).", "hi": "पहले +/− हटाएँ, फिर ×/÷ हटाएँ।" } },
+        { "expr": "+ moves as −,  × moves as ÷", "name": { "en": "Transposition Rule", "hi": "पक्षांतरण नियम" }, "note": { "en": "Moving a term across '=' flips its operation to its inverse.", "hi": "'=' के पार जाने पर क्रिया अपने उल्टे रूप में बदल जाती है।" } },
+        { "expr": "Check: LHS = RHS", "name": { "en": "Always Verify Your Answer", "hi": "हमेशा उत्तर की जाँच करें" }, "note": { "en": "Plug your x back into the original equation to be 100% sure!", "hi": "अपना x वापस मूल समीकरण में रखकर 100% पुष्टि करें!" } }
+      ],
+      "examples": [
+        {
+          "q": { "en": "Solve 3x + 5 = 20", "hi": "3x + 5 = 20 हल करो" },
+          "steps": [
+            { "en": "Subtract 5 from both sides: 3x = 20 − 5 = 15.", "hi": "दोनों तरफ़ से 5 घटाएँ: 3x = 20 − 5 = 15।" },
+            { "en": "Divide both sides by 3: x = 15 ÷ 3 = 5.", "hi": "दोनों तरफ़ 3 से भाग दें: x = 15 ÷ 3 = 5।" },
+            { "en": "Check: 3(5) + 5 = 15 + 5 = 20 ✓", "hi": "जाँच: 3(5) + 5 = 15 + 5 = 20 ✓" }
+          ],
+          "ans": { "en": "x = 5", "hi": "x = 5" }
+        },
+        {
+          "q": { "en": "Solve 4x − 7 = 2x + 9", "hi": "4x − 7 = 2x + 9 हल करो" },
+          "steps": [
+            { "en": "Subtract 2x from both sides: 2x − 7 = 9.", "hi": "दोनों तरफ़ से 2x घटाएँ: 2x − 7 = 9।" },
+            { "en": "Add 7 to both sides: 2x = 16.", "hi": "दोनों तरफ़ 7 जोड़ें: 2x = 16।" },
+            { "en": "Divide by 2: x = 8.", "hi": "2 से भाग दें: x = 8।" }
+          ],
+          "ans": { "en": "x = 8", "hi": "x = 8" }
+        }
+      ],
+      "mistakes": [
+        {
+          "trap": { "en": "Forgetting to change sign when moving across '='", "hi": "'=' के पार ले जाते समय चिह्न बदलना भूल जाना" },
+          "fix": { "en": "In x − 4 = 10, adding 4 to both sides gives x = 10 + 4 = 14 (not 6!).", "hi": "x − 4 = 10 में दोनों तरफ़ 4 जोड़ने पर x = 10 + 4 = 14 आता है (6 नहीं!)।" }
+        },
+        {
+          "trap": { "en": "Dividing only ONE term instead of the whole side", "hi": "पूरी तरफ़ के बजाय केवल एक पद को भाग देना" },
+          "fix": { "en": "Clear standalone +/− numbers first before dividing by the coefficient of x.", "hi": "x के गुणांक से भाग देने से पहले अकेले +/− संख्याओं को हटाएँ।" }
+        }
+      ],
+      "quiz": [
+        {
+          "q": { "en": "Solve: 2x + 6 = 18", "hi": "हल करो: 2x + 6 = 18" },
+          "opts": ["x = 4", "x = 6", "x = 9", "x = 12"],
+          "a": 1,
+          "why": { "en": "2x = 18 − 6 = 12 → x = 6.", "hi": "2x = 18 − 6 = 12 → x = 6।" }
+        },
+        {
+          "q": { "en": "Solve: 5x − 3 = 22", "hi": "हल करो: 5x − 3 = 22" },
+          "opts": ["x = 3", "x = 4", "x = 5", "x = 6"],
+          "a": 2,
+          "why": { "en": "5x = 22 + 3 = 25 → x = 5.", "hi": "5x = 22 + 3 = 25 → x = 5।" }
+        }
+      ],
+      "links": [
+        { "href": "#/mlearn/m7_p1_ch4", "label": { "en": "Class 7: Expressions & Equations Lab", "hi": "कक्षा 7: व्यंजक और समीकरण लैब" } },
+        { "href": "#/mlearn/m8_p2_ch4", "label": { "en": "Class 8: Linear Equations", "hi": "कक्षा 8: रैखिक समीकरण" } }
+      ]
+    },
+    {
+      "id": "angles-triangles",
+      "branch": "geometry",
+      "icon": "📐",
+      "classes": "Classes 6–9",
+      "ncert": "Lines, Angles & Triangles",
+      "title": { "en": "Angles & Triangles", "hi": "कोण और त्रिभुज" },
+      "tagline": {
+        "en": "Explore why every triangle's angles always add to 180°, how to classify triangles, and parallel-line angle pairs.",
+        "hi": "जानें हर त्रिभुज के कोणों का योग हमेशा 180° क्यों होता है, त्रिभुजों के प्रकार और समांतर रेखाओं के कोण।"
+      },
+      "intuition": {
+        "en": "An angle measures TURN, not line length! Tear the three corners off any paper triangle and place them side by side — they ALWAYS form a perfectly straight line (180°), no matter how skinny or wide the triangle is.",
+        "hi": "कोण घुमाव (मोड़) को मापता है, रेखा की लंबाई को नहीं! किसी भी कागज़ के त्रिभुज के तीनों कोने फाड़कर साथ रखें — वे हमेशा एक सीधी रेखा (180°) बनाते हैं!"
+      },
+      "formulas": [
+        { "expr": "∠A + ∠B + ∠C = 180°", "name": { "en": "Angle Sum Property", "hi": "त्रिभुज का कोण योग गुण" }, "note": { "en": "True for EVERY flat triangle in the universe.", "hi": "हर समतल त्रिभुज के लिए सदैव सत्य।" } },
+        { "expr": "Exterior ∠ = Sum of 2 Opposite Interior ∠s", "name": { "en": "Exterior Angle Property", "hi": "बाह्य कोण गुण" }, "note": { "en": "Super fast shortcut in Class 7–9 exams!", "hi": "कक्षा 7–9 की परीक्षाओं के लिए झटपट नियम!" } },
+        { "expr": "Linear Pair: ∠1 + ∠2 = 180°", "name": { "en": "Angles on a Straight Line", "hi": "रैखिक युग्म" }, "note": { "en": "Two adjacent angles forming a straight line are supplementary.", "hi": "सीधी रेखा पर बने दो आसन्न कोण संपूरक होते हैं।" } },
+        { "expr": "a + b > c", "name": { "en": "Triangle Inequality", "hi": "त्रिभुज असमिका" }, "note": { "en": "Sum of any two sides must be strictly greater than the third side.", "hi": "किन्हीं भी दो भुजाओं का योग तीसरी भुजा से बड़ा होना चाहिए।" } }
+      ],
+      "examples": [
+        {
+          "q": { "en": "Two angles of a triangle are 55° and 75°. Find the third angle.", "hi": "त्रिभुज के दो कोण 55° और 75° हैं। तीसरा कोण बताओ।" },
+          "steps": [
+            { "en": "Add the two known angles: 55° + 75° = 130°.", "hi": "दोनों ज्ञात कोण जोड़ें: 55° + 75° = 130°।" },
+            { "en": "Subtract from 180°: 180° − 130° = 50°.", "hi": "180° में से घटाएँ: 180° − 130° = 50°।" }
+          ],
+          "ans": { "en": "50° (Acute triangle)", "hi": "50° (न्यूनकोण त्रिभुज)" }
+        },
+        {
+          "q": { "en": "Can sides 3 cm, 4 cm, and 8 cm form a triangle?", "hi": "क्या 3 cm, 4 cm और 8 cm से त्रिभुज बन सकता है?" },
+          "steps": [
+            { "en": "Check the two shortest sides: 3 + 4 = 7 cm.", "hi": "दो छोटी भुजाओं का योग: 3 + 4 = 7 cm।" },
+            { "en": "7 cm is NOT greater than 8 cm — the two short sticks can never meet!", "hi": "7 cm, 8 cm से बड़ा नहीं है — दोनों छोटी भुजाएँ कभी नहीं मिल सकतीं!" }
+          ],
+          "ans": { "en": "No", "hi": "नहीं" }
+        }
+      ],
+      "mistakes": [
+        {
+          "trap": { "en": "Thinking a bigger-drawn triangle has a larger angle sum", "hi": "यह सोचना कि बड़े त्रिभुज के कोणों का योग 180° से ज़्यादा होता है" },
+          "fix": { "en": "Scaling a triangle makes the sides longer, but the angles stay identical — still 180°!", "hi": "त्रिभुज बड़ा करने पर भुजाएँ लंबी होती हैं, कोण वही रहते हैं — योग हमेशा 180°!" }
+        },
+        {
+          "trap": { "en": "Mixing up Complementary (90°) and Supplementary (180°)", "hi": "पूरक (90°) और संपूरक (180°) में उलझना" },
+          "fix": { "en": "Memory trick: C comes before S in the alphabet, just like 90° comes before 180°!", "hi": "याद रखने की ट्रिक: C (90°) पहले आता है, S (180°) बाद में!" }
+        }
+      ],
+      "quiz": [
+        {
+          "q": { "en": "In a right triangle, one acute angle is 35°. What is the other acute angle?", "hi": "समकोण त्रिभुज में एक न्यून कोण 35° है। दूसरा न्यून कोण कितना होगा?" },
+          "opts": ["45°", "55°", "65°", "145°"],
+          "a": 1,
+          "why": { "en": "90° + 35° = 125°, and 180° − 125° = 55°.", "hi": "90° + 35° = 125°, और 180° − 125° = 55°।" }
+        },
+        {
+          "q": { "en": "Each angle of an equilateral triangle is…", "hi": "समबाहु त्रिभुज का प्रत्येक कोण कितना होता है?" },
+          "opts": ["45°", "60°", "90°", "120°"],
+          "a": 1,
+          "why": { "en": "180° ÷ 3 = 60°.", "hi": "180° ÷ 3 = 60°।" }
+        }
+      ],
+      "links": [
+        { "href": "#/mlearn/m7_p1_ch5", "label": { "en": "Class 7: Parallel & Intersecting Lines", "hi": "कक्षा 7: समांतर और प्रतिच्छेदी रेखाएँ" } },
+        { "href": "#/mlearn/m7_p1_ch7", "label": { "en": "Class 7: A Tale of Three Intersecting Lines", "hi": "कक्षा 7: त्रिभुज और कोण" } }
+      ]
+    },
+    {
+      "id": "perimeter-area",
+      "branch": "geometry",
+      "icon": "📏",
+      "classes": "Classes 5–10",
+      "ncert": "Perimeter, Area & Mensuration",
+      "title": { "en": "Perimeter & Area of 2D Shapes", "hi": "2D आकृतियों का परिमाप और क्षेत्रफल" },
+      "tagline": {
+        "en": "Perimeter is the fence around a field (in cm or m); Area is the grass covering the inside (in cm² or m²).",
+        "hi": "परिमाप खेत के चारों ओर की बाड़ है (cm या m में); क्षेत्रफल अंदर बिछी घास है (cm² या m² में)।"
+      },
+      "intuition": {
+        "en": "Never mix up perimeter and area again: imagine walking around the OUTSIDE edge of a playground — that total distance is Perimeter. Now imagine laying 1m × 1m square tiles to cover the INSIDE floor — that tile count is Area!",
+        "hi": "परिमाप और क्षेत्रफल कभी न उलझें: मैदान की बाहरी सीमा पर पैदल चलने की कुल दूरी परिमाप है। और अंदर फ़र्श पर 1m × 1m की कितनी टाइलें लगेंगी — वह क्षेत्रफल है!"
+      },
+      "formulas": [
+        { "expr": "Rectangle: P = 2(l + b),  A = l × b", "name": { "en": "Rectangle", "hi": "आयत" }, "note": { "en": "Square is a special rectangle where l = b = s → P = 4s, A = s².", "hi": "वर्ग में l = b = s → P = 4s, A = s²।" } },
+        { "expr": "Triangle: A = ½ × base × height", "name": { "en": "Triangle", "hi": "त्रिभुज" }, "note": { "en": "Every triangle is exactly half of a rectangle/parallelogram with the same base & height!", "hi": "हर त्रिभुज समान आधार और ऊँचाई वाले समांतर चतुर्भुज का ठीक आधा होता है!" } },
+        { "expr": "Circle: C = 2πr,  A = πr²", "name": { "en": "Circle (π ≈ 3.14 or 22/7)", "hi": "वृत्त (π ≈ 3.14 या 22/7)" }, "note": { "en": "r is radius (centre to edge); diameter d = 2r.", "hi": "r त्रिज्या है (केंद्र से किनारे तक); व्यास d = 2r।" } },
+        { "expr": "Parallelogram: A = base × height", "name": { "en": "Parallelogram", "hi": "समांतर चतुर्भुज" }, "note": { "en": "Use the PERPENDICULAR height, not the slanted side!", "hi": "हमेशा लंबवत ऊँचाई लें, तिरछी भुजा नहीं!" } }
+      ],
+      "examples": [
+        {
+          "q": { "en": "Find the area and perimeter of a 8 m × 5 m garden.", "hi": "8 m × 5 m बगीचे का क्षेत्रफल और परिमाप निकालो।" },
+          "steps": [
+            { "en": "Perimeter = 2 × (8 + 5) = 2 × 13 = 26 m.", "hi": "परिमाप = 2 × (8 + 5) = 2 × 13 = 26 m।" },
+            { "en": "Area = 8 × 5 = 40 m².", "hi": "क्षेत्रफल = 8 × 5 = 40 m²।" }
+          ],
+          "ans": { "en": "P = 26 m, A = 40 m²", "hi": "परिमाप = 26 m, क्षेत्रफल = 40 m²" }
+        },
+        {
+          "q": { "en": "Find the area of a circle with radius r = 7 cm (use π = 22/7).", "hi": "त्रिज्या r = 7 cm वाले वृत्त का क्षेत्रफल निकालो (π = 22/7)।" },
+          "steps": [
+            { "en": "A = πr² = (22/7) × 7 × 7.", "hi": "A = πr² = (22/7) × 7 × 7।" },
+            { "en": "Cancel one 7: 22 × 7 = 154 cm².", "hi": "एक 7 काटें: 22 × 7 = 154 cm²।" }
+          ],
+          "ans": { "en": "154 cm²", "hi": "154 cm²" }
+        }
+      ],
+      "mistakes": [
+        {
+          "trap": { "en": "Using the slanted side as height in a triangle or parallelogram", "hi": "त्रिभुज या समांतर चतुर्भुज में तिरछी भुजा को ऊँचाई मान लेना" },
+          "fix": { "en": "Height MUST be straight up at 90° (perpendicular) to the base.", "hi": "ऊँचाई हमेशा आधार पर 90° (सीधी लंबवत) होनी चाहिए।" }
+        },
+        {
+          "trap": { "en": "Using diameter instead of radius in A = πr²", "hi": "A = πr² में त्रिज्या के बजाय व्यास रख देना" },
+          "fix": { "en": "If diameter d = 14 cm, divide by 2 first to get radius r = 7 cm!", "hi": "यदि व्यास d = 14 cm है, तो पहले 2 से भाग देकर त्रिज्या r = 7 cm निकालें!" }
+        }
+      ],
+      "quiz": [
+        {
+          "q": { "en": "What is the area of a triangle with base 10 cm and height 6 cm?", "hi": "आधार 10 cm और ऊँचाई 6 cm वाले त्रिभुज का क्षेत्रफल क्या है?" },
+          "opts": ["16 cm²", "30 cm²", "60 cm²", "120 cm²"],
+          "a": 1,
+          "why": { "en": "A = ½ × 10 × 6 = 30 cm².", "hi": "A = ½ × 10 × 6 = 30 cm²।" }
+        },
+        {
+          "q": { "en": "If a square's side doubles (from 3 cm to 6 cm), its area becomes…", "hi": "यदि वर्ग की भुजा दोगुनी हो जाए (3 cm से 6 cm), तो क्षेत्रफल कितना गुना होगा?" },
+          "opts": ["2 times", "3 times", "4 times", "6 times"],
+          "a": 2,
+          "why": { "en": "3² = 9 cm² vs 6² = 36 cm² → 4 times bigger!", "hi": "3² = 9 cm² बनाम 6² = 36 cm² → 4 गुना बड़ा!" }
+        }
+      ],
+      "links": [
+        { "href": "#/mlearn/m6_ch6", "label": { "en": "Class 6: Perimeter & Area Lab", "hi": "कक्षा 6: परिमाप और क्षेत्रफल लैब" } },
+        { "href": "#/mlearn/s10_ch12", "label": { "en": "Class 10: Surface Areas & Volumes", "hi": "कक्षा 10: पृष्ठीय क्षेत्रफल और आयतन" } }
+      ]
+    },
+    {
+      "id": "pythagoras",
+      "branch": "geometry",
+      "icon": "🪜",
+      "classes": "Classes 7–10",
+      "ncert": "Right Triangles & Baudhāyana-Pythagoras",
+      "title": { "en": "Pythagoras (Baudhāyana) Theorem", "hi": "पाइथागोरस (बौधायन) प्रमेय" },
+      "tagline": {
+        "en": "In every right-angled triangle, the squares on the two shorter sides add up to the square on the longest side (hypotenuse).",
+        "hi": "हर समकोण त्रिभुज में दोनों छोटी भुजाओं के वर्गों का योग सबसे लंबी भुजा (कर्ण) के वर्ग के बराबर होता है।"
+      },
+      "intuition": {
+        "en": "Long before modern textbooks, Indian mathematician Baudhāyana (~800 BCE) noticed that if you build actual square tiles on the three sides of a 90° triangle, the two smaller squares ALWAYS fit exactly inside the biggest square on the slanted side (hypotenuse)!",
+        "hi": "प्राचीन भारतीय गणितज्ञ बौधायन (~800 ई.पू.) ने देखा कि 90° वाले त्रिभुज की तीनों भुजाओं पर बने वर्गों में दोनों छोटे वर्गों का क्षेत्रफल हमेशा सबसे बड़ी तिरछी भुजा (कर्ण) के वर्ग के ठीक बराबर होता है!"
+      },
+      "formulas": [
+        { "expr": "a² + b² = c²", "name": { "en": "Pythagoras / Baudhāyana Formula", "hi": "पाइथागोरस / बौधायन सूत्र" }, "note": { "en": "c is ALWAYS the hypotenuse (opposite the 90° right angle).", "hi": "c हमेशा कर्ण (90° कोण के सामने वाली सबसे लंबी भुजा) होती है।" } },
+        { "expr": "c = √(a² + b²)", "name": { "en": "Find Hypotenuse", "hi": "कर्ण निकालना" }, "note": { "en": "Use when both legs (base & height) are known.", "hi": "जब आधार और लंब दोनों ज्ञात हों।" } },
+        { "expr": "a = √(c² − b²)", "name": { "en": "Find a Missing Leg", "hi": "छोटी भुजा निकालना" }, "note": { "en": "Subtract when the hypotenuse c is already known!", "hi": "जब कर्ण c पहले से ज्ञात हो तो घटाएँ!" } },
+        { "expr": "(3,4,5), (5,12,13), (8,15,17)", "name": { "en": "Famous Pythagorean Triples", "hi": "प्रसिद्ध पाइथागोरस त्रिक" }, "note": { "en": "Memorising these saves huge time in exams and Olympiads!", "hi": "इन्हें याद रखने से परीक्षाओं में बहुत समय बचता है!" } }
+      ],
+      "examples": [
+        {
+          "q": { "en": "A ladder leans against a wall: foot is 6 m away, wall height is 8 m. How long is the ladder?", "hi": "एक सीढ़ी दीवार से टिकी है: आधार 6 m दूर है और दीवार 8 m ऊँची। सीढ़ी कितनी लंबी है?" },
+          "steps": [
+            { "en": "c² = 6² + 8² = 36 + 64 = 100.", "hi": "c² = 6² + 8² = 36 + 64 = 100।" },
+            { "en": "c = √100 = 10 m.", "hi": "c = √100 = 10 m।" }
+          ],
+          "ans": { "en": "10 m", "hi": "10 m" }
+        },
+        {
+          "q": { "en": "Hypotenuse is 13 cm and one side is 5 cm. Find the other side.", "hi": "कर्ण 13 cm और एक भुजा 5 cm है। दूसरी भुजा निकालो।" },
+          "steps": [
+            { "en": "a² = 13² − 5² = 169 − 25 = 144.", "hi": "a² = 13² − 5² = 169 − 25 = 144।" },
+            { "en": "a = √144 = 12 cm.", "hi": "a = √144 = 12 cm।" }
+          ],
+          "ans": { "en": "12 cm", "hi": "12 cm" }
+        }
+      ],
+      "mistakes": [
+        {
+          "trap": { "en": "Forgetting to take the square root at the end (writing c = 100 instead of 10)", "hi": "अंत में वर्गमूल लेना भूल जाना (10 के बजाय 100 लिख देना)" },
+          "fix": { "en": "a² + b² gives c², NOT c! Always take √ at the last step.", "hi": "a² + b² से c² मिलता है, c नहीं! अंतिम चरण में √ ज़रूर निकालें।" }
+        },
+        {
+          "trap": { "en": "Using a² + b² = c² on a non-right triangle", "hi": "बिना 90° वाले त्रिभुज पर यह सूत्र लगा देना" },
+          "fix": { "en": "Check that there is a 90° right angle first — the theorem works ONLY for right triangles.", "hi": "पहले जाँचें कि 90° कोण है या नहीं — यह प्रमेय केवल समकोण त्रिभुज पर लागू होता है।" }
+        }
+      ],
+      "quiz": [
+        {
+          "q": { "en": "A right triangle has legs 3 cm and 4 cm. What is its hypotenuse?", "hi": "समकोण त्रिभुज की भुजाएँ 3 cm और 4 cm हैं। कर्ण क्या होगा?" },
+          "opts": ["5 cm", "6 cm", "7 cm", "25 cm"],
+          "a": 0,
+          "why": { "en": "3² + 4² = 9 + 16 = 25 → √25 = 5 cm.", "hi": "3² + 4² = 9 + 16 = 25 → √25 = 5 cm।" }
+        },
+        {
+          "q": { "en": "Which set forms a right-angled triangle?", "hi": "इनमें से कौन-सा समूह समकोण त्रिभुज बनाता है?" },
+          "opts": ["2, 3, 4", "5, 12, 13", "4, 5, 6", "6, 7, 8"],
+          "a": 1,
+          "why": { "en": "5² + 12² = 25 + 144 = 169 = 13².", "hi": "5² + 12² = 25 + 144 = 169 = 13²।" }
+        }
+      ],
+      "links": [
+        { "href": "#/mlearn/m8_p2_ch2", "label": { "en": "Class 8: Ladder & Right Triangle Lab", "hi": "कक्षा 8: सीढ़ी और समकोण त्रिभुज लैब" } },
+        { "href": "#/mlearn/s10_ch9", "label": { "en": "Class 10: Applications of Trigonometry", "hi": "कक्षा 10: त्रिकोणमिति के अनुप्रयोग" } }
+      ]
+    },
+    {
+      "id": "quadratic-equations",
+      "branch": "algebra",
+      "icon": "📈",
+      "classes": "Class 10",
+      "ncert": "Class 10 · Ch 4 Quadratic Equations",
+      "title": { "en": "Quadratic Equations & Parabolas", "hi": "द्विघात समीकरण और परवलय" },
+      "tagline": {
+        "en": "Visualise ax² + bx + c = 0 as a smooth U-shaped parabola, check the discriminant D, and find roots step by step.",
+        "hi": "ax² + bx + c = 0 को U-आकार के परवलय के रूप में देखें, विविक्तकर D जाँचें और मूल चरण-दर-चरण निकालें।"
+      },
+      "intuition": {
+        "en": "Every quadratic y = ax² + bx + c draws a U-shaped curve (a parabola — like the arc of a thrown cricket ball!). The 'roots' of ax² + bx + c = 0 are simply the x-values where that curve crosses the ground (the x-axis)!",
+        "hi": "हर द्विघात y = ax² + bx + c एक U-आकार का वक्र (परवलय — जैसे उछाली गई क्रिकेट गेंद का रास्ता!) बनाता है। समीकरण के 'मूल' वे x-मान हैं जहाँ यह वक्र x-अक्ष (ज़मीन) को काटता है!"
+      },
+      "formulas": [
+        { "expr": "ax² + bx + c = 0   (a ≠ 0)", "name": { "en": "Standard Form", "hi": "मानक रूप" }, "note": { "en": "If a > 0 the U opens upward; if a < 0 it opens downward.", "hi": "यदि a > 0 तो U ऊपर खुलता है; a < 0 तो नीचे।" } },
+        { "expr": "D = b² − 4ac", "name": { "en": "Discriminant (Nature of Roots)", "hi": "विविक्तकर (मूलों की प्रकृति)" }, "note": { "en": "D > 0: 2 distinct real roots; D = 0: 2 equal roots; D < 0: no real roots.", "hi": "D > 0: 2 भिन्न वास्तविक मूल; D = 0: 2 बराबर मूल; D < 0: कोई वास्तविक मूल नहीं।" } },
+        { "expr": "x = (−b ± √D) / 2a", "name": { "en": "Quadratic Formula (Śrīdharācārya)", "hi": "द्विघात सूत्र (श्रीधराचार्य सूत्र)" }, "note": { "en": "Works on EVERY quadratic equation, even when factorising feels hard!", "hi": "हर द्विघात समीकरण पर काम करता है, भले गुणनखंड कठिन लगें!" } },
+        { "expr": "α + β = −b/a,   αβ = c/a", "name": { "en": "Sum & Product of Roots", "hi": "मूलों का योग और गुणनफल" }, "note": { "en": "Instant double-check after solving!", "hi": "हल करने के बाद तुरंत जाँच करने का तरीका!" } }
+      ],
+      "examples": [
+        {
+          "q": { "en": "Solve x² − 5x + 6 = 0", "hi": "x² − 5x + 6 = 0 हल करो" },
+          "steps": [
+            { "en": "Here a = 1, b = −5, c = 6. Discriminant D = (−5)² − 4(1)(6) = 25 − 24 = 1.", "hi": "यहाँ a = 1, b = −5, c = 6। D = (−5)² − 4(1)(6) = 25 − 24 = 1।" },
+            { "en": "x = (5 ± √1) / 2 = (5 + 1)/2 or (5 − 1)/2.", "hi": "x = (5 ± √1) / 2 = 6/2 या 4/2।" }
+          ],
+          "ans": { "en": "x = 3 or x = 2", "hi": "x = 3 या x = 2" }
+        },
+        {
+          "q": { "en": "Find the nature of roots of x² + 4x + 5 = 0", "hi": "x² + 4x + 5 = 0 के मूलों की प्रकृति बताओ" },
+          "steps": [
+            { "en": "D = b² − 4ac = 4² − 4(1)(5) = 16 − 20 = −4.", "hi": "D = 4² − 4(1)(5) = 16 − 20 = −4।" },
+            { "en": "Since D < 0, the parabola never touches the x-axis → no real roots.", "hi": "चूँकि D < 0 है, परवलय x-अक्ष को नहीं छूता → कोई वास्तविक मूल नहीं।" }
+          ],
+          "ans": { "en": "No real roots (D = −4 < 0)", "hi": "कोई वास्तविक मूल नहीं (D = −4 < 0)" }
+        }
+      ],
+      "mistakes": [
+        {
+          "trap": { "en": "Writing −b² instead of (−b)² when b is negative", "hi": "b ऋणात्मक होने पर (−b)² के बजाय −b² लिखना" },
+          "fix": { "en": "If b = −5, then b² = (−5) × (−5) = +25 (always positive!).", "hi": "यदि b = −5 है, तो b² = (−5) × (−5) = +25 (हमेशा धनात्मक!)।" }
+        },
+        {
+          "trap": { "en": "Forgetting to divide the ENTIRE numerator (−b ± √D) by 2a", "hi": "पूरे अंश (−b ± √D) को 2a से भाग देना भूलना" },
+          "fix": { "en": "Both −b AND ±√D sit on top of the fraction bar over 2a.", "hi": "−b और ±√D दोनों ही 2a के ऊपर हैं।" }
+        }
+      ],
+      "quiz": [
+        {
+          "q": { "en": "If D = b² − 4ac = 0, how many real roots does the quadratic have?", "hi": "यदि D = b² − 4ac = 0 हो, तो द्विघात समीकरण के मूल कैसे होंगे?" },
+          "opts": ["No real roots", "Two equal real roots", "Two unequal roots", "Infinite roots"],
+          "a": 1,
+          "why": { "en": "When D = 0, x = (−b ± 0)/2a gives two equal real roots.", "hi": "जब D = 0 हो, तो x = −b/2a के दो बराबर वास्तविक मूल मिलते हैं।" }
+        },
+        {
+          "q": { "en": "What are the roots of x² − 9 = 0?", "hi": "x² − 9 = 0 के मूल क्या हैं?" },
+          "opts": ["x = 3 only", "x = 3 and −3", "x = 9 and −9", "No real roots"],
+          "a": 1,
+          "why": { "en": "Both (+3)² = 9 and (−3)² = 9!", "hi": "(+3)² = 9 और (−3)² = 9 दोनों सही हैं!" }
+        }
+      ],
+      "links": [
+        { "href": "#/mlearn/s10_ch4", "label": { "en": "Class 10 Ch 4: Quadratic Equations Quiz", "hi": "कक्षा 10 अध्याय 4: द्विघात समीकरण क्विज़" } },
+        { "href": "#/mlearn/s10_ch2", "label": { "en": "Class 10 Ch 2: Polynomials", "hi": "कक्षा 10 अध्याय 2: बहुपद" } }
+      ]
+    }
+  ]
+}
