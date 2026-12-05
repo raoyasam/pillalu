@@ -396,8 +396,9 @@
     var part = '';
     if (name === 'lesson' && args[0] && hasLesson(args[0])) part = L(D.lessons[args[0]].title);
     else if (name === 'concepts') part = MB.lang === 'hi' ? 'कॉन्सेप्ट गाइड' : 'Concept Guides';
+    else if (name === 'science') part = MB.lang === 'hi' ? 'विज्ञान' : 'Science';
     else if (own(TITLES, name)) part = t(TITLES[name]);
-    document.title = part ? part + ' · Pillalu Maths' : 'Pillalu · Maths';
+    document.title = part ? part + ' · Pillalu' : 'Pillalu — NCERT Bridge Learning';
   }
   /* A crash on one screen must never leave a blank page or a wrong "needs a web server" message. */
   function showProblem() {
@@ -411,14 +412,15 @@
      Order matters: junior.js before middle.js before secondary.js (later files wrap earlier views). The service worker
      still keeps every file for offline use. */
   var LOADED = {}, LOADING = {};
-  var ORDER = ['data/lessons.json', 'data/concepts.json', 'js/junior.js', 'js/middle.js', 'js/secondary.js', 'js/scenes.js', 'js/widgets.js', 'js/tabs.js', 'js/concepts.js'];
+  var ORDER = ['data/lessons.json', 'data/concepts.json', 'data/science.json', 'js/junior.js', 'js/middle.js', 'js/secondary.js', 'js/scenes.js', 'js/widgets.js', 'js/tabs.js', 'js/concepts.js', 'js/science.js'];
   var JR = ['js/junior.js'], MID = ['js/middle.js'], SEC = ['js/middle.js', 'js/secondary.js'], DRAW = ['js/scenes.js', 'js/widgets.js'];
   var ALL = JR.concat(SEC);   // a chapter needs junior.js too (sound effects, warm-ups from Primary ideas); any chapter id may be Class 9-10
   var TAB = ['js/tabs.js'];   // Practice, Family, Me and the Class challenge
   var LES = ['data/lessons.json'];   // the Class 6+ hands-on lessons: only where a screen lists or opens them
   var CON = ['data/concepts.json', 'js/concepts.js'];   // dedicated concept deep-dive pages + interactive SVG sandboxes
+  var SCI = ['data/science.json', 'js/science.js'];     // Pillalu Science (Classes 6-10) bridge modules & interactive SVG labs
   var VIEW_NEEDS = { play: JR, learn: JR, stickers: JR, bridges: JR, mlearn: ALL.concat(LES), mplay: ALL, mistake: ALL, careers: SEC,
-    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB), gym: TAB, playground: ALL.concat(TAB), about: TAB, disclaimer: TAB, privacy: TAB, concepts: CON, concept: CON };
+    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB), gym: TAB, playground: ALL.concat(TAB), about: TAB, disclaimer: TAB, privacy: TAB, concepts: CON, concept: CON, science: SCI };
   function loadScript(src) {
     if (LOADED[src]) return Promise.resolve();
     if (!LOADING[src]) LOADING[src] = new Promise(function (res, rej) {
@@ -439,7 +441,7 @@
   function loadOne(src) {
     if (/\.json$/.test(src)) {
       if (LOADED[src]) return Promise.resolve();
-      if (!LOADING[src]) LOADING[src] = getJSON(src).then(function (d) { if (src === 'data/lessons.json') D.lessons = d; if (src === 'data/concepts.json') D.concepts = d; LOADED[src] = 1; }, function (e) { delete LOADING[src]; throw e; });
+      if (!LOADING[src]) LOADING[src] = getJSON(src).then(function (d) { if (src === 'data/lessons.json') D.lessons = d; if (src === 'data/concepts.json') D.concepts = d; if (src === 'data/science.json') D.science = d; LOADED[src] = 1; }, function (e) { delete LOADING[src]; throw e; });
       return LOADING[src];
     }
     return loadScript(src);

@@ -2,7 +2,7 @@
    Strategy:
    - Audio clips (/audio/*): cache-first in a persistent cache that survives app updates (capped at 250 clips).
    - App shell & data: network with a 3-second timeout, falling back immediately to cache (fast on flaky 2G/3G). */
-var CACHE = 'mathbridge-v45';
+var CACHE = 'mathbridge-v46';
 var AUDIO_CACHE = 'mathbridge-audio-v2';   /* bumped Dec 2026: energetic female rate; male clips retired */
 var MAX_AUDIO = 250;
 /* Precache the shell only. Stage JS/JSON (junior/middle/secondary/learn) and voice clips load on demand

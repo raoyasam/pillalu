@@ -1,0 +1,445 @@
+{
+  "_readme": "Pillalu Science (Classes 6-10, NCERT Curiosity & Science) — Bridge-mapped concepts, interactive SVG labs, and bilingual quizzes.",
+  "topics": [
+    {
+      "id": "states-of-matter",
+      "branch": "chemistry",
+      "icon": "🧊",
+      "cls": [6, 7, 9],
+      "classes": "Classes 6–9",
+      "ncert": "Curiosity · Journey Through States of Water",
+      "title": { "en": "States of Matter & Temperature", "hi": "पदार्थ की अवस्थाएँ और तापमान" },
+      "tagline": {
+        "en": "Watch how heating gives particles energy to break free — turning solid ice into flowing water and invisible steam.",
+        "hi": "देखें कि गर्म करने पर कणों को ऊर्जा कैसे मिलती है — ठोस बर्फ़ से बहता पानी और भाप बनना।"
+      },
+      "bridge": [
+        { "cls": "Class 5", "label": { "en": "Ice melts in sun", "hi": "धूप में बर्फ़ पिघलना" } },
+        { "cls": "Class 6", "label": { "en": "Solid, Liquid, Gas", "hi": "ठोस, द्रव, गैस" } },
+        { "cls": "Class 9", "label": { "en": "Kinetic Particle Model", "hi": "कण गतिज सिद्धांत" } }
+      ],
+      "bigIdea": {
+        "en": "All matter is made of tiny moving particles. In a SOLID they sit tightly packed and vibrate in place; in a LIQUID they slide past each other; in a GAS they zoom freely in every direction. Temperature simply measures how fast those particles are moving!",
+        "hi": "हर पदार्थ सूक्ष्म गतिमान कणों से बना है। ठोस (Solid) में कण कसकर बँधे होते हैं और अपनी जगह काँपते हैं; द्रव (Liquid) में वे एक-दूसरे पर फिसलते हैं; गैस (Gas) में वे चारों ओर तेज़ी से उड़ते हैं। तापमान बताता है कि कण कितनी तेज़ी से हिल रहे हैं!"
+      },
+      "realLife": {
+        "en": "Why does a cold steel tumbler of nimbu-paani get water droplets on the OUTSIDE? Invisible water vapour (gas) in warm room air cools down on the cold steel and condenses into liquid drops!",
+        "hi": "ठंडे नींबू-पानी के स्टील गिलास के बाहर पानी की बूँदें कहाँ से आती हैं? कमरे की हवा में छिपी जलवाष्प (गैस) ठंडे गिलास से टकराकर द्रव बूँदों में बदल (संघनन) जाती है!"
+      },
+      "facts": [
+        { "en": "Water freezes/melts at 0°C and boils at 100°C (at sea level).", "hi": "पानी 0°C पर जमता/पिघलता है और 100°C पर उबलता है।" },
+        { "en": "Evaporation happens at ANY temperature (wet clothes dry even at 25°C!).", "hi": "वाष्पीकरण किसी भी तापमान पर होता है (गीले कपड़े 25°C पर भी सूखते हैं!)।" },
+        { "en": "Sublimation skips the liquid stage (like camphor / kapoor turning straight into gas).", "hi": "ऊर्ध्वपातन में ठोस सीधे गैस बनता है (जैसे कपूर)।" }
+      ],
+      "mistake": {
+        "trap": { "en": "Thinking water only evaporates when it boils at 100°C", "hi": "यह सोचना कि पानी केवल 100°C पर उबलने से ही भाप बनता है" },
+        "fix": { "en": "Boiling happens throughout the whole liquid at 100°C, but evaporation happens gently from the surface at EVERY temperature!", "hi": "उबलना 100°C पर पूरे पानी में होता है, जबकि वाष्पीकरण हर तापमान पर सतह से धीरे-धीरे होता है!" }
+      },
+      "quiz": [
+        {
+          "q": { "en": "At 25°C (room temperature), what state is pure water in?", "hi": "25°C (कमरे के तापमान) पर शुद्ध पानी किस अवस्था में होता है?" },
+          "opts": ["Solid (ice)", "Liquid (water)", "Gas (steam)", "Plasma"],
+          "a": 1,
+          "why": { "en": "25°C is between 0°C (freezing) and 100°C (boiling), so water is a liquid.", "hi": "25°C, 0°C और 100°C के बीच है, इसलिए पानी द्रव है।" }
+        },
+        {
+          "q": { "en": "Which process turns solid camphor (kapoor) directly into gas?", "hi": "कपूर का ठोस से सीधे गैस बनना क्या कहलाता है?" },
+          "opts": ["Melting", "Condensation", "Sublimation", "Freezing"],
+          "a": 2,
+          "why": { "en": "Sublimation is changing directly from solid to gas without becoming liquid.", "hi": "ठोस से सीधे गैस बनने को ऊर्ध्वपातन (Sublimation) कहते हैं।" }
+        },
+        {
+          "q": { "en": "In which state do particles move fastest and spread to fill the entire container?", "hi": "किस अवस्था में कण सबसे तेज़ चलते हैं और पूरे बर्तन में फैल जाते हैं?" },
+          "opts": ["Solid", "Liquid", "Gas", "All move equally"],
+          "a": 2,
+          "why": { "en": "Gas particles have the highest energy and weakest attraction between them.", "hi": "गैस के कणों में सबसे अधिक ऊर्जा होती है और वे आज़ादी से फैलते हैं।" }
+        }
+      ]
+    },
+    {
+      "id": "light-reflection",
+      "branch": "physics",
+      "icon": "🔦",
+      "cls": [6, 7, 8, 10],
+      "classes": "Classes 6–10",
+      "ncert": "Light, Shadows & Reflection",
+      "title": { "en": "Light & Laws of Reflection", "hi": "प्रकाश और परावर्तन के नियम" },
+      "tagline": {
+        "en": "Bounce a live light ray off a mirror and see why the angle in ALWAYS equals the angle out (∠i = ∠r).",
+        "hi": "दर्पण पर प्रकाश किरण डालें और देखें कि आपतन कोण हमेशा परावर्तन कोण के बराबर (∠i = ∠r) क्यों होता है।"
+      },
+      "bridge": [
+        { "cls": "Class 6", "label": { "en": "Shadows & straight rays", "hi": "छाया और सीधी किरण" } },
+        { "cls": "Class 8", "label": { "en": "Plane mirror: ∠i = ∠r", "hi": "समतल दर्पण: ∠i = ∠r" } },
+        { "cls": "Class 10", "label": { "en": "Curved mirrors & lenses", "hi": "गोलीय दर्पण और लेंस" } }
+      ],
+      "bigIdea": {
+        "en": "Light travels in straight lines at 3,00,000 km/s. When a ray hits a smooth mirror, draw an imaginary 90° dotted line called the NORMAL. The angle between the incoming ray and the Normal (∠i) is ALWAYS equal to the reflected angle (∠r)!",
+        "hi": "प्रकाश 3,00,000 km/s की गति से सीधी रेखा में चलता है। जब किरण चिकने दर्पण से टकराती है, तो 90° पर एक काल्पनिक 'अभिलंब' (Normal) खींचते हैं। आपतन कोण (∠i) हमेशा परावर्तन कोण (∠r) के बराबर होता है!"
+      },
+      "realLife": {
+        "en": "Why is 'AMBULANCE' printed backwards on the front of an ambulance? A plane mirror flips left and right (lateral inversion), so drivers ahead read 'AMBULANCE' correctly in their rear-view mirror!",
+        "hi": "एम्बुलेंस के सामने 'AMBULANCE' उल्टा क्यों लिखा होता है? समतल दर्पण बायाँ-दायाँ उलट देता है (पार्श्व परावर्तन), जिससे आगे चल रहे चालक को शीशे में यह सीधा पढ़ा जाता है!"
+      },
+      "facts": [
+        { "en": "First Law: Angle of incidence (∠i) = Angle of reflection (∠r).", "hi": "पहला नियम: आपतन कोण (∠i) = परावर्तन कोण (∠r)।" },
+        { "en": "Second Law: Incident ray, Normal, and Reflected ray all lie in the same flat plane.", "hi": "दूसरा नियम: आपतित किरण, अभिलंब और परावर्तित किरण एक ही तल में होते हैं।" },
+        { "en": "If light hits straight down along the Normal (∠i = 0°), it bounces straight back (∠r = 0°).", "hi": "यदि किरण अभिलंब पर सीधी (0°) पड़े, तो वह ठीक उसी रास्ते वापस लौटती है।" }
+      ],
+      "mistake": {
+        "trap": { "en": "Measuring ∠i from the mirror surface instead of from the Normal", "hi": "कोण ∠i को अभिलंब के बजाय दर्पण की सतह से मापना" },
+        "fix": { "en": "Always measure ∠i and ∠r from the 90° NORMAL! If a ray is 30° from the mirror, then ∠i = 90° − 30° = 60°.", "hi": "हमेशा 90° वाले अभिलंब से कोण मापें! यदि किरण दर्पण से 30° पर है, तो ∠i = 90° − 30° = 60° होगा।" }
+      },
+      "quiz": [
+        {
+          "q": { "en": "If a light ray strikes a mirror at an angle of incidence ∠i = 35°, what is ∠r?", "hi": "यदि आपतन कोण ∠i = 35° है, तो परावर्तन कोण ∠r कितना होगा?" },
+          "opts": ["35°", "55°", "70°", "90°"],
+          "a": 0,
+          "why": { "en": "By the law of reflection, ∠r = ∠i = 35°.", "hi": "परावर्तन के नियम से ∠r = ∠i = 35°।" }
+        },
+        {
+          "q": { "en": "A ray makes an angle of 20° with the MIRROR surface. What is the angle of incidence ∠i?", "hi": "एक किरण दर्पण की सतह से 20° का कोण बनाती है। आपतन कोण ∠i क्या होगा?" },
+          "opts": ["20°", "40°", "70°", "160°"],
+          "a": 2,
+          "why": { "en": "The Normal is at 90° to the mirror, so ∠i = 90° − 20° = 70°.", "hi": "अभिलंब दर्पण से 90° पर होता है, इसलिए ∠i = 90° − 20° = 70°।" }
+        },
+        {
+          "q": { "en": "What is the left-right reversal seen in a plane mirror called?", "hi": "समतल दर्पण में बाएँ-दाएँ के उलट जाने को क्या कहते हैं?" },
+          "opts": ["Refraction", "Lateral inversion", "Dispersion", "Diffraction"],
+          "a": 1,
+          "why": { "en": "Plane mirrors cause lateral inversion (left appears right).", "hi": "इसे पार्श्व परावर्तन (Lateral inversion) कहते हैं।" }
+        }
+      ]
+    },
+    {
+      "id": "electric-circuits",
+      "branch": "physics",
+      "icon": "💡",
+      "cls": [6, 7, 10],
+      "classes": "Classes 6–10",
+      "ncert": "Electricity, Circuits & Ohm’s Law",
+      "title": { "en": "Electric Circuits & Ohm’s Law", "hi": "विद्युत परिपथ और ओम का नियम" },
+      "tagline": {
+        "en": "Flip the switch, change battery voltage and resistance, and see current I = V / R light up the bulb live.",
+        "hi": "स्विच दबाएँ, वोल्टेज और प्रतिरोध बदलें, और धारा I = V / R से बल्ब को लाइव जलते देखें।"
+      },
+      "bridge": [
+        { "cls": "Class 6", "label": { "en": "Closed loop & switch", "hi": "बंद परिपथ और स्विच" } },
+        { "cls": "Class 7", "label": { "en": "Heating & fuse", "hi": "तापीय प्रभाव और फ्यूज़" } },
+        { "cls": "Class 10", "label": { "en": "Ohm’s Law: V = I × R", "hi": "ओम का नियम: V = I × R" } }
+      ],
+      "bigIdea": {
+        "en": "Think of electricity like water in a pipe: Voltage (V) is the battery's PUSH, Resistance (R) is how NARROW the pipe is, and Current (I) is how fast charge FLOWS. More push (V) means more flow; more resistance (R) slows flow down: I = V / R!",
+        "hi": "बिजली को पाइप में पानी जैसा समझें: वोल्टेज (V) बैटरी का धक्का है, प्रतिरोध (R) पाइप की संकीर्णता है, और धारा (I) आवेश का बहाव है। ज़्यादा धक्का = ज़्यादा बहाव; ज़्यादा प्रतिरोध = कम बहाव: I = V / R!"
+      },
+      "realLife": {
+        "en": "Home appliances are wired in PARALLEL, not series — so if your bedroom tube-light fuses, your ceiling fan and fridge keep working without stopping!",
+        "hi": "घर के उपकरण समांतर क्रम (Parallel) में जुड़े होते हैं — ताकि एक बल्ब फ्यूज़ होने पर पंखा या फ्रिज बंद न हो!"
+      },
+      "facts": [
+        { "en": "Ohm’s Law: V = I × R (Volts = Amperes × Ohms).", "hi": "ओम का नियम: V = I × R (वोल्ट = एम्पीयर × ओम)।" },
+        { "en": "Current flows ONLY when the circuit forms an unbroken closed loop.", "hi": "विद्युत धारा तभी बहती है जब परिपथ पूरी तरह बंद हो।" },
+        { "en": "Conductors (copper, aluminium) let current flow; Insulators (rubber, plastic) block it for safety.", "hi": "चालक (ताँबा, एल्युमिनियम) धारा बहने देते हैं; कुचालक (रबर, प्लास्टिक) सुरक्षा के लिए इसे रोकते हैं।" }
+      ],
+      "mistake": {
+        "trap": { "en": "Thinking a battery 'uses up' current so less comes back to the negative terminal", "hi": "यह सोचना कि बल्ब धारा को खा जाता है और वापस कम धारा लौटती है" },
+        "fix": { "en": "In a single loop, the exact same current flows everywhere — the bulb uses ENERGY, not the electrons themselves!", "hi": "एक ही लूप में हर जगह बराबर धारा बहती है — बल्ब केवल ऊर्जा उपयोग करता है, इलेक्ट्रॉन नहीं!" }
+      },
+      "quiz": [
+        {
+          "q": { "en": "A 12 V battery connects to a 4 Ω resistor. What is the current I?", "hi": "12 V बैटरी 4 Ω प्रतिरोध से जुड़ी है। धारा I कितनी होगी?" },
+          "opts": ["2 A", "3 A", "8 A", "48 A"],
+          "a": 1,
+          "why": { "en": "I = V / R = 12 / 4 = 3 A.", "hi": "I = V / R = 12 / 4 = 3 A।" }
+        },
+        {
+          "q": { "en": "What happens to current if you double the resistance while keeping voltage the same?", "hi": "वोल्टेज समान रखकर प्रतिरोध दोगुना करने पर धारा पर क्या असर होगा?" },
+          "opts": ["Doubles", "Becomes half", "Stays the same", "Becomes zero"],
+          "a": 1,
+          "why": { "en": "Current is inversely proportional to resistance (I = V / R), so doubling R halves I.", "hi": "धारा प्रतिरोध के व्युत्क्रमानुपाती है, इसलिए R दोगुना होने पर धारा आधी हो जाती है।" }
+        },
+        {
+          "q": { "en": "Which material is used to coat electric wires for safety?", "hi": "सुरक्षा के लिए बिजली के तारों पर किसकी परत चढ़ाई जाती है?" },
+          "opts": ["Copper", "Iron", "PVC Plastic (insulator)", "Silver"],
+          "a": 2,
+          "why": { "en": "Plastic/rubber is an insulator that prevents electric shocks.", "hi": "प्लास्टिक/रबर कुचालक है जो करंट से बचाता है।" }
+        }
+      ]
+    },
+    {
+      "id": "photosynthesis",
+      "branch": "biology",
+      "icon": "🌿",
+      "cls": [6, 7, 10],
+      "classes": "Classes 6–10",
+      "ncert": "Nutrition in Plants & Life Processes",
+      "title": { "en": "Photosynthesis (How Plants Cook Food)", "hi": "प्रकाश संश्लेषण (पौधे भोजन कैसे बनाते हैं)" },
+      "tagline": {
+        "en": "Adjust sunlight and water to see how green leaves convert CO₂ and water into glucose and fresh oxygen.",
+        "hi": "धूप और पानी बदलकर देखें कि हरी पत्तियाँ CO₂ और पानी से ग्लूकोज़ और ऑक्सीजन कैसे बनाती हैं।"
+      },
+      "bridge": [
+        { "cls": "Class 6", "label": { "en": "Leaf, roots & stomata", "hi": "पत्ती, जड़ और रंध्र" } },
+        { "cls": "Class 7", "label": { "en": "Chlorophyll + sunlight", "hi": "क्लोरोफिल + सूर्य प्रकाश" } },
+        { "cls": "Class 10", "label": { "en": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂", "hi": "संतुलित रासायनिक समीकरण" } }
+      ],
+      "bigIdea": {
+        "en": "Leaves are nature’s solar kitchens! Roots pull up water (H₂O), tiny leaf pores called STOMATA breathe in carbon dioxide (CO₂), and green CHLOROPHYLL traps sunlight to cook glucose (food) while releasing life-giving oxygen (O₂).",
+        "hi": "पत्तियाँ प्रकृति की सौर रसोई हैं! जड़ें पानी (H₂O) खींचती हैं, पत्तियों के सूक्ष्म छिद्र (रंध्र / Stomata) हवा से CO₂ लेते हैं, और हरा क्लोरोफिल धूप पकड़कर ग्लूकोज़ बनाता है व ऑक्सीजन (O₂) छोड़ता है।"
+      },
+      "realLife": {
+        "en": "Every roti, mango, dal, and breath of oxygen on Earth traces straight back to photosynthesis — plants are the primary producers at the base of every food chain!",
+        "hi": "धरती की हर रोटी, आम, दाल और हमारी हर साँस की ऑक्सीजन सीधे प्रकाश संश्लेषण की देन है!"
+      },
+      "facts": [
+        { "en": "Balanced equation: 6CO₂ + 6H₂O + Sunlight → C₆H₁₂O₆ (Glucose) + 6O₂.", "hi": "समीकरण: 6CO₂ + 6H₂O + सूर्य प्रकाश → C₆H₁₂O₆ (ग्लूकोज़) + 6O₂।" },
+        { "en": "Extra glucose is stored in leaves, potatoes, and rice as STARCH (turns blue-black with iodine!).", "hi": "अतिरिक्त ग्लूकोज़ स्टार्च (मंड) के रूप में जमा होता है (आयोडीन से नीला-काला हो जाता है!)।" },
+        { "en": "Guard cells open and close stomata to save water on hot afternoons.", "hi": "द्वार कोशिकाएँ गर्म दोपहर में पानी बचाने के लिए रंध्रों को बंद कर देती हैं।" }
+      ],
+      "mistake": {
+        "trap": { "en": "Thinking plants only release oxygen and never respire (breathe)", "hi": "यह सोचना कि पौधे कभी श्वसन (साँस लेना) नहीं करते" },
+        "fix": { "en": "Plants respire 24 hours a day (using O₂), just like us! During daytime, photosynthesis produces FAR more O₂ than they use.", "hi": "पौधे 24 घंटे श्वसन करते हैं! दिन में प्रकाश संश्लेषण उनकी ज़रूरत से कहीं ज़्यादा ऑक्सीजन बनाता है।" }
+      },
+      "quiz": [
+        {
+          "q": { "en": "Which green pigment inside leaves captures sunlight?", "hi": "पत्तियों का कौन-सा हरा वर्णक सूर्य का प्रकाश सोखता है?" },
+          "opts": ["Haemoglobin", "Chlorophyll", "Melanin", "Starch"],
+          "a": 1,
+          "why": { "en": "Chlorophyll inside chloroplasts absorbs sunlight for photosynthesis.", "hi": "क्लोरोफिल सूर्य के प्रकाश की ऊर्जा सोखता है।" }
+        },
+        {
+          "q": { "en": "Through which tiny pores on a leaf does CO₂ enter?", "hi": "पत्ती के किन सूक्ष्म छिद्रों से CO₂ अंदर आती है?" },
+          "opts": ["Roots", "Stomata", "Xylem", "Petals"],
+          "a": 1,
+          "why": { "en": "Stomata are tiny pores mostly on the underside of leaves.", "hi": "रंध्र (Stomata) पत्तियों की सतह पर छोटे छिद्र होते हैं।" }
+        },
+        {
+          "q": { "en": "What gas is released as a by-product of photosynthesis?", "hi": "प्रकाश संश्लेषण में कौन-सी गैस बाहर निकलती है?" },
+          "opts": ["Carbon dioxide", "Nitrogen", "Oxygen", "Methane"],
+          "a": 2,
+          "why": { "en": "Photosynthesis releases oxygen (O₂) into the air.", "hi": "प्रकाश संश्लेषण में ऑक्सीजन (O₂) मुक्त होती है।" }
+        }
+      ]
+    },
+    {
+      "id": "acids-bases-ph",
+      "branch": "chemistry",
+      "icon": "🧪",
+      "cls": [7, 10],
+      "classes": "Classes 7 & 10",
+      "ncert": "Acids, Bases and Salts",
+      "title": { "en": "Acids, Bases & the pH Scale", "hi": "अम्ल, क्षारक और pH पैमाना" },
+      "tagline": {
+        "en": "Slide across pH 0 to 14 to see how lemon juice, pure water, baking soda, and soap behave with indicators.",
+        "hi": "pH 0 से 14 तक स्लाइडर चलाकर देखें कि नींबू का रस, शुद्ध पानी, बेकिंग सोडा और साबुन कैसे बदलते हैं।"
+      },
+      "bridge": [
+        { "cls": "Class 7", "label": { "en": "Litmus & turmeric test", "hi": "लिटमस और हल्दी जाँच" } },
+        { "cls": "Class 7", "label": { "en": "Acid + Base → Salt + Water", "hi": "उदासीनीकरण अभिक्रिया" } },
+        { "cls": "Class 10", "label": { "en": "pH Scale (0–14) & H⁺ ions", "hi": "pH पैमाना (0–14) और H⁺ आयन" } }
+      ],
+      "bigIdea": {
+        "en": "The pH scale runs from 0 to 14 with 7 right in the middle (pure neutral water). Below 7 is ACIDIC (sour, turns blue litmus red — like lemon and curd); above 7 is BASIC (bitter/soapy, turns red litmus blue — like baking soda and soap).",
+        "hi": "pH पैमाना 0 से 14 तक होता है और ठीक बीच में 7 उदासीन (शुद्ध पानी) है। 7 से कम अम्लीय (खट्टा, नीले लिटमस को लाल करता है — नींबू, दही); 7 से अधिक क्षारीय (कड़वा/साबुन जैसा, लाल लिटमस को नीला करता है — बेकिंग सोडा, साबुन)।"
+      },
+      "realLife": {
+        "en": "Ever noticed a yellow haldi (turmeric) curry stain on a white shirt turning reddish-brown when washed with soap? Turmeric is a natural indicator — soap is a BASE!",
+        "hi": "क्या आपने देखा है कि सफ़ेद कमीज़ पर हल्दी का दाग साबुन लगाने से लाल-भूरा हो जाता है? हल्दी एक प्राकृतिक सूचक है — और साबुन क्षारीय (Base) होता है!"
+      },
+      "facts": [
+        { "en": "pH < 7 = Acidic (stronger closer to 0); pH = 7 = Neutral; pH > 7 = Basic (stronger closer to 14).", "hi": "pH < 7 = अम्लीय; pH = 7 = उदासीन; pH > 7 = क्षारीय।" },
+        { "en": "Neutralisation: Acid + Base → Salt + Water + Heat (e.g., antacid neutralises stomach acidity!).", "hi": "उदासीनीकरण: अम्ल + क्षारक → लवण + जल + ऊष्मा (जैसे पेट की एसिडिटी में एंटासिड)।" },
+        { "en": "Memory trick: Base turns red litmus BLUE (B for Base, B for Blue!).", "hi": "याद रखने की ट्रिक: Base = Blue (क्षारक लाल लिटमस को नीला करता है!)।" }
+      ],
+      "mistake": {
+        "trap": { "en": "Thinking a higher pH number means a stronger acid", "hi": "यह सोचना कि बड़ा pH मान ज़्यादा तेज़ अम्ल बताता है" },
+        "fix": { "en": "It’s the opposite! pH 1 (stomach acid) is MUCH stronger acid than pH 5 (coffee).", "hi": "बिल्कुल उल्टा है! pH 1 (पेट का अम्ल), pH 5 से कहीं ज़्यादा तेज़ अम्ल है।" }
+      },
+      "quiz": [
+        {
+          "q": { "en": "Pure distilled water has a pH of…", "hi": "शुद्ध आसुत जल का pH मान कितना होता है?" },
+          "opts": ["0", "5", "7", "14"],
+          "a": 2,
+          "why": { "en": "Pure water is neutral, right in the middle at pH 7.", "hi": "शुद्ध जल उदासीन होता है, इसलिए इसका pH = 7 है।" }
+        },
+        {
+          "q": { "en": "What colour does turmeric (haldi) turn in a basic soap solution?", "hi": "साबुन के क्षारीय घोल में हल्दी का रंग कैसा हो जाता है?" },
+          "opts": ["Green", "Blue", "Reddish-brown", "Colourless"],
+          "a": 2,
+          "why": { "en": "Turmeric stays yellow in acids/water and turns reddish-brown in bases.", "hi": "हल्दी क्षारक में लाल-भूरी हो जाती है।" }
+        },
+        {
+          "q": { "en": "Acid + Base always produces Salt and…", "hi": "अम्ल + क्षारक की अभिक्रिया से लवण और क्या बनता है?" },
+          "opts": ["Oxygen", "Water", "Carbon dioxide", "Hydrogen"],
+          "a": 1,
+          "why": { "en": "Neutralisation: Acid + Base → Salt + Water.", "hi": "उदासीनीकरण में हमेशा लवण और जल बनते हैं।" }
+        }
+      ]
+    },
+    {
+      "id": "force-motion",
+      "branch": "physics",
+      "icon": "🚀",
+      "cls": [8, 9],
+      "classes": "Classes 8–9",
+      "ncert": "Force, Pressure & Laws of Motion",
+      "title": { "en": "Force, Mass & Newton’s Laws", "hi": "बल, द्रव्यमान और न्यूटन के नियम" },
+      "tagline": {
+        "en": "Push a light or heavy crate and watch how acceleration a = F / m responds immediately.",
+        "hi": "हल्के या भारी बक्से को धक्का दें और देखें कि त्वरण a = F / m कैसे तुरंत बदलता है।"
+      },
+      "bridge": [
+        { "cls": "Class 8", "label": { "en": "Push, pull & friction", "hi": "धक्का, खिंचाव और घर्षण" } },
+        { "cls": "Class 9", "label": { "en": "Inertia (1st Law)", "hi": "जड़त्व (पहला नियम)" } },
+        { "cls": "Class 9", "label": { "en": "F = m × a (2nd Law)", "hi": "F = m × a (दूसरा नियम)" } }
+      ],
+      "bigIdea": {
+        "en": "A force is a push or pull measured in Newtons (N). Newton’s 2nd Law (F = m × a) says the same push speeds up a light bicycle much faster than a heavy truck — acceleration equals Force divided by Mass!",
+        "hi": "बल (Force) एक धक्का या खिंचाव है जिसे न्यूटन (N) में मापते हैं। न्यूटन का दूसरा नियम (F = m × a) कहता है कि उतना ही धक्का हल्की साइकिल को भारी ट्रक से कहीं तेज़ गति देता है!"
+      },
+      "realLife": {
+        "en": "Why does a cricketer pull their hands BACKWARDS while catching a fast ball? Increasing the stopping time reduces the sudden impact force on their palms (Newton’s 2nd Law)!",
+        "hi": "तेज़ गेंद पकड़ते समय क्रिकेटर अपने हाथ पीछे क्यों खींचता है? रोकने का समय बढ़ने से हथेलियों पर लगने वाला अचानक बल कम हो जाता है!"
+      },
+      "facts": [
+        { "en": "1st Law (Inertia): Objects keep resting or moving at constant speed unless an unbalanced force acts.", "hi": "पहला नियम (जड़त्व): बिना बाहरी बल के वस्तु अपनी अवस्था नहीं बदलती।" },
+        { "en": "2nd Law: F = m × a  (Force in N = mass in kg × acceleration in m/s²).", "hi": "दूसरा नियम: F = m × a।" },
+        { "en": "3rd Law: Every action has an equal and opposite reaction (rockets push gas down → gas pushes rocket up!).", "hi": "तीसरा नियम: हर क्रिया की बराबर और विपरीत प्रतिक्रिया होती है (रॉकेट का उड़ना!)।" }
+      ],
+      "mistake": {
+        "trap": { "en": "Thinking a moving object needs a continuous force just to keep moving", "hi": "यह सोचना कि चलती वस्तु को चलते रहने के लिए लगातार बल चाहिए" },
+        "fix": { "en": "On Earth, FRICTION slows things down! In space (zero friction), a spacecraft glides forever with engines off!", "hi": "धरती पर घर्षण वस्तुओं को रोकता है! अंतरिक्ष में बिना इंजन के भी यान हमेशा चलता रहता है!" }
+      },
+      "quiz": [
+        {
+          "q": { "en": "A 20 N force pushes a 4 kg box on a smooth floor. What is its acceleration?", "hi": "चिकने फ़र्श पर 4 kg के बक्से पर 20 N बल लगाया गया। त्वरण कितना होगा?" },
+          "opts": ["4 m/s²", "5 m/s²", "16 m/s²", "80 m/s²"],
+          "a": 1,
+          "why": { "en": "a = F / m = 20 / 4 = 5 m/s².", "hi": "a = F / m = 20 / 4 = 5 m/s²।" }
+        },
+        {
+          "q": { "en": "Why do passengers lean forward when a bus brakes suddenly?", "hi": "बस अचानक रुकने पर यात्री आगे की ओर क्यों झुक जाते हैं?" },
+          "opts": ["Gravity increases", "Inertia of motion", "Magnetism", "Air pressure"],
+          "a": 1,
+          "why": { "en": "Their upper body tries to keep moving forward due to inertia (Newton’s 1st Law).", "hi": "गति के जड़त्व के कारण शरीर आगे बढ़ते रहना चाहता है।" }
+        },
+        {
+          "q": { "en": "What is the SI unit of Force?", "hi": "बल (Force) का SI मात्रक क्या है?" },
+          "opts": ["Kilogram (kg)", "Joule (J)", "Newton (N)", "Watt (W)"],
+          "a": 2,
+          "why": { "en": "Force is measured in Newtons (1 N = 1 kg·m/s²).", "hi": "बल को न्यूटन (N) में मापा जाता है।" }
+        }
+      ]
+    },
+    {
+      "id": "human-digestion",
+      "branch": "biology",
+      "icon": "🍎",
+      "cls": [6, 7, 10],
+      "classes": "Classes 6–10",
+      "ncert": "Nutrition in Animals & Life Processes",
+      "title": { "en": "Human Digestive System", "hi": "मानव पाचन तंत्र" },
+      "tagline": {
+        "en": "Follow a bite of roti step by step from Mouth to Intestine — see which organ and enzyme does each job.",
+        "hi": "रोटी के एक निवाले की यात्रा मुँह से आँत तक देखें — कौन-सा अंग और एंज़ाइम क्या काम करता है।"
+      },
+      "bridge": [
+        { "cls": "Class 6", "label": { "en": "Carbs, protein & fat", "hi": "पोषक तत्व (कार्ब, प्रोटीन)" } },
+        { "cls": "Class 7", "label": { "en": "Mouth → Stomach → Intestine", "hi": "पाचन के मुख्य अंग" } },
+        { "cls": "Class 10", "label": { "en": "Enzymes (Amylase, Pepsin, Villi)", "hi": "एंज़ाइम और अवशोषण" } }
+      ],
+      "bigIdea": {
+        "en": "Digestion breaks big complex food molecules into tiny soluble nutrients small enough to pass into your blood. It starts right in your MOUTH (saliva turns roti starch sweet!), continues in the acidic STOMACH, and finishes absorption in the 6-metre SMALL INTESTINE!",
+        "hi": "पाचन बड़े जटिल भोजन के अणुओं को छोटे घुलनशील पोषक तत्वों में तोड़ता है जो खून में जा सकें। यह मुँह में ही शुरू हो जाता है (लार रोटी के स्टार्च को मीठा शर्करा बनाती है!), पेट में जारी रहता है और छोटी आँत में अवशोषित होता है!"
+      },
+      "realLife": {
+        "en": "Chew a plain piece of roti slowly for 30 seconds — it starts tasting slightly SWEET because salivary amylase enzyme is already turning starch into sugar right in your mouth!",
+        "hi": "सादी रोटी का टुकड़ा 30 सेकंड धीरे-धीरे चबाएँ — वह हल्का मीठा लगने लगता है क्योंकि लार का एमाइलेज़ एंज़ाइम मुँह में ही स्टार्च को शर्करा में बदल देता है!"
+      },
+      "facts": [
+        { "en": "Mouth: Salivary amylase starts breaking starch into sugar.", "hi": "मुँह: लार एमाइलेज़ स्टार्च को शर्करा में तोड़ता है।" },
+        { "en": "Stomach: Hydrochloric acid (HCl) kills germs and activates pepsin to digest proteins.", "hi": "आमाशय (पेट): HCl कीटाणु मारता है और पेप्सिन प्रोटीन पचाता है।" },
+        { "en": "Small Intestine: Millions of finger-like VILLI absorb nutrients into the bloodstream.", "hi": "छोटी आँत: लाखों उँगली जैसे रसांकुर (Villi) पोषक तत्वों को खून में सोखते हैं।" }
+      ],
+      "mistake": {
+        "trap": { "en": "Thinking most food absorption happens in the stomach", "hi": "यह सोचना कि भोजन का मुख्य अवशोषण पेट (आमाशय) में होता है" },
+        "fix": { "en": "The stomach churns and starts protein digestion — nearly ALL nutrient absorption happens in the SMALL INTESTINE!", "hi": "पेट भोजन मथता है और प्रोटीन पाचन शुरू करता है — लगभग पूरा अवशोषण छोटी आँत में होता है!" }
+      },
+      "quiz": [
+        {
+          "q": { "en": "Where does digestion of starch (like rice or roti) BEGIN?", "hi": "चावल या रोटी (स्टार्च) का पाचन कहाँ शुरू होता है?" },
+          "opts": ["Mouth (saliva)", "Stomach", "Small intestine", "Large intestine"],
+          "a": 0,
+          "why": { "en": "Salivary amylase in the mouth starts breaking starch into sugar right away.", "hi": "मुँह की लार में मौजूद एमाइलेज़ तुरंत स्टार्च को तोड़ना शुरू कर देता है।" }
+        },
+        {
+          "q": { "en": "Which tiny finger-like structures in the small intestine absorb digested food?", "hi": "छोटी आँत में कौन-सी उँगली जैसी संरचनाएँ पचा भोजन सोखती हैं?" },
+          "opts": ["Alveoli", "Villi", "Nephrons", "Stomata"],
+          "a": 1,
+          "why": { "en": "Villi massively increase surface area for absorbing nutrients into blood.", "hi": "रसांकुर (Villi) अवशोषण की सतह को कई गुना बढ़ा देते हैं।" }
+        },
+        {
+          "q": { "en": "What is the main job of the Large Intestine?", "hi": "बड़ी आँत का मुख्य काम क्या है?" },
+          "opts": ["Digest starch", "Absorb water & salts", "Pump blood", "Produce bile"],
+          "a": 1,
+          "why": { "en": "The large intestine absorbs remaining water and salts from undigested waste.", "hi": "बड़ी आँत अपचे भोजन से बचा पानी और लवण सोखती है।" }
+        }
+      ]
+    },
+    {
+      "id": "atoms-molecules",
+      "branch": "chemistry",
+      "icon": "⚛️",
+      "cls": [9, 10],
+      "classes": "Classes 9–10",
+      "ncert": "Structure of the Atom & Periodic Classification",
+      "title": { "en": "Atoms, Shells & Valency", "hi": "परमाणु, कोश और संयोजकता" },
+      "tagline": {
+        "en": "Slide Atomic Number Z from Hydrogen (1) to Magnesium (12) and watch electron shells (2, 8, 2) build live!",
+        "hi": "परमाणु क्रमांक Z (1 से 12) बदलें और इलेक्ट्रॉन कोश (2, 8, 2) को लाइव बनते देखें!"
+      },
+      "bridge": [
+        { "cls": "Class 6", "label": { "en": "Matter & materials", "hi": "पदार्थ और सामग्री" } },
+        { "cls": "Class 9", "label": { "en": "Protons, Neutrons, Electrons", "hi": "प्रोटॉन, न्यूट्रॉन, इलेक्ट्रॉन" } },
+        { "cls": "Class 10", "label": { "en": "Valency & Chemical Bonds", "hi": "संयोजकता और रासायनिक बंध" } }
+      ],
+      "bigIdea": {
+        "en": "An atom has a tiny dense NUCLEUS (positive protons + neutral neutrons) at the centre, surrounded by negative ELECTRONS orbiting in shells: K holds up to 2, L holds up to 8, M holds up to 8 (for first 20 elements). Atoms bond simply to achieve a full outer shell (octet)!",
+        "hi": "परमाणु के केंद्र में एक छोटा नाभिक (धनात्मक प्रोटॉन + उदासीन न्यूट्रॉन) होता है, जिसके चारों ओर ऋणात्मक इलेक्ट्रॉन कोशों (K=2, L=8, M=8) में घूमते हैं। परमाणु अपना बाहरी कोश पूरा (अष्टक) करने के लिए ही रासायनिक बंध बनाते हैं!"
+      },
+      "realLife": {
+        "en": "Why does explosive Sodium (Na: 2,8,1) + poisonous Chlorine (Cl: 2,8,7) make safe everyday table salt (NaCl)? Sodium happily gives its 1 outer electron to Chlorine — leaving BOTH with rock-solid full outer shells!",
+        "hi": "सोडियम (2,8,1) और क्लोरीन (2,8,7) मिलकर खाने का सुरक्षित नमक (NaCl) कैसे बन जाते हैं? सोडियम अपना 1 बाहरी इलेक्ट्रॉन क्लोरीन को दे देता है — और दोनों के बाहरी कोश पूरे हो जाते हैं!"
+      },
+      "facts": [
+        { "en": "Atomic Number (Z) = number of protons (= number of electrons in a neutral atom).", "hi": "परमाणु क्रमांक (Z) = प्रोटॉन की संख्या (= उदासीन परमाणु में इलेक्ट्रॉन)।" },
+        { "en": "Max electrons in shell n = 2n² (K: 2, L: 8, M: 18).", "hi": "कोश n में अधिकतम इलेक्ट्रॉन = 2n² (K: 2, L: 8, M: 18)।" },
+        { "en": "Valency = electrons gained, lost, or shared to complete the outer shell (Noble gases like He, Ne have valency 0!).", "hi": "संयोजकता = बाहरी कोश पूरा करने के लिए लिए, दिए या साझा किए गए इलेक्ट्रॉन (He, Ne की संयोजकता 0!)।" }
+      ],
+      "mistake": {
+        "trap": { "en": "Thinking Valency is always equal to outer electrons (saying Oxygen 2,6 has valency 6)", "hi": "यह सोचना कि संयोजकता हमेशा बाहरी इलेक्ट्रॉन के बराबर होती है (ऑक्सीजन 2,6 की संयोजकता 6 कहना)" },
+        "fix": { "en": "Oxygen (2,6) only needs 2 more electrons to reach 8 — so its valency is 8 − 6 = 2!", "hi": "ऑक्सीजन (2,6) को 8 पूरे करने के लिए केवल 2 इलेक्ट्रॉन चाहिए — इसलिए इसकी संयोजकता 8 − 6 = 2 है!" }
+      },
+      "quiz": [
+        {
+          "q": { "en": "Carbon has atomic number Z = 6. What is its electron arrangement (K, L)?", "hi": "कार्बन का परमाणु क्रमांक Z = 6 है। इसका इलेक्ट्रॉन विन्यास (K, L) क्या है?" },
+          "opts": ["2, 4", "4, 2", "1, 5", "2, 2, 2"],
+          "a": 0,
+          "why": { "en": "K shell takes 2 electrons, leaving 4 for the L shell → (2, 4).", "hi": "K कोश में 2 और बचे 4 इलेक्ट्रॉन L कोश में जाते हैं → (2, 4)।" }
+        },
+        {
+          "q": { "en": "What is the valency of Neon (Z = 10, shells 2, 8)?", "hi": "निऑन (Z = 10, विन्यास 2, 8) की संयोजकता क्या है?" },
+          "opts": ["0", "2", "8", "10"],
+          "a": 0,
+          "why": { "en": "Neon’s outer L shell is already full (8), so it doesn’t need to react — valency is 0!", "hi": "निऑन का बाहरी कोश पहले से पूरा (8) है, इसलिए संयोजकता 0 है!" }
+        },
+        {
+          "q": { "en": "Which particle in an atom has a POSITIVE electric charge?", "hi": "परमाणु के किस कण पर धनात्मक (+) आवेश होता है?" },
+          "opts": ["Electron", "Proton", "Neutron", "Photon"],
+          "a": 1,
+          "why": { "en": "Protons are positive (+), electrons are negative (−), neutrons are neutral (0).", "hi": "प्रोटॉन धनात्मक (+), इलेक्ट्रॉन ऋणात्मक (−) और न्यूट्रॉन उदासीन (0) होते हैं।" }
+        }
+      ]
+    }
+  ]
+}

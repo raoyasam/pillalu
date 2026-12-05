@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Pillalu",
   "short_name": "Pillalu",
-  "description": "Free, calm, offline-first NCERT learning for Indian kids (Classes 1–10) — starting with Maths.",
+  "description": "Free, calm, offline-first NCERT bridge-mapping learning for Indian kids (Classes 1–10) — Maths, Science, and more.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

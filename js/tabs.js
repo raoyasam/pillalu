@@ -245,6 +245,9 @@
     quick.appendChild(h('a', { class: 'pcard', href: '#/concepts' }, h('span', { class: 'pico c4', 'aria-hidden': 'true' }, '📘'),
       h('b', null, MB.lang === 'hi' ? 'कॉन्सेप्ट गाइड' : 'Concept Deep-Dives'),
       h('span', { class: 'muted small' }, MB.lang === 'hi' ? 'लाइव चित्र और सूत्र शीट' : 'Interactive guides & formulas')));
+    quick.appendChild(h('a', { class: 'pcard', href: '#/science' }, h('span', { class: 'pico c2', 'aria-hidden': 'true' }, '🔬'),
+      h('b', null, MB.lang === 'hi' ? 'विज्ञान लैब्स और पुल' : 'Science Labs & Bridges'),
+      h('span', { class: 'muted small' }, MB.lang === 'hi' ? 'कक्षा 6–10 · भौतिकी, रसायन, जीव' : 'Classes 6–10 · Physics, Chem, Bio')));
     if (weak) quick.appendChild(h('a', { class: 'pcard', href: '#/' + weak.quiz }, h('span', { class: 'pico c3', 'aria-hidden': 'true' }, '🔁'), h('b', null, t(W.replay)), h('span', { class: 'muted small' }, weak.e + ' ' + L(weak.t))));
     if (c >= 2 && c <= 10) {
       var scDone = !!(st().startChecked && st().startChecked[c - 1]);
@@ -864,36 +867,41 @@
       h('div', { class: 'grow' },
         h('div', { style: 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px' },
           h('span', { class: 'badge cls' }, 'PILLALU.IN'),
-          h('span', { class: 'subj-pill' }, hi ? 'गणित · लाइव' : 'Maths · Live')),
+          h('span', { class: 'subj-pill' }, hi ? 'गणित + विज्ञान · लाइव' : 'Maths + Science · Live')),
         h('h1', { style: 'margin:4px 0 4px' }, 'Pillalu'),
         h('p', { class: 'muted', style: 'margin:0' }, hi
-          ? '"पिल्ललु" (Pillalu) का अर्थ तेलुगु में "बच्चे" होता है — भारत के हर बच्चे के लिए मुफ़्त, शांत और ऑफ़लाइन सीखने का मंच। अभी गणित (कक्षा 1–10) लाइव है; आगे अंग्रेज़ी, विज्ञान और अन्य विषय भी जुड़ेंगे।'
-          : '"Pillalu" means "children" in Telugu — an independent, free-forever learning platform for Indian children. Starting with Maths (Classes 1–10), with English, Science, and more subjects coming next.'))));
+          ? '"पिल्ललु" (Pillalu) का अर्थ तेलुगु में "बच्चे" होता है — भारत के हर बच्चे के लिए मुफ़्त, शांत और ऑफ़लाइन NCERT ब्रिज-मैपिंग मंच। अभी गणित (कक्षा 1–10) और विज्ञान (कक्षा 6–10) लाइव हैं; आगे अंग्रेज़ी और सामाजिक विज्ञान जुड़ेंगे।'
+          : '"Pillalu" means "children" in Telugu — an independent, free-forever NCERT concept bridge-mapping platform for Indian kids. Maths (Classes 1–10) and Science (Classes 6–10) are live now, with English and Social Science coming next.'))));
 
     el.appendChild(h('div', { class: 'card legal-card' },
       h('h2', { style: 'margin-top:0' }, hi ? 'Pillalu पर विषय' : 'Subjects on Pillalu'),
       h('div', { class: 'subj-grid' },
-        h('div', { class: 'subj-chip live' },
+        h('a', { class: 'subj-chip live', href: '#/home', style: 'text-decoration:none;color:inherit' },
           h('span', { class: 'subj-ico', 'aria-hidden': 'true' }, '📐'),
           h('div', { class: 'grow' },
             h('b', null, hi ? 'गणित (Maths)' : 'Maths'),
             h('span', { class: 'muted small' }, hi ? 'कक्षा 1–10 · NCERT · लाइव' : 'Classes 1–10 · NCERT · Live Now'))),
+        h('a', { class: 'subj-chip live', href: '#/science', style: 'text-decoration:none;color:inherit' },
+          h('span', { class: 'subj-ico', 'aria-hidden': 'true' }, '🔬'),
+          h('div', { class: 'grow' },
+            h('b', null, hi ? 'विज्ञान (Science)' : 'Science'),
+            h('span', { class: 'muted small' }, hi ? 'कक्षा 6–10 · लाइव प्रयोगशाला' : 'Classes 6–10 · Live Labs & Bridges'))),
         h('div', { class: 'subj-chip upcoming' },
           h('span', { class: 'subj-ico', 'aria-hidden': 'true' }, '📖'),
           h('div', { class: 'grow' },
             h('b', null, hi ? 'अंग्रेज़ी (English)' : 'English'),
             h('span', { class: 'muted small' }, hi ? 'जल्द आ रहा है' : 'Coming soon'))),
         h('div', { class: 'subj-chip upcoming' },
-          h('span', { class: 'subj-ico', 'aria-hidden': 'true' }, '🔬'),
+          h('span', { class: 'subj-ico', 'aria-hidden': 'true' }, '🌍'),
           h('div', { class: 'grow' },
-            h('b', null, hi ? 'विज्ञान (Science)' : 'Science'),
+            h('b', null, hi ? 'सामाजिक विज्ञान' : 'Social Science'),
             h('span', { class: 'muted small' }, hi ? 'जल्द आ रहा है' : 'Coming soon'))))));
 
     el.appendChild(h('div', { class: 'card legal-card' },
       h('h2', { style: 'margin-top:0' }, hi ? 'हमने Pillalu क्यों बनाया?' : 'Why we built Pillalu'),
       h('p', { style: 'margin:0' }, hi
-        ? 'सीखना एक ज़ंजीर की तरह है। जब कक्षा 7 या 9 के किसी विद्यार्थी को भिन्न या समीकरण कठिन लगते हैं, तो असली कमी अक्सर कक्षा 3 या 4 के किसी पुराने विचार में छिपी होती है। Pillalu Maths वही छिपी कड़ी ढूँढता है और उसे चित्रों, स्पर्श और 3 अलग-अलग तरीकों से पक्का करता है।'
-        : 'Learning is a chain. When a Class 7 or Class 9 student struggles with equations or fractions, the real gap often sits quietly back in Class 3 or Class 4. Pillalu Maths finds that exact missing link and rebuilds it visually — step by step, in three different ways, without judgement.')));
+        ? 'हर विषय — चाहे गणित हो या विज्ञान — एक ज़ंजीर की तरह है। जब कक्षा 7 या 10 के किसी विद्यार्थी को भिन्न, समीकरण, प्रकाश या परमाणु कठिन लगते हैं, तो असली कमी अक्सर पिछली कक्षा के किसी पुराने विचार में छिपी होती है। Pillalu वही छिपी कड़ी (ब्रिज) ढूँढता है और उसे चित्रों, प्रयोगों और शांत अभ्यास से पक्का करता है।'
+        : 'Every NCERT subject — Maths, Science, and beyond — is a chain. When a Class 7 or Class 10 student struggles with fractions, equations, circuits, or atoms, the real gap often sits quietly in an earlier class. Pillalu maps that prerequisite bridge and rebuilds it visually — step by step, without marks or judgement.')));
 
     var pillars = hi ? [
       ['🌱', 'हमेशा के लिए मुफ़्त', 'कोई सब्सक्रिप्शन नहीं, कोई लॉक किए गए अध्याय नहीं, कोई विज्ञापन नहीं।'],

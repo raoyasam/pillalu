@@ -51,16 +51,21 @@
     var hdr = document.getElementById('hdr');
     if (!hdr) return;
     var existing = hdr.querySelector('.desk-brand');
-    var subjLabel = hi() ? 'गणित' : 'Maths';
+    var onSci = curRoute() === 'science';
+    var mLbl = hi() ? 'गणित' : 'Maths', sLbl = hi() ? 'विज्ञान' : 'Science';
     if (!existing) {
-      var brand = h('a', { class: 'desk-brand', href: '#/home' },
-        h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }),
-        h('span', { class: 'desk-prod' }, 'Pillalu'),
-        h('span', { class: 'desk-subj' }, subjLabel));
+      var brand = h('div', { class: 'desk-brand' },
+        h('a', { class: 'desk-brand-home', href: '#/home' },
+          h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }),
+          h('span', { class: 'desk-prod' }, 'Pillalu')),
+        h('div', { class: 'subj-switch', role: 'navigation', 'aria-label': hi() ? 'विषय चुनें' : 'Switch subject' },
+          h('a', { class: 'subj-tab' + (!onSci ? ' on' : ''), href: '#/home', 'data-subj': 'maths' }, '📐 ' + mLbl),
+          h('a', { class: 'subj-tab' + (onSci ? ' on' : ''), href: '#/science', 'data-subj': 'science' }, '🔬 ' + sLbl)));
       hdr.insertBefore(brand, hdr.firstChild);
     } else {
-      var subEl = existing.querySelector('.desk-subj');
-      if (subEl) subEl.textContent = subjLabel;
+      var mEl = existing.querySelector('[data-subj="maths"]'), sEl = existing.querySelector('[data-subj="science"]');
+      if (mEl) { mEl.textContent = '📐 ' + mLbl; mEl.classList.toggle('on', !onSci); }
+      if (sEl) { sEl.textContent = '🔬 ' + sLbl; sEl.classList.toggle('on', onSci); }
     }
     var gear = hdr.lastElementChild;
     if (!hdr.querySelector('.desk-focus-btn') && A.st().cls) {
@@ -94,7 +99,8 @@
 
     var nav = h('nav', { class: 'dl-nav' });
     var items = [
-      ['home', '🏠', hi() ? 'सीखें (होम)' : 'Learn Home'],
+      ['home', '🏠', hi() ? 'सीखें (गणित)' : 'Learn Maths'],
+      ['science', '🔬', hi() ? 'विज्ञान लैब्स' : 'Science Labs'],
       ['concepts', '📘', hi() ? 'कॉन्सेप्ट गाइड' : 'Concept Guides'],
       ['gym', '🏋️', hi() ? '2-मिनट मैथ्स जिम' : '2-Min Math Gym'],
       ['playground', '🧱', hi() ? 'मैथ्स प्लेग्राउंड' : 'Maths Playground'],

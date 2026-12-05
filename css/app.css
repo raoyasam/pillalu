@@ -2121,6 +2121,26 @@ html[data-theme="dark"] .cd-mistake { background: rgba(69, 26, 3, .42); border-c
 html[data-theme="dark"] .cd-trap { color: #FDE68A; }
 html[data-theme="dark"] .cd-search { background: rgba(15, 23, 42, .82); border-color: rgba(255, 255, 255, .12); color: #F1F5F9; }
 
+/* ================= v46: Pillalu Science Bridge Chain & Lab Cards ================= */
+.sci-hero {
+  background: linear-gradient(135deg, color-mix(in srgb, #10B981 12%, #fff), color-mix(in srgb, #0EA5E9 10%, #fff));
+  border-color: rgba(16, 185, 129, .32);
+}
+html[data-theme="dark"] .sci-hero {
+  background: linear-gradient(135deg, rgba(16, 185, 129, .18), rgba(14, 165, 233, .14)) !important;
+  border-color: rgba(52, 211, 153, .32) !important;
+}
+.sci-bridge {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.sci-bnode {
+  flex: 1 1 130px; padding: 10px 12px; border-radius: 14px;
+  background: rgba(248, 250, 252, .85); border: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 4px; font-size: .86rem;
+}
+.sci-arr { font-weight: 900; color: var(--pri); font-size: 1.1rem; flex: none; }
+html[data-theme="dark"] .sci-bnode { background: rgba(15, 23, 42, .75); border-color: rgba(255, 255, 255, .1); }
+
 /* Class 3 toolbox (Dec 2026): tally marks, bead malas, number line labels */
 .jpic .jsvg.jtally { max-width: 260px; margin: 0 auto; }
 .jmala { align-items: center; }
