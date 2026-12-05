@@ -621,6 +621,8 @@
     if (!id) return finishDiag();
     var pr = D.probes[id], n = eng.log.length + 1;
     el.appendChild(h('div', { class: 'row', style: 'align-items:center;margin-top:0' },
+      h('button', { class: 'iconbtn', style: 'flex:none', type: 'button', 'aria-label': t('l.back'), title: t('l.back'), onclick: function () { diagSess = null; go('stuck'); } }, '←'),
+      h('a', { class: 'iconbtn', style: 'flex:none', href: '#/home', 'aria-label': t('tab.home'), title: t('tab.home') }, '🏠'),
       h('div', { class: 'badge' }, t('diag.q', { n: n })),
       h('div', { class: 'muted small', style: 'flex:1' }, t('diag.noMarks')),
       h('button', { class: 'btn sm ghost', style: 'flex:none', type: 'button', onclick: function () { diagSess = null; go('stuck'); } }, t('diag.stop'))));
@@ -766,7 +768,11 @@
     var dots = h('div', { class: 'dots' });
     STAGES.forEach(function (x, i) { dots.appendChild(h('i', { class: i < run.i ? 'done' : i === run.i ? 'cur' : '' })); });
     el.appendChild(h('div', { class: 'lhead' },
-      h('button', { class: 'iconbtn', type: 'button', 'aria-label': t('l.exit'), onclick: function () { run = null; go(state.diag && state.diag.path.indexOf(id) >= 0 ? 'stuck/result' : 'home'); } }, '✕'),
+      h('button', { class: 'iconbtn', type: 'button', 'aria-label': t('l.back'), title: t('l.back'), onclick: function () {
+        if (run.i > 0) { run.i--; renderLesson(main); window.scrollTo(0, 0); }
+        else { run = null; if (state.diag && state.diag.path.indexOf(id) >= 0) go('stuck/result'); else if (history.length > 1) history.back(); else go('home'); }
+      } }, '←'),
+      h('button', { class: 'iconbtn', type: 'button', 'aria-label': t('tab.home'), title: t('tab.home'), onclick: function () { run = null; go('home'); } }, '🏠'),
       dots));
     el.appendChild(h('div', { class: 'stagetitle' }, h('span', { class: 'num' }, run.i + 1), h('h2', null, t('stage.' + name))));
     var box = h('div', { class: 'stagebox' });

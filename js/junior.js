@@ -1148,8 +1148,8 @@
       top.innerHTML = '';
       var dotsEl = h('div', { class: 'jprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': sess.i, 'aria-label': w('qOf', { i: Math.min(sess.i + 1, N), n: N }) });
       for (var i = 0; i < N; i++) dotsEl.appendChild(h('span', { class: i < sess.i ? 'on' : i === sess.i ? 'cur' : '' }));
-      top.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': w('exit'), onclick: function () { goBack(); } }, '✕'));
-      if (sess.hist.length) top.appendChild(h('button', { class: 'iconbtn jbackbtn', type: 'button', 'aria-label': w('seeLast'), title: w('seeLast'), onclick: function () { review(sess.hist.length - 1); } }, '◀'));
+      top.appendChild(h('button', { class: 'iconbtn jbackbtn', type: 'button', 'aria-label': w('prev'), title: w('prev'), onclick: function () { if (sess.hist.length) review(sess.hist.length - 1); else A.go('learn/' + tp.id); } }, '←'));
+      top.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': w('exit'), title: MB.lang === 'hi' ? 'होम' : 'Home', onclick: function () { goBack(); } }, '🏠'));
       top.appendChild(h('span', { class: 'jtitle' }, sess.practice ? '✋ ' + w('yourTurn') : tp.e + ' ' + txt(tp.t)));
       top.appendChild(dotsEl);
       if (tp.cls >= 3 && MB.shell && MB.shell.scratchBtn) top.appendChild(MB.shell.scratchBtn());

@@ -92,24 +92,62 @@
     if (!pool.length || !N) { el.appendChild(h('div', { class: 'card note' }, t(W.noQ))); el.appendChild(h('a', { class: 'btn pri block', href: '#/home' }, t(W.home))); return; }
     var order = shuffle(pool), plan = [];
     for (var i = 0; i < N; i++) plan.push(order[i % order.length]);
-    var top = h('div', { class: 'jtop' }), body = h('div', { class: 'jbody' }), k = 0, right = 0, res = {};
+    var top = h('div', { class: 'jtop' }), body = h('div', { class: 'jbody' }), k = 0, right = 0, res = {}, hist = [], screen = 'intro', viewIdx = -1;
     el.appendChild(top); el.appendChild(body);
+    function goBackStep() {
+      if (screen === 'rev') {
+        if (viewIdx > 0) review(viewIdx - 1);
+        else intro();
+      } else if (screen === 'ask') {
+        if (hist.length > 0) review(hist.length - 1);
+        else intro();
+      } else if (screen === 'end') {
+        if (hist.length > 0) review(hist.length - 1);
+        else intro();
+      } else {
+        if (history.length > 1) history.back(); else A.go('home');
+      }
+    }
     function bar() {
       top.innerHTML = '';
-      top.appendChild(h('a', { class: 'iconbtn', href: '#/home', 'aria-label': t(W.home) }, '✕'));
+      top.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': MB.lang === 'hi' ? 'पीछे' : 'Back', title: MB.lang === 'hi' ? 'पीछे' : 'Back', onclick: goBackStep }, '←'));
+      top.appendChild(h('a', { class: 'iconbtn', href: '#/home', 'aria-label': t(W.home), title: t(W.home) }, '🏠'));
       top.appendChild(h('span', { class: 'jtitle' }, mode === 'start' ? t(W.startTitle) : t(W.chalTitle, { n: c })));
       var d = h('div', { class: 'tprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': k, 'aria-label': t(W.qOf, { i: Math.min(k + 1, N), n: N }) }, h('i', { style: 'width:' + Math.round(k / N * 100) + '%' }));
       top.appendChild(d);
       if (S.scratchBtn) top.appendChild(S.scratchBtn());
     }
+    function review(idx) {
+      screen = 'rev'; viewIdx = idx; bar(); body.innerHTML = '';
+      var rec = hist[idx];
+      if (!rec) { intro(); return; }
+      body.className = 'jbody' + (rec.q.pic ? ' haspic' : '');
+      body.appendChild(h('p', { class: 'muted small tfrom' }, (MB.lang === 'hi' ? 'सवाल ' : 'Reviewing Q') + (idx + 1) + ' / ' + N + ' · ' + rec.tp.e + ' ' + L(rec.tp.t)));
+      body.appendChild(h('div', { class: 'jqcard' }, MB.hx('p', { class: 'jsay' }, L(rec.q.say))));
+      var opts = h('div', { class: 'jopts' + (rec.q.wide ? ' wide' : '') });
+      rec.q.opts.forEach(function (v) {
+        var shown = rec.q.show ? rec.q.show(v) : String(v);
+        var cls = 'jopt';
+        if (String(v) === String(rec.q.ans)) cls += ' right';
+        else if (String(v) === String(rec.picked)) cls += ' wrong';
+        var b = h('button', { class: cls, type: 'button', disabled: 'disabled' });
+        if (typeof shown === 'string') MB.html(b, shown); else b.appendChild(shown);
+        opts.appendChild(b);
+      });
+      body.appendChild(opts);
+      body.appendChild(h('div', { class: 'row', style: 'margin-top:12px' },
+        h('button', { class: 'btn', type: 'button', onclick: goBackStep }, '← ' + (idx > 0 ? (MB.lang === 'hi' ? 'पिछला सवाल' : 'Previous Q') : (MB.lang === 'hi' ? 'शुरुआत' : 'Intro'))),
+        h('button', { class: 'btn pri', type: 'button', onclick: function () { if (idx + 1 < hist.length) review(idx + 1); else if (k >= N) end(); else ask(); } }, idx + 1 < hist.length ? (MB.lang === 'hi' ? 'अगला सवाल →' : 'Next Q →') : (k >= N ? t(W.finish) : (MB.lang === 'hi' ? 'जारी रखो ▶' : 'Resume ▶')))));
+    }
     function intro() {
-      bar(); body.innerHTML = '';
+      screen = 'intro'; bar(); body.innerHTML = '';
       var msg = mode === 'start' ? t(W.startIntro, { k: N, n: c }) : t(W.chalIntro, { n: c, m: c + 1 });
       body.appendChild(h('div', { class: 'card jend' }, h('div', { class: 'tbig', 'aria-hidden': 'true' }, mode === 'start' ? '🧭' : '🏆'), h('h1', null, mode === 'start' ? t(W.startTitle) : t(W.chalTitle, { n: c })), h('p', null, msg)));
       body.appendChild(h('button', { class: 'btn pri block', type: 'button', onclick: ask }, t(W.go)));
       speak(msg, 300);
     }
     function ask() {
+      screen = 'ask';
       if (S.clearScratch) S.clearScratch();
       bar(); body.innerHTML = '';
       var tp = plan[k], q = makeQ(tp), done = false;
@@ -136,6 +174,7 @@
             var a = q.show ? q.show(q.ans) : String(q.ans); feed.textContent = t(W.wrong, { a: typeof a === 'string' ? a.replace(/<[^>]+>/g, '') : String(q.ans) });
           }
           res[tp.id] = (res[tp.id] || 0) + (ok ? 1 : 0) - (ok ? 0 : 10);
+          hist.push({ q: q, tp: tp, picked: v, ok: ok });
           btns.forEach(function (x) { x[0].disabled = true; });
           var last = k >= N - 1;
           setTimeout(function () { wrap.appendChild(h('button', { class: 'btn pri block jnext', type: 'button', onclick: function () { k++; if (k >= N) end(); else ask(); } }, t(last ? W.finish : W.next2))); }, 320);   // an impatient second tap on Check must not skip the feedback
@@ -144,7 +183,7 @@
       sfx('whoosh');
     }
     function end() {
-      k = N; bar(); body.innerHTML = ''; body.className = 'jbody';
+      screen = 'end'; k = N; bar(); body.innerHTML = ''; body.className = 'jbody';
       var s = st(), strongL = [], weakL = [];
       Object.keys(res).forEach(function (id) { var x = find(id); if (!x) return; (res[id] > 0 ? strongL : weakL).push(x); });
       if (mode === 'start') {
@@ -620,14 +659,38 @@
 
   V.gym = function (el) {
     var c = st().cls || 6, hi = MB.lang === 'hi', N = 8, k = 0, right = 0, combo = 0, bestCombo = 0, t0 = Date.now();
-    var seen = {}, top = h('div', { class: 'jtop' }), body = h('div', { class: 'jbody' });
+    var seen = {}, hist = [], viewIdx = -1, top = h('div', { class: 'jtop' }), body = h('div', { class: 'jbody' });
     el.appendChild(top); el.appendChild(body);
+    function gymBack() {
+      if (viewIdx > 0) reviewGym(viewIdx - 1);
+      else if (viewIdx === 0) { if (history.length > 1) history.back(); else A.go('home'); }
+      else if (hist.length > 0) reviewGym(hist.length - 1);
+      else if (history.length > 1) history.back();
+      else A.go('home');
+    }
     function drawTop() {
       top.innerHTML = '';
-      top.appendChild(h('a', { class: 'iconbtn', href: '#/practice', 'aria-label': t(W.home) }, '✕'));
+      top.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': hi ? 'पीछे' : 'Back', title: hi ? 'पीछे' : 'Back', onclick: gymBack }, '←'));
+      top.appendChild(h('a', { class: 'iconbtn', href: '#/home', 'aria-label': t(W.home), title: t(W.home) }, '🏠'));
       top.appendChild(h('span', { class: 'jtitle' }, '🏋️ ' + (hi ? 'मैथ्स जिम · ' : 'Math Gym · ') + A.clsText(c)));
       top.appendChild(h('div', { class: 'tprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': k, 'aria-label': (k + 1) + ' / ' + N }, h('i', { style: 'width:' + Math.round(k / N * 100) + '%' })));
       if (S.scratchBtn) top.appendChild(S.scratchBtn());
+    }
+    function reviewGym(idx) {
+      viewIdx = idx; drawTop(); body.innerHTML = '';
+      var rec = hist[idx]; if (!rec) { ask(); return; }
+      body.appendChild(h('p', { class: 'muted small center', style: 'margin:0 0 6px' }, (hi ? 'पिछला सवाल ' : 'Reviewing Q') + (idx + 1) + ' / ' + N));
+      body.appendChild(h('div', { class: 'jqcard' }, h('p', { class: 'jsay', style: 'font-size:1.55rem;text-align:center' }, rec.q.q)));
+      var opts = h('div', { class: 'jopts' });
+      rec.q.opts.forEach(function (v) {
+        var cls = 'jopt' + (String(v) === String(rec.q.ans) ? ' right' : String(v) === String(rec.picked) ? ' wrong' : '');
+        opts.appendChild(h('button', { class: cls, type: 'button', disabled: 'disabled' }, v));
+      });
+      body.appendChild(opts);
+      body.appendChild(h('p', { class: 'muted small center', style: 'margin:6px 0 0' }, '💡 ' + rec.q.why));
+      body.appendChild(h('div', { class: 'row', style: 'margin-top:12px' },
+        h('button', { class: 'btn', type: 'button', onclick: gymBack }, '← ' + (idx > 0 ? (hi ? 'पिछला सवाल' : 'Previous Q') : (hi ? 'वापस' : 'Back'))),
+        h('button', { class: 'btn pri', type: 'button', onclick: function () { if (idx + 1 < hist.length) reviewGym(idx + 1); else { viewIdx = -1; if (k >= N) end(); else ask(); } } }, idx + 1 < hist.length ? (hi ? 'अगला →' : 'Next →') : (hi ? 'जारी रखो ▶' : 'Resume ▶'))));
     }
     function nextGymQ() {
       var q, key, n = 0;
@@ -646,6 +709,7 @@
       return [String(ans), String(ans + 1), String(ans - 1), String(ans + 2)];
     }
     function ask() {
+      viewIdx = -1;
       if (S.clearScratch) S.clearScratch();
       drawTop(); body.innerHTML = '';
       var q = nextGymQ(), done = false;
@@ -669,6 +733,7 @@
             feed.textContent = t(W.wrong, { a: q.ans });
           }
           whyBox.textContent = '💡 ' + q.why;
+          hist.push({ q: q, picked: v, ok: ok });
           btns.forEach(function (x) { x[0].disabled = true; });
           setTimeout(function () {
             wrap.appendChild(h('button', { class: 'btn pri block jnext', type: 'button', onclick: function () { k++; if (k >= N) end(); else ask(); } }, t(k >= N - 1 ? W.finish : W.next2)));
@@ -703,7 +768,8 @@
   V.playground = function (el) {
     var hi = MB.lang === 'hi';
     el.appendChild(h('div', { class: 'row', style: 'margin:0 0 8px;align-items:center' },
-      h('a', { class: 'btn sm', style: 'flex:none', href: '#/practice' }, hi ? '← अभ्यास' : '← Practice'),
+      h('button', { class: 'btn sm', style: 'flex:none', type: 'button', onclick: function () { if (history.length > 1) history.back(); else A.go('home'); } }, hi ? '← पीछे' : '← Back'),
+      h('a', { class: 'btn sm', style: 'flex:none', href: '#/home' }, hi ? '🏠 होम' : '🏠 Home'),
       h('h1', { style: 'margin:0;font-size:1.35rem' }, '🧱 ' + (hi ? 'मैथ्स प्लेग्राउंड' : 'Maths Playground'))));
     el.appendChild(h('p', { class: 'muted small', style: 'margin:0 0 12px' }, hi
       ? 'कोई भी टुकड़े छुओ, तुलना करो और पैटर्न खुद खोजो — कोई अंक या दबाव नहीं।'

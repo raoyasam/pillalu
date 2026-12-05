@@ -1254,8 +1254,8 @@
       top.innerHTML = '';
       var dotsEl = h('div', { class: 'jprog', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': N, 'aria-valuenow': sess.i, 'aria-label': mw('qOf', { i: Math.min(sess.i + 1, N), n: N }) });
       for (var i = 0; i < N; i++) dotsEl.appendChild(h('span', { class: i < sess.i ? 'on' : i === sess.i ? 'cur' : '' }));
-      top.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': mw('exit'), onclick: function () { A.go('home'); } }, '✕'));
-      if (sess.hist.length) top.appendChild(h('button', { class: 'iconbtn jbackbtn', type: 'button', 'aria-label': mw('seeAnswers'), onclick: function () { review(sess.hist.length - 1); } }, '◀'));
+      top.appendChild(h('button', { class: 'iconbtn jbackbtn', type: 'button', 'aria-label': mw('prev'), title: mw('prev'), onclick: function () { if (sess.hist.length) review(sess.hist.length - 1); else A.go('mlearn/' + tp.id); } }, '←'));
+      top.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': mw('exit'), title: MB.lang === 'hi' ? 'होम' : 'Home', onclick: function () { A.go('home'); } }, '🏠'));
       top.appendChild(h('span', { class: 'jtitle' }, sess.practice ? '✋ ' + mw('yourTurn') : mw('ch', { n: tp.ch }) + ' · ' + txt(tp.t)));
       top.appendChild(dotsEl);
       if (MB.shell && MB.shell.scratchBtn) top.appendChild(MB.shell.scratchBtn());
@@ -1423,7 +1423,8 @@
       top.innerHTML = ''; body.innerHTML = '';
       var prog = h('div', { class: 'jprog', 'aria-hidden': 'true' });
       for (var i = 0; i < N; i++) prog.appendChild(h('span', { class: i < idx ? 'on' : i === idx ? 'cur' : '' }));
-      top.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': mw('exit'), onclick: function () { A.go('home'); } }, '✕'));
+      top.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': mw('prev'), title: mw('prev'), onclick: function () { if (idx > 0) { idx--; draw(); } else if (history.length > 1) history.back(); else A.go('home'); } }, '←'));
+      top.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': mw('exit'), title: MB.lang === 'hi' ? 'होम' : 'Home', onclick: function () { A.go('home'); } }, '🏠'));
       top.appendChild(h('span', { class: 'jtitle' }, '🕵️ ' + mw('arenaTitle')));
       top.appendChild(prog);
 

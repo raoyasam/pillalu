@@ -19,7 +19,8 @@
     all: { en: 'All topics', hi: 'सभी विषय', ico: '📚' },
     numbers: { en: 'Numbers & Arithmetic', hi: 'संख्याएँ और अंकगणित', ico: '🔢' },
     algebra: { en: 'Algebra & Equations', hi: 'बीजगणित और समीकरण', ico: '⚖️' },
-    geometry: { en: 'Geometry & Shapes', hi: 'ज्यामिति और आकृतियाँ', ico: '📐' }
+    geometry: { en: 'Geometry & Shapes', hi: 'ज्यामिति और आकृतियाँ', ico: '📐' },
+    data: { en: 'Data & Probability', hi: 'आँकड़े और प्रायिकता', ico: '🎲' }
   };
 
   function slider(label, min, max, val, step, onCh) {
@@ -384,6 +385,198 @@
     draw();
   };
 
+  /* 9. Decimals & Place Value (100-grid visualizer) */
+  SANDBOX.decimals = function (box) {
+    var st = { t: 4, h: 5 };
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider(T('Tenths (0.1)', 'दसवाँ (0.1)'), 0, 9, st.t, 1, function (v) { st.t = v; draw(); }));
+    ctrls.appendChild(slider(T('Hundredths (0.01)', 'सौवाँ (0.01)'), 0, 9, st.h, 1, function (v) { st.h = v; draw(); }));
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      viz.innerHTML = ''; steps.innerHTML = '';
+      var total = st.t * 10 + st.h;
+      var decStr = '0.' + st.t + st.h;
+      var svg = s('svg', { viewBox: '0 0 220 124', class: 'cd-svg', style: 'max-width:260px', role: 'img', 'aria-label': decStr });
+      for (var i = 0; i < 100; i++) {
+        var col = Math.floor(i / 10), row = i % 10;
+        var fill = i < st.t * 10 ? '#0EA5E9' : i < total ? '#F59E0B' : 'rgba(148,163,184,0.18)';
+        svg.appendChild(s('rect', { x: 48 + col * 12.2, y: 4 + row * 11.4, width: 10.6, height: 9.8, rx: 2, fill: fill }));
+      }
+      viz.appendChild(svg);
+      var g = gcd(total, 100);
+      steps.appendChild(h('div', { class: 'cd-step' }, decStr + ' = ' + st.t + '/10 + ' + st.h + '/100 = ' + total + '/100'));
+      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Simplified fraction: ', 'सरल भिन्न: ') + (total === 0 ? '0' : (total / g) + '/' + (100 / g)) + '   ·   ' + total + '%'));
+    }
+    draw();
+  };
+
+  /* 10. Exponents & Powers */
+  SANDBOX['exponents-powers'] = function (box) {
+    var st = { a: 2, n: 4 };
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider(T('Base (a)', 'आधार (a)'), 2, 6, st.a, 1, function (v) { st.a = v; draw(); }));
+    ctrls.appendChild(slider(T('Exponent (n)', 'घातांक (n)'), 0, 6, st.n, 1, function (v) { st.n = v; draw(); }));
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      viz.innerHTML = ''; steps.innerHTML = '';
+      var val = Math.pow(st.a, st.n);
+      var svg = s('svg', { viewBox: '0 0 360 88', class: 'cd-svg', role: 'img', 'aria-label': st.a + '^' + st.n });
+      if (st.n === 0) {
+        svg.appendChild(s('rect', { x: 115, y: 18, width: 130, height: 48, rx: 14, fill: '#DBEAFE', stroke: '#2563EB', 'stroke-width': 2.5 }));
+        svg.appendChild(s('text', { x: 180, y: 48, 'text-anchor': 'middle', fill: '#1E3A8A', 'font-size': 18, 'font-weight': 900 }, st.a + '⁰ = 1'));
+      } else {
+        var bw = Math.min(44, 280 / st.n), gap = 14, totW = st.n * bw + (st.n - 1) * gap, x0 = (360 - totW) / 2;
+        for (var i = 0; i < st.n; i++) {
+          var bx = x0 + i * (bw + gap);
+          svg.appendChild(s('rect', { x: bx, y: 20, width: bw, height: 42, rx: 10, fill: '#0EA5E9' }));
+          svg.appendChild(s('text', { x: bx + bw / 2, y: 47, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 16, 'font-weight': 900 }, String(st.a)));
+          if (i < st.n - 1) svg.appendChild(s('text', { x: bx + bw + gap / 2, y: 46, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 15, 'font-weight': 900 }, '×'));
+        }
+      }
+      viz.appendChild(svg);
+      var expanded = st.n === 0 ? '1' : new Array(st.n).fill(String(st.a)).join(' × ');
+      steps.appendChild(h('div', { class: 'cd-step' }, st.a + '^' + st.n + ' = ' + expanded));
+      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Value: ', 'मान: ') + val.toLocaleString('en-IN') + '   ·   ' + st.a + '^' + (st.n + 1) + ' = ' + (val * st.a).toLocaleString('en-IN')));
+    }
+    draw();
+  };
+
+  /* 11. Ratios & Proportions */
+  SANDBOX['ratios-proportions'] = function (box) {
+    var st = { a: 2, b: 3, k: 3 };
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider(T('Part A', 'भाग A'), 1, 6, st.a, 1, function (v) { st.a = v; draw(); }));
+    ctrls.appendChild(slider(T('Part B', 'भाग B'), 1, 6, st.b, 1, function (v) { st.b = v; draw(); }));
+    ctrls.appendChild(slider(T('Scale factor (×k)', 'गुणा (×k)'), 1, 6, st.k, 1, function (v) { st.k = v; draw(); }));
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      viz.innerHTML = ''; steps.innerHTML = '';
+      var sa = st.a * st.k, sb = st.b * st.k, tot = st.a + st.b;
+      var svg = s('svg', { viewBox: '0 0 360 92', class: 'cd-svg', role: 'img', 'aria-label': st.a + ':' + st.b });
+      var wA = (st.a / tot) * 280, wB = (st.b / tot) * 280;
+      svg.appendChild(s('rect', { x: 40, y: 12, width: wA - 2, height: 28, rx: 7, fill: '#0EA5E9' }));
+      svg.appendChild(s('rect', { x: 40 + wA + 2, y: 12, width: wB - 2, height: 28, rx: 7, fill: '#F59E0B' }));
+      svg.appendChild(s('text', { x: 40 + wA / 2, y: 31, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12, 'font-weight': 900 }, 'A: ' + st.a));
+      svg.appendChild(s('text', { x: 40 + wA + wB / 2, y: 31, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12, 'font-weight': 900 }, 'B: ' + st.b));
+      svg.appendChild(s('rect', { x: 40, y: 50, width: wA - 2, height: 28, rx: 7, fill: '#2563EB' }));
+      svg.appendChild(s('rect', { x: 40 + wA + 2, y: 50, width: wB - 2, height: 28, rx: 7, fill: '#EA580C' }));
+      svg.appendChild(s('text', { x: 40 + wA / 2, y: 69, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12, 'font-weight': 900 }, '×' + st.k + ' → ' + sa));
+      svg.appendChild(s('text', { x: 40 + wA + wB / 2, y: 69, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12, 'font-weight': 900 }, '×' + st.k + ' → ' + sb));
+      viz.appendChild(svg);
+      var g = gcd(st.a, st.b);
+      steps.appendChild(h('div', { class: 'cd-step' }, T('Equivalent ratio: ', 'समतुल्य अनुपात: ') + st.a + ' : ' + st.b + ' = ' + sa + ' : ' + sb + '   (×' + st.k + ')'));
+      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Simplest form: ', 'सरलतम रूप: ') + (st.a / g) + ' : ' + (st.b / g) + '   ·   ' + T('Total parts: ', 'कुल भाग: ') + (sa + sb)));
+    }
+    draw();
+  };
+
+  /* 12. Trigonometry (sin, cos, tan) */
+  SANDBOX.trigonometry = function (box) {
+    var st = { deg: 30, hyp: 10 };
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider(T('Angle θ (°)', 'कोण θ (°)'), 15, 75, st.deg, 5, function (v) { st.deg = v; draw(); }));
+    ctrls.appendChild(slider(T('Hypotenuse (H)', 'कर्ण (H)'), 5, 20, st.hyp, 1, function (v) { st.hyp = v; draw(); }));
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      viz.innerHTML = ''; steps.innerHTML = '';
+      var rad = st.deg * Math.PI / 180;
+      var sV = Math.sin(rad), cV = Math.cos(rad), tV = Math.tan(rad);
+      var opp = st.hyp * sV, adj = st.hyp * cV;
+      var sc = 96;
+      var x0 = 96, y0 = 124, dx = cV * sc, dy = sV * sc;
+      var svg = s('svg', { viewBox: '0 0 360 144', class: 'cd-svg', role: 'img', 'aria-label': 'Trig triangle ' + st.deg + ' deg' });
+      svg.appendChild(s('polygon', { points: x0 + ',' + y0 + ' ' + (x0 + dx).toFixed(1) + ',' + y0 + ' ' + (x0 + dx).toFixed(1) + ',' + (y0 - dy).toFixed(1), fill: 'rgba(14,165,233,0.16)', stroke: '#0284C7', 'stroke-width': 3 }));
+      svg.appendChild(s('rect', { x: (x0 + dx - 10).toFixed(1), y: y0 - 10, width: 10, height: 10, fill: 'none', stroke: '#F59E0B', 'stroke-width': 2 }));
+      svg.appendChild(s('text', { x: x0 + 18, y: y0 - 6, fill: '#7C3AED', 'font-size': 12, 'font-weight': 900 }, 'θ=' + st.deg + '°'));
+      svg.appendChild(s('text', { x: x0 + dx + 8, y: y0 - dy / 2 + 4, fill: '#059669', 'font-size': 12, 'font-weight': 900 }, 'Opp=' + fmtNum(opp)));
+      svg.appendChild(s('text', { x: x0 + dx / 2, y: y0 + 15, 'text-anchor': 'middle', fill: '#0284C7', 'font-size': 12, 'font-weight': 900 }, 'Adj=' + fmtNum(adj)));
+      svg.appendChild(s('text', { x: x0 + dx / 2 - 26, y: y0 - dy / 2 - 6, fill: '#D97706', 'font-size': 12, 'font-weight': 900 }, 'H=' + st.hyp));
+      viz.appendChild(svg);
+
+      steps.appendChild(h('div', { class: 'cd-step' }, 'sin ' + st.deg + '° = ' + sV.toFixed(3) + '   ·   cos ' + st.deg + '° = ' + cV.toFixed(3) + '   ·   tan ' + st.deg + '° = ' + tV.toFixed(3)));
+      steps.appendChild(h('div', { class: 'cd-step ans' }, 'sin²' + st.deg + '° + cos²' + st.deg + '° = ' + (sV * sV).toFixed(3) + ' + ' + (cV * cV).toFixed(3) + ' = 1.000 ✓'));
+    }
+    draw();
+  };
+
+  /* 13. Probability & Chance (Marble Bag) */
+  SANDBOX.probability = function (box) {
+    var st = { r: 3, b: 4, g: 3 };
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider(T('Red marbles', 'लाल कंचे'), 0, 8, st.r, 1, function (v) { st.r = v; draw(); }));
+    ctrls.appendChild(slider(T('Blue marbles', 'नीले कंचे'), 0, 8, st.b, 1, function (v) { st.b = v; draw(); }));
+    ctrls.appendChild(slider(T('Green marbles', 'हरे कंचे'), 0, 8, st.g, 1, function (v) { st.g = v; draw(); }));
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      viz.innerHTML = ''; steps.innerHTML = '';
+      var tot = st.r + st.b + st.g;
+      var svg = s('svg', { viewBox: '0 0 360 76', class: 'cd-svg', role: 'img', 'aria-label': 'Marble bag' });
+      var listM = [];
+      for (var i = 0; i < st.r; i++) listM.push('#EF4444');
+      for (var j = 0; j < st.b; j++) listM.push('#3B82F6');
+      for (var m = 0; m < st.g; m++) listM.push('#10B981');
+      listM.forEach(function (col, idx) {
+        var cx = 24 + (idx % 12) * 28, cy = 22 + Math.floor(idx / 12) * 30;
+        svg.appendChild(s('circle', { cx: cx, cy: cy, r: 10.5, fill: col, stroke: '#fff', 'stroke-width': 1.5 }));
+      });
+      viz.appendChild(svg);
+      if (tot === 0) {
+        steps.appendChild(h('div', { class: 'cd-step ans' }, T('Add at least 1 marble to compute probability!', 'प्रायिकता निकालने के लिए कम से कम 1 कंचा जोड़ें!')));
+        return;
+      }
+      var gr = gcd(st.r, tot), prPct = Math.round(st.r / tot * 100);
+      steps.appendChild(h('div', { class: 'cd-step' }, 'P(Red) = ' + st.r + '/' + tot + (gr > 1 && st.r > 0 ? ' = ' + (st.r / gr) + '/' + (tot / gr) : '') + ' = ' + (st.r / tot).toFixed(2) + ' (' + prPct + '%)'));
+      steps.appendChild(h('div', { class: 'cd-step ans' }, 'P(not Red) = 1 − ' + st.r + '/' + tot + ' = ' + (tot - st.r) + '/' + tot + ' (' + (100 - prPct) + '%)'));
+    }
+    draw();
+  };
+
+  /* 14. Coordinate Geometry (Distance & Midpoint) */
+  SANDBOX['coordinate-geometry'] = function (box) {
+    var st = { x1: -2, y1: -1, x2: 2, y2: 2 };
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider('A: x₁', -5, 5, st.x1, 1, function (v) { st.x1 = v; draw(); }));
+    ctrls.appendChild(slider('A: y₁', -4, 4, st.y1, 1, function (v) { st.y1 = v; draw(); }));
+    ctrls.appendChild(slider('B: x₂', -5, 5, st.x2, 1, function (v) { st.x2 = v; draw(); }));
+    ctrls.appendChild(slider('B: y₂', -4, 4, st.y2, 1, function (v) { st.y2 = v; draw(); }));
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      viz.innerHTML = ''; steps.innerHTML = '';
+      var cx = 180, cy = 82, sc = 16;
+      var x1 = cx + st.x1 * sc, y1 = cy - st.y1 * sc, x2 = cx + st.x2 * sc, y2 = cy - st.y2 * sc;
+      var xm = (x1 + x2) / 2, ym = (y1 + y2) / 2;
+      var svg = s('svg', { viewBox: '0 0 360 164', class: 'cd-svg', role: 'img', 'aria-label': 'Coordinate plane' });
+      svg.appendChild(s('line', { x1: 20, y1: cy, x2: 340, y2: cy, stroke: 'currentColor', 'stroke-width': 1.5, opacity: 0.4 }));
+      svg.appendChild(s('line', { x1: cx, y1: 8, x2: cx, y2: 156, stroke: 'currentColor', 'stroke-width': 1.5, opacity: 0.4 }));
+      svg.appendChild(s('polyline', { points: x1 + ',' + y1 + ' ' + x2 + ',' + y1 + ' ' + x2 + ',' + y2, fill: 'none', stroke: '#F59E0B', 'stroke-width': 2, 'stroke-dasharray': '4 3' }));
+      svg.appendChild(s('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#2563EB', 'stroke-width': 3 }));
+      svg.appendChild(s('circle', { cx: x1, cy: y1, r: 5.5, fill: '#0EA5E9', stroke: '#fff', 'stroke-width': 1.5 }));
+      svg.appendChild(s('circle', { cx: x2, cy: y2, r: 5.5, fill: '#7C3AED', stroke: '#fff', 'stroke-width': 1.5 }));
+      svg.appendChild(s('circle', { cx: xm, cy: ym, r: 4.5, fill: '#10B981', stroke: '#fff', 'stroke-width': 1.5 }));
+      svg.appendChild(s('text', { x: x1 + 7, y: y1 - 6, fill: '#0284C7', 'font-size': 11, 'font-weight': 900 }, 'A(' + st.x1 + ',' + st.y1 + ')'));
+      svg.appendChild(s('text', { x: x2 + 7, y: y2 - 6, fill: '#7C3AED', 'font-size': 11, 'font-weight': 900 }, 'B(' + st.x2 + ',' + st.y2 + ')'));
+      viz.appendChild(svg);
+
+      var dx = st.x2 - st.x1, dy = st.y2 - st.y1, d2 = dx * dx + dy * dy, dist = Math.sqrt(d2);
+      var mx = (st.x1 + st.x2) / 2, my = (st.y1 + st.y2) / 2;
+      steps.appendChild(h('div', { class: 'cd-step' }, 'Δx = ' + dx + ',  Δy = ' + dy + '  →  d = √(' + (dx * dx) + ' + ' + (dy * dy) + ') = √' + d2));
+      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Distance: ', 'दूरी: ') + fmtNum(dist) + '   ·   ' + T('Midpoint M: ', 'मध्यबिंदु M: ') + '(' + fmtNum(mx) + ', ' + fmtNum(my) + ')'));
+    }
+    draw();
+  };
+
   /* ===================== INDEX VIEW: #/concepts ===================== */
   V.concepts = function (el) {
     var curBranch = 'all', qStr = '';
@@ -424,7 +617,7 @@
       });
     }
 
-    ['all', 'numbers', 'algebra', 'geometry'].forEach(function (bk) {
+    ['all', 'numbers', 'algebra', 'geometry', 'data'].forEach(function (bk) {
       var bt = h('button', { class: 'chip' + (bk === 'all' ? ' on' : ''), type: 'button', onclick: function () {
         curBranch = bk;
         Object.keys(chipMap).forEach(function (k) { chipMap[k].classList.toggle('on', k === bk); });
@@ -446,10 +639,12 @@
     if (!c) { A.go('concepts'); return; }
     document.title = L(c.title) + ' · Pillalu Maths';
 
-    /* Top breadcrumb + print button */
+    /* Top breadcrumb + Home + print button */
     el.appendChild(h('div', { class: 'row no-print', style: 'margin:0 0 12px;justify-content:space-between;align-items:center' },
-      h('a', { class: 'btn sm', href: '#/concepts' }, '← ' + T('All Concept Guides', 'सभी कॉन्सेप्ट गाइड')),
-      h('button', { class: 'btn sm', type: 'button', onclick: function () { window.print(); } }, '🖨️ ' + T('Print Sheet', 'प्रिंट शीट'))));
+      h('div', { class: 'row', style: 'margin:0;gap:8px;flex:none' },
+        h('a', { class: 'btn sm', href: '#/concepts' }, '← ' + T('All Concepts', 'सभी विषय')),
+        h('a', { class: 'btn sm', href: '#/home' }, '🏠 ' + T('Home', 'होम'))),
+      h('button', { class: 'btn sm', style: 'flex:none', type: 'button', onclick: function () { window.print(); } }, '🖨️ ' + T('Print', 'प्रिंट'))));
 
     /* Header */
     el.appendChild(h('div', { class: 'card cd-head' },
