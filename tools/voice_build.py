@@ -3,10 +3,17 @@
 
   python3 tools/voice_build.py            # record anything missing, then rewrite data/voice/<voice>.json
   python3 tools/voice_build.py --list     # only count what would be recorded
+  python3 tools/voice_build.py --sample   # short lines at a few rates -> audio/_sample/ (listen, then set --rate)
+  python3 tools/voice_build.py --force --rate +8%   # rebuild every kept clip after a rate/voice change
 
 Needs: pip install edge-tts playwright, and the app served at http://localhost:8080 (to read the game phrases).
-Voices (owner's choice, 28 Nov 2026): female Neerja (English, India) and Swara (Hindi); male Prabhat and Madhur.
-Classes 1-5 (stories and game phrases) are recorded in the female voice only; Class 6+ lessons in both.
+
+Voices (Dec 2026): female only — NeerjaExpressive (English, India) and Swara (Hindi), default rate +8%
+for a brighter kid-facing delivery. Male voices removed (Classes 1-5 already forced female; saves ~80 MB).
+
+Stories recorded: Class 1-2 learn.json only. Class 3-5 stories are skipped for now (data cost).
+Class 6+ chapter text (middle/secondary) and Stuck? lessons still get female clips for optional speaker button.
+
 A clip's file name is the FNV-1a hash of the exact on-screen sentence (MB.hash in js/core.js), so editing a
 sentence simply makes a new clip; old clips that no longer match are deleted.
 Only our own lesson text is sent to the speech service: no child data, no names."""
@@ -14,8 +21,12 @@ import argparse, asyncio, json, os, re, struct, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'audio')
-VOICES = {'f-en': ('en-IN-NeerjaExpressiveNeural', '-6%'), 'f-hi': ('hi-IN-SwaraNeural', '-6%'),
-          'm-en': ('en-IN-PrabhatNeural', '-4%'), 'm-hi': ('hi-IN-MadhurNeural', '-4%')}
+DEFAULT_RATE = '+8%'
+VOICE_IDS = {
+    'f-en': 'en-IN-NeerjaExpressiveNeural',
+    'f-hi': 'hi-IN-SwaraNeural',
+}
+STORY_MAX_CLS = 2  # do not record Class 3-5 story panels for now
 
 
 def fnv(s):
@@ -28,7 +39,8 @@ def fnv(s):
 EN_D = {2: ('half', 'halves'), 3: ('third', 'thirds'), 4: ('quarter', 'quarters'), 5: ('fifth', 'fifths'), 6: ('sixth', 'sixths'),
         7: ('seventh', 'sevenths'), 8: ('eighth', 'eighths'), 9: ('ninth', 'ninths'), 10: ('tenth', 'tenths'), 12: ('twelfth', 'twelfths')}
 NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
-EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍⃣]')
+# Strip emoji / dingbats so TTS does not spell them out
+EMOJI = re.compile(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]')
 
 
 def frac(m, lang):
@@ -80,27 +92,46 @@ def leaves(o, acc):
         for v in o: leaves(v, acc)
 
 
+def story_cls(tid):
+    """c1_count -> 1, c2_groups -> 2, else 0 (unknown / skip stories)."""
+    m = re.match(r'^c(\d+)_', tid or '')
+    return int(m.group(1)) if m else 0
+
+
 def collect(base):
-    jobs = {k: {} for k in VOICES}   # voice -> {hash: (lang, text)}
-    def add(g, lang, text):
-        k = '%s-%s' % (g, lang); jobs[k][fnv(text)] = text
+    jobs = {k: {} for k in VOICE_IDS}  # voice -> {hash: text}
+    def add(lang, text):
+        k = 'f-%s' % lang
+        jobs[k][fnv(text)] = text
     learn = json.load(open(os.path.join(ROOT, 'data', 'learn.json'), encoding='utf-8'))
+    skipped = 0
     for tid, st in learn.items():
         if tid.startswith('_'): continue
-        for p in st['p']: add('f', 'en', p[1]); add('f', 'hi', p[2])
-        for k in ('big', 'life', 'try'): add('f', 'en', st[k][0]); add('f', 'hi', st[k][1])
+        cls = story_cls(tid)
+        if cls == 0 or cls > STORY_MAX_CLS:
+            skipped += 1
+            continue
+        for p in st['p']: add('en', p[1]); add('hi', p[2])
+        for k in ('big', 'life', 'try'): add('en', st[k][0]); add('hi', st[k][1])
+    print('learn stories skipped (Class 3+ or unknown):', skipped)
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        b = pw.chromium.launch(); pg = b.new_page(); pg.goto(base + '/'); pg.wait_for_function('window.MB && MB.junior && MB.junior.words')
+        b = pw.chromium.launch(); pg = b.new_page()
+        # Seed Class 2 so js/junior.js loads (praise phrases live there; Class 3+ stories are skipped above).
+        pg.add_init_script("""localStorage.setItem('mathbridge.proto.v1', JSON.stringify({
+          v:1, lang:'en', edition:'ganita_2024', name:'Voice', demo:false, role:'student', cls:2,
+          mastery:{}, likes:{}, minutes:{}, diag:null, junior:{story:false}}));""")
+        pg.goto(base + '/#/home')
+        pg.wait_for_function('window.MB && MB.junior && MB.junior.words', timeout=30000)
         words = pg.evaluate("""() => { const W = MB.junior.words, out = [];
             for (const k of ['praise', 'tryAgain', 'pickFirst', 'end3', 'end2', 'end1']) [].concat(W[k]).forEach(o => out.push(o)); return out; }""")
         b.close()
-    for o in words: add('f', 'en', o['en']); add('f', 'hi', o['hi'])
+    for o in words: add('en', o['en']); add('hi', o['hi'])
     acc = []
     lessons = json.load(open(os.path.join(ROOT, 'data', 'lessons.json'), encoding='utf-8'))
     leaves({k: v for k, v in lessons.items() if not k.startswith('_')}, acc)
     for lang, text in acc:
-        for g in ('f', 'm'): add(g, lang, text)
+        add(lang, text)
     for fname in ('middle.json', 'secondary.json'):
         mid_path = os.path.join(ROOT, 'data', fname)
         if os.path.exists(mid_path):
@@ -108,26 +139,26 @@ def collect(base):
             for cid, st in mid.items():
                 if cid.startswith('_'): continue
                 for p in st.get('steps', []):
-                    for g in ('f', 'm'): add(g, 'en', p[1]); add(g, 'hi', p[2])
+                    add('en', p[1]); add('hi', p[2])
                 for k in ('big', 'life', 'tip'):
                     if k in st:
-                        for g in ('f', 'm'): add(g, 'en', st[k][0]); add(g, 'hi', st[k][1])
+                        add('en', st[k][0]); add('hi', st[k][1])
                 w = st.get('why')
                 if w and len(w) >= 3:
-                    for g in ('f', 'm'): add(g, 'en', w[1]); add(g, 'hi', w[2])
+                    add('en', w[1]); add('hi', w[2])
                 ex = st.get('ex')
                 if ex and ex.get('q'):
-                    for g in ('f', 'm'): add(g, 'en', ex['q'][0]); add(g, 'hi', ex['q'][1])
+                    add('en', ex['q'][0]); add('hi', ex['q'][1])
     return jobs
 
 
-async def record(jobs, conc):
+async def record(jobs, conc, rate, force):
     import edge_tts
     sem = asyncio.Semaphore(conc); done = [0]; fails = []
     async def one(k, key, text):
         path = os.path.join(OUT, k, key + '.mp3')
-        if os.path.exists(path) and os.path.getsize(path) > 1000: return
-        voice, rate = VOICES[k]; say = speakable(text, k[-2:])
+        if not force and os.path.exists(path) and os.path.getsize(path) > 1000: return
+        voice = VOICE_IDS[k]; say = speakable(text, k[-2:])
         if not say: return
         async with sem:
             for attempt in range(4):
@@ -147,29 +178,80 @@ async def record(jobs, conc):
     return done[0], fails
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--list', action='store_true'); ap.add_argument('--base', default='http://localhost:8080')
-    ap.add_argument('--jobs', type=int, default=5); a = ap.parse_args()
-    jobs = collect(a.base)
-    for k, v in jobs.items(): print(k, len(v), 'sentences')
-    if a.list: return
-    n, fails = asyncio.run(record(jobs, a.jobs))
-    print('new clips:', n, 'failed:', len(fails)); [print('  FAIL', *f) for f in fails[:10]]
+SAMPLE_LINES = [
+    ('en', 'Wow! You counted every mango. Ready for the next one?'),
+    ('en', 'Five and five make ten. You did it!'),
+    ('hi', 'शाबाश! तुमने सब आम गिन लिए। अगला आज़माओ!'),
+    ('hi', 'पाँच और पाँच मिलकर दस। तुमने कर दिखाया!'),
+]
+SAMPLE_RATES = ('-6%', '+0%', '+5%', '+8%', '+12%')
+
+
+async def sample():
+    import edge_tts
+    dest = os.path.join(OUT, '_sample')
+    os.makedirs(dest, exist_ok=True)
+    n = 0
+    for rate in SAMPLE_RATES:
+        for i, (lang, text) in enumerate(SAMPLE_LINES):
+            voice = VOICE_IDS['f-' + lang]
+            name = 'swara' if lang == 'hi' else 'neerja'
+            tag = rate.replace('%', 'pct').replace('+', 'p').replace('-', 'm')
+            path = os.path.join(dest, '%s_%s_%s_%d.mp3' % (name, tag, lang, i))
+            say = speakable(text, lang)
+            await edge_tts.Communicate(say, voice, rate=rate).save(path)
+            n += 1
+            print(' ', path)
+    print('wrote', n, 'samples under audio/_sample/ — listen and pass --rate to a full build')
+
+
+def write_manifest(jobs):
     manifest = {}
     for k, items in jobs.items():
-        d = os.path.join(OUT, k); keep = set()
+        d = os.path.join(OUT, k); keep = set(); os.makedirs(d, exist_ok=True)
         for key in items:
             if os.path.exists(os.path.join(d, key + '.mp3')): keep.add(key)
-        for f in os.listdir(d):   # clips for sentences that were edited or removed
+        for f in os.listdir(d):
             if f.endswith('.mp3') and f[:-4] not in items: os.remove(os.path.join(d, f))
         manifest[k] = ' '.join(sorted(keep))
+    # drop retired male voice folders + indexes
+    for dead in ('m-en', 'm-hi'):
+        d = os.path.join(OUT, dead)
+        if os.path.isdir(d):
+            for f in os.listdir(d):
+                p = os.path.join(d, f)
+                if os.path.isfile(p): os.remove(p)
+            try: os.rmdir(d)
+            except OSError: pass
+        p = os.path.join(ROOT, 'data', 'voice', dead + '.json')
+        if os.path.exists(p): os.remove(p)
     vd = os.path.join(ROOT, 'data', 'voice'); os.makedirs(vd, exist_ok=True)
-    for k, keys in manifest.items():   # one small list per voice, so a phone fetches only the voice it uses
+    for k, keys in manifest.items():
         with open(os.path.join(vd, k + '.json'), 'w', encoding='utf-8') as f:
             json.dump({'k': keys}, f, separators=(',', ':'))
     old = os.path.join(ROOT, 'data', 'voice.json')
     if os.path.exists(old): os.remove(old)
-    print('data/voice/<voice>.json written')
+    print('data/voice/<voice>.json written (female only)')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--list', action='store_true')
+    ap.add_argument('--sample', action='store_true', help='write rate comparison clips to audio/_sample/')
+    ap.add_argument('--force', action='store_true', help='rebuild clips even if they already exist')
+    ap.add_argument('--rate', default=DEFAULT_RATE, help='Edge TTS rate, e.g. +8%% or +5%% (default %s)' % DEFAULT_RATE)
+    ap.add_argument('--base', default='http://localhost:8080')
+    ap.add_argument('--jobs', type=int, default=5)
+    a = ap.parse_args()
+    if a.sample:
+        asyncio.run(sample()); return
+    # apply rate to this run (VOICES used only via VOICE_IDS + rate arg)
+    jobs = collect(a.base)
+    for k, v in jobs.items(): print(k, len(v), 'sentences @', a.rate)
+    if a.list: return
+    n, fails = asyncio.run(record(jobs, a.jobs, a.rate, a.force))
+    print('new clips:', n, 'failed:', len(fails)); [print('  FAIL', *f) for f in fails[:10]]
+    write_manifest(jobs)
     if fails: sys.exit(1)
 
 

@@ -1,14 +1,16 @@
 # MathBridge privacy note
 
-Updated 27 November 2026. This describes what the app does **today** (the prototype at https://maths.yasam.in; it matches the latest version once that version is put online). It is not a legal document and not legal advice. It will change when real accounts exist, and we will ask for a parent's clear permission before that happens.
+Updated December 2026. This describes what the app does **today** at https://pillalu.in. It is not a legal document and not legal advice. It will change when real accounts exist, and we will ask for a parent's clear permission before that happens.
 
 ## The short version
 
-- MathBridge keeps what you do in the app **on your own phone or computer**, in your browser. We do not receive it.
-- There are no ads, no trackers, no analytics, no cookies, and nothing is sold.
-- The app loads nothing from other companies: no outside fonts, scripts or counters.
-- It leaves your device only when **you** choose to share it or open an outside link (see below).
+- Learning progress stays **on your own phone or computer**, in your browser. We do not receive names, answers or star maps.
+- There are no ads, no Google/Meta analytics, no tracking cookies, and nothing is sold.
+- We run **two first-party measurements** on our own server (see below): anonymous product counts (`/c`) and id-free daily visitor pings. Neither loads a script from another company or carries an id.
+- The app loads nothing from other companies for analytics: no outside fonts, ads or GA4/GTM.
+- Extra data leaves your device only when **you** choose to share or open an outside link (NCERT PDF, Exam Prep Karo, WhatsApp).
 - A PIN in this prototype is **not** a lock. Anyone who can use the phone can see what is saved.
+- **Cookie consent banner:** we do **not** show one, because we do not set analytics cookies. See "Cookie consent" below.
 
 ## What is saved on your device
 
@@ -27,11 +29,21 @@ Only in your browser's local storage for this website:
 
 The app also keeps a copy of its own pages on your device (a cache, kept by a small "service worker" program) so it works with no signal. That copy contains the app and the maths lessons only, nothing about you.
 
-We do not use cookies. We do not ask for an email address, phone number, address, photo, location or microphone.
+We do not set analytics or advertising cookies. Progress uses browser localStorage on this device only. We do not ask for an email address, phone number, address, photo, location or microphone.
 
 ## What we receive
 
-Nothing from inside the app. Opening the website is an ordinary web request to our server (like any website), so the server necessarily sees your device's internet address for that moment. The site is hosted on a rented cloud server. We have not turned on any visitor logging or analytics in the web server settings. We have not yet checked what the hosting provider or the server software keep by default, so we cannot promise there is no technical log at all.
+Opening the website is an ordinary web request to our server, so the server necessarily sees your device's internet address for that moment. On top of that, on the live site:
+
+### 1. Anonymous product counts (`/c`)
+
+The app may ping `https://pillalu.in/c` with **what** happened, never **who** (event name, screen, class, language, chapter id, stars). No cookie, no visitor id, no name. Caddy deletes IP and headers before writing the line. Totals: `python3 tools/stats.py`. See "Anonymous counts" below.
+
+### 2. Visitor totals without an id (December 2026, replaced Umami)
+
+Umami was removed in v45 because it could tell repeat phones apart (a hashed address and browser), which is close to the "tracking" of children that India's DPDP Act forbids. Instead, the phone keeps the date of its last visit in localStorage (`mathbridge.seen.v1`, never sent) and, once a day, sends one `day` ping with: first visit or how long since the last one (`1d`, `2-7d`, `8-30d`, `31d+`), whether it is the first visit this week and this month, class and language. Adding these up gives visitors per day, week and month and new vs returning, while no line can be linked to another. A tagged share link (`?from=whatsapp`) sends one `in` ping with that tag and the tag is then removed from the address bar.
+
+Clearing site data or "Delete everything" makes the phone count as new next time. The owner reads totals on a password-protected page (`/admin`), built every 10 minutes from the count log; it contains totals only.
 
 ## When information does leave your device
 
@@ -39,6 +51,7 @@ Only when you do one of these:
 
 1. **Share on WhatsApp** (parent screen). This sends the text of the weekly report, which includes the child's first name, the idea they found hard and the minutes practised, to WhatsApp (Meta) or to whatever app your phone offers. There is also "Share without the child's name". Read the text before you send. "Copy text" puts the same text on your clipboard.
 2. **Open an NCERT PDF link.** That opens ncert.nic.in, a government website. They see your internet address as any website would. We add no tracking to the link and the app asks your browser not to send them where you came from.
+3. **Open Exam Prep Karo** (Classes 9–12 home). That opens examprepkaro.education.gov.in, the Ministry of Education’s free exam-prep site, in a new tab. Login, scores and any account you make there stay on their site. We do not embed or frame their pages. We add no tracking to the link and ask your browser not to send them where you came from.
 
 ## The PIN and "log in"
 
@@ -81,6 +94,20 @@ When real accounts arrive (saved across phones, teacher class lists), we plan to
 ## Sounds (Classes 1 to 5 games, updated 27 Nov 2026)
 
 - Sound effects (sparkle, soft "bonk", ticks, whoosh) are generated on the phone with Web Audio.
-- Recorded voice (28 Nov 2026): stories, lessons and praise can be read aloud from audio clips on our own server (audio/). By default only Classes 1-2 hear story panels by themselves; everyone else taps 🔊. The clips were made once on the owner's computer from our own lesson text. Nothing a child types or does is sent to a speech service, and the phone's speech engine is not used. Read-aloud can be switched off in Settings.
+- Recorded voice (updated Dec 2026): stories, lessons and praise can be read aloud from audio clips on our own server (`audio/`). Female voices only (NeerjaExpressive English, Swara Hindi), made once on the owner's computer with Microsoft Edge TTS from our own lesson text. By default only Classes 1–2 hear story panels by themselves; everyone else taps 🔊. Class 3–5 stories are not recorded yet (saves data). Male voice packs were removed. Nothing a child types or does is sent to a speech service, and the phone's speech engine is not used. Read-aloud can be switched off in Settings.
 - Sounds can be turned off on the Play screen. Game stars are saved only in this browser, and "Delete my saved progress" removes them.
 - Parent and teacher areas and the local profiles are switched off for now: the app is open, with no sign-up.
+
+## Anonymous counts (`/c`, December 2026)
+- What is sent: a request to `https://pillalu.in/c` with an event name and a few values. Events: `day` (once a day per phone, no id: new or days since last visit, first this week/month, class, language), `in` (arrived from a tagged link: the tag), `v` (a screen opened: its name, class, language), `start` (first visit finished: class, goal, start choice, language), `done` (a game or chapter quiz finished: chapter id, stars, class), `pdf` (an NCERT PDF opened: class), `examprep` (Exam Prep Karo opened: class), `bite` (an Olympiad bite opened: class).
+- What is never sent: name, nickname, avatar, typed text, answers, an id, a cookie, or anything that links two events to the same child or phone.
+- What the server keeps: Caddy writes only these requests, after deleting the IP address, port, headers (browser, cookies), TLS details and sizes (deploy/Caddyfile, `format filter`). Every other page request is not logged. Files roll at 20 MB, at most 5 are kept, and lines older than 90 days are deleted.
+- When nothing is sent: on any site other than pillalu.in (tests, local copies), and when the browser has Do Not Track or Global Privacy Control on.
+- Who reads it: the owner, on the password-protected `/admin` page or with `python3 tools/stats.py` (totals only). Because there is no id, it cannot follow a child or a phone from one day to the next.
+
+## Cookie consent (December 2026)
+- We do **not** show a cookie consent popup.
+- Reason: learning progress uses browser **localStorage** (needed for the app to work offline on that device), and there are **no analytics cookies**. There is no advertising cookie.
+- EU/UK ePrivacy “cookie law” is mainly about storing/accessing info on the device; a cookieless first-party beacon is treated differently from ad cookies, but GDPR/DPDP still care about personal data. Parents who want zero measurement can enable Do Not Track / Global Privacy Control in the browser; then `/c` stays silent.
+- If a future feature sets non-essential cookies, we will add a clear consent step before that ships.
+

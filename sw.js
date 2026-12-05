@@ -2,18 +2,33 @@
    Strategy:
    - Audio clips (/audio/*): cache-first in a persistent cache that survives app updates (capped at 250 clips).
    - App shell & data: network with a 3-second timeout, falling back immediately to cache (fast on flaky 2G/3G). */
-var CACHE = 'mathbridge-v43';
+var CACHE = 'mathbridge-v45';
 var AUDIO_CACHE = 'mathbridge-audio-v2';   /* bumped Dec 2026: energetic female rate; male clips retired */
 var MAX_AUDIO = 250;
 /* Precache the shell only. Stage JS/JSON (junior/middle/secondary/learn) and voice clips load on demand
    and are cached by the fetch handler — a Class 2 install must not pull Class 9 chapters or male audio. */
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/core.js', 'js/graph.js', 'js/app.js', 'js/roles.js', 'js/stages.js', 'js/shell.js', 'js/voice.js', 'js/install.js', 'js/analytics.js',
-  'data/graph.json', 'data/probes.json', 'data/ui.json', 'data/ncert.json', 'data/bites.json', 'data/analytics.json',
+  'js/core.js', 'js/graph.js', 'js/app.js', 'js/roles.js', 'js/stages.js', 'js/shell.js', 'js/voice.js', 'js/install.js',
+  'data/graph.json', 'data/probes.json', 'data/ui.json', 'data/ncert.json', 'data/bites.json',
   'data/voice/f-en.json', 'data/voice/f-hi.json',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
 ];
+
+/* "Warm" the child's own stage for offline use: the page sends the file list once a class is chosen (js/app.js warmStage).
+   Only that stage is saved, so a Class 2 phone never downloads Class 9 chapters. Each file is fetched separately so one
+   failure does not stop the rest; the page is told when it is done. */
+self.addEventListener('message', function (e) {
+  var d = e.data || {};
+  if (d.type !== 'warm' || !Array.isArray(d.files)) return;
+  var files = d.files.filter(function (f) { return typeof f === 'string' && /^(js|data|css)\/[\w./-]+$/.test(f); }).slice(0, 40);
+  var port = e.ports && e.ports[0];
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(files.map(function (f) {
+      return c.match(new URL(f, self.registration.scope).href).then(function (hit) { return hit || c.add(f).catch(function () {}); });
+    }));
+  }).then(function () { if (port) port.postMessage({ done: true, n: files.length }); }));
+});
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
@@ -51,8 +66,8 @@ function fetchRace(req, ms) {
 self.addEventListener('fetch', function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  /* Umami dashboard + tracker API: never hijack — let Caddy proxy to Docker */
-  if (url.pathname.indexOf('/umami') === 0 || url.pathname === '/admin' || url.pathname.indexOf('/admin/') === 0) return;
+  /* Owner dashboard (/admin, password-protected by Caddy): never cache or answer it from the app */
+  if (url.pathname === '/admin' || url.pathname.indexOf('/admin/') === 0) return;
   var key = url.origin + url.pathname;
 
   /* Voice audio clips: cache-first in persistent AUDIO_CACHE so updates never wipe saved clips */
@@ -79,6 +94,7 @@ self.addEventListener('fetch', function (e) {
     }
     return res;
   }).catch(function () {
-    return caches.match(key).then(function (hit) { return hit || caches.match('index.html'); });
+    // only a page load may fall back to the app shell; a missing script must fail cleanly, not get HTML ("Unexpected token '<'")
+    return caches.match(key).then(function (hit) { return hit || (req.mode === 'navigate' ? caches.match('index.html') : new Response('', { status: 504, statusText: 'offline' })); });
   }));
 });

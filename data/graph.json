@@ -709,7 +709,8 @@
       "status": "planned",
       "requires": [
         "add_unlike",
-        "mult_frac"
+        "mult_frac",
+        "div_frac"
       ],
       "pos": [
         110,

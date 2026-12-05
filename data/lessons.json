@@ -4189,7 +4189,7 @@
               "en": "0 to 1 is split into 5 equal hops. After 4 hops from 0, the numerator is ?",
               "hi": "0 से 1 को 5 बराबर छलाँगों में बाँटा है। 0 से 4 छलाँग के बाद अंश क्या होगा?"
             },
-            "expr": "4 hops of {1/5} = {?/5}",
+            "expr": "4 × {1/5} = {?/5}",
             "ans": [
               4
             ],

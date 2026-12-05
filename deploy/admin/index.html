@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pillalu Visitors</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <h1>Pillalu visitors</h1>
+  <p class="sub" id="built">Loading…</p>
+</header>
+<main>
+  <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+  <section class="card">
+    <div class="head">
+      <h2>Visitors per day</h2>
+      <div class="seg" role="group" aria-label="Range">
+        <button type="button" data-range="14">14 days</button>
+        <button type="button" data-range="30" aria-pressed="true">30 days</button>
+        <button type="button" data-range="60">60 days</button>
+      </div>
+    </div>
+    <div class="legend"><span><i class="sw s1"></i>Returning</span><span><i class="sw s2"></i>New</span></div>
+    <div class="chart" id="daily"></div>
+    <details><summary>Show as table</summary><div id="dailyTable"></div></details>
+  </section>
+
+  <section class="card">
+    <h2>Visitors per week</h2>
+    <p class="note">Each phone counted once in the week (Monday to Sunday).</p>
+    <div class="chart" id="weekly"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card"><h2>New or returning</h2><p class="note">Visits in the last 30 days, by time since that phone's last visit.</p><div id="ret"></div></section>
+    <section class="card"><h2>Class</h2><p class="note">Visits in the last 30 days.</p><div id="cls"></div></section>
+    <section class="card"><h2>Where they came from</h2><p class="note">Tagged links like <code>pillalu.in/?from=whatsapp</code>, last 30 days.</p><div id="src"></div></section>
+    <section class="card"><h2>Language</h2><div id="lang"></div><h2 class="mt">First-visit goal</h2><div id="goals"></div></section>
+    <section class="card"><h2>Screens opened</h2><div id="screens"></div></section>
+    <section class="card"><h2>Chapters and games finished</h2><div id="chapters"></div></section>
+    <section class="card"><h2>Hardest (lowest stars, 5+ plays)</h2><div id="hardest"></div></section>
+    <section class="card"><h2>Other</h2><div id="other"></div></section>
+  </div>
+
+  <p class="foot">Totals only. Each phone sends one id-free "here today" ping a day, so nobody can be followed from one day to the next.
+  Phones with Do Not Track on are not counted, and a phone whose data was cleared counts as new. Updated every 10 minutes.</p>
+</main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="admin.js"></script>
+</body>
+</html>

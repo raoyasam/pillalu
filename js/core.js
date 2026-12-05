@@ -77,5 +77,49 @@
   MB.uid = function (p) { return (p || 'u') + (++uidN); };
   MB.clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
+  /* Anonymous counts (Dec 2026): a ping to /c saying WHAT happened, never WHO. No cookie, no id, no name, no stored progress.
+     The server deletes the address and browser details before writing the line (deploy/Caddyfile). Runs only on pillalu.in,
+     and never when the browser asks not to be tracked (Do Not Track / Global Privacy Control). */
+  MB.count = function (e, o) {
+    try {
+      if (location.hostname !== 'pillalu.in' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+      var q = 'e=' + encodeURIComponent(e);
+      Object.keys(o || {}).forEach(function (k) { if (o[k] != null && o[k] !== '') q += '&' + k + '=' + encodeURIComponent(String(o[k]).slice(0, 40)); });
+      if (navigator.sendBeacon) navigator.sendBeacon('/c?' + q); else fetch('/c?' + q, { method: 'POST', keepalive: true }).catch(function () {});
+    } catch (x) {}
+  };
+
+  /* Visitor counts without an id (Dec 2026, replaces Umami). The phone keeps only the date of its last visit
+     (localStorage 'mathbridge.seen.v1'; it never leaves the phone). Once a day it sends one 'day' ping saying whether this is a
+     first visit or how long since the last one (a range, not a date), and whether it is the first visit this week and month.
+     The server adds these up: pings per day = phones that day, w=1 pings per week = phones that week. Nothing links two days. */
+  function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  MB.visitInfo = function (prev, now) {
+    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate()), today = ymd(t);
+    var mon = new Date(t); mon.setDate(t.getDate() - (t.getDay() + 6) % 7);
+    var next = { d: today, w: ymd(mon), m: today.slice(0, 7) };
+    if (!prev || typeof prev.d !== 'string') return { send: true, o: { r: 'new', w: 1, m: 1 }, next: next };
+    if (prev.d === today) return { send: false, next: prev };
+    var p = prev.d.split('-'), gap = Math.round((t - new Date(+p[0], +p[1] - 1, +p[2])) / 86400000);
+    var r = !(gap > 0) ? '1d' : gap === 1 ? '1d' : gap <= 7 ? '2-7d' : gap <= 30 ? '8-30d' : '31d+';
+    return { send: true, o: { r: r, w: prev.w === next.w ? 0 : 1, m: prev.m === next.m ? 0 : 1 }, next: next };
+  };
+  MB.visitPing = function (cls, lang) {
+    try {
+      var m = /[?&](?:from|utm_source)=([A-Za-z0-9_-]{1,24})/.exec(location.search);   // tagged share link, e.g. pillalu.in/?from=whatsapp
+      if (m) {
+        MB.count('in', { s: m[1].toLowerCase() });
+        if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
+      }
+      var KEY = 'mathbridge.seen.v1', prev = null;
+      try { prev = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+      var v = MB.visitInfo(prev, new Date());
+      if (!v.send) return;
+      v.o.c = cls; v.o.l = lang;
+      MB.count('day', v.o);
+      try { localStorage.setItem(KEY, JSON.stringify(v.next)); } catch (e) {}
+    } catch (x) {}
+  };
+
   MB.vibrate = function (ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 15); } catch (e) {} };
 })();

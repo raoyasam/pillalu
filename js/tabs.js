@@ -950,8 +950,8 @@
 
       h('h2', null, hi ? '4. माप और डैशबोर्ड (संचालक)' : '4. Measurement & Owner Dashboard'),
       h('p', null, hi
-        ? 'Pillalu अपने सर्वर पर गुमनाम उपयोग गिनती (/c) और स्वयं होस्ट किया Umami (स्क्रीन व्यू) चला सकता है। यह विज्ञापन या Google Analytics नहीं है। संचालक लॉगिन केवल https://pillalu.in/umami पर है (https://pillalu.in/admin भी वहीं ले जाता है) — बच्चे या अभिभावक मेनू में नहीं। विवरण गोपनीयता नीति में है।'
-        : 'Pillalu may run anonymous usage counts (/c) and self-hosted Umami (screen views) on our own server. This is not advertising or Google Analytics. The owner login is only at https://pillalu.in/umami (https://pillalu.in/admin redirects there) — not in the child or parent menus. Details are in the Privacy Policy.'),
+        ? 'Pillalu अपने सर्वर पर केवल गुमनाम गिनती (/c) रखता है: क्या हुआ, कौन नहीं — कोई ID, कुकी या पता नहीं। यह विज्ञापन या Google Analytics नहीं है। संचालक केवल कुल संख्याएँ देखता है (पासवर्ड वाला पेज, बच्चे या अभिभावक मेनू में नहीं)। विवरण गोपनीयता नीति में है।'
+        : 'Pillalu keeps only anonymous counts (/c) on its own server: what happened, never who — no id, cookie or address. This is not advertising or Google Analytics. The owner sees totals only, on a password-protected page that is not in the child or parent menus. Details are in the Privacy Policy.'),
 
       h('h2', null, hi ? '5. कोई वारंटी नहीं' : '5. Limitation of Liability'),
       h('p', { style: 'margin:0' }, hi
@@ -971,19 +971,19 @@
       h('ul', { class: 'print-list' },
         h('li', null, hi ? 'बच्चे की सारी प्रगति (तारे, अध्याय, उपनाम, कक्षा) केवल आपके अपने फ़ोन या कंप्यूटर के ब्राउज़र (localStorage) में रहती है।' : 'All learning progress (stars, chapters, optional nickname, class) stays strictly on your own phone or computer in browser localStorage.'),
         h('li', null, hi ? 'कोई विज्ञापन नहीं, कोई Google/Meta एनालिटिक्स नहीं, कोई ट्रैकिंग कुकी नहीं, कोई बाहरी विज्ञापन स्क्रिप्ट नहीं।' : 'Zero ads, zero Google/Meta analytics, zero tracking cookies, and zero third-party ad scripts.'),
-        h('li', null, hi ? 'दो तरह की अपनी (first-party) माप: (1) गुमनाम /c गिनती — क्या हुआ, कौन नहीं; (2) स्वयं होस्ट किया Umami — स्क्रीन व्यू चार्ट, कुकी के बिना। Do Not Track चालू हो तो दोनों बंद।' : 'Two first-party measurements: (1) anonymous /c counts — what happened, never who; (2) self-hosted Umami — screen-view charts, no tracking cookies. Both stay off when Do Not Track / Global Privacy Control is on.'),
+        h('li', null, hi ? 'केवल गुमनाम गिनती (/c): क्या हुआ, कौन नहीं। फ़ोन दिन में एक बार "आज आया" भेजता है, बिना किसी ID के, ताकि हम कुल आगंतुक गिन सकें। Do Not Track चालू हो तो कुछ नहीं भेजा जाता।' : 'Anonymous counts only (/c): what happened, never who. Once a day the phone sends one id-free "here today" ping so we can count visitors in total. Nothing is sent when Do Not Track / Global Privacy Control is on.'),
         h('li', null, hi ? 'कुकी सहमति पॉपअप नहीं: हम एनालिटिक्स कुकी नहीं लगाते। प्रगति localStorage में रहती है ताकि ऐप उसी फ़ोन पर चले।' : 'No cookie-consent popup: we do not set analytics cookies. Progress stays in localStorage so the app can work on that phone offline.'),
         h('li', null, hi ? 'हम किसी भी बच्चे का ईमेल, फ़ोन नंबर, फ़ोटो, पता या लोकेशन नहीं माँगते और न ही सर्वर पर स्टोर करते हैं।' : 'We do not collect, transmit, or store any child’s email, phone number, photo, address, or location on our servers.')),
 
       h('h2', null, hi ? '2. डेटा डिवाइस से कब बाहर जाता है?' : '2. When Information Leaves Your Device'),
       h('p', null, hi
-        ? 'सीखने की प्रगति सर्वर पर नहीं जाती। स्वतः: गुमनाम /c पिंग और (चालू हो तो) Umami स्क्रीन व्यू हमारे अपने सर्वर पर। आपकी क्रिया से: (क) WhatsApp पर साझा, (ख) बैकअप कोड कॉपी, (ग) ncert.nic.in PDF, (घ) Exam Prep Karo।'
-        : 'Learning progress does not go to our servers. Automatically: anonymous /c pings and (when enabled) Umami screen views to our own server. By your action: (a) WhatsApp share, (b) copy backup code, (c) ncert.nic.in PDF, (d) Exam Prep Karo.'),
+        ? 'सीखने की प्रगति सर्वर पर नहीं जाती। स्वतः: केवल गुमनाम /c पिंग हमारे अपने सर्वर पर। आपकी क्रिया से: (क) WhatsApp पर साझा, (ख) बैकअप कोड कॉपी, (ग) ncert.nic.in PDF, (घ) Exam Prep Karo।'
+        : 'Learning progress does not go to our servers. Automatically: anonymous /c pings only, to our own server. By your action: (a) WhatsApp share, (b) copy backup code, (c) ncert.nic.in PDF, (d) Exam Prep Karo.'),
 
       h('h2', null, hi ? '3. बाल डेटा सुरक्षा (भारत का DPDP अधिनियम)' : '3. Children’s Privacy (India DPDP Act Aligned)'),
       h('p', null, hi
-        ? 'भारत में 18 वर्ष से कम आयु के सभी उपयोगकर्ता बच्चे माने जाते हैं। प्रगति डिवाइस पर रहती है; माप नाम या खाते के बिना है। Umami डैशबोर्ड केवल संचालक के लिए है (pillalu.in/umami), बच्चे के मेनू में नहीं। भविष्य के क्लाउड अभिभावक खातों से पहले स्पष्ट अभिभावक सहमति ली जाएगी।'
-        : 'Under India’s DPDP framework, everyone under 18 is a child. Progress stays on-device; measurements carry no name or account. The Umami dashboard is owner-only (pillalu.in/umami), not in the child menu. If cloud parent accounts arrive later, verifiable parental consent will come first.'),
+        ? 'भारत में 18 वर्ष से कम आयु के सभी उपयोगकर्ता बच्चे माने जाते हैं। प्रगति डिवाइस पर रहती है; माप में कोई नाम, खाता या ID नहीं है, इसलिए किसी बच्चे को ट्रैक नहीं किया जा सकता। भविष्य के क्लाउड अभिभावक खातों से पहले स्पष्ट अभिभावक सहमति ली जाएगी।'
+        : 'Under India’s DPDP framework, everyone under 18 is a child. Progress stays on-device; measurements carry no name, account or id, so no child can be tracked. If cloud parent accounts arrive later, verifiable parental consent will come first.'),
 
       h('h2', null, hi ? '4. अपना डेटा कभी भी हटाएँ' : '4. Full Control & One-Tap Deletion'),
       h('p', null, hi
@@ -992,7 +992,7 @@
 
       h('h2', null, hi ? '5. कुकी सहमति' : '5. Cookie Consent'),
       h('p', { style: 'margin:0' }, hi
-        ? 'हम एनालिटिक्स/विज्ञापन कुकी नहीं लगाते, इसलिए कुकी सहमति पॉपअप नहीं दिखाते। ब्राउज़र में Do Not Track या Global Privacy Control चालू करने पर /c और Umami दोनों बंद रहेंगे।'
-        : 'We do not set analytics or advertising cookies, so we do not show a cookie-consent popup. Turn on Do Not Track or Global Privacy Control in the browser to keep both /c and Umami silent.')));
+        ? 'हम एनालिटिक्स/विज्ञापन कुकी नहीं लगाते, इसलिए कुकी सहमति पॉपअप नहीं दिखाते। ब्राउज़र में Do Not Track या Global Privacy Control चालू करने पर /c गिनती बंद रहेगी।'
+        : 'We do not set analytics or advertising cookies, so we do not show a cookie-consent popup. Turn on Do Not Track or Global Privacy Control in the browser to keep /c counts silent.')));
   };
 })();

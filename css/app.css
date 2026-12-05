@@ -2041,7 +2041,7 @@ html[data-theme="dark"] .chip:not(.on) {
   display: inline-block; align-self: flex-start; margin-bottom: 3px;
   font-size: .72rem; font-weight: 800; letter-spacing: .02em;
   padding: 2px 9px; border-radius: 999px;
-  background: linear-gradient(135deg, var(--cta-from), var(--cta-to));
+  background: #065F46;   /* small white word: needs a dark green (7:1), not the bright gradient */
   color: #fff;
 }
 .start-check-card {
@@ -2141,3 +2141,8 @@ button.jbead { cursor: pointer; }   /* every bead is the same size (it is a symm
 
 /* Classes 1-5: a deeper green-to-teal so white words on banners and buttons stay readable (4.5:1) */
 body[data-stage="primary"] { --cta-from: #059669; --cta-to: #0E7490; --cta-shadow: #065F46; }
+
+/* concept pages: back, home and print in one row */
+.cd-nav { display: flex; gap: 8px; align-items: center; margin: 0 0 12px; }
+.cd-nav .btn { flex: 0 0 auto; min-width: 44px; }
+.cd-nav .btn:first-child { flex: 1 1 auto; justify-content: flex-start; }

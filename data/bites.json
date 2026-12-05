@@ -1,0 +1,1844 @@
+{
+ "_readme": "Olympiad bites: one or two short extras per NCERT chapter (key = NCERT pdf code). k: 'puzzle' (has an answer a), 'trick' (a quick method), 'fact' (a surprising true idea). Our own words; nothing copied from NCERT or any olympiad paper. Checked by maths-scholar, Dec 2026.",
+ "aejm101": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧒 Ravi stands in a line. 2 children are in front of him and 2 children are behind him. How many children are in the line?",
+    "hi": "🧒 रवि एक पंक्ति में खड़ा है। उसके आगे 2 बच्चे हैं और पीछे 2 बच्चे। पंक्ति में कुल कितने बच्चे हैं?"
+   },
+   "a": {
+    "en": "5 children. 2 in front, 2 behind, and do not forget Ravi himself!",
+    "hi": "5 बच्चे। आगे 2, पीछे 2, और रवि ख़ुद भी तो गिना जाएगा!"
+   }
+  }
+ ],
+ "aejm102": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "⚽ A ball can roll any way. A round tin rolls only when it lies on its side. A box cannot roll at all; it only slides.",
+    "hi": "⚽ गेंद किसी भी ओर लुढ़क सकती है। गोल डिब्बा तभी लुढ़कता है जब वह लेटा हो। चौकोर डिब्बा लुढ़कता ही नहीं, बस खिसकता है।"
+   },
+   "a": {
+    "en": "Curved surfaces roll and flat faces slide. The round tin has both, so it can do both!",
+    "hi": "घुमावदार सतह लुढ़कती है और सपाट सतह खिसकती है। गोल डिब्बे में दोनों हैं, इसलिए वह दोनों कर सकता है!"
+   }
+  }
+ ],
+ "aejm103": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🍑 I am a number. I come just after 6 and just before 8. Who am I?",
+    "hi": "🍑 मैं एक संख्या हूँ। मैं 6 के ठीक बाद और 8 के ठीक पहले आती हूँ। बताओ, मैं कौन हूँ?"
+   },
+   "a": {
+    "en": "7, because when we count we say 6, 7, 8.",
+    "hi": "7, क्योंकि गिनती में हम 6, 7, 8 बोलते हैं।"
+   }
+  }
+ ],
+ "aejm104": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🖐 Your friend hides some fingers of both hands. You can see 7 fingers. How many fingers are hidden?",
+    "hi": "🖐 तुम्हारा दोस्त दोनों हाथों की कुछ उँगलियाँ छिपा लेता है। तुम्हें 7 उँगलियाँ दिखती हैं। कितनी उँगलियाँ छिपी हैं?"
+   },
+   "a": {
+    "en": "3 fingers. Two hands have 10 fingers, and 7 and 3 make 10.",
+    "hi": "3 उँगलियाँ। दोनों हाथों में 10 उँगलियाँ होती हैं, और 7 और 3 मिलकर 10 बनते हैं।"
+   }
+  }
+ ],
+ "aejm105": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🐦 3 birds sit on a wire. 2 more birds come. Then 1 bird flies away. How many birds are on the wire now?",
+    "hi": "🐦 तार पर 3 चिड़ियाँ बैठी हैं। 2 और चिड़ियाँ आ जाती हैं। फिर 1 चिड़िया उड़ जाती है। अब तार पर कितनी चिड़ियाँ हैं?"
+   },
+   "a": {
+    "en": "4 birds. 3 and 2 make 5, and when 1 flies away, 4 are left.",
+    "hi": "4 चिड़ियाँ। 3 और 2 मिलकर 5 हुईं, फिर 1 उड़ गई तो 4 बचीं।"
+   }
+  }
+ ],
+ "aejm106": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "🥕 To add 9, add 10 and then take away 1. So for 9 + 6: first 10 + 6 = 16, then one less is 15.",
+    "hi": "🥕 9 जोड़ना हो तो 10 जोड़ो और फिर 1 घटा दो। जैसे 9 + 6: पहले 10 + 6 = 16, फिर एक कम यानी 15।"
+   },
+   "a": {
+    "en": "9 is just one less than 10, and adding 10 is easy.",
+    "hi": "9 तो 10 से बस एक कम है, और 10 जोड़ना बहुत आसान है।"
+   }
+  }
+ ],
+ "aejm107": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📏 Asha is taller than Bina. Bina is taller than Chotu. Who is the shortest of the three?",
+    "hi": "📏 आशा, बीना से लंबी है। बीना, छोटू से लंबी है। तीनों में कद में सबसे छोटा कौन है?"
+   },
+   "a": {
+    "en": "Chotu. He is shorter than Bina, and Bina is shorter than Asha.",
+    "hi": "छोटू। वह बीना से छोटा है, और बीना आशा से छोटी है।"
+   }
+  }
+ ],
+ "aejm108": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔢 I am a number between 30 and 40. Both my digits are the same. Who am I?",
+    "hi": "🔢 मैं 30 और 40 के बीच की एक संख्या हूँ। मेरे दोनों अंक एक जैसे हैं। बताओ, मैं कौन हूँ?"
+   },
+   "a": {
+    "en": "33. Numbers from 31 to 39 all begin with 3, so the other digit must be 3 too.",
+    "hi": "33। 31 से 39 तक की सब संख्याएँ 3 से शुरू होती हैं, तो दूसरा अंक भी 3 होना चाहिए।"
+   }
+  }
+ ],
+ "aejm109": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🕯️ Diwali lamps are in a row: red, blue, blue, red, blue, blue, and so on. What colour is the 10th lamp?",
+    "hi": "🕯️ दीवाली के दीये एक कतार में हैं: लाल, नीला, नीला, लाल, नीला, नीला, और ऐसे ही आगे। दसवाँ दीया किस रंग का है?"
+   },
+   "a": {
+    "en": "Red. The pattern repeats every 3 lamps, so lamps 1, 4, 7 and 10 are red.",
+    "hi": "लाल। पैटर्न हर 3 दीयों पर दोहराता है, तो पहला, चौथा, सातवाँ और दसवाँ दीया लाल है।"
+   }
+  }
+ ],
+ "aejm110": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📅 Today is Monday. What day will it be 7 days from today?",
+    "hi": "📅 आज सोमवार है। आज से 7 दिन बाद कौन-सा दिन होगा?"
+   },
+   "a": {
+    "en": "Monday again! A week has 7 days, so after 7 days the days start over.",
+    "hi": "फिर से सोमवार! हफ़्ते में 7 दिन होते हैं, तो 7 दिन बाद दिन फिर से शुरू हो जाते हैं।"
+   }
+  }
+ ],
+ "aejm111": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🐄 A field has 2 cows and 3 hens. How many legs are there in all?",
+    "hi": "🐄 एक खेत में 2 गायें और 3 मुर्गियाँ हैं। कुल कितने पैर हैं?"
+   },
+   "a": {
+    "en": "14 legs. Cows: 4 + 4 = 8. Hens: 2 + 2 + 2 = 6. And 8 + 6 = 14.",
+    "hi": "14 पैर। गायों के 4 + 4 = 8, मुर्गियों के 2 + 2 + 2 = 6, और 8 + 6 = 14।"
+   }
+  }
+ ],
+ "aejm112": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "💰 You have lots of ₹1, ₹2 and ₹5 coins. Pay exactly ₹9 using the fewest coins. Which coins do you give?",
+    "hi": "💰 तुम्हारे पास ₹1, ₹2 और ₹5 के ढेर सारे सिक्के हैं। सबसे कम सिक्कों से ठीक ₹9 कैसे दोगे?"
+   },
+   "a": {
+    "en": "₹5 + ₹2 + ₹2, just 3 coins. No two coins make ₹9, so 3 is the fewest.",
+    "hi": "₹5 + ₹2 + ₹2, बस 3 सिक्के। कोई भी 2 सिक्के मिलकर ₹9 नहीं बनाते, इसलिए 3 ही सबसे कम हैं।"
+   }
+  }
+ ],
+ "aejm113": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧸 A toy box has 4 cars, 2 dolls and 5 balls. Which toy is there the most of? How many toys are there in all?",
+    "hi": "🧸 खिलौनों के डिब्बे में 4 गाड़ियाँ, 2 गुड़ियाँ और 5 गेंदें हैं। कौन-सा खिलौना सबसे ज़्यादा है? कुल कितने खिलौने हैं?"
+   },
+   "a": {
+    "en": "Balls, because 5 is the biggest count. In all, 4 + 2 + 5 = 11 toys.",
+    "hi": "गेंदें, क्योंकि 5 सबसे बड़ी गिनती है। कुल 4 + 2 + 5 = 11 खिलौने।"
+   }
+  }
+ ],
+ "bejm101": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "🐚 Count shells in 2s, not 1s: 2, 4, 6, 8, 10 ... Ten pairs make 20 shells, and you said only 10 numbers!",
+    "hi": "🐚 सीपियाँ 1-1 नहीं, 2-2 करके गिनो: 2, 4, 6, 8, 10 ... दस जोड़े 20 सीपियाँ बनाते हैं, और तुमने बस 10 संख्याएँ बोलीं!"
+   },
+   "a": {
+    "en": "Each number you say counts 2 shells at once, so counting is twice as fast.",
+    "hi": "हर संख्या बोलते ही 2 सीपियाँ गिनी जाती हैं, इसलिए गिनती दोगुनी तेज़ होती है।"
+   }
+  },
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🐚 Meena puts shells in groups of 5. She makes 4 full groups and has 3 shells left over. How many shells does she have?",
+    "hi": "🐚 मीना सीपियों के 5-5 के समूह बनाती है। उसके 4 पूरे समूह बनते हैं और 3 सीपियाँ बच जाती हैं। उसके पास कितनी सीपियाँ हैं?"
+   },
+   "a": {
+    "en": "23 shells. Count the groups in 5s: 5, 10, 15, 20, then 3 more make 23.",
+    "hi": "23 सीपियाँ। समूहों को 5-5 करके गिनो: 5, 10, 15, 20, फिर 3 और मिलाकर 23।"
+   }
+  }
+ ],
+ "bejm102": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📦 Ritu stacks 3 boxes on the floor, one on top of another. How many faces of the boxes are now hidden because they touch something?",
+    "hi": "📦 रितु फ़र्श पर 3 डिब्बे एक के ऊपर एक रखती है। डिब्बों के कितने फलक अब छिप गए हैं, क्योंकि वे किसी चीज़ को छू रहे हैं?"
+   },
+   "a": {
+    "en": "5 faces. The bottom box touches the floor (1 face), and each of the 2 places where boxes meet hides 2 faces.",
+    "hi": "5 फलक। नीचे वाला डिब्बा फ़र्श को छूता है (1 फलक), और जहाँ दो डिब्बे मिलते हैं, ऐसी 2 जगहों पर 2-2 फलक छिपते हैं।"
+   }
+  }
+ ],
+ "bejm103": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "9️⃣ You write all the numbers from 1 to 100. How many times do you write the digit 9?",
+    "hi": "9️⃣ तुम 1 से 100 तक सारी संख्याएँ लिखते हो। अंक 9 कितनी बार लिखोगे?"
+   },
+   "a": {
+    "en": "20 times. 9 is in the ones place 10 times (9, 19, ..., 99) and in the tens place 10 times (90 to 99).",
+    "hi": "20 बार। इकाई के स्थान पर 9 दस बार आता है (9, 19, ..., 99) और दहाई के स्थान पर दस बार (90 से 99)।"
+   }
+  }
+ ],
+ "bejm104": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "🔦 A ball's shadow is always round. But a cone's shadow can be a circle or a triangle, depending on how you hold it!",
+    "hi": "🔦 गेंद की परछाईं हमेशा गोल होती है। पर शंकु की परछाईं गोला भी हो सकती है और त्रिभुज भी, यह इस पर निर्भर है कि तुम उसे कैसे पकड़ते हो!"
+   },
+   "a": {
+    "en": "A shadow shows the outline facing the light. From its tip a cone looks round; from its side it looks like a triangle.",
+    "hi": "परछाईं रोशनी की ओर वाली बाहरी रेखा दिखाती है। नोक की ओर से शंकु गोल दिखता है, बगल से त्रिभुज जैसा।"
+   }
+  }
+ ],
+ "bejm105": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "✏️ Draw a square and then one line joining two opposite corners. How many straight lines are there? How many of them are slanting?",
+    "hi": "✏️ एक वर्ग बनाओ और फिर आमने-सामने के दो कोनों को एक रेखा से जोड़ो। कुल कितनी सीधी रेखाएँ हैं? उनमें से कितनी तिरछी हैं?"
+   },
+   "a": {
+    "en": "5 lines: 2 standing, 2 sleeping and 1 slanting. The corner-to-corner line is the only one that leans.",
+    "hi": "5 रेखाएँ: 2 खड़ी, 2 पड़ी और 1 तिरछी। कोने से कोने वाली रेखा ही अकेली झुकी हुई है।"
+   }
+  }
+ ],
+ "bejm106": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "➕ To add 19 + 26, move 1 from 26 over to 19. Now it is 20 + 25, which is easy: 45.",
+    "hi": "➕ 19 + 26 जोड़ना है? 26 में से 1 उठाकर 19 को दे दो। अब यह 20 + 25 है, जो आसान है: 45।"
+   },
+   "a": {
+    "en": "Moving 1 from one number to the other does not change the total; it only makes the sum friendlier.",
+    "hi": "एक संख्या से 1 लेकर दूसरी को देने से कुल नहीं बदलता, बस जोड़ आसान हो जाता है।"
+   }
+  }
+ ],
+ "bejm107": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🎀 Rani measures a ribbon: 10 of her handspans. Her father measures the same ribbon: 5 of his handspans. Whose handspan is longer?",
+    "hi": "🎀 रानी एक रिबन नापती है: उसकी 10 बालिश्त। उसके पिता वही रिबन नापते हैं: उनकी 5 बालिश्त। किसकी बालिश्त लंबी है?"
+   },
+   "a": {
+    "en": "Father's. Fewer of his handspans cover the same ribbon, so each one must be longer.",
+    "hi": "पिता की। उसी रिबन को उनकी कम बालिश्तें ढक लेती हैं, तो उनकी हर बालिश्त लंबी होगी।"
+   }
+  }
+ ],
+ "bejm108": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🍬 Can 12 laddoos be shared equally on 5 plates? On 4 plates? On 6 plates?",
+    "hi": "🍬 क्या 12 लड्डू 5 थालियों में बराबर बँट सकते हैं? 4 थालियों में? 6 थालियों में?"
+   },
+   "a": {
+    "en": "Not on 5 (2 are left over). On 4 plates, 3 each. On 6 plates, 2 each, because 4 × 3 and 6 × 2 both make 12.",
+    "hi": "5 में नहीं (2 बच जाते हैं)। 4 थालियों में 3-3, और 6 थालियों में 2-2, क्योंकि 4 × 3 और 6 × 2 दोनों 12 हैं।"
+   }
+  }
+ ],
+ "bejm109": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "🌦 A year has 12 months, and only one of them, February, has fewer than 30 days.",
+    "hi": "🌦 साल में 12 महीने होते हैं, और उनमें से सिर्फ़ फ़रवरी में 30 से कम दिन होते हैं।"
+   },
+   "a": {
+    "en": "Every other month has 30 or 31 days. February has 28, or 29 in a leap year.",
+    "hi": "बाकी हर महीने में 30 या 31 दिन होते हैं। फ़रवरी में 28, और लीप वर्ष में 29।"
+   }
+  }
+ ],
+ "bejm110": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🎡 At the fair, a pencil costs ₹3 and an eraser ₹2. Buy at least one of each and spend exactly ₹10. How many of each?",
+    "hi": "🎡 मेले में पेंसिल ₹3 की और रबड़ ₹2 की है। दोनों में से कम से कम एक-एक लो और ठीक ₹10 ख़र्च करो। कितनी-कितनी लोगे?"
+   },
+   "a": {
+    "en": "2 pencils and 2 erasers: ₹6 + ₹4 = ₹10. With 1 or 3 pencils, the money left (₹7 or ₹1) cannot be paid in ₹2s.",
+    "hi": "2 पेंसिल और 2 रबड़: ₹6 + ₹4 = ₹10। 1 या 3 पेंसिल लेने पर बचे ₹7 या ₹1 को ₹2 वाले रबड़ों से पूरा नहीं कर सकते।"
+   }
+  }
+ ],
+ "bejm111": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "📊 Tally marks: draw 4 lines, then cross them with the 5th. Now count the bundles in 5s: 5, 10, 15 ... much faster!",
+    "hi": "📊 मिलान चिह्न: 4 खड़ी रेखाएँ बनाओ, फिर 5वीं रेखा से उन्हें काट दो। अब गुच्छों को 5-5 करके गिनो: 5, 10, 15 ... कितना तेज़!"
+   },
+   "a": {
+    "en": "Each crossed bundle is exactly 5, so you count groups instead of single lines.",
+    "hi": "हर कटा हुआ गुच्छा ठीक 5 का है, इसलिए एक-एक रेखा की जगह गुच्छे गिनते हैं।"
+   }
+  }
+ ],
+ "cemm101": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📝 10 children write their names. Each name has 3, 4 or 5 letters. Must at least 4 of the names have the same number of letters?",
+    "hi": "📝 10 बच्चे अपने नाम लिखते हैं। हर नाम में 3, 4 या 5 अक्षर हैं। क्या कम से कम 4 नामों में अक्षरों की गिनती एक जैसी होगी ही?"
+   },
+   "a": {
+    "en": "Yes. If each length had at most 3 names, that is only 9 names. The 10th name must make some group 4.",
+    "hi": "हाँ। अगर हर गिनती वाले बस 3-3 नाम हों, तो कुल 9 ही नाम हुए। 10वाँ नाम किसी समूह को 4 बना ही देगा।"
+   }
+  }
+ ],
+ "cemm102": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "🎁 A cube can be opened out into 6 joined flat squares in 11 different ways. Each one folds back into the same cube!",
+    "hi": "🎁 घन को खोलकर 6 जुड़े हुए सपाट वर्ग 11 अलग-अलग तरीकों से बनाए जा सकते हैं। हर एक मोड़ने पर फिर वही घन बन जाता है!"
+   },
+   "a": {
+    "en": "These flat patterns are called nets. Draw a few on squared paper, cut them out and fold to check.",
+    "hi": "इन सपाट आकारों को जाल कहते हैं। खानेदार कागज़ पर कुछ बनाओ, काटो और मोड़कर जाँचो।"
+   }
+  }
+ ],
+ "cemm103": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "💯 Ravi counts in 2s: 2, 4, 6, ... all the way to 200. How many numbers does he say?",
+    "hi": "💯 रवि 2-2 करके गिनता है: 2, 4, 6, ... 200 तक। वह कुल कितनी संख्याएँ बोलता है?"
+   },
+   "a": {
+    "en": "100 numbers. Each number is one jump of 2, and 200 is 100 jumps of 2.",
+    "hi": "100 संख्याएँ। हर संख्या 2 की एक छलाँग है, और 200 तक 2 की 100 छलाँगें होती हैं।"
+   }
+  }
+ ],
+ "cemm104": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "🚂 Subtract from 100 by counting up. For 100 − 37: from 37 to 40 is 3, and from 40 to 100 is 60. So the answer is 63.",
+    "hi": "🚂 100 में से घटाना हो तो ऊपर की ओर गिनो। 100 − 37 के लिए: 37 से 40 तक 3, और 40 से 100 तक 60। तो उत्तर 63 है।"
+   },
+   "a": {
+    "en": "The gap between two numbers is the same whether you take away or count up.",
+    "hi": "दो संख्याओं के बीच की दूरी उतनी ही रहती है, चाहे घटाओ या ऊपर गिनो।"
+   }
+  }
+ ],
+ "cemm105": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔺 Draw a square and both of its diagonals. How many triangles can you find?",
+    "hi": "🔺 एक वर्ग बनाओ और उसके दोनों विकर्ण खींचो। तुम्हें कितने त्रिभुज मिलते हैं?"
+   },
+   "a": {
+    "en": "8 triangles: 4 small ones meeting in the middle, plus 4 big ones, each made of 2 small triangles (half the square).",
+    "hi": "8 त्रिभुज: बीच में मिलते 4 छोटे, और 4 बड़े, जिनमें हर एक 2 छोटे त्रिभुजों से बना है (आधा वर्ग)।"
+   }
+  }
+ ],
+ "cemm106": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🏠 Use the digits 3, 0 and 7 once each. What are the biggest and the smallest 3-digit numbers you can make?",
+    "hi": "🏠 अंक 3, 0 और 7 एक-एक बार लेकर सबसे बड़ी और सबसे छोटी 3-अंकीय संख्या बनाओ।"
+   },
+   "a": {
+    "en": "730 and 307. The biggest digit goes in the hundreds place; 0 cannot go first, or the number has only 2 digits.",
+    "hi": "730 और 307। सबसे बड़ा अंक सैकड़े पर जाता है; 0 सबसे आगे नहीं रख सकते, वरना संख्या 2 अंकों की रह जाएगी।"
+   }
+  }
+ ],
+ "cemm107": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧵 Each rakhi needs 3 beads. Meena has 20 beads. How many rakhis can she make, and how many beads are left?",
+    "hi": "🧵 हर राखी में 3 मोती लगते हैं। मीना के पास 20 मोती हैं। वह कितनी राखियाँ बना सकती है, और कितने मोती बचेंगे?"
+   },
+   "a": {
+    "en": "6 rakhis and 2 beads left, because 6 × 3 = 18 and 20 − 18 = 2. A 7th rakhi would need 21.",
+    "hi": "6 राखियाँ और 2 मोती बचेंगे, क्योंकि 6 × 3 = 18 और 20 − 18 = 2। सातवीं राखी के लिए 21 मोती चाहिए।"
+   }
+  }
+ ],
+ "cemm108": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🥞 Share 3 rotis equally among 4 friends. How much roti does each friend get?",
+    "hi": "🥞 3 रोटियाँ 4 दोस्तों में बराबर बाँटो। हर दोस्त को कितनी रोटी मिलेगी?"
+   },
+   "a": {
+    "en": "Three quarters of a roti. Cut each roti into 4 quarters: 12 quarters shared by 4 friends is 3 quarters each.",
+    "hi": "तीन चौथाई रोटी। हर रोटी के 4 चौथाई टुकड़े करो: 12 टुकड़े 4 दोस्तों में बाँटो तो हर एक को 3 टुकड़े।"
+   }
+  }
+ ],
+ "cemm109": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔢 What is the difference between the biggest 3-digit number and the smallest 3-digit number?",
+    "hi": "🔢 सबसे बड़ी 3-अंकीय संख्या और सबसे छोटी 3-अंकीय संख्या में कितना अंतर है?"
+   },
+   "a": {
+    "en": "999 − 100 = 899. There are 900 three-digit numbers, so the gap from first to last is one less: 899.",
+    "hi": "999 − 100 = 899। 3-अंकीय संख्याएँ कुल 900 हैं, तो पहली से आख़िरी तक का अंतर एक कम, यानी 899।"
+   }
+  }
+ ],
+ "cemm110": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🎉 For the class party, plates are set in rows: 1 plate, then 3, then 5, then 7. How many plates are in the 6th row?",
+    "hi": "🎉 कक्षा की पार्टी में थालियाँ पंक्तियों में रखी हैं: 1 थाली, फिर 3, फिर 5, फिर 7। छठी पंक्ति में कितनी थालियाँ होंगी?"
+   },
+   "a": {
+    "en": "11 plates. Each row has 2 more than the row before: 1, 3, 5, 7, 9, 11.",
+    "hi": "11 थालियाँ। हर पंक्ति में पिछली से 2 ज़्यादा हैं: 1, 3, 5, 7, 9, 11।"
+   }
+  }
+ ],
+ "cemm111": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🥛 You have a 3-litre jug, a 5-litre jug and a tap. How can you get exactly 2 litres of water?",
+    "hi": "🥛 तुम्हारे पास 3 लीटर का एक जग, 5 लीटर का एक जग और एक नल है। ठीक 2 लीटर पानी कैसे निकालोगे?"
+   },
+   "a": {
+    "en": "Fill the 5-litre jug, then pour from it into the 3-litre jug until that is full. 5 − 3 = 2 litres stay behind.",
+    "hi": "5 लीटर वाला जग भरो, फिर उससे 3 लीटर वाला जग पूरा भरो। 5 − 3 = 2 लीटर बड़े जग में बच जाता है।"
+   }
+  }
+ ],
+ "cemm112": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🎯 Asha and Bilal have 20 marbles together. Asha has 4 more than Bilal. How many marbles does each have?",
+    "hi": "🎯 आशा और बिलाल के पास मिलकर 20 कंचे हैं। आशा के पास बिलाल से 4 ज़्यादा हैं। किसके पास कितने कंचे हैं?"
+   },
+   "a": {
+    "en": "Bilal 8, Asha 12. Put Asha's extra 4 aside: 16 are left, shared equally that is 8 each. Then give Asha her 4 back.",
+    "hi": "बिलाल 8, आशा 12। आशा के 4 ज़्यादा कंचे अलग रखो: 16 बचे, बराबर बाँटो तो 8-8। फिर आशा को उसके 4 लौटा दो।"
+   }
+  }
+ ],
+ "cemm113": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📆 1 January is a Sunday. What day of the week is 29 January?",
+    "hi": "📆 1 जनवरी को रविवार है। 29 जनवरी को कौन-सा दिन होगा?"
+   },
+   "a": {
+    "en": "Sunday. The 29th is 28 days after the 1st, and 28 days is exactly 4 weeks.",
+    "hi": "रविवार। 29 तारीख़, 1 तारीख़ से 28 दिन बाद है, और 28 दिन ठीक 4 हफ़्ते होते हैं।"
+   }
+  }
+ ],
+ "cemm114": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🛍 At the fair, bangles come in boxes of 10. A stall sells 6 full boxes and 7 loose bangles. How many bangles is that?",
+    "hi": "🛍 मेले में चूड़ियाँ 10-10 के डिब्बों में आती हैं। एक दुकान 6 पूरे डिब्बे और 7 खुली चूड़ियाँ बेचती है। कुल कितनी चूड़ियाँ बिकीं?"
+   },
+   "a": {
+    "en": "67 bangles. 6 boxes are 6 tens, which is 60, and 7 ones more make 67.",
+    "hi": "67 चूड़ियाँ। 6 डिब्बे यानी 6 दहाई, जो 60 हैं, और 7 इकाई और मिलाकर 67।"
+   }
+  }
+ ],
+ "demm101": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "⬛ A 3 by 3 grid is made of 9 small squares. How many squares can you find in all?",
+    "hi": "⬛ 3 गुणा 3 की जाली 9 छोटे वर्गों से बनी है। उसमें कुल कितने वर्ग ढूँढ सकते हो?"
+   },
+   "a": {
+    "en": "14. There are 9 small squares, 4 squares of size 2 by 2, and 1 big 3 by 3 square.",
+    "hi": "14। 9 छोटे वर्ग, 2 गुणा 2 के 4 वर्ग, और 3 गुणा 3 का 1 बड़ा वर्ग।"
+   }
+  }
+ ],
+ "demm102": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "👀 Look at a round tin from the top: you see a circle. Look from the side: you see a rectangle. One object, two very different pictures!",
+    "hi": "👀 गोल डिब्बे को ऊपर से देखो: गोला दिखता है। बगल से देखो: आयत दिखता है। एक ही चीज़, दो बिलकुल अलग चित्र!"
+   },
+   "a": {
+    "en": "Each view shows only the outline facing your eye. That is why a map drawn from the top looks so different from a street.",
+    "hi": "हर दृश्य बस आँख की ओर वाली बाहरी रेखा दिखाता है। इसीलिए ऊपर से बना नक्शा गली से बहुत अलग दिखता है।"
+   }
+  }
+ ],
+ "demm103": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "✨ Find 1 + 3 + 5 + 7 + 9 without adding one number at a time.",
+    "hi": "✨ 1 + 3 + 5 + 7 + 9 का जोड़ एक-एक करके जोड़े बिना निकालो।"
+   },
+   "a": {
+    "en": "25. Odd numbers build squares of dots: 1, 4, 9, 16, 25. Five odd numbers make a 5 by 5 square.",
+    "hi": "25। विषम संख्याएँ बिंदुओं के वर्ग बनाती हैं: 1, 4, 9, 16, 25। पाँच विषम संख्याएँ 5 गुणा 5 का वर्ग बनाती हैं।"
+   }
+  }
+ ],
+ "demm104": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔢 What is the smallest 4-digit number whose digits are all different?",
+    "hi": "🔢 वह सबसे छोटी 4-अंकीय संख्या कौन-सी है जिसके सारे अंक अलग-अलग हों?"
+   },
+   "a": {
+    "en": "1023. The first digit cannot be 0, so it is 1; then use the smallest unused digits 0, 2, 3 in order.",
+    "hi": "1023। पहला अंक 0 नहीं हो सकता, तो 1 लिया; फिर बचे सबसे छोटे अंक 0, 2, 3 क्रम से लगाए।"
+   }
+  }
+ ],
+ "demm105": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🥞 Which is more: half of half a roti, or a quarter of a roti?",
+    "hi": "🥞 कौन ज़्यादा है: आधी रोटी का आधा, या रोटी का एक चौथाई?"
+   },
+   "a": {
+    "en": "They are the same. Halving a half splits the roti into 4 equal parts, and one of those is a quarter.",
+    "hi": "दोनों बराबर हैं। आधी का आधा करने से रोटी के 4 बराबर भाग बनते हैं, और उनमें से एक भाग ही चौथाई है।"
+   }
+  }
+ ],
+ "demm106": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "🙆 Stretch your arms out wide. The length from fingertip to fingertip is about the same as your height!",
+    "hi": "🙆 अपनी बाँहें पूरी फैलाओ। एक हाथ की उँगलियों के सिरे से दूसरे हाथ के सिरे तक की लंबाई लगभग तुम्हारी ऊँचाई जितनी होती है!"
+   },
+   "a": {
+    "en": "Check with a friend and a long string. It is roughly true for most people, so your body is a handy measuring tool.",
+    "hi": "किसी दोस्त और लंबी डोरी से जाँचो। ज़्यादातर लोगों के लिए यह लगभग सही है, इसलिए तुम्हारा शरीर भी एक नापने का औज़ार है।"
+   }
+  }
+ ],
+ "demm107": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "♻️ Check a subtraction by adding back. If 503 − 278 = 225, then 225 + 278 must give 503. It does!",
+    "hi": "♻️ घटाव को जोड़कर जाँचो। अगर 503 − 278 = 225 है, तो 225 + 278 को 503 देना चाहिए। देता है!"
+   },
+   "a": {
+    "en": "Subtraction finds the missing part, so the two parts added together must rebuild the whole.",
+    "hi": "घटाव छूटा हुआ भाग निकालता है, इसलिए दोनों भाग जोड़ने पर पूरी संख्या फिर बननी चाहिए।"
+   }
+  }
+ ],
+ "demm108": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "⚖️ A shopkeeper has a balance and only two weights: 1 kg and 3 kg. How can she weigh exactly 2 kg of rice?",
+    "hi": "⚖️ एक दुकानदार के पास तराज़ू और बस दो बाट हैं: 1 kg और 3 kg। वह ठीक 2 kg चावल कैसे तौलेगी?"
+   },
+   "a": {
+    "en": "Put 3 kg on one pan and 1 kg on the other, then add rice to the 1 kg side until it balances: 3 − 1 = 2 kg.",
+    "hi": "एक पलड़े में 3 kg और दूसरे में 1 kg रखो, फिर 1 kg वाले पलड़े में चावल डालो जब तक तराज़ू बराबर न हो: 3 − 1 = 2 kg।"
+   }
+  }
+ ],
+ "demm109": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "💺 Arrange 24 chairs in equal rows, with at least 2 rows and at least 2 chairs in each row. How many different ways are there?",
+    "hi": "💺 24 कुर्सियाँ बराबर पंक्तियों में लगाओ, कम से कम 2 पंक्तियाँ हों और हर पंक्ति में कम से कम 2 कुर्सियाँ। कितने अलग तरीके हैं?"
+   },
+   "a": {
+    "en": "6 ways: 2, 3, 4, 6, 8 or 12 rows. The number of rows must divide 24 exactly, so no chair is left out.",
+    "hi": "6 तरीके: 2, 3, 4, 6, 8 या 12 पंक्तियाँ। पंक्तियों की संख्या से 24 पूरा बँटना चाहिए, ताकि कोई कुर्सी न बचे।"
+   }
+  }
+ ],
+ "demm110": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🐯 A zoo enclosure has tigers and peacocks. There are 10 heads and 28 legs. How many tigers are there?",
+    "hi": "🐯 चिड़ियाघर के एक बाड़े में बाघ और मोर हैं। कुल 10 सिर और 28 पैर हैं। कितने बाघ हैं?"
+   },
+   "a": {
+    "en": "4 tigers. If all 10 were peacocks there would be 20 legs. Each tiger adds 2 legs, and 8 extra legs means 4 tigers.",
+    "hi": "4 बाघ। अगर सब 10 मोर होते तो 20 पैर होते। हर बाघ 2 पैर ज़्यादा जोड़ता है, और 8 ज़्यादा पैर यानी 4 बाघ।"
+   }
+  }
+ ],
+ "demm111": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🖼️ Fold a paper square so the two halves match exactly. How many different folds work? And for a long rectangle?",
+    "hi": "🖼️ कागज़ के वर्ग को ऐसे मोड़ो कि दोनों आधे ठीक मिल जाएँ। ऐसे कितने अलग मोड़ हैं? और एक लंबे आयत के लिए?"
+   },
+   "a": {
+    "en": "Square: 4 folds (2 through the middles of sides, 2 along the diagonals). Rectangle: only 2, because its diagonal folds do not match.",
+    "hi": "वर्ग: 4 मोड़ (2 भुजाओं के बीच से, 2 विकर्णों पर)। आयत: बस 2, क्योंकि उसके विकर्ण वाले मोड़ पर आधे नहीं मिलते।"
+   }
+  }
+ ],
+ "demm112": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🗓 A month has 31 days and starts on a Monday. Which days of the week come 5 times in that month?",
+    "hi": "🗓 एक महीने में 31 दिन हैं और वह सोमवार से शुरू होता है। उस महीने में कौन-से दिन 5 बार आएँगे?"
+   },
+   "a": {
+    "en": "Monday, Tuesday and Wednesday. 28 days are 4 full weeks; the 3 extra days, the 29th, 30th and 31st, are Mon, Tue, Wed.",
+    "hi": "सोमवार, मंगलवार और बुधवार। 28 दिन पूरे 4 हफ़्ते हैं; बचे 3 दिन, यानी 29, 30 और 31 तारीख़, सोम, मंगल, बुध हैं।"
+   }
+  }
+ ],
+ "demm113": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🚌 At the transport museum, a toy train leaves every 15 minutes, starting at 10:00. How many trains leave from 10:00 to 11:00, counting both?",
+    "hi": "🚌 परिवहन संग्रहालय में एक खिलौना रेल हर 15 मिनट में चलती है, पहली 10:00 बजे। 10:00 से 11:00 तक, दोनों मिलाकर, कितनी रेलें चलेंगी?"
+   },
+   "a": {
+    "en": "5 trains: 10:00, 10:15, 10:30, 10:45 and 11:00. One hour has 4 gaps of 15 minutes, and 4 gaps need 5 trains.",
+    "hi": "5 रेलें: 10:00, 10:15, 10:30, 10:45 और 11:00। एक घंटे में 15 मिनट के 4 अंतराल हैं, और 4 अंतरालों के लिए 5 रेलें चाहिए।"
+   }
+  }
+ ],
+ "demm114": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📊 In a class, 18 children like cricket, 12 like kabaddi, and 5 like both. Everyone likes at least one. How many children are in the class?",
+    "hi": "📊 एक कक्षा में 18 बच्चों को क्रिकेट, 12 को कबड्डी पसंद है, और 5 को दोनों। हर बच्चे को कम से कम एक पसंद है। कक्षा में कितने बच्चे हैं?"
+   },
+   "a": {
+    "en": "25. The 5 who like both were counted twice, once in each list, so 18 + 12 − 5 = 25.",
+    "hi": "25। जिन 5 को दोनों पसंद हैं, वे दो बार गिने गए, हर सूची में एक बार, तो 18 + 12 − 5 = 25।"
+   }
+  }
+ ],
+ "eemm101": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧳 In 55,555, how many times bigger is the 5 in the ten thousands place than the 5 in the hundreds place?",
+    "hi": "🧳 55,555 में दस हज़ार के स्थान वाला 5, सैकड़े के स्थान वाले 5 से कितने गुना बड़ा है?"
+   },
+   "a": {
+    "en": "100 times. That 5 means 50,000 and the other means 500; each place to the left is worth 10 times more, twice over.",
+    "hi": "100 गुना। वह 5 यानी 50,000 और दूसरा 5 यानी 500; बाईं ओर हर स्थान 10 गुना बढ़ता है, और यहाँ दो स्थान हैं।"
+   }
+  }
+ ],
+ "eemm102": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🥞 Which is bigger, {3/4} or {4/5}? Decide without drawing.",
+    "hi": "🥞 कौन बड़ा है, {3/4} या {4/5}? बिना चित्र बनाए सोचो।"
+   },
+   "a": {
+    "en": "{4/5}. Each is one piece short of a whole, and the missing {1/5} is smaller than the missing {1/4}.",
+    "hi": "{4/5}। दोनों पूरे से एक टुकड़ा कम हैं, और छूटा हुआ {1/5}, छूटे हुए {1/4} से छोटा है।"
+   }
+  }
+ ],
+ "eemm103": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧭 You face north. You make a quarter turn to the right 5 times. Which way are you facing now?",
+    "hi": "🧭 तुम्हारा मुँह उत्तर की ओर है। तुम दाईं ओर 5 बार चौथाई चक्कर घूमते हो। अब तुम्हारा मुँह किस ओर है?"
+   },
+   "a": {
+    "en": "East. 4 quarter turns make one full turn back to north, so only 1 quarter turn counts: north to east.",
+    "hi": "पूर्व। 4 चौथाई चक्कर एक पूरा चक्कर हैं जो वापस उत्तर पर लाता है, तो बस 1 चौथाई बचा: उत्तर से पूर्व।"
+   }
+  }
+ ],
+ "eemm104": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "🚆 Add 999 the smart way: 4,563 + 999 = 4,563 + 1,000 − 1 = 5,562.",
+    "hi": "🚆 999 चतुराई से जोड़ो: 4,563 + 999 = 4,563 + 1,000 − 1 = 5,562।"
+   },
+   "a": {
+    "en": "999 is just 1 less than 1,000, and adding 1,000 changes only the thousands digit.",
+    "hi": "999 तो 1,000 से बस 1 कम है, और 1,000 जोड़ने से सिर्फ़ हज़ार का अंक बदलता है।"
+   }
+  }
+ ],
+ "eemm105": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🌉 A 200 m long train crosses a 300 m long bridge. How far does the engine travel from entering the bridge until the last coach leaves it?",
+    "hi": "🌉 200 m लंबी रेल 300 m लंबा पुल पार करती है। पुल पर चढ़ने से लेकर आख़िरी डिब्बे के पुल से उतरने तक इंजन कितनी दूरी तय करता है?"
+   },
+   "a": {
+    "en": "500 m. The engine crosses the 300 m bridge, then must go 200 m more so the whole train is off.",
+    "hi": "500 m। इंजन 300 m का पुल पार करता है, फिर 200 m और चलता है तब जाकर पूरी रेल पुल से उतरती है।"
+   }
+  }
+ ],
+ "eemm106": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "🐄 To multiply by 5, halve the number and multiply by 10. So 48 × 5 = 24 × 10 = 240 litres of milk.",
+    "hi": "🐄 5 से गुणा करना हो तो संख्या को आधा करो और 10 से गुणा करो। जैसे 48 × 5 = 24 × 10 = 240 लीटर दूध।"
+   },
+   "a": {
+    "en": "5 is half of 10. Halving one number and doubling the other keeps the product the same.",
+    "hi": "5, 10 का आधा है। एक संख्या को आधा और दूसरी को दोगुना करने से गुणनफल वही रहता है।"
+   }
+  }
+ ],
+ "eemm107": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔥 With matchsticks, 1 square needs 4 sticks, 2 squares in a row need 7, and 3 squares need 10. How many sticks for 10 squares in a row?",
+    "hi": "🔥 तीलियों से 1 वर्ग में 4 तीलियाँ, एक पंक्ति में 2 वर्गों में 7, और 3 वर्गों में 10 लगती हैं। पंक्ति में 10 वर्गों के लिए कितनी तीलियाँ?"
+   },
+   "a": {
+    "en": "31. The first square needs 4 sticks, and each new square shares a side, adding only 3: 4 + 9 × 3 = 31.",
+    "hi": "31। पहले वर्ग में 4 तीलियाँ, और हर नया वर्ग एक भुजा साझा करता है, तो बस 3 जुड़ती हैं: 4 + 9 × 3 = 31।"
+   }
+  }
+ ],
+ "eemm108": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "💰 9 coins look the same, but one is lighter. Using a balance only twice, how can you find the light coin?",
+    "hi": "💰 9 सिक्के एक जैसे दिखते हैं, पर एक हल्का है। तराज़ू पर सिर्फ़ दो बार तौलकर हल्का सिक्का कैसे ढूँढोगे?"
+   },
+   "a": {
+    "en": "Make 3 groups of 3 and weigh two groups. The lighter one, or the third if they balance, has it. Repeat with those 3 coins.",
+    "hi": "3-3 के 3 समूह बनाओ और दो समूह तौलो। जो हल्का हो, या बराबर हों तो तीसरा, उसी में है। अब उन 3 सिक्कों से यही दोहराओ।"
+   }
+  }
+ ],
+ "eemm109": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🥥 Coconuts are packed in bags of 7, and 3 are left over. There are between 40 and 50 coconuts. How many exactly?",
+    "hi": "🥥 नारियल 7-7 के थैलों में भरे जाते हैं, और 3 बच जाते हैं। नारियल 40 और 50 के बीच हैं। ठीक कितने हैं?"
+   },
+   "a": {
+    "en": "45. Multiples of 7 nearby are 35, 42 and 49; adding 3 gives 38, 45 and 52, and only 45 is between 40 and 50.",
+    "hi": "45। पास के 7 के गुणज 35, 42 और 49 हैं; इनमें 3 जोड़ो तो 38, 45 और 52, और 40 से 50 के बीच सिर्फ़ 45 है।"
+   }
+  }
+ ],
+ "eemm110": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "✂️ Fold a paper in half, then in half again. Cut one small hole that does not touch any fold. How many holes do you see when you open it?",
+    "hi": "✂️ कागज़ को आधा मोड़ो, फिर दोबारा आधा। एक छोटा छेद काटो जो किसी मोड़ को न छुए। कागज़ खोलने पर कितने छेद दिखेंगे?"
+   },
+   "a": {
+    "en": "4 holes. Two folds make 4 layers, and one cut goes through all 4, giving a mirror-image hole in each part.",
+    "hi": "4 छेद। दो मोड़ों से 4 परतें बनती हैं, और एक कट चारों परतों से होकर जाता है, हर भाग में दर्पण-प्रतिबिंब जैसा छेद।"
+   }
+  }
+ ],
+ "eemm111": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧵 Grandmother has 12 square patches. She sews them into a rectangle. Which rectangle needs the shortest lace around its border?",
+    "hi": "🧵 दादी के पास 12 वर्गाकार टुकड़े हैं। वे उन्हें सिलकर एक आयत बनाती हैं। किस आयत के किनारे पर सबसे कम गोटा लगेगा?"
+   },
+   "a": {
+    "en": "3 by 4, with a border of 14 patch sides. A 2 by 6 needs 16 and a 1 by 12 needs 26: the more square-like, the shorter.",
+    "hi": "3 गुणा 4, जिसका किनारा 14 टुकड़ा-भुजाओं का है। 2 गुणा 6 में 16 और 1 गुणा 12 में 26 लगते हैं: जितना वर्ग जैसा, उतना छोटा किनारा।"
+   }
+  }
+ ],
+ "eemm112": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "⏱ Asha runs 100 m in 20 seconds. Kabir runs 60 m in 10 seconds. Who is faster?",
+    "hi": "⏱ आशा 20 सेकंड में 100 m दौड़ती है। कबीर 10 सेकंड में 60 m दौड़ता है। कौन तेज़ है?"
+   },
+   "a": {
+    "en": "Kabir. In 20 seconds he would cover 60 + 60 = 120 m, which is more than Asha's 100 m.",
+    "hi": "कबीर। 20 सेकंड में वह 60 + 60 = 120 m दौड़ेगा, जो आशा के 100 m से ज़्यादा है।"
+   }
+  }
+ ],
+ "eemm113": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🐸 A frog jumps 3 steps at a time and a rabbit jumps 4 steps at a time, both starting at 0. On which number do they first land together?",
+    "hi": "🐸 मेंढक एक बार में 3 कदम कूदता है और खरगोश 4 कदम, दोनों 0 से शुरू करते हैं। वे पहली बार किस संख्या पर साथ पहुँचेंगे?"
+   },
+   "a": {
+    "en": "12. It is the first number that is in both the 3 times table and the 4 times table.",
+    "hi": "12। यह पहली संख्या है जो 3 के पहाड़े और 4 के पहाड़े दोनों में आती है।"
+   }
+  }
+ ],
+ "eemm114": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🗺 On a map, 1 cm stands for 5 km. Two villages are 7 cm apart on the map. How far apart are they really?",
+    "hi": "🗺 एक नक्शे पर 1 cm का मतलब 5 km है। दो गाँव नक्शे पर 7 cm दूर हैं। असल में वे कितनी दूर हैं?"
+   },
+   "a": {
+    "en": "35 km. Every cm on the map is 5 km on the ground, so 7 × 5 = 35.",
+    "hi": "35 km। नक्शे का हर cm ज़मीन पर 5 km है, तो 7 × 5 = 35।"
+   }
+  }
+ ],
+ "eemm115": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🐄 In a pictograph, one cow picture means 4 cows. A row shows 5 full pictures and half a picture. How many cows is that?",
+    "hi": "🐄 एक चित्रालेख में एक गाय का चित्र 4 गायें दर्शाता है। एक पंक्ति में 5 पूरे चित्र और आधा चित्र है। कितनी गायें हैं?"
+   },
+   "a": {
+    "en": "22 cows. 5 pictures are 5 × 4 = 20, and half a picture is half of 4, which is 2.",
+    "hi": "22 गायें। 5 चित्र यानी 5 × 4 = 20, और आधा चित्र यानी 4 का आधा, जो 2 है।"
+   }
+  }
+ ],
+ "fegp101": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "🧮 Add 1 + 2 + 3 + ... + 100 in seconds: pair 1 with 100, 2 with 99, 3 with 98, and so on.",
+    "hi": "🧮 1 + 2 + 3 + ... + 100 पल भर में जोड़ो: 1 को 100 के साथ, 2 को 99 के साथ, 3 को 98 के साथ जोड़ी बनाओ, और ऐसे ही आगे।"
+   },
+   "a": {
+    "en": "Each pair adds to 101, and there are 50 pairs, so the total is 50 × 101 = 5050.",
+    "hi": "हर जोड़ी का योग 101 है, और 50 जोड़ियाँ हैं, तो कुल 50 × 101 = 5050।"
+   }
+  },
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🤝 6 friends meet, and each pair of friends shakes hands once. How many handshakes happen?",
+    "hi": "🤝 6 दोस्त मिलते हैं, और हर दो दोस्त आपस में एक बार हाथ मिलाते हैं। कुल कितनी बार हाथ मिलेंगे?"
+   },
+   "a": {
+    "en": "15. The first friend shakes 5 hands, the next 4 new ones, then 3, 2, 1: 5 + 4 + 3 + 2 + 1 = 15, a triangular number.",
+    "hi": "15। पहला दोस्त 5 से हाथ मिलाता है, अगला 4 नए से, फिर 3, 2, 1: 5 + 4 + 3 + 2 + 1 = 15, एक त्रिकोणीय संख्या।"
+   }
+  }
+ ],
+ "fegp102": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🕒 How many degrees does the minute hand of a clock turn in 20 minutes?",
+    "hi": "🕒 घड़ी की मिनट की सुई 20 मिनट में कितने अंश घूमती है?"
+   },
+   "a": {
+    "en": "120°. One full turn of 360° takes 60 minutes, so each minute is 6°, and 20 × 6° = 120°.",
+    "hi": "120°। 360° का एक पूरा चक्कर 60 मिनट में होता है, तो हर मिनट 6°, और 20 × 6° = 120°।"
+   }
+  }
+ ],
+ "fegp103": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔁 Reverse and add: 47 + 74 = 121, a palindrome in one step. How many steps does 68 need to become a palindrome?",
+    "hi": "🔁 उलटो और जोड़ो: 47 + 74 = 121, एक ही कदम में पैलिंड्रोम। 68 को पैलिंड्रोम बनने में कितने कदम लगेंगे?"
+   },
+   "a": {
+    "en": "3 steps: 68 + 86 = 154, then 154 + 451 = 605, then 605 + 506 = 1111, which reads the same both ways.",
+    "hi": "3 कदम: 68 + 86 = 154, फिर 154 + 451 = 605, फिर 605 + 506 = 1111, जो दोनों ओर से एक जैसा पढ़ा जाता है।"
+   }
+  }
+ ],
+ "fegp104": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "📊 A bar graph whose scale starts at 50 instead of 0 can make a small difference look huge. Always check where the scale begins!",
+    "hi": "📊 जिस दंड आलेख का पैमाना 0 की जगह 50 से शुरू हो, वह छोटे अंतर को भी बहुत बड़ा दिखा सकता है। हमेशा देखो कि पैमाना कहाँ से शुरू होता है!"
+   },
+   "a": {
+    "en": "Bars for 52 and 54 would look like 2 and 4, as if one were double the other.",
+    "hi": "52 और 54 के दंड 2 और 4 जैसे दिखेंगे, मानो एक दूसरे का दोगुना हो।"
+   }
+  }
+ ],
+ "fegp105": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔍 Two prime numbers, both bigger than 2, are added. Can the answer ever be a prime number?",
+    "hi": "🔍 2 से बड़ी दो अभाज्य संख्याएँ जोड़ी जाती हैं। क्या उत्तर कभी अभाज्य हो सकता है?"
+   },
+   "a": {
+    "en": "Never. Primes bigger than 2 are odd, odd + odd is even, and an even number bigger than 2 is not prime.",
+    "hi": "कभी नहीं। 2 से बड़ी अभाज्य संख्याएँ विषम होती हैं, विषम + विषम सम होता है, और 2 से बड़ी सम संख्या अभाज्य नहीं होती।"
+   }
+  },
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🎯 What is the smallest number that every number from 1 to 10 divides exactly?",
+    "hi": "🎯 वह सबसे छोटी संख्या कौन-सी है जिसे 1 से 10 तक की हर संख्या पूरा-पूरा भाग दे?"
+   },
+   "a": {
+    "en": "2520 = 8 × 9 × 5 × 7. Nothing smaller works: 8 needs three 2s, 9 needs two 3s, and 5 and 7 are prime.",
+    "hi": "2520 = 8 × 9 × 5 × 7। इससे छोटी नहीं चलेगी: 8 के लिए तीन 2, 9 के लिए दो 3, और 5 व 7 अभाज्य हैं।"
+   }
+  }
+ ],
+ "fegp106": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧱 A rectangle has an area of 36 square cm and whole-number sides. Which one has the smallest perimeter?",
+    "hi": "🧱 एक आयत का क्षेत्रफल 36 वर्ग cm है और भुजाएँ पूर्ण संख्याएँ हैं। किस आयत का परिमाप सबसे कम है?"
+   },
+   "a": {
+    "en": "The 6 cm by 6 cm square, with perimeter 24 cm. 4 by 9 gives 26 and 3 by 12 gives 30: the closer to a square, the shorter.",
+    "hi": "6 cm गुणा 6 cm का वर्ग, परिमाप 24 cm। 4 गुणा 9 से 26 और 3 गुणा 12 से 30 आता है: जितना वर्ग के पास, उतना कम परिमाप।"
+   }
+  }
+ ],
+ "fegp107": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🥞 Which is bigger: {1/2} + {1/3}, or {4/5}?",
+    "hi": "🥞 कौन बड़ा है: {1/2} + {1/3}, या {4/5}?"
+   },
+   "a": {
+    "en": "{1/2} + {1/3} = {5/6}. Both {5/6} and {4/5} are one piece short of a whole, and the gap {1/6} is smaller, so {5/6} wins.",
+    "hi": "{1/2} + {1/3} = {5/6}। {5/6} और {4/5} दोनों पूरे से एक टुकड़ा कम हैं, और {1/6} वाला अंतर छोटा है, तो {5/6} बड़ा है।"
+   }
+  },
+  {
+   "k": "fact",
+   "q": {
+    "en": "🏺 Long ago in Egypt, people wrote most fractions as sums of different unit fractions. For example, {3/4} = {1/2} + {1/4}.",
+    "hi": "🏺 बहुत पहले मिस्र में लोग ज़्यादातर भिन्नों को अलग-अलग इकाई भिन्नों के जोड़ के रूप में लिखते थे। जैसे {3/4} = {1/2} + {1/4}।"
+   },
+   "a": {
+    "en": "Try {5/6}: it is {1/2} + {1/3}, because {3/6} + {2/6} = {5/6}.",
+    "hi": "{5/6} को आज़माओ: यह {1/2} + {1/3} है, क्योंकि {3/6} + {2/6} = {5/6}।"
+   }
+  }
+ ],
+ "fegp108": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "⭕ Draw a circle with a compass. Keep the same opening and step it around the circle: it fits exactly 6 times, making a perfect hexagon!",
+    "hi": "⭕ परकार से एक वृत्त बनाओ। वही खुलाव रखकर उसे वृत्त पर कदम-कदम चलाओ: वह ठीक 6 बार आता है और एक पूरा षट्भुज बन जाता है!"
+   },
+   "a": {
+    "en": "Each step makes an equilateral triangle with the centre, and six 60° angles fill the 360° around it.",
+    "hi": "हर कदम केंद्र के साथ एक समबाहु त्रिभुज बनाता है, और 60° के छह कोण केंद्र के चारों ओर के 360° भर देते हैं।"
+   }
+  }
+ ],
+ "fegp109": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🌸 A rangoli has 8 identical petals around its centre. What is the smallest turn that makes it look exactly the same?",
+    "hi": "🌸 एक रंगोली में केंद्र के चारों ओर 8 एक जैसी पंखुड़ियाँ हैं। उसे कम से कम कितना घुमाएँ कि वह बिलकुल पहले जैसी दिखे?"
+   },
+   "a": {
+    "en": "45°. A full turn is 360°, shared equally among 8 petals: 360° ÷ 8 = 45°. So it looks the same 8 times in one full turn.",
+    "hi": "45°। पूरा चक्कर 360° है, जो 8 पंखुड़ियों में बराबर बँटता है: 360° ÷ 8 = 45°। इसलिए एक पूरे चक्कर में यह 8 बार वैसी ही दिखती है।"
+   }
+  }
+ ],
+ "fegp110": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🛗 A lift is at floor −2. It goes up 5 floors, then down 7, then up 3. Which floor is it on now?",
+    "hi": "🛗 एक लिफ़्ट −2 मंज़िल पर है। वह 5 मंज़िल ऊपर, फिर 7 नीचे, फिर 3 ऊपर जाती है। अब वह किस मंज़िल पर है?"
+   },
+   "a": {
+    "en": "Floor −1. −2 + 5 − 7 + 3 = −1: the ups add to 8 and the down is 7, so it ends 1 floor above −2.",
+    "hi": "मंज़िल −1। −2 + 5 − 7 + 3 = −1: ऊपर कुल 8, नीचे 7, तो लिफ़्ट −2 से 1 मंज़िल ऊपर रुकती है।"
+   }
+  }
+ ],
+ "gegp101": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "⏳ 1 lakh seconds is a little more than one day. But 1 crore seconds is almost 4 months!",
+    "hi": "⏳ 1 लाख सेकंड एक दिन से थोड़ा ज़्यादा है। पर 1 करोड़ सेकंड लगभग 4 महीने हैं!"
+   },
+   "a": {
+    "en": "A day has 24 × 60 × 60 = 86,400 seconds. 1 crore is 100 lakh, so it is about 116 days.",
+    "hi": "एक दिन में 24 × 60 × 60 = 86,400 सेकंड होते हैं। 1 करोड़ = 100 लाख, तो यह लगभग 116 दिन है।"
+   }
+  }
+ ],
+ "gegp102": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "➗ Put one pair of brackets in 2 + 3 × 4 − 1 to make its value as big as possible. What is the biggest value?",
+    "hi": "➗ 2 + 3 × 4 − 1 में कोष्ठक का एक जोड़ा ऐसे लगाओ कि मान सबसे बड़ा हो। सबसे बड़ा मान क्या है?"
+   },
+   "a": {
+    "en": "19, from (2 + 3) × 4 − 1. Bracketing the sum first lets 4 multiply 5 instead of just 3.",
+    "hi": "19, यानी (2 + 3) × 4 − 1। पहले जोड़ को कोष्ठक में रखने से 4 का गुणा 3 की जगह 5 से होता है।"
+   }
+  }
+ ],
+ "gegp103": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔍 How many decimal numbers with exactly one digit after the point lie between 2 and 3?",
+    "hi": "🔍 2 और 3 के बीच ऐसी कितनी दशमलव संख्याएँ हैं जिनमें दशमलव के बाद ठीक एक अंक हो?"
+   },
+   "a": {
+    "en": "9: 2.1, 2.2, ..., 2.9. The tenths digit can be 1 to 9; 2.0 is just 2 and 3.0 is just 3.",
+    "hi": "9: 2.1, 2.2, ..., 2.9। दशांश का अंक 1 से 9 तक हो सकता है; 2.0 तो 2 ही है और 3.0 तो 3।"
+   }
+  }
+ ],
+ "gegp104": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "🎩 Think of a number. Add 5, double it, subtract 10, then halve it. You are back to your number! Why?",
+    "hi": "🎩 कोई संख्या सोचो। 5 जोड़ो, दोगुना करो, 10 घटाओ, फिर आधा करो। तुम वापस अपनी संख्या पर आ गए! क्यों?"
+   },
+   "a": {
+    "en": "With n: 2 × (n + 5) − 10 = 2n + 10 − 10 = 2n, and half of 2n is n.",
+    "hi": "n लेकर: 2 × (n + 5) − 10 = 2n + 10 − 10 = 2n, और 2n का आधा n है।"
+   }
+  }
+ ],
+ "gegp105": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "✖️ 4 straight lines are drawn so that no two are parallel and no three meet at one point. How many crossing points are there?",
+    "hi": "✖️ 4 सीधी रेखाएँ ऐसे खींची गई हैं कि कोई दो समांतर नहीं और कोई तीन एक बिंदु पर नहीं मिलतीं। कुल कितने कटान बिंदु हैं?"
+   },
+   "a": {
+    "en": "6. Every pair of lines crosses exactly once, and 4 lines make 3 + 2 + 1 = 6 pairs.",
+    "hi": "6। हर दो रेखाएँ ठीक एक बार कटती हैं, और 4 रेखाओं के 3 + 2 + 1 = 6 जोड़े बनते हैं।"
+   }
+  }
+ ],
+ "gegp106": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "⚫ Can you choose 5 odd numbers that add up to 20?",
+    "hi": "⚫ क्या तुम ऐसी 5 विषम संख्याएँ चुन सकते हो जिनका योग 20 हो?"
+   },
+   "a": {
+    "en": "No. Odd + odd is even, so 4 odd numbers make an even sum, and a 5th odd number makes it odd. 20 is even.",
+    "hi": "नहीं। विषम + विषम सम होता है, तो 4 विषम संख्याओं का योग सम, और 5वीं विषम संख्या उसे विषम बना देती है। 20 सम है।"
+   }
+  },
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔢 The numbers 1 to 9 fill a 3 × 3 magic square, where every row, column and diagonal has the same sum. Which number must be in the centre?",
+    "hi": "🔢 1 से 9 तक की संख्याएँ एक 3 × 3 जादुई वर्ग में भरी हैं, जहाँ हर पंक्ति, स्तंभ और विकर्ण का योग बराबर है। बीच में कौन-सी संख्या होगी?"
+   },
+   "a": {
+    "en": "5. Each line sums to 15. The 4 lines through the centre cover all 9 numbers once, plus the centre 3 extra times: 60 = 45 + 3 × centre.",
+    "hi": "5। हर रेखा का योग 15 है। केंद्र से जाती 4 रेखाएँ सभी 9 संख्याएँ एक बार और केंद्र 3 बार ज़्यादा लेती हैं: 60 = 45 + 3 × केंद्र।"
+   }
+  }
+ ],
+ "gegp107": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📐 How many different triangles have whole-number sides and a perimeter of 12 cm?",
+    "hi": "📐 कितने अलग त्रिभुज हैं जिनकी भुजाएँ पूर्ण संख्याएँ हों और परिमाप 12 cm हो?"
+   },
+   "a": {
+    "en": "3: sides (2, 5, 5), (3, 4, 5) and (4, 4, 4). Two sides must add to more than the third, so no side can be 6 or more.",
+    "hi": "3: भुजाएँ (2, 5, 5), (3, 4, 5) और (4, 4, 4)। दो भुजाओं का योग तीसरी से बड़ा होना चाहिए, इसलिए कोई भुजा 6 या ज़्यादा नहीं हो सकती।"
+   }
+  }
+ ],
+ "gegp108": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧮 Work out {1/2} × {2/3} × {3/4} × ... × {9/10} in your head.",
+    "hi": "🧮 {1/2} × {2/3} × {3/4} × ... × {9/10} मन में ही निकालो।"
+   },
+   "a": {
+    "en": "{1/10}. Each numerator cancels the denominator just before it, leaving only the first 1 on top and the last 10 below.",
+    "hi": "{1/10}। हर अंश अपने पिछले हर को काट देता है, बस ऊपर पहला 1 और नीचे आख़िरी 10 बचते हैं।"
+   }
+  }
+ ],
+ "gegp201": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "👯 Two triangles with all three angles equal need not be twins: one can be a bigger copy of the other. That is why AAA is not a congruence rule.",
+    "hi": "👯 जिन दो त्रिभुजों के तीनों कोण बराबर हों, ज़रूरी नहीं कि वे जुड़वाँ हों: एक दूसरे की बड़ी नकल हो सकता है। इसीलिए कोण-कोण-कोण (AAA) सर्वांगसमता का नियम नहीं है।"
+   },
+   "a": {
+    "en": "Angles fix the shape but not the size. At least one matching side is needed to fix the size.",
+    "hi": "कोण आकृति तय करते हैं, माप नहीं। माप तय करने के लिए कम से कम एक बराबर भुजा चाहिए।"
+   }
+  }
+ ],
+ "gegp202": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "➖ Is (−1) × (−2) × (−3) × ... × (−9) positive or negative?",
+    "hi": "➖ (−1) × (−2) × (−3) × ... × (−9) धनात्मक है या ऋणात्मक?"
+   },
+   "a": {
+    "en": "Negative. Each pair of negatives gives a positive; 9 negatives make 4 pairs with one negative left over.",
+    "hi": "ऋणात्मक। हर दो ऋणात्मक मिलकर धनात्मक देते हैं; 9 ऋणात्मकों से 4 जोड़े बनते हैं और एक ऋणात्मक बच जाता है।"
+   }
+  }
+ ],
+ "gegp203": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🕯️ Two strings of Diwali lights blink together. One blinks every 6 seconds, the other every 8 seconds. After how many seconds will they next blink together?",
+    "hi": "🕯️ दीवाली की दो झालरें एक साथ जलती हैं। एक हर 6 सेकंड में जलती है, दूसरी हर 8 सेकंड में। कितने सेकंड बाद वे फिर साथ जलेंगी?"
+   },
+   "a": {
+    "en": "24 seconds, the LCM of 6 and 8. It is the first number in both the 6 and the 8 times tables.",
+    "hi": "24 सेकंड, जो 6 और 8 का ल.स. है। यह 6 और 8 दोनों के पहाड़ों में आने वाली पहली संख्या है।"
+   }
+  }
+ ],
+ "gegp204": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "🔎 0.5 × 0.5 = 0.25, which is smaller than both numbers! Multiplying a positive number by something less than 1 always makes it smaller.",
+    "hi": "🔎 0.5 × 0.5 = 0.25, जो दोनों संख्याओं से छोटा है! किसी धनात्मक संख्या को 1 से छोटी संख्या से गुणा करने पर वह हमेशा छोटी हो जाती है।"
+   },
+   "a": {
+    "en": "0.5 means half, and half of a half is a quarter. 'Times' does not always mean 'more'.",
+    "hi": "0.5 यानी आधा, और आधे का आधा एक चौथाई है। गुणा का मतलब हमेशा बढ़ना नहीं होता।"
+   }
+  }
+ ],
+ "gegp205": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📈 The average of 5 numbers is 10. One number is removed, and the average of the other 4 becomes 9. Which number was removed?",
+    "hi": "📈 5 संख्याओं का औसत 10 है। एक संख्या हटाने पर बाकी 4 का औसत 9 हो जाता है। कौन-सी संख्या हटाई गई?"
+   },
+   "a": {
+    "en": "14. The 5 numbers total 5 × 10 = 50, the 4 left total 4 × 9 = 36, and 50 − 36 = 14.",
+    "hi": "14। 5 संख्याओं का कुल 5 × 10 = 50, बची 4 का कुल 4 × 9 = 36, और 50 − 36 = 14।"
+   }
+  }
+ ],
+ "gegp206": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧩 Which of these regular shapes can tile a floor on their own, with no gaps: triangle, square, pentagon or hexagon?",
+    "hi": "🧩 इनमें से कौन-से समबहुभुज अकेले ही फ़र्श को बिना जगह छोड़े ढक सकते हैं: त्रिभुज, वर्ग, पंचभुज या षट्भुज?"
+   },
+   "a": {
+    "en": "Triangle, square and hexagon. Their corner angles (60°, 90°, 120°) divide 360° exactly; the pentagon's 108° does not.",
+    "hi": "त्रिभुज, वर्ग और षट्भुज। इनके कोण (60°, 90°, 120°) से 360° पूरा बँटता है; पंचभुज के 108° से नहीं।"
+   }
+  }
+ ],
+ "gegp207": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🍑 I gave half of my mangoes plus 1 more to a friend. Now I have 5 left. How many mangoes did I start with?",
+    "hi": "🍑 मैंने अपने आधे आम और 1 आम और दोस्त को दे दिए। अब मेरे पास 5 बचे हैं। शुरू में मेरे पास कितने आम थे?"
+   },
+   "a": {
+    "en": "12. Work backwards: 5 left plus the extra 1 is 6, which was the half I kept, so I started with 12.",
+    "hi": "12। उलटा चलो: बचे 5 और वह 1 मिलाकर 6, जो मेरा रखा हुआ आधा था, तो शुरू में 12 थे।"
+   }
+  }
+ ],
+ "hegp101": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔲 Can 2,345,678 be a perfect square? Decide without multiplying anything.",
+    "hi": "🔲 क्या 2,345,678 एक पूर्ण वर्ग हो सकता है? बिना कोई गुणा किए बताओ।"
+   },
+   "a": {
+    "en": "No. A square's last digit comes from 0² to 9², so it can only be 0, 1, 4, 5, 6 or 9. This number ends in 8.",
+    "hi": "नहीं। वर्ग का आख़िरी अंक 0² से 9² तक से ही आता है, तो वह सिर्फ़ 0, 1, 4, 5, 6 या 9 हो सकता है। यह संख्या 8 पर ख़त्म होती है।"
+   }
+  },
+  {
+   "k": "fact",
+   "q": {
+    "en": "🎁 1³ + 2³ + 3³ + 4³ = 100 = (1 + 2 + 3 + 4)². Adding cubes from 1 always gives the square of the plain sum!",
+    "hi": "🎁 1³ + 2³ + 3³ + 4³ = 100 = (1 + 2 + 3 + 4)²। 1 से घनों को जोड़ने पर हमेशा साधारण योग का वर्ग मिलता है!"
+   },
+   "a": {
+    "en": "Check with 5: 1 + 8 + 27 + 64 + 125 = 225, and 1 + 2 + 3 + 4 + 5 = 15, with 15² = 225.",
+    "hi": "5 तक जाँचो: 1 + 8 + 27 + 64 + 125 = 225, और 1 + 2 + 3 + 4 + 5 = 15, तथा 15² = 225।"
+   }
+  }
+ ],
+ "hegp102": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📄 Suppose you could fold a sheet of paper in half 10 times. How many layers thick would it be?",
+    "hi": "📄 मान लो तुम कागज़ को 10 बार आधा मोड़ सको। वह कितनी परतों का मोटा हो जाएगा?"
+   },
+   "a": {
+    "en": "1024 layers. Each fold doubles the layers, so it is 2 multiplied by itself 10 times: 2, 4, 8, ..., 1024.",
+    "hi": "1024 परतें। हर मोड़ परतें दोगुनी करता है, तो 2 को 10 बार आपस में गुणा करो: 2, 4, 8, ..., 1024।"
+   }
+  }
+ ],
+ "hegp103": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "⚖️ You have one each of 1, 2, 4, 8 and 16 gram weights, all placed on one pan. Up to how many grams can you weigh every whole amount?",
+    "hi": "⚖️ तुम्हारे पास 1, 2, 4, 8 और 16 ग्राम का एक-एक बाट है, सब एक ही पलड़े पर रखे जाते हैं। कितने ग्राम तक की हर पूरी मात्रा तौल सकते हो?"
+   },
+   "a": {
+    "en": "31 grams. Like binary digits, each weight is used or not, so every amount from 1 to 1 + 2 + 4 + 8 + 16 = 31 works.",
+    "hi": "31 ग्राम। द्विआधारी पद्धति की तरह हर बाट या तो लगता है या नहीं, जिससे 1 से 1 + 2 + 4 + 8 + 16 = 31 तक हर मात्रा बनती है।"
+   }
+  }
+ ],
+ "hegp104": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔷 Can a quadrilateral have 3 obtuse angles? Can it have 4?",
+    "hi": "🔷 क्या किसी चतुर्भुज में 3 अधिक कोण हो सकते हैं? क्या 4 हो सकते हैं?"
+   },
+   "a": {
+    "en": "3, yes: for example 100°, 100°, 100° and 60°. 4, no: four angles above 90° would add to more than 360°.",
+    "hi": "3, हाँ: जैसे 100°, 100°, 100° और 60°। 4, नहीं: 90° से बड़े चार कोणों का योग 360° से ज़्यादा हो जाएगा।"
+   }
+  }
+ ],
+ "hegp105": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔁 Take any 2-digit number and add its reverse, like 47 + 74 = 121. Why is the answer always divisible by 11?",
+    "hi": "🔁 कोई भी 2-अंकीय संख्या लो और उसमें उसका उलटा जोड़ो, जैसे 47 + 74 = 121। उत्तर हमेशा 11 से विभाज्य क्यों होता है?"
+   },
+   "a": {
+    "en": "(10a + b) + (10b + a) = 11a + 11b = 11(a + b). So the sum is always 11 times the digit sum.",
+    "hi": "(10a + b) + (10b + a) = 11a + 11b = 11(a + b)। यानी योग हमेशा अंकों के योग का 11 गुना होता है।"
+   }
+  }
+ ],
+ "hegp106": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "⚡ Square numbers ending in 5 fast: for 35², do 3 × 4 = 12 and write 25 after it, giving 1225. Now try 65².",
+    "hi": "⚡ 5 पर ख़त्म होने वाली संख्याओं का वर्ग झट से: 35² के लिए 3 × 4 = 12 करो और उसके बाद 25 लिखो, यानी 1225। अब 65² आज़माओ।"
+   },
+   "a": {
+    "en": "65² = 4225, since 6 × 7 = 42. It works because (10a + 5)² = 100 × a(a + 1) + 25.",
+    "hi": "65² = 4225, क्योंकि 6 × 7 = 42। यह इसलिए चलता है क्योंकि (10a + 5)² = 100 × a(a + 1) + 25।"
+   }
+  }
+ ],
+ "hegp107": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🐱 3 cats catch 3 mice in 3 minutes. How many cats are needed to catch 100 mice in 100 minutes?",
+    "hi": "🐱 3 बिल्लियाँ 3 मिनट में 3 चूहे पकड़ती हैं। 100 मिनट में 100 चूहे पकड़ने के लिए कितनी बिल्लियाँ चाहिए?"
+   },
+   "a": {
+    "en": "3 cats. Together the 3 cats catch 1 mouse per minute, so in 100 minutes they catch 100 mice.",
+    "hi": "3 बिल्लियाँ। तीनों मिलकर हर मिनट 1 चूहा पकड़ती हैं, तो 100 मिनट में 100 चूहे पकड़ लेंगी।"
+   }
+  }
+ ],
+ "hegp201": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🏷 A shirt's price goes up by 10%, and then the new price goes down by 10%. Is it back to the old price?",
+    "hi": "🏷 एक कमीज़ का दाम 10% बढ़ता है, फिर नया दाम 10% घटता है। क्या दाम पहले जितना हो गया?"
+   },
+   "a": {
+    "en": "No, it is 1% less. ₹100 becomes ₹110, and 10% of 110 is 11, giving ₹99. The second 10% is of a bigger number.",
+    "hi": "नहीं, 1% कम है। ₹100 से ₹110 हुआ, और 110 का 10% है 11, तो ₹99 बचा। दूसरा 10% बड़ी संख्या का है।"
+   }
+  }
+ ],
+ "hegp202": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "⬆️ A 10 m ladder leans against a wall with its foot 6 m from the wall. How high up the wall does it reach?",
+    "hi": "⬆️ 10 m लंबी सीढ़ी दीवार से टिकी है और उसका निचला सिरा दीवार से 6 m दूर है। सीढ़ी दीवार पर कितनी ऊँचाई तक पहुँचती है?"
+   },
+   "a": {
+    "en": "8 m. 6² + 8² = 36 + 64 = 100 = 10². It is the 3, 4, 5 right triangle doubled.",
+    "hi": "8 m। 6² + 8² = 36 + 64 = 100 = 10²। यह 3, 4, 5 वाला समकोण त्रिभुज दोगुना किया हुआ है।"
+   }
+  },
+  {
+   "k": "fact",
+   "q": {
+    "en": "🎀 Take a rope with 12 equal gaps marked. Peg it into a triangle with sides of 3, 4 and 5 gaps: you get a perfect right angle!",
+    "hi": "🎀 एक रस्सी लो जिस पर 12 बराबर हिस्से बने हों। उसे 3, 4 और 5 हिस्सों की भुजाओं वाले त्रिभुज में खूँटों से तानो: एकदम सही समकोण बनता है!"
+   },
+   "a": {
+    "en": "Because 3² + 4² = 9 + 16 = 25 = 5². Ancient Indian altar builders used rope tricks like this.",
+    "hi": "क्योंकि 3² + 4² = 9 + 16 = 25 = 5²। प्राचीन भारत में वेदी बनाने वाले ऐसी ही रस्सी की युक्तियाँ अपनाते थे।"
+   }
+  }
+ ],
+ "hegp203": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧱 6 workers build a wall in 10 days. Working at the same speed, how many days will 4 workers take?",
+    "hi": "🧱 6 मज़दूर एक दीवार 10 दिन में बनाते हैं। उसी रफ़्तार से 4 मज़दूर कितने दिन लेंगे?"
+   },
+   "a": {
+    "en": "15 days. The job is 6 × 10 = 60 worker-days, and 60 ÷ 4 = 15. Fewer workers means more days.",
+    "hi": "15 दिन। काम कुल 6 × 10 = 60 मज़दूर-दिन का है, और 60 ÷ 4 = 15। कम मज़दूर, ज़्यादा दिन।"
+   }
+  }
+ ],
+ "hegp204": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🎲 A solid with flat faces has 12 vertices and 30 edges. How many faces does it have?",
+    "hi": "🎲 सपाट फलकों वाले एक ठोस में 12 शीर्ष और 30 किनारे हैं। उसके कितने फलक हैं?"
+   },
+   "a": {
+    "en": "20. Euler's rule V − E + F = 2 gives 12 − 30 + F = 2, so F = 20.",
+    "hi": "20। ऑयलर का नियम V − E + F = 2 से 12 − 30 + F = 2, तो F = 20।"
+   }
+  }
+ ],
+ "hegp205": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🚶 Priya's walk is shown on a distance-time line graph. The line is flat from minute 10 to minute 15. What was Priya doing then?",
+    "hi": "🚶 प्रिया की सैर एक दूरी-समय रेखा आलेख पर दिखाई गई है। 10वें से 15वें मिनट तक रेखा सपाट है। तब प्रिया क्या कर रही थी?"
+   },
+   "a": {
+    "en": "Standing still. A flat line means time passes but her distance does not change.",
+    "hi": "रुकी हुई थी। सपाट रेखा का मतलब है कि समय बीता पर उसकी दूरी नहीं बदली।"
+   }
+  }
+ ],
+ "hegp206": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "⚡ 51² − 49² in your head? Use a² − b² = (a + b)(a − b): (51 + 49) × (51 − 49) = 100 × 2 = 200.",
+    "hi": "⚡ 51² − 49² मन में? a² − b² = (a + b)(a − b) लगाओ: (51 + 49) × (51 − 49) = 100 × 2 = 200।"
+   },
+   "a": {
+    "en": "Factorising turns two big squares into one easy product.",
+    "hi": "गुणनखंडन दो बड़े वर्गों को एक आसान गुणनफल में बदल देता है।"
+   }
+  }
+ ],
+ "hegp207": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔷 Join the midpoints of the 4 sides of a rectangle. What fraction of the rectangle's area is the shape inside?",
+    "hi": "🔷 एक आयत की चारों भुजाओं के मध्यबिंदुओं को जोड़ो। अंदर बनी आकृति आयत के क्षेत्रफल का कितना भाग है?"
+   },
+   "a": {
+    "en": "{1/2}. Fold the 4 corner triangles inwards: they exactly cover the inner rhombus, so each part is half.",
+    "hi": "{1/2}। कोनों के 4 त्रिभुजों को अंदर मोड़ो: वे अंदर के समचतुर्भुज को ठीक ढक लेते हैं, तो दोनों भाग आधे-आधे हैं।"
+   }
+  }
+ ],
+ "iemh101": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📍 Reflect the point (2, 3) in the x-axis, then reflect the new point in the y-axis. Where does it land?",
+    "hi": "📍 बिंदु (2, 3) का x-अक्ष में प्रतिबिंब लो, फिर नए बिंदु का y-अक्ष में प्रतिबिंब लो। बिंदु कहाँ पहुँचता है?"
+   },
+   "a": {
+    "en": "(−2, −3). The first flip changes the sign of y, and the second changes the sign of x.",
+    "hi": "(−2, −3)। पहला प्रतिबिंब y का चिह्न बदलता है, और दूसरा x का।"
+   }
+  }
+ ],
+ "iemh102": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🚕 A taxi charges ₹30 plus ₹12 per km, so the fare is p(x) = 12x + 30. One fare was ₹150. How long was the ride?",
+    "hi": "🚕 एक टैक्सी ₹30 और हर km के ₹12 लेती है, यानी किराया p(x) = 12x + 30। एक किराया ₹150 था। सफ़र कितना लंबा था?"
+   },
+   "a": {
+    "en": "10 km. Solve 12x + 30 = 150: take away the fixed ₹30 to get 12x = 120, so x = 10.",
+    "hi": "10 km। 12x + 30 = 150 हल करो: तय ₹30 हटाने पर 12x = 120, तो x = 10।"
+   }
+  }
+ ],
+ "iemh103": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "♾️ Is 0.999... (with 9s going on forever) a little less than 1, or exactly equal to 1?",
+    "hi": "♾️ 0.999... (जिसमें 9 हमेशा चलते रहें) 1 से थोड़ा कम है, या ठीक 1 के बराबर?"
+   },
+   "a": {
+    "en": "Equal. If x = 0.999..., then 10x = 9.999..., and subtracting gives 9x = 9, so x = 1.",
+    "hi": "बराबर। अगर x = 0.999... है, तो 10x = 9.999..., और घटाने पर 9x = 9, तो x = 1।"
+   }
+  },
+  {
+   "k": "fact",
+   "q": {
+    "en": "🔍 Between any two different fractions there is always another fraction, for example their average. So no fraction has a 'next' fraction!",
+    "hi": "🔍 किन्हीं दो अलग भिन्नों के बीच हमेशा एक और भिन्न होती है, जैसे उनका औसत। इसलिए किसी भिन्न की कोई 'अगली' भिन्न नहीं होती!"
+   },
+   "a": {
+    "en": "Between {1/2} and {2/3} sits {7/12}, between {1/2} and {7/12} sits {13/24}, and it never stops.",
+    "hi": "{1/2} और {2/3} के बीच {7/12} है, {1/2} और {7/12} के बीच {13/24} है, और यह कभी नहीं रुकता।"
+   }
+  }
+ ],
+ "iemh104": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧠 If a + b = 5 and ab = 6, find a² + b² without finding a and b.",
+    "hi": "🧠 अगर a + b = 5 और ab = 6 है, तो a और b निकाले बिना a² + b² बताओ।"
+   },
+   "a": {
+    "en": "13. (a + b)² = a² + 2ab + b², so 25 = a² + b² + 12, giving a² + b² = 13.",
+    "hi": "13। (a + b)² = a² + 2ab + b², तो 25 = a² + b² + 12, यानी a² + b² = 13।"
+   }
+  }
+ ],
+ "iemh105": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "⭕ A triangle has a diameter of a circle as one side, and its third corner on the circle. One of its angles is 35°. Find the other two.",
+    "hi": "⭕ एक त्रिभुज की एक भुजा वृत्त का व्यास है और तीसरा शीर्ष वृत्त पर है। उसका एक कोण 35° है। बाकी दो कोण बताओ।"
+   },
+   "a": {
+    "en": "90° and 55°. The angle in a semicircle is 90°, so the last angle is 180° − 90° − 35° = 55°.",
+    "hi": "90° और 55°। अर्धवृत्त में बना कोण 90° होता है, तो आख़िरी कोण 180° − 90° − 35° = 55°।"
+   }
+  }
+ ],
+ "iemh106": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔺 Find the area of a triangle with sides 13 cm, 14 cm and 15 cm, without a calculator.",
+    "hi": "🔺 13 cm, 14 cm और 15 cm भुजाओं वाले त्रिभुज का क्षेत्रफल बिना कैलकुलेटर के निकालो।"
+   },
+   "a": {
+    "en": "84 cm². Here s = 21, so the area is √(21 × 8 × 7 × 6) = √7056 = 84, because 84² = 7056.",
+    "hi": "84 cm²। यहाँ s = 21, तो क्षेत्रफल √(21 × 8 × 7 × 6) = √7056 = 84, क्योंकि 84² = 7056।"
+   }
+  }
+ ],
+ "iemh107": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "💰 Toss two coins. Is getting one head and one tail as likely as getting two heads?",
+    "hi": "💰 दो सिक्के उछालो। क्या एक चित और एक पट आना उतना ही संभव है जितना दोनों चित आना?"
+   },
+   "a": {
+    "en": "No, it is twice as likely: {1/2} against {1/4}. The outcomes are HH, HT, TH, TT, and one of each happens in two ways.",
+    "hi": "नहीं, यह दोगुना संभव है: {1/2} बनाम {1/4}। परिणाम हैं चित-चित, चित-पट, पट-चित, पट-पट, और एक-एक दो तरीकों से आता है।"
+   }
+  }
+ ],
+ "iemh108": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔢 How many numbers are in the list 7, 11, 15, 19, ..., 99?",
+    "hi": "🔢 सूची 7, 11, 15, 19, ..., 99 में कितनी संख्याएँ हैं?"
+   },
+   "a": {
+    "en": "24. The step is 4, and 99 − 7 = 92 is 23 steps. 23 steps join 24 numbers, because the start counts too.",
+    "hi": "24। हर कदम 4 का है, और 99 − 7 = 92, यानी 23 कदम। 23 कदम 24 संख्याओं को जोड़ते हैं, क्योंकि शुरू वाली भी गिनी जाती है।"
+   }
+  }
+ ],
+ "iemh201": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔄 'If a number is divisible by 4, then it is even' is true. Is its converse, 'If a number is even, then it is divisible by 4', true?",
+    "hi": "🔄 'अगर कोई संख्या 4 से विभाज्य है, तो वह सम है' सत्य है। क्या इसका विलोम, 'अगर कोई संख्या सम है, तो वह 4 से विभाज्य है', सत्य है?"
+   },
+   "a": {
+    "en": "No. A single counterexample is enough: 6 is even but not divisible by 4.",
+    "hi": "नहीं। एक ही प्रतिउदाहरण काफ़ी है: 6 सम है पर 4 से विभाज्य नहीं।"
+   }
+  }
+ ],
+ "iemh202": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📊 Five children have ₹1, ₹2, ₹3, ₹4 and ₹100. Which describes a typical child better: the mean or the median?",
+    "hi": "📊 पाँच बच्चों के पास ₹1, ₹2, ₹3, ₹4 और ₹100 हैं। एक आम बच्चे को कौन बेहतर बताता है: माध्य या माध्यक?"
+   },
+   "a": {
+    "en": "The median, ₹3. The mean, 110 ÷ 5 = ₹22, is pulled up by one big value and fits nobody in the group.",
+    "hi": "माध्यक, ₹3। माध्य, 110 ÷ 5 = ₹22, एक बड़े मान से ऊपर खिंच जाता है और समूह के किसी बच्चे पर ठीक नहीं बैठता।"
+   }
+  }
+ ],
+ "iemh203": [
+  {
+   "k": "trick",
+   "q": {
+    "en": "⚙️ Euclid's way to find the HCF of 391 and 299: divide, keep the remainder, repeat. 391 = 1 × 299 + 92, 299 = 3 × 92 + 23, 92 = 4 × 23.",
+    "hi": "⚙️ 391 और 299 का म.स. यूक्लिड के तरीके से: भाग दो, शेषफल रखो, दोहराओ। 391 = 1 × 299 + 92, 299 = 3 × 92 + 23, 92 = 4 × 23।"
+   },
+   "a": {
+    "en": "So the HCF is 23. Any common divisor of two numbers also divides their remainder, so the HCF stays the same as the numbers shrink.",
+    "hi": "तो म.स. 23 है। दो संख्याओं का हर साझा भाजक उनके शेषफल को भी भाग देता है, इसलिए संख्याएँ छोटी होने पर भी म.स. वही रहता है।"
+   }
+  }
+ ],
+ "iemh204": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🔷 Draw any quadrilateral and join the midpoints of its sides in order. What kind of shape do you always get?",
+    "hi": "🔷 कोई भी चतुर्भुज बनाओ और उसकी भुजाओं के मध्यबिंदुओं को क्रम से जोड़ो। हमेशा कैसी आकृति बनती है?"
+   },
+   "a": {
+    "en": "A parallelogram. By the midpoint theorem, two opposite sides of the inner shape are both parallel to the same diagonal and half its length.",
+    "hi": "समांतर चतुर्भुज। मध्यबिंदु प्रमेय से, अंदर की आकृति की आमने-सामने की भुजाएँ एक ही विकर्ण के समांतर और उसकी आधी होती हैं।"
+   }
+  }
+ ],
+ "iemh205": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📈 How many pairs of whole numbers (x, y), with x ≥ 0 and y ≥ 0, satisfy 2x + 3y = 12?",
+    "hi": "📈 पूर्ण संख्याओं के कितने जोड़े (x, y), जहाँ x ≥ 0 और y ≥ 0, 2x + 3y = 12 को संतुष्ट करते हैं?"
+   },
+   "a": {
+    "en": "3 pairs: (0, 4), (3, 2) and (6, 0). 2x and 12 are even, so 3y must be even: y = 0, 2 or 4.",
+    "hi": "3 जोड़े: (0, 4), (3, 2) और (6, 0)। 2x और 12 सम हैं, तो 3y भी सम होगा: y = 0, 2 या 4।"
+   }
+  }
+ ],
+ "iemh206": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "🍦 A cone, a hemisphere and a cylinder all have radius r and height r. Their volumes are exactly in the ratio 1 : 2 : 3!",
+    "hi": "🍦 एक शंकु, एक अर्धगोला और एक बेलन, सबकी त्रिज्या r और ऊँचाई r है। उनके आयतन ठीक 1 : 2 : 3 के अनुपात में हैं!"
+   },
+   "a": {
+    "en": "Cone {1/3}πr³, hemisphere {2/3}πr³, cylinder πr³. So two such cones of water fill the hemisphere exactly.",
+    "hi": "शंकु {1/3}πr³, अर्धगोला {2/3}πr³, बेलन πr³। यानी ऐसे दो शंकु भर पानी से अर्धगोला ठीक भर जाता है।"
+   }
+  }
+ ],
+ "jemh101": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "0️⃣ A number's prime factors are 2, 2, 2, 2, 2, 5, 5 and 5. How many zeros does the number end with?",
+    "hi": "0️⃣ एक संख्या के अभाज्य गुणनखंड 2, 2, 2, 2, 2, 5, 5 और 5 हैं। संख्या के अंत में कितने शून्य हैं?"
+   },
+   "a": {
+    "en": "3. Each zero needs a 2 paired with a 5 to make 10. There are only three 5s, so the number is 4 × 1000 = 4000.",
+    "hi": "3। हर शून्य के लिए एक 2 और एक 5 मिलकर 10 बनाते हैं। 5 सिर्फ़ तीन हैं, तो संख्या 4 × 1000 = 4000 है।"
+   }
+  }
+ ],
+ "jemh102": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🧩 The zeros of x² + px + 12 are whole numbers, and one of them is 3. Find p and the other zero.",
+    "hi": "🧩 x² + px + 12 के शून्यक पूर्ण संख्याएँ हैं, और उनमें से एक 3 है। p और दूसरा शून्यक बताओ।"
+   },
+   "a": {
+    "en": "The other zero is 4 and p = −7. The product of the zeros is 12, so 12 ÷ 3 = 4; their sum 7 equals −p.",
+    "hi": "दूसरा शून्यक 4 और p = −7। शून्यकों का गुणनफल 12 है, तो 12 ÷ 3 = 4; उनका योग 7, −p के बराबर है।"
+   }
+  }
+ ],
+ "jemh103": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📏 For which value of k do x + 2y = 3 and 2x + 4y = k have infinitely many solutions?",
+    "hi": "📏 k के किस मान के लिए x + 2y = 3 और 2x + 4y = k के अपरिमित रूप से अनेक हल हैं?"
+   },
+   "a": {
+    "en": "k = 6. Doubling the first equation gives 2x + 4y = 6, the same line. Any other k gives parallel lines with no solution.",
+    "hi": "k = 6। पहले समीकरण को दोगुना करने पर 2x + 4y = 6 मिलता है, वही रेखा। कोई और k समांतर रेखाएँ देगा, जिनका कोई हल नहीं।"
+   }
+  }
+ ],
+ "jemh104": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🏏 The product of two consecutive positive whole numbers is 132. Find the numbers.",
+    "hi": "🏏 दो क्रमागत धनात्मक पूर्ण संख्याओं का गुणनफल 132 है। संख्याएँ बताओ।"
+   },
+   "a": {
+    "en": "11 and 12. Solve x(x + 1) = 132, or notice that 132 is just above 11² = 121, so try 11 × 12.",
+    "hi": "11 और 12। x(x + 1) = 132 हल करो, या देखो कि 132, 11² = 121 से थोड़ा ऊपर है, तो 11 × 12 आज़माओ।"
+   }
+  }
+ ],
+ "jemh105": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🏟 A stadium has 15 rows. The first row has 20 seats, and each row has 2 more seats than the one before. How many seats are there in all?",
+    "hi": "🏟 एक स्टेडियम में 15 पंक्तियाँ हैं। पहली पंक्ति में 20 सीटें हैं, और हर पंक्ति में पिछली से 2 सीटें ज़्यादा हैं। कुल कितनी सीटें हैं?"
+   },
+   "a": {
+    "en": "510. The last row has 20 + 14 × 2 = 48. Rows average (20 + 48) ÷ 2 = 34 seats, so 15 × 34 = 510.",
+    "hi": "510। आख़िरी पंक्ति में 20 + 14 × 2 = 48। पंक्तियों का औसत (20 + 48) ÷ 2 = 34 सीटें, तो 15 × 34 = 510।"
+   }
+  }
+ ],
+ "jemh106": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🌳 A 1.5 m tall girl casts a 2 m shadow. At the same time, a pole casts an 8 m shadow. How tall is the pole?",
+    "hi": "🌳 1.5 m लंबी एक लड़की की परछाईं 2 m है। उसी समय एक खंभे की परछाईं 8 m है। खंभा कितना ऊँचा है?"
+   },
+   "a": {
+    "en": "6 m. The sun's rays make similar triangles, so height and shadow keep the same ratio: 8 is 4 × 2, so the pole is 4 × 1.5.",
+    "hi": "6 m। सूरज की किरणें समरूप त्रिभुज बनाती हैं, तो ऊँचाई और परछाईं का अनुपात वही रहता है: 8 = 4 × 2, तो खंभा 4 × 1.5।"
+   }
+  }
+ ],
+ "jemh107": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📍 Find the point on the x-axis that is equally far from (1, 3) and (5, 1).",
+    "hi": "📍 x-अक्ष पर वह बिंदु बताओ जो (1, 3) और (5, 1) से बराबर दूरी पर हो।"
+   },
+   "a": {
+    "en": "(2, 0). For (x, 0), equal squared distances give (x − 1)² + 9 = (x − 5)² + 1, which simplifies to 8x = 16.",
+    "hi": "(2, 0)। (x, 0) के लिए दूरियों के वर्ग बराबर रखो: (x − 1)² + 9 = (x − 5)² + 1, जो सरल होकर 8x = 16 बनता है।"
+   }
+  }
+ ],
+ "jemh108": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📐 Without any table, find sin²37° + cos²37°.",
+    "hi": "📐 बिना किसी सारणी के sin²37° + cos²37° निकालो।"
+   },
+   "a": {
+    "en": "1. For every angle θ, sin²θ + cos²θ = 1, because opposite² + adjacent² = hypotenuse² by Pythagoras.",
+    "hi": "1। हर कोण θ के लिए sin²θ + cos²θ = 1, क्योंकि पाइथागोरस से लंब² + आधार² = कर्ण²।"
+   }
+  },
+  {
+   "k": "fact",
+   "q": {
+    "en": "🔺 Why is sin 30° exactly {1/2}? Cut an equilateral triangle in half from a corner to the middle of the opposite side.",
+    "hi": "🔺 sin 30° ठीक {1/2} क्यों है? एक समबाहु त्रिभुज को एक शीर्ष से सामने की भुजा के बीच तक काटकर आधा करो।"
+   },
+   "a": {
+    "en": "Each half is a right triangle with a 30° angle. The side opposite it is half a side; the hypotenuse is a full side.",
+    "hi": "हर आधा भाग 30° कोण वाला समकोण त्रिभुज है। उसके सामने की भुजा आधी भुजा है, और कर्ण पूरी भुजा।"
+   }
+  }
+ ],
+ "jemh109": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🌞 When the sun is 45° above the horizon, a tree's shadow is 12 m long. How tall is the tree?",
+    "hi": "🌞 जब सूरज क्षितिज से 45° ऊपर है, तब एक पेड़ की परछाईं 12 m लंबी है। पेड़ कितना ऊँचा है?"
+   },
+   "a": {
+    "en": "12 m. tan 45° = 1, so height ÷ shadow = 1: at 45°, every shadow equals the height of its object.",
+    "hi": "12 m। tan 45° = 1, तो ऊँचाई ÷ परछाईं = 1: 45° पर हर परछाईं अपनी वस्तु की ऊँचाई के बराबर होती है।"
+   }
+  }
+ ],
+ "jemh110": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "⭕ Two circles touch each other from outside. How many lines touch both circles (common tangents)?",
+    "hi": "⭕ दो वृत्त बाहर से एक-दूसरे को छूते हैं। ऐसी कितनी रेखाएँ हैं जो दोनों वृत्तों को छूती हैं (उभयनिष्ठ स्पर्श रेखाएँ)?"
+   },
+   "a": {
+    "en": "3. Two run along the outside, and one passes through the touching point, perpendicular to the line joining the centres.",
+    "hi": "3। दो बाहर की ओर से जाती हैं, और एक छूने वाले बिंदु से होकर, केंद्रों को जोड़ने वाली रेखा पर लंब।"
+   }
+  }
+ ],
+ "jemh111": [
+  {
+   "k": "fact",
+   "q": {
+    "en": "🌍 A rope fits tightly around the Earth. Add just 6.28 m to it and lift it evenly all round. It rises about 1 m everywhere!",
+    "hi": "🌍 एक रस्सी पृथ्वी के चारों ओर कसकर बँधी है। उसमें बस 6.28 m जोड़ो और चारों ओर बराबर ऊपर उठाओ। वह हर जगह लगभग 1 m ऊपर उठ जाती है!"
+   },
+   "a": {
+    "en": "C = 2πr, so the extra radius is extra length ÷ 2π = 6.28 ÷ 6.28 ≈ 1 m, whatever the size of the circle.",
+    "hi": "C = 2πr, तो त्रिज्या में बढ़त = लंबाई में बढ़त ÷ 2π = 6.28 ÷ 6.28 ≈ 1 m, वृत्त चाहे कितना भी बड़ा हो।"
+   }
+  }
+ ],
+ "jemh112": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🎁 A 4 cm cube is cut into 1 cm cubes. How many times bigger is the total surface area of all the small cubes?",
+    "hi": "🎁 4 cm के एक घन को 1 cm के घनों में काटा जाता है। सभी छोटे घनों का कुल पृष्ठीय क्षेत्रफल कितने गुना हो जाता है?"
+   },
+   "a": {
+    "en": "4 times. Big cube: 6 × 16 = 96 cm². Small cubes: 64 × 6 = 384 cm², and 384 ÷ 96 = 4.",
+    "hi": "4 गुना। बड़ा घन: 6 × 16 = 96 cm²। छोटे घन: 64 × 6 = 384 cm², और 384 ÷ 96 = 4।"
+   }
+  }
+ ],
+ "jemh113": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "📊 Five different positive whole numbers have mean 6 and median 7. What is the largest possible value of the biggest number?",
+    "hi": "📊 पाँच अलग-अलग धनात्मक पूर्ण संख्याओं का माध्य 6 और माध्यक 7 है। सबसे बड़ी संख्या अधिकतम कितनी हो सकती है?"
+   },
+   "a": {
+    "en": "12. The total is 5 × 6 = 30. Keep the others as small as possible: 1, 2, 7, 8, so the biggest is 30 − 18 = 12.",
+    "hi": "12। कुल योग 5 × 6 = 30 है। बाकी को जितना हो सके छोटा रखो: 1, 2, 7, 8, तो सबसे बड़ी 30 − 18 = 12।"
+   }
+  }
+ ],
+ "jemh114": [
+  {
+   "k": "puzzle",
+   "q": {
+    "en": "🎲 Roll two dice and add the numbers. Which total is the most likely?",
+    "hi": "🎲 दो पासे फेंको और अंक जोड़ो। कौन-सा योग सबसे ज़्यादा संभावित है?"
+   },
+   "a": {
+    "en": "7, with 6 ways out of 36: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1). Every other total has fewer ways.",
+    "hi": "7, 36 में से 6 तरीकों से: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)। बाकी हर योग के तरीके कम हैं।"
+   }
+  }
+ ]
+}

@@ -692,7 +692,8 @@
       var blanks = exprEl.querySelectorAll('.blank');
       var steppers = h('div', { class: 'steppers' }), stEls = [];
       it.ans.forEach(function (a, bi) {
-        var st = MB.stepper({ label: it.labels && it.labels[bi] ? L(it.labels[bi]) : t('w.number'), min: 0, max: 99, start: it.start != null ? it.start : (a >= 10 ? Math.floor(a / 5) * 5 : 1), jump: a >= 10,
+        var st = MB.stepper({ label: it.labels && it.labels[bi] ? L(it.labels[bi]) : t('w.number'), min: 0, max: 99, start: it.start != null ? it.start : 1, jump: a >= 10,   // never start at (or near) the answer: the first tap must not give it away (Dec 2026)
+
           onChange: function (v) { vals[bi] = v; blanks[bi].textContent = v; blanks[bi].className = 'blank filled'; } });
         stEls.push(st); steppers.appendChild(st);
       });

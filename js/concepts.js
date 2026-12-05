@@ -640,11 +640,10 @@
     document.title = L(c.title) + ' · Pillalu Maths';
 
     /* Top breadcrumb + Home + print button */
-    el.appendChild(h('div', { class: 'row no-print', style: 'margin:0 0 12px;justify-content:space-between;align-items:center' },
-      h('div', { class: 'row', style: 'margin:0;gap:8px;flex:none' },
-        h('a', { class: 'btn sm', href: '#/concepts' }, '← ' + T('All Concepts', 'सभी विषय')),
-        h('a', { class: 'btn sm', href: '#/home' }, '🏠 ' + T('Home', 'होम'))),
-      h('button', { class: 'btn sm', style: 'flex:none', type: 'button', onclick: function () { window.print(); } }, '🖨️ ' + T('Print', 'प्रिंट'))));
+    el.appendChild(h('div', { class: 'cd-nav no-print' },   // one compact row (it was three full-width buttons)
+      h('a', { class: 'btn sm', href: '#/concepts' }, '← ' + T('All Concepts', 'सभी विषय')),
+      h('a', { class: 'btn sm', href: '#/home', 'aria-label': T('Home', 'होम') }, '🏠'),
+      h('button', { class: 'btn sm', type: 'button', 'aria-label': T('Print', 'प्रिंट'), onclick: function () { window.print(); } }, '🖨️')));
 
     /* Header */
     el.appendChild(h('div', { class: 'card cd-head' },

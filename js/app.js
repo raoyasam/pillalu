@@ -155,7 +155,7 @@
     } catch (e) { warnSave(); }
   }
   function eraseAll() {
-    try { (prof ? prof.list : []).forEach(function (x) { localStorage.removeItem(keyOf(x.id)); }); localStorage.removeItem(KEY); localStorage.removeItem(PKEY); localStorage.removeItem('mathbridge.accounts.v1'); sessionStorage.removeItem('mb.picked'); sessionStorage.removeItem('mb.parent'); } catch (e) {}
+    try { (prof ? prof.list : []).forEach(function (x) { localStorage.removeItem(keyOf(x.id)); }); localStorage.removeItem(KEY); localStorage.removeItem(PKEY); localStorage.removeItem('mathbridge.accounts.v1'); localStorage.removeItem('mathbridge.seen.v1'); sessionStorage.removeItem('mb.picked'); sessionStorage.removeItem('mb.parent'); } catch (e) {}
     hadStore = false;
     location.hash = '#/'; location.reload();
   }
@@ -450,7 +450,35 @@
   }
   var UNDER = { stickers: 'me', map: 'me', careers: 'me', learn: 'home', stuck: 'practice' };   // which tab a deeper screen belongs to
   var lastCounted = null;
+  /* Offline for the child's own stage (Dec 2026): once a class is known, ask the service worker to save that stage's
+     lessons, games and data (sw.js 'warm'). MB.app.warmed resolves when it is done. Other stages are never downloaded. */
+  var WARM = {
+    common: ['js/tabs.js', 'js/scenes.js', 'js/widgets.js', 'data/lessons.json', 'data/concepts.json', 'js/concepts.js'],
+    primary: ['js/junior.js', 'data/learn.json'],
+    middle: ['js/junior.js', 'js/middle.js', 'js/secondary.js', 'data/middle.json', 'data/careers.json', 'js/labs.js'],   // chapter screens load secondary.js too (VIEW_NEEDS.mlearn)
+    secondary: ['js/junior.js', 'js/middle.js', 'js/secondary.js', 'data/middle.json', 'data/secondary.json', 'data/careers.json', 'js/labs.js']
+  };
+  function warmList(cls) {
+    var st = cls >= 1 && cls <= 5 ? 'primary' : cls >= 6 && cls <= 8 ? 'middle' : cls >= 9 ? 'secondary' : null;
+    return st ? WARM.common.concat(WARM[st]) : [];
+  }
+  var warmedFor = null, warmed = Promise.resolve();
+  function warmStage() {
+    var list = warmList(state && state.cls);
+    if (!list.length || warmedFor === state.cls || !('serviceWorker' in navigator) || !navigator.serviceWorker) return;
+    warmedFor = state.cls;
+    warmed = navigator.serviceWorker.ready.then(function (reg) {
+      var sw = reg.active; if (!sw) return;
+      return new Promise(function (res) {
+        var ch = new MessageChannel(), t = setTimeout(res, 60000);
+        ch.port1.onmessage = function () { clearTimeout(t); res(); };
+        sw.postMessage({ type: 'warm', files: list }, [ch.port2]);
+      });
+    }).catch(function () {});
+    if (MB.app) MB.app.warmed = warmed;
+  }
   function route() {
+    try { warmStage(); } catch (e) {}
     var p = location.hash.replace(/^#\/?/, '').split('/');
     var need = needsFor(p[0] || 'home', state.cls);
     if (need.length) {
@@ -481,7 +509,6 @@
     main.innerHTML = '';
     try { VIEWS[name](main, p.slice(1)); } catch (err) { showProblem(err); return; }
     if (MB.count && name !== lastCounted) { lastCounted = name; MB.count('v', { p: name, c: state.cls, l: MB.lang }); }   // screen name only, not the address or anything typed
-    if (MB.analytics && MB.analytics.trackScreen) { try { MB.analytics.trackScreen(); } catch (e) {} }   // Umami pageview for this hash route (cookieless; off when umamiId empty)
     if (MB.afterRoute) { try { MB.afterRoute(name, main); } catch (e) {} }   // e.g. the install banner (js/install.js), whatever drew the screen
     setTitle(name, p.slice(1));
     var tabs = tabsEl.querySelectorAll('a');
@@ -1233,6 +1260,7 @@
     startDiag: startDiag, dayKey: dayKey, addMinutes: addMinutes, shareText: shareText, copyText: copyText, demoState: demoState, freshState: freshState, who: who,
     buildReport: buildReport, msgHTML: msgHTML, syncChapterConcepts: syncChapterConcepts, scheduleReview: scheduleReview, exportCode: exportCode, importCode: importCode, setTheme: setTheme,
     resetState: function (s2) { state = s2; save(); }, eraseAll: eraseAll, ensure: ensure,
+    warmList: warmList, warmed: warmed,
     prof: function () { return prof; }, saveProf: saveProfiles, switchTo: switchTo, addChild: addChild, removeChild: removeChild, picked: picked, dataBox: dataBox
   };
 
@@ -1271,6 +1299,7 @@
       });
       // another tab deleted the saved data (B-019): this tab must not write its old copy back
       window.addEventListener('storage', function (e) { if (e.storageArea === window.localStorage && (e.key === null || e.key === KEY) && e.newValue === null) erasedElsewhere(); });
+      if (MB.visitPing) MB.visitPing(state.cls, MB.lang);   // one id-free 'here today' ping per phone per day (js/core.js)
       if (prof.list.length > 1 && !picked()) location.hash = '#/who';   // shared phone: ask who is learning, once per visit
       route();
       /* Lazy-load the dedicated Desktop Studio UI ONLY on laptops/computers (>= 1024px); zero bytes on phones */

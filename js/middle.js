@@ -334,6 +334,10 @@
       [T('Write the place value of 6 in 46,08,215 (Indian system).', 'भारतीय पद्धति में 46,08,215 में 6 का स्थानीय मान लिखो।'), [T('6 lakh', '6 लाख'), T('60 thousand', '60 हज़ार'), T('6 thousand', '6 हज़ार'), T('6 crore', '6 करोड़')], T('6 lakh', '6 लाख'), T('In 46,08,215 the 6 sits in the lakhs place → 6,00,000.', '46,08,215 में 6 लाखों के स्थान पर है → 6,00,000।')]
     ];
     var p = pick(qs);
+    if (typeof p[2] === 'object') {   // word answers: compare by the English text (two T() objects never match as strings)
+      var byKey = {}; p[1].forEach(function (o) { byKey[o.en] = o; });
+      return Q(p[0], null, shuffle(p[1].map(function (o) { return o.en; })), p[2].en, p[3], { show: function (k) { return txt(byKey[k]); } });
+    }
     return Q(p[0], null, shuffle(p[1].slice()), p[2], p[3], { show: fmt });
   };
 

@@ -326,3 +326,40 @@ All closed by `qa-tester` with evidence (rows keep their notes). QA verified in 
 - Textbook is a tab again (5 tabs: Learn, Practice, Bridges, Textbook, Me). Every chapter row has a PDF button; the page and buttons say PDFs need internet; tapping one offline shows a message.
 - Repairs to the v22-v23 redesign: blank Class 6-8 welcome card, star count cut off on phones, font without bold on Macs, low-contrast text (words use dark shades: `--pri-t`, `--on`, `--green-t`, `--red-t`, `--blue-t`; the bright fills are unchanged), English-only "Stats" label, tab labels back to 13 px.
 - Load size: the switched-off parent, teacher, sign-up and log-in screens left js/roles.js; the full file is kept in docs/attic/roles_full_30nov2026.js (not deployed).
+
+## Dec 2026: anonymous counter (v36, live), Olympiad bites and repairs (v37, not live)
+- v36 live: `MB.count` pings /c (event, screen, class, language, chapter, stars; no id, cookie or name). Caddy logs only /c with IP/headers deleted, 90 days. `python3 tools/stats.py [days]`.
+- v37: data/bites.json (143 bites, all 134 NCERT chapters, en+hi, checked by maths-scholar) shown on chapter/story summaries and end screens (`MB.shell.bite`). Class 1-5 bites written from chapter titles: teacher check needed.
+- v37 fixes: number pickers no longer start at the answer; +5/-5 buttons 44 px; readable white text on sky-blue buttons and banners; "Maths" pill, star count, name box contrast. Outdated checks updated (Pillalu name, legal links, class-ordered Stuck list, ratio probe).
+- Open: Classes 1-5 are organised by topic (43 games); 39 of 64 NCERT chapters have no game and 15 games have no chapter. Plan: make each NCERT chapter the unit (owner to confirm). First-load size over the 500 KB uncompressed budget (Class 9 565 KB; 149 KB compressed): owner to choose the measure. 22 checks still fail, mostly a gradient the contrast check cannot read and selectors for older layouts.
+
+## Class 3 by NCERT chapter + toolbox (v38, not live), Dec 2026
+- Class 3 topics now follow Maths Mela chapter order, one per chapter (14). New makers in js/junior.js: tally (Ch1), solid (Ch2), n200 (Ch3, number line + bundles), hidden (Ch4, Nani Maa's hidden-seeds trick), n1000 (Ch9), span (Ch10, hand spans + ruler), mala (Ch14, symmetric bead malas, 3+3 beads, all 44 px). `lineTap()` is a reusable "tap the spot on a number line" toy with only the end labels shown. 7 new stories in data/learn.json. c3_money merged into c3_addsub (NCERT Ch12 Give and Take); stars carry over.
+- Content checked against the downloaded NCERT Class 3 chapter PDFs (Ch5 is scanned images).
+- Fixes: emoji newer than Emoji 10 replaced in junior.js, learn.json, bites.json; tab labels back to 13 px ("Textbook" tab renamed "Book"); Primary banner/button colours deepened (white text ≥ 5:1); sideways-phone dock made shorter; Hindi aria-label for the backup code box.
+- Not done: Classes 1-2 and 4-5 chapter rebuild (next). Class 3 story voice intentionally skipped (data cost).
+
+## Voice trim + energetic female (v39, not live), Dec 2026
+- Kept Auto default (Class 1–2 stories auto-read; else 🔊). Female only: NeerjaExpressive (en) + Swara (hi) at +8% rate (was −6%). Male packs removed (~80 MB) from app, SW and disk.
+- `tools/voice_build.py`: `--sample`, `--force`, `--rate`; records Class 1–2 stories only (skips Class 3–5 learn stories); middle/secondary/lessons still get female clips for 🔊.
+- SW precache slimmed to shell + female voice indexes (stage JS/JSON cache on demand). AUDIO_CACHE → `mathbridge-audio-v2`.
+
+## Self-hosted Umami (v40, live), Dec 2026
+- `/c` kept: anonymous product events (IP stripped). Umami: cookieless page/screen views for owner charts.
+- Dashboard: `pillalu.in/umami` (login); `pillalu.in/admin` → redirect. Not linked in kid UI. Deploy: `deploy/umami/` + Caddy `handle /umami*`.
+- App: `js/analytics.js` + `data/analytics.json` (empty `umamiId` = off). No cookie consent banner (no analytics cookies); DNT/GPC respected. Privacy pages updated.
+
+## v45 Umami removed, own visitor counts and /admin dashboard (5 Dec 2026, live)
+- Owner decision: Umami off (it could tell repeat phones apart, close to DPDP's ban on tracking children). Containers, database and folder deleted from the server; js/analytics.js and data/analytics.json removed.
+- New id-free daily ping (js/core.js MB.visitPing): new or days since last visit, first this week/month, class, language; `?from=` tag counted once. Phone keeps only its last visit date (mathbridge.seen.v1, cleared by Delete everything).
+- https://pillalu.in/admin/ (user owner, password-protected by Caddy): visitors per day/week/month, new vs returning, class, sources, chapters, hardest, PDFs. Built every 10 min by deploy/admin/build_stats.py.
+
+## v44 repairs to v41-v43 (5 Dec 2026)
+- Class 7 Ch 1 word questions ("2 million or 25 lakh?", place value of 6) marked every choice right, in the chapter and the Class challenge, because option objects all compared as "[object Object]". Fixed in js/middle.js; new check: every question maker gives distinct choices that include the answer.
+- div_frac is now required by lin_eq_frac (solving (2/3)x = 4 needs dividing by a fraction), so its "Why am I stuck?" question can be reached (QA-027).
+- Tests brought up to date: Class 3 money merged into Give and take, ratio_intro has a lesson, new home banners, Pillalu loading line, 12 sidebar links, tab label lines.
+- Offline: v43 had dropped all stage code from the precache. Now js/app.js `warmStage()` asks sw.js ('warm' message) to save only the child's own stage (WARM lists) once a class is known; sw.js returns HTML only for page loads, a clean 504 for missing scripts (no "Unexpected token '<'").
+- Count log: the v43 Caddyfile `log @count` wrote every request to count.log. Back to `log_skip @notcount`; tested on a spare port. tools/stats.py ignores non-/c lines.
+- number_line_frac: Hindi showed "4 hops of" (expr is language-neutral now). Concept pages: back/home/print in one row. "Recommended" onboarding tag readable.
+- Tests updated for the new ← / 🏠 buttons.
+- Open: div_frac probe can never be asked (nothing requires div_frac); Umami (self-hosted, cookieless) is live and tells repeat devices apart within a month: owner to decide; first-load size (Class 9 588 KB uncompressed).

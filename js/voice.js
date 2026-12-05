@@ -2,7 +2,7 @@
    - Each screen gets one 🔊 button, beside its first recorded sentence (marked by MB.sayMark from core.js).
    - Settings (owner decision, 29 Nov 2026): "Auto for my class" reads only story panels by itself, and only in Classes 1-2;
      "Read everything" reads all of it, praise included, with a 🔊 on every recorded sentence; "Off" is silent.
-   - Classes 1 to 5 always hear the female voice; from Class 6 Settings offers female or male.
+   - Female voice only (Dec 2026): NeerjaExpressive (en) + Swara (hi). Male clips dropped to save data.
    Files: audio/<voice>/<hash>.mp3, listed in data/voice/<voice>.json. Played with Web Audio so iPhones play it in silent
    mode too; fetched only when needed and kept by the service worker for offline use. Nothing is sent anywhere. */
 (function () {
@@ -11,11 +11,10 @@
   function T(en, hi) { return { en: en, hi: hi }; }
   var W = {
     title: T('Voice', 'आवाज़'), auto: T('Auto for my class', 'मेरी कक्षा के अनुसार'), all: T('Read everything', 'सब कुछ पढ़कर सुनाओ'), off: T('Off', 'बंद'),
-    f: T('Female voice', 'महिला आवाज़'), m: T('Male voice', 'पुरुष आवाज़'),
     nAuto: T('Classes 1 and 2 hear stories by themselves. Everyone else taps 🔊 to listen.', 'कक्षा 1 और 2 में कहानियाँ अपने आप सुनाई देती हैं। बाकी सब सुनने के लिए 🔊 दबाएँ।'),
     nAll: T('Stories, chapters and praise are read aloud. Good for a child who finds reading hard.', 'कहानियाँ, अध्याय और शाबाशी पढ़कर सुनाई जाती हैं। जिसे पढ़ना कठिन लगे उसके लिए अच्छा।'),
     nOff: T('No voice and no 🔊 buttons. Sound effects stay.', 'कोई आवाज़ या 🔊 बटन नहीं। ध्वनियाँ रहेंगी।'),
-    note5: T('Classes 1 to 5 hear the female voice.', 'कक्षा 1 से 5 में महिला आवाज़ सुनाई देती है।'),
+    noteF: T('A bright female voice (English or Hindi to match the app).', 'चमकदार महिला आवाज़ (ऐप की भाषा में अंग्रेज़ी या हिंदी)।'),
     listen: T('Listen', 'सुनो')
   };
   function t(o) { return MB.L(o); }
@@ -26,13 +25,12 @@
     if (!v || typeof v !== 'object' || Array.isArray(v)) v = st.voice = {};
     if (v.mode !== 'auto' && v.mode !== 'all' && v.mode !== 'off') v.mode = v.on === false ? 'off' : 'auto';   // v.on: the old on/off switch
     delete v.on;
-    if (v.g !== 'f' && v.g !== 'm') v.g = 'f';
+    v.g = 'f';   // male voice removed Dec 2026
     return v;
   }
   /* may this be spoken without a tap? kind: 'panel' (a story panel), 'praise' (game feedback), else other text */
   function auto(kind) { var m = V().mode, c = A.st().cls; return m === 'all' || (m === 'auto' && kind === 'panel' && c >= 1 && c <= 2); }
-  function gender() { var c = A.st().cls; return c >= 1 && c <= 5 ? 'f' : V().g; }
-  function vid() { return gender() + '-' + (MB.lang === 'hi' ? 'hi' : 'en'); }
+  function vid() { return 'f-' + (MB.lang === 'hi' ? 'hi' : 'en'); }
 
   /* ---------- which sentences have recordings ---------- */
   // one small list per voice (data/voice/<voice>.json), fetched only for the voice in use
@@ -135,20 +133,16 @@
   /* ---------- Settings section ---------- */
   function settings() {
     var v = V(), box = h('div', { class: 'sec' }, h('h3', null, '🗣️ ' + t(W.title)));
-    var row = h('div', { class: 'seg vseg' }), who = h('div', { class: 'seg vseg' }), note = h('p', { class: 'muted small' });
+    var row = h('div', { class: 'seg vseg' }), note = h('p', { class: 'muted small' });
     function draw() {
-      var c = A.st().cls, kid = c >= 1 && c <= 5;
-      row.innerHTML = ''; who.innerHTML = '';
+      row.innerHTML = '';
       ['auto', 'all', 'off'].forEach(function (m) {
         row.appendChild(A.chip(t(W[m]), v.mode === m, function () { v.mode = m; stop(); A.save(); draw(); redraw(); }));
       });
-      if (v.mode !== 'off' && !kid) ['f', 'm'].forEach(function (g) {
-        who.appendChild(A.chip(t(W[g]), v.g === g, function () { v.g = g; stop(); A.save(); draw(); }));
-      });
-      note.textContent = t(v.mode === 'all' ? W.nAll : v.mode === 'off' ? W.nOff : W.nAuto) + (v.mode !== 'off' && kid ? ' ' + t(W.note5) : '');
+      note.textContent = t(v.mode === 'all' ? W.nAll : v.mode === 'off' ? W.nOff : W.nAuto) + (v.mode !== 'off' ? ' ' + t(W.noteF) : '');
     }
     draw();
-    box.appendChild(row); box.appendChild(note); box.appendChild(who);
+    box.appendChild(row); box.appendChild(note);
     return box;
   }
 

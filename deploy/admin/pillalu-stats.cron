@@ -1,0 +1,2 @@
+# /etc/cron.d/pillalu-stats: rebuild the owner dashboard totals every 10 minutes (deploy/admin/build_stats.py)
+*/10 * * * * root /usr/bin/python3 /opt/pillalu/build_stats.py >/dev/null 2>&1

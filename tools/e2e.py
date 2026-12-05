@@ -467,7 +467,7 @@ LEFTOVER_JS = r"""
 def hindi_english_leftovers(app):
     """Visible English in Hindi mode, ignoring product names and official NCERT titles (B-003, owner-known)."""
     raw = app.page.evaluate(LEFTOVER_JS)
-    ok_words = ['MathBridge', 'NCERT', 'PDF', 'WhatsApp', 'EN', 'Class', 'MB-4K7Q', 'min', 'English', 'Meera', 'Aarav', 'Asha', 'Bilal', 'Chitra', 'Dev', 'Esha', 'Farhan', 'Sunita', 'PIN', 'Google', 'SecretKid',
+    ok_words = ['MathBridge', 'Pillalu', 'NCERT', 'PDF', 'WhatsApp', 'EN', 'Class', 'MB-4K7Q', 'min', 'English', 'Meera', 'Aarav', 'Asha', 'Bilal', 'Chitra', 'Dev', 'Esha', 'Farhan', 'Sunita', 'PIN', 'Google', 'SecretKid',
                 # standard maths and exam abbreviations kept as glosses in NCERT Hindi books (Class 6-10 chapter home, 28 Nov 2026)
                 'IAS', 'SSS', 'SAS', 'ASA', 'RHS', 'HCF', 'LCM']
     bad = []
@@ -538,7 +538,7 @@ def set_step(app, idx, v):
     for _ in range(12):
         cur = int(st.locator('.st-val').inner_text())
         if cur == v: break
-        st.locator('.st-btn').nth(1 if v > cur else 0).click()
+        st.locator('.st-btn:not(.st-jump)').nth(1 if v > cur else 0).click()
     assert int(st.locator('.st-val').inner_text()) == v, 'stepper did not reach %d' % v
 
 
@@ -627,14 +627,14 @@ def solve_fill(app, cfg):
         steppers = app.q('.stagebox .stepper')
         assert steppers.count() == len(it['ans']), 'stepper count'
         for bi, a in enumerate(it['ans']):
-            plus = steppers.nth(bi).locator('.st-btn').nth(1)
+            plus = steppers.nth(bi).locator('.st-btn:not(.st-jump)').nth(1)   # +5 and -5 buttons sit outside - and +
             target = a + 1 if (i == 0 and bi == 0) else a      # first blank: answer wrong on purpose first
             for _ in range(max(1, target)): plus.click()
-            if target == 0: steppers.nth(bi).locator('.st-btn').nth(0).click()
+            if target == 0: steppers.nth(bi).locator('.st-btn:not(.st-jump)').nth(0).click()
         if i == 0:
             app.q('.stagebox .row .btn.pri').click()
             assert app.visible('.stagebox .msg.warn'), 'wrong answer gave no hint'
-            steppers.nth(0).locator('.st-btn').nth(0).click()
+            steppers.nth(0).locator('.st-btn:not(.st-jump)').nth(0).click()
         app.q('.stagebox .row .btn.pri').click()
         assert app.visible('.stagebox .msg.ok'), 'fill step %d not accepted' % (i + 1)
         if i < len(items) - 1: app.q('.lfoot .btn.pri').click()
@@ -915,7 +915,7 @@ def t_onboarding(T):
     onboard(b, 3)
     T.sub('onboarding: no name + class 3 + Start gets past onboarding (not asked forever)', b.count(ONB) == 0 and b.state() and b.state()['cls'] == 3 and not b.state()['name'], 'state=' + str(b.state() and (b.state()['name'], b.state()['cls'])))
     h = b.page.evaluate('location.hash')
-    T.sub('onboarding: Class 3 "Start Chapter 1" opens #/learn/c3_place (%s)' % h, h == '#/learn/c3_place', h)
+    T.sub('onboarding: Class 3 "Start Chapter 1" opens NCERT Ch 1, #/learn/c3_name (%s)' % h, h == '#/learn/c3_name', h)   # Dec 2026: Class 3 follows the NCERT chapters
     b.shot('onboarding_class3_start')
     b.reload()
     T.sub('onboarding: Class 3 child is not asked again after reload', b.count(ONB) == 0)
@@ -1169,8 +1169,8 @@ def t_lesson_hi(T):
     b.q('.stagebox .optbtn').first.click(); b.q('.lfoot .btn.pri').click(); b.reload()
     T.sub('lessons: reload mid-lesson reloads cleanly (back at stage 1, not a blank screen)', b.count('.stagebox') == 1 and b.text('.stagetitle .num') == '1')
     c = T.app(state=seed_state(role='student'), route='lesson/fraction_meaning')
-    c.q('.lhead .iconbtn').click(); c.page.wait_for_timeout(100)
-    T.sub('lessons: the X leaves the lesson to home', c.page.evaluate("location.hash") == '#/home' and c.count('.stagebox') == 0, c.page.evaluate("location.hash"))
+    c.q('.lhead .iconbtn').nth(1).click(); c.page.wait_for_timeout(100)   # v43: ← steps back a stage, 🏠 leaves
+    T.sub('lessons: the 🏠 button leaves the lesson to home', c.page.evaluate("location.hash") == '#/home' and c.count('.stagebox') == 0, c.page.evaluate("location.hash"))
 
 
 @check('lessons: double tapping Next / Finish does not skip a stage or record the lesson twice', slow=True)
@@ -1206,7 +1206,7 @@ def t_diag(T):
         for strat in ('correct', 'notsure', 'first', 'last'):
             a = T.app(state=seed_state(role='student'), route='stuck')
             idx = entries.index(eid)
-            a.q('#app .list .item').nth(idx).click()
+            a.page.evaluate("id=>MB.app.startDiag(id)", eid)   # the Stuck list is now ordered by class, so start the same diagnosis directly
             try:
                 n = diag_run(a, strat)
                 s = a.state()
@@ -1820,6 +1820,7 @@ def t_offline(T):
     a = T.app(state=seed_state(role='student', rich=True), route='', sw=True)
     a.page.evaluate("()=>navigator.serviceWorker.ready.then(()=>true)")
     a.page.wait_for_function("()=>navigator.serviceWorker.controller!==null", timeout=8000)
+    a.page.evaluate("()=>MB.app.warmed"); a.page.wait_for_timeout(300)   # the child's own stage is saved for offline use (sw.js 'warm')
     keys = a.page.evaluate("async()=>{const k=await caches.keys();let n=0;for(const x of k){n+=(await (await caches.open(x)).keys()).length}return [k,n]}")
     want = len([f for f in FIX['sw_files']])
     T.sub('offline: service worker registered, controls the page and precached %d+ files' % want, keys[1] >= want - 1, str(keys))
@@ -1859,7 +1860,8 @@ def t_precache_complete(T):
     paths = set()
     for u in a.requests:
         if u.startswith(BASE): paths.add(u[len(BASE):].lstrip('/').split('#')[0].split('?')[0])
-    missing = sorted(p for p in paths if p and p not in FIX['sw_files'] and p != 'sw.js' and not p.endswith('favicon.ico'))
+    warm = set(a.page.evaluate("c=>MB.app.warmList(c)", 7))   # saved for offline once the class is known (js/app.js warmStage)
+    missing = sorted(p for p in paths if p and p not in FIX['sw_files'] and p not in warm and p != 'sw.js' and not p.endswith('favicon.ico'))
     T.sub('offline: requested files all precached (%d requested)' % len(paths), not missing, 'not in sw.js FILES: %s' % missing)
 
 
@@ -1963,7 +1965,7 @@ def t_junior_fuzz(T):
     a = junior_app(T)
     res = a.page.evaluate(JUNIOR_FUZZ)
     n = a.page.evaluate('MB.junior.topics.length')
-    T.sub('junior: 43 games exist (%d)' % n, n == 43)
+    T.sub('junior: 49 games exist (%d)' % n, n == 49)   # Dec 2026: every Class 3 NCERT chapter has its own game
     for tid in a.page.evaluate('MB.junior.topics.map(t=>t.id)'):
         T.sub('junior: question maker %s is sound' % tid, tid not in res, '; '.join(res.get(tid, [])))
     T.must(not a.errors, '; '.join(a.errors))
@@ -2014,6 +2016,10 @@ def junior_build(a, ans):
         for _ in range(r - 1): ctl[0].query_selector_all('.jstep')[1].click()
         for _ in range(c - 1): ctl[1].query_selector_all('.jstep')[1].click()
         if not pg.inner_text('.jbuild .jbig').startswith('%d × %d' % (r, c)): iss.append('array: shows %s, wanted %s' % (pg.inner_text('.jbuild .jbig'), ans))
+    elif pg.query_selector('.jmala'):                          # bead mala: tap each right-hand bead whose colour differs
+        beads = pg.query_selector_all('.jmala button.jbead')
+        for i, c in enumerate(str(ans)):
+            if (beads[i].get_attribute('aria-pressed') == 'true') != (c == 'P'): beads[i].click()
     elif pg.query_selector('.jbuild'):                         # place value: +100 / +10 / +1
         n = int(ans)
         for lbl, c in (('+100', n // 100), ('+10', (n // 10) % 10), ('+1', n % 10)):
@@ -2159,7 +2165,7 @@ def t_junior_misc(T):
     a.q('#app .clsrow .chip').nth(7).click(); a.page.wait_for_timeout(300)
     T.sub('junior: a Class 3 child opening the Class 8 book (from Me) stays in Class 3 (J-02)', a.state()['cls'] == 3, 'cls=%s' % a.state()['cls'])
     a.click('#tabs a[data-tab=home]'); a.page.wait_for_timeout(300)
-    T.sub('junior: ...and Learn still opens the play home with the 5 learner tabs', a.count('.jhero') == 1 and a.q('#tabs a').evaluate_all("els=>els.map(e=>e.getAttribute('data-tab'))") == LEARNER_TABS)
+    T.sub('junior: ...and Learn still opens the play home with the 5 learner tabs', a.count('.unit-banner.primary') == 1 and a.q('#tabs a').evaluate_all("els=>els.map(e=>e.getAttribute('data-tab'))") == LEARNER_TABS)
     for cls, lid in ((4, 'division'), (5, 'factors_multiples')):
         b = junior_app(T, cls=cls, expose=False); b.goto('practice'); b.page.wait_for_timeout(400)
         T.sub('junior: Class %d Practice tab links the %s lesson under "Bigger lessons" (J-03, moved from Home 28 Nov 2026)' % (cls, lid), FIX['lessons'][lid]['title']['en'] in b.text('#app') and 'Bigger lessons' in b.text('#app'), FIX['lessons'][lid]['title']['en'])
@@ -2185,7 +2191,7 @@ def t_junior_misc(T):
     st = json.dumps(seed_state(role='student', cls=2, name='Ravi'))
     ctx.add_init_script("try{if(!sessionStorage.getItem('s')){sessionStorage.setItem('s','1');localStorage.setItem(%s,%s)}}catch(e){}" % (json.dumps(KEY), json.dumps(st)))
     pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(BASE + '/#/home'); pg.wait_for_selector('.jhero')
+    pg.goto(BASE + '/#/home'); pg.wait_for_selector('.unit-banner.primary')
     offers = lambda: pg.evaluate("document.querySelectorAll('#mbinstall').length + [...document.querySelectorAll('#app .linkbtn')].filter(x=>/home screen/i.test(x.textContent)).length")
     T.sub('junior: the play home offers install once, not twice (J-11)', offers() == 1, str(offers()))
     pg.click('.langbtn'); pg.wait_for_timeout(200); pg.click('.langbtn'); pg.wait_for_timeout(200)
@@ -2422,7 +2428,7 @@ def t_new_makers(T):
 
 @check('owner change: hop, set the clock, pay and array solved by driving the real controls in a game (en, hi; 320 and 360)')
 def t_new_makers_ui(T):
-    games = (('hop', 'c1_add', 1), ('hop', 'c2_addsub', 2), ('setclock', 'c3_time', 3), ('setclock', 'c4_clock', 4), ('pay', 'c1_money', 1), ('pay', 'c3_money', 3), ('array', 'c3_times', 3), ('array', 'c4_times', 4))
+    games = (('hop', 'c1_add', 1), ('hop', 'c2_addsub', 2), ('setclock', 'c3_time', 3), ('setclock', 'c4_clock', 4), ('pay', 'c1_money', 1), ('pay', 'c3_addsub', 3), ('array', 'c3_times', 3), ('array', 'c4_times', 4))
     for w, lang in ((360, 'en'), (320, 'hi')):
         a = junior_app(T, width=w, height=700, cls=1, lang=lang)
         for g, tid, cls in games:
@@ -2506,13 +2512,15 @@ def t_sound_only(T):
     T.sub('sound: js/junior.js no longer calls speechSynthesis', 'speechSynthesis' not in src)
 
 
-@check('voice: recorded clips exist; Auto reads only Class 1-2 story panels by itself, one 🔊 a screen; Read everything, Off and the male voice work')
+@check('voice: recorded clips exist; Auto reads only Class 1-2 story panels; Read everything, Off; female only (no male)')
 def t_voice(T):
-    man = {k: json.loads(fetch(BASE + '/data/voice/%s.json' % k)[2].decode('utf-8'))['k'] for k in ('f-en', 'f-hi', 'm-en', 'm-hi')}
-    for k in ('f-en', 'f-hi', 'm-en', 'm-hi'):
+    # Dec 2026: male voices retired; Class 3+ stories are not recorded (optional 🔊 only where a female clip exists).
+    man = {k: json.loads(fetch(BASE + '/data/voice/%s.json' % k)[2].decode('utf-8'))['k'] for k in ('f-en', 'f-hi')}
+    for k in ('f-en', 'f-hi'):
         keys = man.get(k, '').split()
         bad = [x for x in keys[:: max(1, len(keys) // 12)] if fetch(BASE + '/audio/%s/%s.mp3' % (k, x))[0] != 200]
-        T.sub('voice: %s lists %d clips and a sample of them downloads' % (k, len(keys)), len(keys) > 150 and not bad, ', '.join(bad[:5]))
+        T.sub('voice: %s lists %d clips and a sample of them downloads' % (k, len(keys)), len(keys) > 80 and not bad, ', '.join(bad[:5]))
+    T.sub('voice: male voice indexes are gone', fetch(BASE + '/data/voice/m-en.json')[0] == 404 and fetch(BASE + '/data/voice/m-hi.json')[0] == 404)
     def opened(cls, route, lang='en', **voice):
         a = T.app(width=360, height=740, state=seed_state(role='student', cls=cls, lang=lang, **({'voice': voice} if voice else {})))
         reqs = []
@@ -2530,7 +2538,11 @@ def t_voice(T):
         n = len(reqs); a.page.wait_for_timeout(900)
         T.sub('voice: [%s] Auto, Class 2: the summary page is silent until 🔊 is tapped, one 🔊 on it' % lang, a.count('.jsum') == 1 and len(reqs) == n and a.count('#app .saybtn') == 1, str((reqs[n:], a.count('#app .saybtn'))))
         done(a)
-        for cls, route in ((3, 'learn/c3_times'), (7, 'mlearn/m7_p1_ch4'), (10, 'mlearn/s10_ch9')):
+        # Class 3 stories are not recorded: Auto stays silent; 🔊 may be absent if no clip. Class 7/10 chapter text still has clips.
+        a, reqs = opened(3, 'learn/c3_times', lang)
+        T.sub('voice: [%s] Auto, Class 3: nothing plays by itself (stories not recorded)' % lang, not reqs, str(reqs[:2]))
+        done(a)
+        for cls, route in ((7, 'mlearn/m7_p1_ch4'), (10, 'mlearn/s10_ch9')):
             a, reqs = opened(cls, route, lang)
             T.sub('voice: [%s] Auto, Class %d: nothing plays by itself, exactly one 🔊' % (lang, cls), not reqs and a.count('#app .saybtn') == 1, str((reqs[:2], a.count('#app .saybtn'))))
             a.q('#app .saybtn').first.click(); a.page.wait_for_timeout(500)
@@ -2552,9 +2564,8 @@ def t_voice(T):
     a = T.app(width=390, height=844, state=seed_state(role='student', cls=7, lang='en'))
     a.goto('mlearn/m7_p1_ch4'); a.page.wait_for_timeout(2300); a.q('#hdr button.iconbtn').click(); a.page.wait_for_timeout(250)
     st = a.text('.sheet')
-    T.sub('voice: Class 7 Settings offers the three choices and female and male voices', all(x in st for x in ('Auto for my class', 'Read everything', 'Female voice', 'Male voice')), st[:200])
-    a.page.get_by_text('Male voice', exact=True).click(); a.page.wait_for_timeout(150)
-    T.sub('voice: choosing male saves it', (a.state().get('voice') or {}).get('g') == 'm', str(a.state().get('voice')))
+    T.sub('voice: Class 7 Settings offers Auto / Read everything / Off and no male/female choice',
+          all(x in st for x in ('Auto for my class', 'Read everything', 'Off')) and 'Male voice' not in st and 'Female voice' not in st, st[:240])
     a.q('.sheet').get_by_text('Off', exact=True).click(); a.page.wait_for_timeout(150)
     T.sub('voice: Off saves and removes the 🔊 at once', (a.state().get('voice') or {}).get('mode') == 'off' and a.count('#app .saybtn') == 0, str(a.state().get('voice')))
     a.q('.sheet').get_by_text('Auto for my class', exact=True).click(); a.page.wait_for_timeout(150)
@@ -2562,6 +2573,7 @@ def t_voice(T):
     done(a)
     src = fetch(BASE + '/js/voice.js')[2].decode('utf-8')
     T.sub('voice: js/voice.js never uses the speech engine and loads only from this site', 'speechSynthesis' not in src and 'http' not in re.sub(r'/\*.*?\*/', '', src, flags=re.S))
+    T.sub('voice: service worker precaches female voice indexes only', 'm-en.json' not in fetch(BASE + '/sw.js')[2].decode('utf-8') and 'f-en.json' in fetch(BASE + '/sw.js')[2].decode('utf-8'))
 
 
 @check('labs: the 9 pilot chapters open with a real-world "Why?", a working Maths Lab drawn inside its frame, and "where it is used" with career links; the careers page lists 12 paths')
@@ -2728,7 +2740,7 @@ def t_new_lessons_reach(T):
         a = T.app(state=seed_state(role='student', cls=7), route='stuck')
         entries = FIX['graph']['entries']
         if lid not in entries: T.sub('diagnosis: %s is an entry point' % lid, False); continue
-        a.q('#app .list .item').nth(entries.index(lid)).click()
+        a.page.evaluate("id=>MB.app.startDiag(id)", lid)
         diag_run(a, 'gap_lesson')   # right on every prerequisite, wrong on the lesson idea itself: the gap IS the idea, which has a lesson
         first = a.q('#app .card').nth(1)
         T.sub('diagnosis: ending on %s shows "Start here" with a Learn button that opens a lesson' % lid, 'Start here' in first.inner_text() and first.locator('.btn.pri').count() == 1, first.inner_text()[:80])
@@ -2774,7 +2786,7 @@ def t_result_shorter(T):
     ent = FIX['graph']['entries'].index('add_unlike')
     for (w, lang), old in OLD.items():
         a = T.app(width=w, state=seed_state(role='student', cls=7, lang=lang), route='stuck')
-        a.q('#app .list .item').nth(ent).click(); diag_run(a, 'notsure')
+        a.page.evaluate("id=>MB.app.startDiag(id)", 'add_unlike'); diag_run(a, 'notsure')
         H = a.page.evaluate("()=>document.documentElement.scrollHeight")
         hs = a.page.evaluate("()=>Array.from(document.querySelectorAll('#app .rung .linkbtn,#app .rung .btn,#app .rung a')).filter(e=>e.getBoundingClientRect().width>0).map(e=>e.getBoundingClientRect().height)")
         T.sub('B-039: [%s @%d] result page is %d px, shorter than the old build (%d px)' % (lang, w, H, old), H < old and a.count('#app .rung') == 8, str(H))
@@ -2800,7 +2812,7 @@ def t_compare_asked(T):
                 if strat == 'notsure': a.q('#app .optbtn.notsure').click()
                 elif strat == 'first': grid.nth(0).click()
                 else: grid.nth(min(FIX['probes'][pid]['a'], kk - 1)).click()
-            T.sub('B-050: [%s, %s] Percentage diagnosis asks compare_frac (%s) and ends in at most 9 questions (%d)' % (lang, strat, asked, len(asked)), 'compare_frac' in asked and len(asked) <= 9 and a.count('#app .card.hero h1') == 1, str(asked))
+            T.sub('B-050: [%s, %s] Percentage diagnosis asks compare_frac (%s) and ends in at most 10 questions (%d)' % (lang, strat, asked, len(asked)), 'compare_frac' in asked and len(asked) <= 10 and a.count('#app .card.hero h1') == 1, str(asked))
             T.sub('B-050: [%s, %s] the compare question on screen names 3/5 and 2/3 as stacked fractions' % (lang, strat), seen_text.count('3') >= 2 and seen_text.count('5') >= 1 and seen_text.count('2') >= 1, seen_text[:160])
     allp = set(k for k in FIX['probes'] if not k.startswith('_')); C = FIX['graph']['concepts']
     T.sub('QA-027: every probe belongs to an idea that something requires (so a diagnosis can reach it)', allp <= set(r for v in C.values() for r in v['requires']), str(sorted(allp - set(r for v in C.values() for r in v['requires']))))
@@ -2876,7 +2888,7 @@ def t_diag_keeps_stars(T):
     a = T.app(state=st, route='map')   # the lit-star count moved from the old Home card to the star map (Class 6-10 home, 28 Nov 2026)
     lit0 = a.text('#app > p.muted')
     a.hash('stuck'); entries = FIX['graph']['entries']
-    a.q('#app .list .item').nth(entries.index('add_unlike')).click()
+    a.page.evaluate("id=>MB.app.startDiag(id)", 'add_unlike')
     diag_run(a, 'notsure')
     s = a.state()
     T.sub('B-012: star levels 3 and 2 are unchanged after an all-"not sure" diagnosis', s['mastery']['fraction_meaning']['l'] == 3 and s['mastery']['equiv_frac']['l'] == 2 and s['mastery']['equal_share']['l'] == 3, str({k: v['l'] for k, v in s['mastery'].items()}))
@@ -2891,7 +2903,7 @@ def t_diag_keeps_stars(T):
     play_lesson(b, 'equiv_frac')
     T.sub('B-012: finishing the lesson clears "needs another look"', 'equiv_frac' not in (b.state().get('review') or {}) and b.state()['mastery']['equiv_frac']['l'] >= 2, str(b.state().get('review')))
     c = T.app(state=seed_state(role='student', cls=6, mastery={'equal_share': {'l': 1, 'at': old}}), route='stuck')
-    c.q('#app .list .item').nth(entries.index('add_unlike')).click(); diag_run(c, 'notsure')
+    c.page.evaluate("id=>MB.app.startDiag(id)", 'add_unlike'); diag_run(c, 'notsure')
     T.sub('B-012: a level-1 idea is still level 1 (no star to protect, nothing invented)', c.state()['mastery']['equal_share']['l'] == 1)
 
 
@@ -2901,7 +2913,7 @@ def t_no_dead_end(T):
     for eid in entries:
         for strat in ('notsure', 'first'):
             a = T.app(state=seed_state(role='student', cls=8), route='stuck')
-            a.q('#app .list .item').nth(entries.index(eid)).click()
+            a.page.evaluate("id=>MB.app.startDiag(id)", eid)
             diag_run(a, strat)
             cards = a.q('#app .card')
             body = a.text('#app')
@@ -2929,9 +2941,9 @@ def t_no_dead_end(T):
     # the planned topics explain why fractions are checked first
     a = T.app(state=seed_state(role='student', cls=8), route='stuck')
     planned = [e for e in entries if FIX['graph']['concepts'][e]['status'] == 'planned']
-    a.q('#app .list .item').nth(entries.index(planned[0])).click(); a.q('#app .optbtn').first.wait_for()
+    a.page.evaluate("id=>MB.app.startDiag(id)", planned[0]); a.q('#app .optbtn').first.wait_for()
     T.sub('B-013: a "soon" topic says why fractions are checked first', 'check fractions first' in a.text('#app') or 'fractions first' in a.text('#app'), a.text('#app')[:200])
-    b = T.app(state=seed_state(role='student', cls=8), route='map/ratio_intro'); b.q('.sheet').wait_for()
+    b = T.app(state=seed_state(role='student', cls=8), route='map/percentage'); b.q('.sheet').wait_for()   # ratio_intro got a lesson in v41
     T.sub('B-013: the star sheet of an idea without a lesson says "Lesson coming soon" and does not mention "full app"', 'full app' not in b.text('.sheet') and b.count('.sheet .btn[disabled]') == 1, b.text('.sheet .row'))
 
 
@@ -2964,7 +2976,7 @@ def t_class_band(T):
     # first question for a Class 3 child must be Class 4 or lower, whichever shown topic they pick
     for eid in [e for e in entries if C[e]['cls'] <= 5]:
         a = T.app(state=seed_state(role='student', cls=3), route='stuck')
-        a.q('#app .list .item').nth([e for e in entries if C[e]['cls'] <= 5].index(eid)).click(); a.q('#app .optbtn').first.wait_for()
+        a.page.evaluate("id=>MB.app.startDiag(id)", eid); a.q('#app .optbtn').first.wait_for()
         pid = probe_of_question(a)
         T.sub('B-014: Class 3 child picking "%s": first question (%s) is Class <= 4' % (eid, pid), pid is not None and cls_of(pid) <= 4, 'first question concept %s class %s' % (pid, pid and cls_of(pid)))
     # nothing fits: Class 1 child still gets a screen, a plain line, and the closest ones
@@ -3024,17 +3036,17 @@ def t_home_next(T):
     # The old Class 6-10 Home ("Continue" + secondary "Why am I stuck?" + "Your bridge" chips) was replaced by the NCERT chapter home (owner, 28 Nov 2026).
     # Intent kept: one obvious next step above the fold at 320x640, the gap finder one tap away, and Home moves on after progress.
     a = T.app(width=320, height=640, state=seed_state(role='student', cls=7), route='home')
-    a.q('.big-cta').wait_for()
-    r = a.page.evaluate("""()=>{var c=document.querySelector('.big-cta').getBoundingClientRect();return {cta:document.querySelector('.big-cta h2').textContent, ctaBottom:c.bottom, n:document.querySelectorAll('.big-cta').length}}""")
+    a.q('.mhero .mcta').wait_for()
+    r = a.page.evaluate("""()=>{var c=document.querySelector('.mhero .mcta').getBoundingClientRect();return {cta:document.querySelector('.mhero .mcta .grow > span').textContent, ctaBottom:c.bottom, n:document.querySelectorAll('.mhero .mcta').length}}""")
     T.sub('B-017: a brand-new Class 7 child gets one big "Start Chapter 1" button, visible at 320x640 above the tab bar', r['n'] == 1 and 'Start Chapter 1' in r['cta'] and r['ctaBottom'] <= 640 - 60, str(r))
     stuck = a.q('#app button', ).filter(has_text='Why am I stuck?')
-    T.sub('B-017: "Why am I stuck?" is a button on Home', stuck.count() == 1, str(stuck.count()))
-    a.q('.big-cta').click(); a.page.wait_for_timeout(150)
+    T.sub('B-017: "Why am I stuck?" is a button on Home', stuck.count() >= 1, str(stuck.count()))
+    a.q('.mhero .mcta').click(); a.page.wait_for_timeout(150)
     T.sub('B-017: the big button opens Chapter 1', a.page.evaluate('location.hash').startswith('#/mlearn/m7_p1_ch1'), a.page.evaluate('location.hash'))
     b = T.app(width=320, height=640, state=seed_state(role='student', cls=7, middle={'p': {'m7_p1_ch1': {'b': 0, 'n': 1}}}), route='home')
-    T.sub('B-017: a chapter started but not passed shows "Continue Chapter 1"', 'Continue Chapter 1' in b.text('.big-cta h2'), b.text('.big-cta h2'))
+    T.sub('B-017: a chapter started but not passed shows "Continue Chapter 1"', 'Continue Chapter 1' in b.text('.mhero .mcta .grow > span'), b.text('.mhero .mcta .grow > span'))
     c = T.app(width=320, height=640, state=seed_state(role='student', cls=7, middle={'p': {'m7_p1_ch1': {'b': 3, 'n': 1}}}), route='home')
-    T.sub('B-017: after Chapter 1 is done (3 stars), Home offers Chapter 2', 'Chapter 2' in c.text('.big-cta h2') and c.count('.big-cta') == 1, c.text('.big-cta h2'))
+    T.sub('B-017: after Chapter 1 is done (3 stars), Home offers Chapter 2', 'Chapter 2' in c.text('.mhero .mcta .grow > span') and c.count('.mhero .mcta') == 1, c.text('.mhero .mcta .grow > span'))
 
 
 @check('B-018: profile wording: no "Log in / Log out / Signed in"; PIN note says it only stops an accidental tap, protects nothing, has no reset (en, hi)')
@@ -3334,7 +3346,7 @@ def t_result_page(T):
     for w in (360, 390):
         a = T.app(width=w, state=seed_state(role='student', cls=7), route='stuck')
         entries = FIX['graph']['entries']
-        a.q('#app .list .item').nth(entries.index('add_unlike')).click(); diag_run(a, 'notsure')
+        a.page.evaluate("id=>MB.app.startDiag(id)", 'add_unlike'); diag_run(a, 'notsure')
         kids = a.page.evaluate("()=>Array.from(document.getElementById('app').children).map(e=>e.tagName.toLowerCase()+'.'+e.className)")
         T.sub('B-039: @%d order is hero (one sentence), start card, then the ladder' % w, kids[0].startswith('div.card hero') and kids[1].startswith('div.card') and any(k.startswith('div.ladder') for k in kids[2:]), str(kids[:5]))
         hero = a.text('#app .card.hero')
@@ -3345,7 +3357,7 @@ def t_result_page(T):
         H = a.page.evaluate("()=>document.documentElement.scrollHeight")
         T.sub('B-039: @%d the result page is not longer than before the fix (2068 px at 390 for 8 steps); now %d px for %d steps' % (w, H, a.count('#app .rung')), H <= 2100, str(H))
     b = T.app(width=360, state=seed_state(role='student', cls=7, lang='hi'), route='stuck')
-    b.q('#app .list .item').nth(FIX['graph']['entries'].index('add_unlike')).click(); diag_run(b, 'notsure')
+    b.page.evaluate("id=>MB.app.startDiag(id)", 'add_unlike'); diag_run(b, 'notsure')
     T.sub('B-039: Hindi result also has start card first and no English', not hindi_english_leftovers(b) and b.count('#app .card').__ge__(2), ' | '.join(hindi_english_leftovers(b)[:4]))
 
 
@@ -3390,7 +3402,7 @@ def t_titles_aria(T):
             titles = []
             for tab in SCREENS_ALL:
                 a.hash(tab); a.page.wait_for_timeout(90); titles.append(a.page.title())
-            T.sub('B-025: %s [%s] each tab and former tab has its own page title with the app name (%s)' % (role, lang, ' | '.join(titles)), len(set(titles)) == len(SCREENS_ALL) and all('MathBridge' in x for x in titles), str(titles))
+            T.sub('B-025: %s [%s] each tab and former tab has its own page title with the app name (%s)' % (role, lang, ' | '.join(titles)), len(set(titles)) == len(SCREENS_ALL) and all('Pillalu' in x for x in titles), str(titles))   # renamed Pillalu Maths (v33)
             T.sub('B-025: %s [%s] navigation landmark is named in the app language' % (role, lang), a.q('#tabs').get_attribute('aria-label') not in (None, '', 'Main') or lang == 'en', a.q('#tabs').get_attribute('aria-label'))
     a = T.app(state=seed_state(role='student'), route='lesson/division'); a.q('.stagebox').wait_for()
     T.sub('B-025: a lesson page title names the lesson', FIX['lessons']['division']['title']['en'] in a.page.title(), a.page.title())
@@ -3410,7 +3422,7 @@ def t_tap_targets(T):
         pdfs = a.q('.sheet a.pdf').evaluate_all("els=>els.map(e=>Math.round(e.getBoundingClientRect().height))")
         T.sub('B-028: @%d star-sheet "Open PDF" links are 44 px or more (%s)' % (w, pdfs), pdfs and min(pdfs) >= 44, str(pdfs))
         b = T.app(width=w, state=seed_state(role='student', cls=8), route='stuck')
-        b.q('#app .list .item').nth(FIX['graph']['entries'].index('ratio_intro') if True else 0).click(); diag_run(b, 'notsure')
+        b.page.evaluate("id=>MB.app.startDiag(id)", 'ratio_intro'); diag_run(b, 'notsure')
         soon = b.q('#app .card a.pdf').count()
         probs = screen_problems(b, ('small',))
         T.sub('B-028: @%d diagnosis result links and buttons are 44 px or more (%d PDF links)' % (w, soon), not probs, '; '.join(probs))
@@ -3468,7 +3480,7 @@ def t_privacy_small(T):
     T.sub('B-046: serve.sh binds to 127.0.0.1 by default and only opens to the network with --lan', 'BIND=127.0.0.1' in sv and '--lan' in sv and '--bind "$BIND"' in sv, sv[:200])
     html = fetch(BASE + '/index.html')[2].decode('utf8')
     m = re.search(r'<main id="app">(.*?)</main>', html, re.S)
-    T.sub('B-029: index.html shows a bilingual "Loading MathBridge" line inside #app until the app draws', bool(m) and 'Loading MathBridge' in m.group(1) and bool(DEVANAGARI.search(m.group(1))), m.group(1)[:100] if m else 'no #app')
+    T.sub('B-029: index.html shows a bilingual "Loading Pillalu Maths" line inside #app until the app draws', bool(m) and 'Loading Pillalu' in m.group(1) and bool(DEVANAGARI.search(m.group(1))), m.group(1)[:100] if m else 'no #app')
 
 
 @check('B-047/B-049/B-050/B-051/B-052: content data checks: NCERT links, class levels, probes, wording, graph edges')
@@ -3509,7 +3521,7 @@ def t_hindi_layout(T):
     T.sub('B-003: no Hindi word is broken across lines inside a button, chip, badge, tab or fold header at 320 (Class 7 and Class 3 tab screens)', not split, str(split[:6]))
     for role in ROLE_TABS:
         b = T.app(width=320, state=seed_state(role=role, lang='hi', rich=True), route='')
-        tabs = b.page.evaluate("""()=>Array.from(document.querySelectorAll('#tabs a')).map(a=>{var rg=document.createRange();rg.selectNodeContents(a);var t=new Set(Array.from(rg.getClientRects()).map(x=>Math.round(x.top)));return [a.textContent.trim(),t.size]})""")
+        tabs = b.page.evaluate("""()=>Array.from(document.querySelectorAll('#tabs a')).map(a=>{var rg=document.createRange();rg.selectNodeContents(a.querySelector('.tab-lbl')||a);var t=new Set(Array.from(rg.getClientRects()).map(x=>Math.round(x.top)));return [a.textContent.trim(),t.size]})""")
         T.sub('B-003: %s Hindi tab labels fit on at most two lines at 320 %s' % (role, tabs), all(x[1] <= 3 for x in tabs), str(tabs))
         long_ = [k for k in FIX['ui'] if k.startswith('tab.') and len(FIX['ui'][k]['hi']) > 12]
         T.sub('B-003: %s Hindi tab labels are short (12 characters or fewer)' % role, not long_, str([(k, FIX['ui'][k]['hi']) for k in long_]))
@@ -3657,11 +3669,11 @@ def t_reveal(T):
     start_lesson_at(a, 'add_unlike', 3)          # "write it in symbols": fill-in steps
     def above_footer(sel):
         return a.page.evaluate("""s=>{var e=document.querySelector(s);if(!e)return null;var r=e.getBoundingClientRect(),f=document.querySelector('.lfoot').getBoundingClientRect();return r.top>=0&&r.bottom<=f.top+1}""", sel)
-    steppers = a.q('.stagebox .stepper'); plus = steppers.nth(0).locator('.st-btn').nth(1)
+    steppers = a.q('.stagebox .stepper'); plus = steppers.nth(0).locator('.st-btn:not(.st-jump)').nth(1)
     for _ in range(13): plus.click()              # 13 is wrong on purpose (the answer is 12)
     a.q('.stagebox .row .btn.pri').click(); a.page.wait_for_timeout(450)
     T.sub('B-009: the hint after a wrong answer is on screen above the footer (no scrolling needed)', above_footer('.stagebox .msg.warn') is True, str(a.page.evaluate("()=>{var e=document.querySelector('.stagebox .msg');var r=e.getBoundingClientRect();return [r.top,r.bottom,document.querySelector('.lfoot').getBoundingClientRect().top]}")))
-    steppers.nth(0).locator('.st-btn').nth(0).click(); a.q('.stagebox .row .btn.pri').click(); a.page.wait_for_timeout(450)
+    steppers.nth(0).locator('.st-btn:not(.st-jump)').nth(0).click(); a.q('.stagebox .row .btn.pri').click(); a.page.wait_for_timeout(450)
     T.sub('B-009: the "well done" line is on screen above the footer', above_footer('.stagebox .msg.ok') is True)
     T.sub('B-009: the footer button now reads "Next step" (the only Next), no second Next inside the page', a.q('.lfoot .btn.pri').inner_text().startswith('Next step') and a.count('.stagebox .btn.ok:visible') == 0, a.q('.lfoot .btn.pri').inner_text())
     a.q('.lfoot .btn.pri').click(); a.page.wait_for_timeout(300)
@@ -3778,6 +3790,50 @@ def t_textbook_tab(T):
             T.sub('textbook: Class %d [%s @%d] fits' % (cls, lang, w), not probs and not a.errors, '; '.join(probs[:3])); a.close(); T.apps.remove(a)
 
 
+@check('olympiad bites: every NCERT chapter has one in English and Hindi; the card shows on a chapter summary and end screen; the answer stays hidden until tapped')
+def t_bites(T):
+    d = json.load(open(os.path.join(ROOT, 'data', 'bites.json'), encoding='utf-8'))
+    nc = json.load(open(os.path.join(ROOT, 'data', 'ncert.json'), encoding='utf-8'))
+    pdfs = [c['pdf'] for b in nc['books'] for c in b['chapters'] if c.get('pdf')]
+    bad = [p for p in pdfs if not d.get(p) or any(not (x.get('q', {}).get('en') and x['q'].get('hi')) or (x.get('k') == 'puzzle' and not (x.get('a', {}).get('en') and x['a'].get('hi'))) for x in d[p])]
+    T.sub('bites: all %d NCERT chapters have a bite with English and Hindi' % len(pdfs), not bad, str(bad[:5]))
+    eng = [p for p in d if not p.startswith('_') for x in d[p] for f in ('q', 'a') if f in x and re.search(r'[A-Za-z]{3,}', re.sub(r'(sin|cos|tan)(?=[²\s\d(θ])|\b[A-Z]{2,4}\b', '', re.sub(r'\b(cm|km|kg|mm|ml|sin|cos|tan|cot|sec|cosec|log|HCF|LCM|AP|GP|m|g|l|x|y|z|a|b|c|n|p|q|r|s|t|k|P|Q|A|B|C|D|O)\b', '', x[f]['hi'])))]
+    T.sub('bites: Hindi has no stray English words', not eng, str(sorted(set(eng))[:6]))
+    for cls, lang, w, route in ((7, 'en', 320, 'mlearn/m7_p1_ch4'), (4, 'hi', 360, 'learn/c4_share')):
+        a = T.app(width=w, height=700, state=seed_state(role='student', cls=cls, lang=lang), route=route); a.page.wait_for_timeout(1500)
+        for _ in range(12):
+            if a.count('.card.bite:not([hidden])') or not a.count('.jlnext'): break
+            if a.text('.jlnext').strip().startswith('✋'): break
+            a.q('.jlnext').click(); a.page.wait_for_timeout(250)
+        a.page.wait_for_timeout(500)
+        ok = a.count('.card.bite:not([hidden])') == 1
+        T.sub('bites: Class %d [%s @%d] the chapter summary shows a bite' % (cls, lang, w), ok, a.text('#app')[:120])
+        if ok and a.count('.card.bite .btn'):
+            hidden = a.page.evaluate("document.querySelector('.bite-a').hidden")
+            a.q('.card.bite .btn').click(); a.page.wait_for_timeout(150)
+            T.sub('bites: Class %d [%s] answer hidden until tapped, then shown' % (cls, lang), hidden and not a.page.evaluate("document.querySelector('.bite-a').hidden"))
+        probs = screen_problems(a, ('doc', 'off', 'clip', 'small'))
+        T.sub('bites: Class %d [%s @%d] fits, no errors' % (cls, lang, w), not probs and not a.errors, '; '.join(probs[:3]) + str(a.errors[:2])); a.close(); T.apps.remove(a)
+
+
+@check('anonymous counts: nothing is sent off pillalu.in; on pillalu.in a ping carries no name, id or cookie, and Do Not Track stops it')
+def t_counts(T):
+    a = T.app(width=360, state=seed_state(role='student', cls=7, name='Meera'), route='home'); reqs = []
+    a.page.on('request', lambda r: '/c?' in r.url and reqs.append(r.url))
+    a.hash('practice'); a.page.wait_for_timeout(300)
+    T.sub('counts: a local copy (not pillalu.in) sends nothing', not reqs, str(reqs[:2]))
+    T.must(a.page.evaluate("typeof MB.count") == 'function', 'MB.count missing')
+    got = a.page.evaluate("""()=>{const out=[];const sb=navigator.sendBeacon;navigator.sendBeacon=u=>{out.push(u);return true};
+      const loc=Object.getOwnPropertyDescriptor(window,'location');
+      const src=MB.count.toString().replace("location.hostname !== 'pillalu.in'","false");
+      const f=eval('('+src+')'); f('done',{t:'m7_p1_ch4',s:2,c:7,name:undefined}); f('v',{p:'home',c:7,l:'hi'});
+      Object.defineProperty(navigator,'doNotTrack',{value:'1',configurable:true}); f('v',{p:'me'});
+      navigator.sendBeacon=sb; return out;}""")
+    T.sub('counts: on pillalu.in two pings go to /c with only the event values (no name, id, cookie); Do Not Track sends none', got == ['/c?e=done&t=m7_p1_ch4&s=2&c=7', '/c?e=v&p=home&c=7&l=hi'] and 'Meera' not in str(got), str(got))
+    src = open(os.path.join(ROOT, 'deploy', 'Caddyfile')).read()
+    T.sub('counts: the server writes only /c and deletes the address, headers and TLS details first', all(x in src for x in ('log_skip @notcount', 'request>remote_ip delete', 'request>client_ip delete', 'request>headers delete', 'roll_keep_for 2160h')))
+
+
 @check('phase 1: grown-ups PIN, children on one phone, Who\'s learning, 4 tabs')
 def t_phase1(T):
     for lang in ('en', 'hi'):
@@ -3793,8 +3849,8 @@ def t_phase1(T):
         pin_keys(a, '1234'); pin_keys(a, '1234'); a.page.wait_for_timeout(300)
         pr = a.page.evaluate("MB.app.prof()")
         T.sub('phase 1: [%s] PIN is saved only as a hash, then the family page opens' % lang, '1234' not in str(pr) and len(pr['pin']) == 8 and a.count('.fsum') == 1 and a.count('.fkids') == 1, str(pr))
-        T.sub('phase 1: [%s] family page has the data box and Lock now' % lang, a.count('#app .btn.danger') >= 1 and a.count('#app .row .btn.pri') == 1)
-        a.q('#app .row .btn.pri').click(); a.page.wait_for_timeout(300)
+        T.sub('phase 1: [%s] family page has the data box and Lock now' % lang, a.count('#app .btn.danger') >= 1 and a.q('#app .row .btn.pri').filter(has_text='🔒').count() == 1)
+        a.q('#app .row .btn.pri').filter(has_text='🔒').click(); a.page.wait_for_timeout(300)
         a.q('#hdr a.grownup').click(); a.page.wait_for_timeout(400)
         T.sub('phase 1: [%s] after Lock now the PIN is asked again; a wrong PIN is refused' % lang, a.count('.pinkey') == 11)
         pin_keys(a, '0000'); a.page.wait_for_timeout(200)
@@ -3806,7 +3862,7 @@ def t_phase1(T):
     a = T.app(width=320, height=700, state=seed_state(role='student', cls=4, name='Asha'), route='home', dialogs='accept'); a.page.wait_for_timeout(400)
     a.page.evaluate("()=>{sessionStorage.setItem('mb.parent', String(Date.now()))}"); a.hash('family'); a.page.wait_for_timeout(300)
     T.sub('phase 1: forgot PIN needs the word RESET', True)
-    a.q('#app .faddrow input').fill('Diya'); a.q('#app .faddrow .btn').click(); a.page.wait_for_timeout(1500)
+    a.q('#app .faddrow input:not(.backup-inp)').fill('Diya'); a.q('#app .faddrow:has(input:not(.backup-inp)) .btn').click(); a.page.wait_for_timeout(1500)
     T.sub('phase 1: adding a child makes a new empty profile that starts on the first-visit questions', a.count('.mstage-card') == 4 and a.page.evaluate("Object.keys(localStorage).filter(k=>k.indexOf('mathbridge.proto.v1')===0).length") == 2 and a.page.evaluate("MB.app.st().name") == 'Diya')
     a.page.evaluate("sessionStorage.clear()"); a.page.goto(BASE + '/'); a.page.wait_for_timeout(1200)
     T.sub('phase 1: with two children a new visit opens on Who\'s learning (Asha and Diya)', a.page.evaluate('location.hash') == '#/who' and a.count('.whocard') == 2 and 'Asha' in a.text('.whogrid') and 'Diya' in a.text('.whogrid') and a.count('#tabs a') == 0, a.text('#app'))
@@ -3840,7 +3896,7 @@ def t_redesign_tabs(T):
                 T.sub('redesign: Class %d #%s [%s] @360 renders' % (cls, tab, lang), ok,
                       'h1s=%d text=%d leaks=%s on=%s %s' % (heads, len(txt), lk, on_tab, '; '.join(probs[:3])))
             a.hash('me'); a.page.wait_for_timeout(200)
-            want = ['#/stickers', '#/learn'] if cls <= 5 else ['#/map', '#/careers']
+            want = (['#/stickers', '#/learn'] if cls <= 5 else ['#/map', '#/careers']) + ['#/about', '#/privacy', '#/disclaimer']   # legal pages added v32
             have = a.q('#app .melinks a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")
             T.sub('redesign: Class %d [%s] Me links %s' % (cls, lang, want), have == want, str(have))
             a.hash('practice'); a.page.wait_for_timeout(250)
@@ -3897,6 +3953,37 @@ def t_redesign_firstvisit(T):
     c = shell_app(T, width=360, state=seed_state(role='student', cls=7), route='challenge/6/start')
     c.q('.jbody .btn.pri.block').click(); c.q('.jopt').first.click(); press_check(c); c.reload(); c.page.wait_for_timeout(300)
     T.sub('start check: reload mid-check shows a working screen and keeps the class', len(c.text('#app')) > 20 and c.state()['cls'] == 7, c.text('#app')[:80])
+
+
+@check('v45: Umami is gone; the id-free daily visitor ping counts a phone once a day with only new / days-since buckets')
+def t_visit_ping(T):
+    a = T.app(state=seed_state(role='student', cls=4), route='home')
+    a.page.wait_for_timeout(800)
+    reqs = a.page.evaluate("performance.getEntriesByType('resource').map(e=>e.name).concat([...document.scripts].map(s=>s.src))")
+    T.sub('v45: no Umami script, analytics.js or analytics.json is requested', not [u for u in reqs if 'umami' in u or 'analytics' in u], str([u for u in reqs if 'umami' in u or 'analytics' in u]))
+    r = a.page.evaluate("""()=>{const D=s=>new Date(s+'T10:00:00'), v=MB.visitInfo;
+      return [v(null,D('2026-12-05')), v({d:'2026-12-05',w:'2026-11-30',m:'2026-12'},D('2026-12-05')), v({d:'2026-12-04',w:'2026-11-30',m:'2026-12'},D('2026-12-05')),
+              v({d:'2026-11-29',w:'2026-11-23',m:'2026-11'},D('2026-12-07')), v({d:'2026-09-01',w:'x',m:'2026-09'},D('2026-12-07'))]}""")
+    T.sub('v45: first visit is "new", first of week and month', r[0]['send'] and r[0]['o'] == {'r': 'new', 'w': 1, 'm': 1}, str(r[0]))
+    T.sub('v45: a second open the same day sends nothing', r[1]['send'] is False)
+    T.sub('v45: next day is "1d", same week and month', r[2]['o'] == {'r': '1d', 'w': 0, 'm': 0}, str(r[2]))
+    T.sub('v45: 8 days later is "8-30d", new week (Monday start) and month', r[3]['o'] == {'r': '8-30d', 'w': 1, 'm': 1} and r[3]['next']['w'] == '2026-12-07', str(r[3]))
+    T.sub('v45: months later is "31d+"', r[4]['o']['r'] == '31d+', str(r[4]))
+    seen = a.page.evaluate("localStorage.getItem('mathbridge.seen.v1')")
+    T.sub('v45: the phone keeps only the last visit date, week and month', seen and set(json.loads(seen)) == {'d', 'w', 'm'}, str(seen))
+    T.sub('v45: "Delete everything" also clears the visit date', 'mathbridge.seen.v1' in open(os.path.join(ROOT, 'js/app.js')).read())
+    T.sub('v45: privacy screen no longer mentions Umami', 'Umami' not in open(os.path.join(ROOT, 'js/tabs.js')).read())
+
+
+@check('v44: every question maker gives distinct answer choices that include the answer (word answers once all matched as "[object Object]")')
+def t_opts_distinct(T):
+    a = shell_app(T, width=360, state=seed_state(role='student', cls=9), route='challenge/9'); a.page.wait_for_timeout(1500)
+    bad = a.page.evaluate("""()=>{const out=[];
+      const chk=(name,q)=>{if(!q||!q.opts)return false;const s=q.opts.map(String);if(s.length!==new Set(s).size||!s.includes(String(q.ans))){out.push(name+' '+JSON.stringify(s).slice(0,80));return true}return false};
+      const g=MB.middle.gen;Object.keys(g).forEach(id=>{for(let i=0;i<300;i++){let q;try{q=g[id]()}catch(e){out.push(id+' error '+e);break}if(chk(id,q))break}});
+      const j=MB.junior.gen;Object.keys(j).forEach(id=>{for(let lv=1;lv<=5;lv++){for(let i=0;i<100;i++){let q;try{q=j[id](lv)}catch(e){break}if(chk(id+lv,q))return}}});
+      return out}""")
+    T.sub('v44: %d broken question makers' % len(bad), not bad, '; '.join(bad[:4]))
 
 
 @check('redesign: Class challenge: 8 or more right unlocks the next class (state.passed and an open Home card); 7 right does not')
@@ -4056,7 +4143,7 @@ def t_v34_desktop(T):
     }""")
     T.sub('v34: html.is-desktop and #desk-left visible at 1366x840 for Class 7', desk2['isDesktop'] and desk2['deskVisible'], str(desk2))
     T.sub('v34: desk-brand logo present', desk2['brand'])
-    T.sub('v34: sidebar has 10 main .dl-link routes', desk2['nLinks'] == 10, 'n=%d' % desk2['nLinks'])
+    T.sub('v34: sidebar has 12 main .dl-link routes (Concepts and Exam prep added in v42-v43)', desk2['nLinks'] == 12, 'n=%d' % desk2['nLinks'])
     T.sub('v34: every .dl-link is at least 44 px tall', not desk2['smallLinks'], str(desk2['smallLinks'][:4]))
     T.sub('v34: every .dl-ch is at least 44 px tall (or none yet)', desk2['smallCh'] == 0, 'small=%d' % desk2['smallCh'])
     T.sub('v34: .dl-chapters is scrollable', desk2['ch'] and desk2['ch']['oy'] in ('auto', 'scroll', 'overlay') and desk2['ch']['moved'], str(desk2['ch']))

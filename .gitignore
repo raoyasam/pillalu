@@ -4,3 +4,7 @@ voice-samples/
 tour/
 tools/__pycache__/
 *.pyc
+
+# Server-only secrets (never commit): the /admin login hash, any .env
+admin_auth.caddy
+.env
