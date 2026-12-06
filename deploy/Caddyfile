@@ -53,6 +53,19 @@
 	handle {
 		root * /var/www/mathbridge
 		encode zstd gzip
+
+		@private {
+			path /tools/* /docs/* /deploy/* /BRIEF.md /README.md /serve.sh
+		}
+		respond @private 404
+
+		# Clean SPA URLs (/maths/class7, /science/class1, /science/class6/states-of-matter, /about)
+		@spa {
+			not path /admin* /c /tools/* /docs/* /deploy/* /BRIEF.md /README.md /serve.sh *.js *.css *.json *.png *.svg *.ico *.woff2 *.mp3 *.ogg *.wav *.webmanifest *.xml *.txt *.pdf
+			not file
+		}
+		rewrite @spa /index.html
+
 		file_server
 
 		header {
@@ -73,11 +86,6 @@
 			path *.png *.svg *.woff2
 		}
 		header @assets Cache-Control "public, max-age=604800"
-
-		@private {
-			path /tools/* /docs/* /deploy/* /BRIEF.md /README.md /serve.sh
-		}
-		respond @private 404
 	}
 }
 

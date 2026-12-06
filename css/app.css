@@ -2166,3 +2166,169 @@ body[data-stage="primary"] { --cta-from: #059669; --cta-to: #0E7490; --cta-shado
 .cd-nav { display: flex; gap: 8px; align-items: center; margin: 0 0 12px; }
 .cd-nav .btn { flex: 0 0 auto; min-width: 44px; }
 .cd-nav .btn:first-child { flex: 1 1 auto; justify-content: flex-start; }
+
+
+/* ================= v47: Multi-Subject Portal, Subject Color Worlds & Class 1-10 Pages ================= */
+body[data-subject="science"] {
+  --pri: #0D9488;
+  --pri-d: #0F766E;
+  --pri-t: #0F766E;
+  --cta-from: #10B981;
+  --cta-to: #0D9488;
+  --cta-shadow: #065F46;
+  --aurora-a: rgba(16, 185, 129, 0.16);
+  --aurora-b: rgba(245, 158, 11, 0.12);
+  --focus: #10B981;
+}
+body[data-subject="portal"] {
+  --aurora-a: rgba(14, 165, 233, 0.14);
+  --aurora-b: rgba(16, 185, 129, 0.14);
+}
+#hdr a.logo { text-decoration: none; color: inherit; }
+
+/* Mobile compact subject switcher pill in top bar */
+.mob-subj {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border-radius: 999px; background: rgba(15, 23, 42, .06);
+  border: 1px solid rgba(15, 23, 42, .08); flex: none;
+}
+.mob-subj .msub {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 999px; text-decoration: none; font-size: 1rem;
+  transition: transform .15s var(--spring), background .15s ease;
+}
+.mob-subj .msub.on {
+  background: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, .12);
+}
+html[data-theme="dark"] .mob-subj { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .12); }
+html[data-theme="dark"] .mob-subj .msub.on { background: rgba(15, 23, 42, .9); }
+@media (min-width: 1024px) { .mob-subj { display: none; } }
+
+/* Multi-Subject Portal Hero & 3D Subject Cards */
+.portal-hero {
+  background: linear-gradient(135deg, rgba(14, 165, 233, .11), rgba(16, 185, 129, .10), rgba(99, 102, 241, .08));
+  border-color: rgba(14, 165, 233, .28);
+}
+html[data-theme="dark"] .portal-hero {
+  background: linear-gradient(135deg, rgba(14, 165, 233, .18), rgba(16, 185, 129, .14), rgba(99, 102, 241, .16)) !important;
+  border-color: rgba(56, 189, 248, .28) !important;
+}
+.portal-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.portal-logo { width: 58px; height: 58px; flex: none; border-radius: 16px; box-shadow: 0 6px 18px rgba(14, 165, 233, .22); }
+.portal-pill { background: rgba(14, 165, 233, .14); color: #0369A1; font-weight: 800; margin-bottom: 6px; display: inline-block; }
+html[data-theme="dark"] .portal-pill { background: rgba(56, 189, 248, .2); color: #BAE6FD; }
+.portal-sub { font-size: .98rem; line-height: 1.55; margin: 4px 0 12px; }
+.portal-trust { display: flex; flex-wrap: wrap; gap: 6px; }
+.portal-resume {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px;
+  border-color: rgba(14, 165, 233, .3); background: linear-gradient(135deg, rgba(240, 249, 255, .95), rgba(236, 253, 245, .92));
+}
+html[data-theme="dark"] .portal-resume { background: linear-gradient(135deg, rgba(14, 165, 233, .14), rgba(16, 185, 129, .14)) !important; }
+.portal-subj-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .portal-subj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.portal-subj-card {
+  display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit;
+  transition: transform .2s var(--spring), box-shadow .2s ease, border-color .2s ease;
+}
+.portal-subj-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.portal-subj-ico { font-size: 2rem; line-height: 1; }
+.portal-subj-card h3 { margin: 2px 0 0; font-size: 1.15rem; }
+.portal-subj-card p { margin: 0; flex: 1; }
+.portal-subj-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--line); font-size: .84rem;
+}
+.portal-subj-foot span { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+.portal-subj-card.p-maths { border-color: rgba(14, 165, 233, .32); }
+.portal-subj-card.p-science { border-color: rgba(16, 185, 129, .35); }
+.portal-subj-card.p-soon { opacity: .76; border-style: dashed; }
+@media (hover: hover) and (pointer: fine) {
+  .portal-subj-card.p-maths:hover { transform: translateY(-4px); border-color: #0EA5E9; box-shadow: 0 14px 30px -10px rgba(14, 165, 233, .35); }
+  .portal-subj-card.p-science:hover { transform: translateY(-4px); border-color: #10B981; box-shadow: 0 14px 30px -10px rgba(16, 185, 129, .35); }
+}
+.live-pill { background: rgba(14, 165, 233, .14); color: #0369A1; font-weight: 800; }
+.live-pill.sci { background: rgba(16, 185, 129, .16); color: #047857; }
+html[data-theme="dark"] .live-pill { background: rgba(56, 189, 248, .22); color: #BAE6FD; }
+html[data-theme="dark"] .live-pill.sci { background: rgba(52, 211, 153, .22); color: #A7F3D0; }
+.sci-btn {
+  background: linear-gradient(135deg, #10B981, #0D9488) !important;
+  color: #fff !important; border-color: rgba(255, 255, 255, .25) !important;
+}
+.portal-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.portal-step { padding: 12px; border-radius: 16px; background: rgba(248, 250, 252, .8); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+html[data-theme="dark"] .portal-step { background: rgba(15, 23, 42, .65); border-color: rgba(255, 255, 255, .09); }
+
+/* Class 1-10 Quick Strip, Breadcrumbs, Bridge Chain & Myth Card */
+.sci-cls-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 720px) { .sci-cls-strip { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+.sci-cls-pill {
+  display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 4px;
+  border-radius: 12px; text-decoration: none; font-weight: 800; font-size: .84rem;
+  color: var(--ink); background: var(--card-solid, #fff); border: 1.5px solid var(--line);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .05); transition: transform .15s var(--spring), border-color .15s, background .15s;
+}
+.sci-cls-pill:hover { transform: translateY(-2px); border-color: var(--pri); }
+.sci-cls-pill.on { background: linear-gradient(135deg, var(--cta-from), var(--cta-to)); color: #fff; border-color: transparent; }
+.sci-cls-pill.sci-pill:hover { border-color: #10B981; }
+html[data-theme="dark"] .sci-cls-pill { background: rgba(15, 23, 42, .75); border-color: rgba(255, 255, 255, .12); color: #F1F5F9; }
+
+.sci-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .84rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.sci-crumb a { color: var(--pri-t); text-decoration: none; }
+.sci-crumb a:hover { text-decoration: underline; }
+.sci-badge { background: rgba(16, 185, 129, .16); color: #047857; font-weight: 800; margin-bottom: 6px; display: inline-block; }
+html[data-theme="dark"] .sci-badge { background: rgba(52, 211, 153, .22); color: #A7F3D0; }
+.sci-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sci-open-lbl { font-weight: 800; font-size: .84rem; color: #0D9488; }
+html[data-theme="dark"] .sci-open-lbl { color: #5EEAD4; }
+.sci-jr { border-color: rgba(245, 158, 11, .35); background: linear-gradient(135deg, rgba(254, 243, 199, .45), rgba(209, 250, 229, .45)); }
+
+.sci-bridge-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.sci-bstep {
+  flex: 1 1 135px; padding: 10px 12px; border-radius: 14px; text-decoration: none; color: inherit;
+  background: rgba(248, 250, 252, .9); border: 1.5px solid var(--line);
+  display: flex; flex-direction: column; gap: 4px; font-size: .86rem; font-weight: 700;
+  transition: transform .15s var(--spring), border-color .15s;
+}
+.sci-bstep:hover { transform: translateY(-2px); border-color: #10B981; }
+.sci-bstep.cur { border-color: #10B981; background: rgba(16, 185, 129, .1); }
+.sci-barrow { font-weight: 900; color: #10B981; font-size: 1.15rem; flex: none; }
+html[data-theme="dark"] .sci-bstep { background: rgba(15, 23, 42, .72); border-color: rgba(255, 255, 255, .1); }
+html[data-theme="dark"] .sci-bstep.cur { background: rgba(16, 185, 129, .18); border-color: #34D399; }
+
+.sci-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+.sci-myth { border-color: rgba(245, 158, 11, .38); background: linear-gradient(135deg, rgba(255, 251, 235, .95), rgba(254, 243, 199, .65)); }
+html[data-theme="dark"] .sci-myth { background: rgba(69, 26, 3, .42) !important; border-color: rgba(245, 158, 11, .35) !important; }
+.sci-q { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sci-q:last-child { border-bottom: 0; }
+.sci-q .t { font-weight: 800; margin: 0 0 8px; }
+.sci-q .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sci-q .opt {
+  padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--card-solid, #fff); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer;
+}
+.sci-q .opt.ok { background: #10B981; color: #fff; border-color: #059669; }
+.sci-q .opt.no { background: #EF4444; color: #fff; border-color: #DC2626; }
+html[data-theme="dark"] .sci-q .opt { background: rgba(15, 23, 42, .8); border-color: rgba(255, 255, 255, .14); color: #F1F5F9; }
+
+/* Polish: vertical tactile Science Lab cards, clean roadmap links & wrapping mobile filter chips */
+.cd-card.sci-card {
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+  padding: 16px; border-radius: 20px; text-decoration: none; color: inherit;
+  background: var(--card); border: 1.5px solid rgba(16, 185, 129, .24);
+  box-shadow: var(--elev-1), var(--rim);
+  transition: transform .2s var(--spring), box-shadow .2s ease, border-color .2s ease;
+}
+.cd-card.sci-card .cd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cd-card.sci-card .cd-ico { font-size: 1.85rem; line-height: 1; }
+.cd-card.sci-card h3 { margin: 2px 0 0; font-size: 1.06rem; line-height: 1.3; }
+.cd-card.sci-card p { margin: 0; flex: 1; line-height: 1.45; }
+.cd-card.sci-card .cd-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cd-card.sci-card:hover { transform: translateY(-3px); border-color: #10B981; box-shadow: 0 12px 26px -10px rgba(16, 185, 129, .32); }
+}
+html[data-theme="dark"] .cd-card.sci-card { background: rgba(15, 23, 42, .78); border-color: rgba(52, 211, 153, .22); }
+a.item { text-decoration: none; color: inherit; }
+body[data-subject="science"] .seg, body[data-subject="portal"] .seg { flex-wrap: wrap; }

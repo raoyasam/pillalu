@@ -1,5 +1,6 @@
-/* Pillalu Science (Classes 6-10, NCERT Curiosity & Science) — lazy-loaded on #/science & #/science/<id>.
-   Bridge-mapped prerequisite chains + 8 live interactive SVG science labs + bilingual 3-question quizzes with stars. */
+/* Pillalu Science (Classes 1-10: Exploring My World, Our Wondrous World EVS, Curiosity & NCERT Science)
+   Lazy-loaded on /science, /science/class<N>, /science/class<N>/<slug>, and #/science...
+   16 live interactive SVG virtual labs + Class 1-10 NCERT chapter roadmaps + clickable 3-class bridge chains + bilingual quizzes. */
 (function () {
   'use strict';
   var MB = window.MB, A = MB && MB.app;
@@ -8,7 +9,9 @@
 
   function hi() { return MB.lang === 'hi'; }
   function T(en, hText) { return hi() ? hText : en; }
-  function topics() { return (A.D && A.D.science && A.D.science.topics) || []; }
+  function sciData() { return (A.D && A.D.science) || {}; }
+  function topics() { return sciData().topics || []; }
+  function classesMeta() { return sciData().classes || {}; }
   function byId(id) { var arr = topics(); for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; return null; }
   function sciMap() { var st = A.st(); if (!st.science || typeof st.science !== 'object') st.science = {}; return st.science; }
   function bestOf(id) { return sciMap()[id] || 0; }
@@ -17,12 +20,18 @@
     for (var i = 0; i < 3; i++) b.appendChild(h('span', { class: i < n ? 'on' : '', 'aria-hidden': 'true' }, '★'));
     return b;
   }
+  function topicUrl(tp, clsOverride) {
+    var c = clsOverride || tp.cls || 6;
+    return '/science/class' + c + '/' + tp.id;
+  }
 
   var BRANCH = {
     all: { en: 'All Science', hi: 'सभी विज्ञान', ico: '🔬' },
+    evs: { en: 'EVS (Cl 1–5)', hi: 'पर्यावरण (1–5)', ico: '🌱' },
     physics: { en: 'Physics', hi: 'भौतिकी', ico: '⚡' },
     chemistry: { en: 'Chemistry', hi: 'रसायन', ico: '🧪' },
-    biology: { en: 'Biology', hi: 'जीव विज्ञान', ico: '🌿' }
+    biology: { en: 'Biology', hi: 'जीव विज्ञान', ico: '🌿' },
+    space: { en: 'Earth & Space', hi: 'पृथ्वी व अंतरिक्ष', ico: '🪐' }
   };
 
   function slider(label, min, max, val, step, unit, onCh) {
@@ -32,10 +41,374 @@
     return h('label', { class: 'cd-ctrl' }, h('span', null, label, ' ', out), inp);
   }
 
-  /* ===================== 8 LIVE INTERACTIVE SVG SCIENCE LABS ===================== */
+  /* ===================== 16 LIVE INTERACTIVE SVG SCIENCE LABS ===================== */
   var LAB = {};
 
-  /* 1. States of Matter & Temperature */
+  /* 1. Parts of a Plant & Growth (Class 1-3) — Realistic layered soil cutaway, xylem water flow, veined leaves & clickable hotspots */
+  LAB['plant-parts'] = function (box) {
+    var st = { growth: 4, part: 'leaf' };
+    var parts = [
+      { id: 'flower', ico: '🌸', en: 'Flower — Makes seeds & fruits for new baby plants!', hi: 'फूल — नए पौधों के लिए बीज और फल बनाता है!' },
+      { id: 'leaf', ico: '🍃', en: 'Green Leaf — The kitchen! Uses sunlight + CO₂ to cook food.', hi: 'हरी पत्ती — पौधे की रसोई! धूप और CO₂ से भोजन बनाती है।' },
+      { id: 'stem', ico: '🎋', en: 'Stem (Xylem) — Acts like a straw pulling blue water droplets up to leaves.', hi: 'तना — पाइप की तरह पानी को जड़ों से पत्तियों तक ले जाता है।' },
+      { id: 'roots', ico: '🌱', en: 'Fibrous Roots — Anchor the plant in soil and drink water & minerals.', hi: 'जड़ें — पौधे को मिट्टी में थामती हैं और पानी-खनिज सोखती हैं।' }
+    ];
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider(T('Water & Sunlight Growth Stage', 'पानी और धूप से विकास चरण'), 1, 4, st.growth, 1, '', function (v) { st.growth = v; draw(); }));
+    var pRow = h('div', { class: 'seg', style: 'margin:8px 0 10px' });
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(ctrls); box.appendChild(pRow); box.appendChild(viz); box.appendChild(steps);
+
+    function pickPart(id) { st.part = id; draw(); }
+    function draw() {
+      pRow.innerHTML = ''; viz.innerHTML = ''; steps.innerHTML = '';
+      parts.forEach(function (p) {
+        pRow.appendChild(h('button', { class: 'chip' + (st.part === p.id ? ' on' : ''), type: 'button', onclick: function () { pickPart(p.id); } }, p.ico + ' ' + p.id.charAt(0).toUpperCase() + p.id.slice(1)));
+      });
+      var svg = s('svg', { viewBox: '0 0 380 185', class: 'cd-svg', role: 'img', 'aria-label': 'Interactive plant diagram' });
+      // Sky gradient backdrop
+      svg.appendChild(s('rect', { x: 0, y: 0, width: 380, height: 126, rx: 12, fill: '#E0F2FE', opacity: 0.45 }));
+      // Sun + rays
+      svg.appendChild(s('circle', { cx: 326, cy: 32, r: 18, fill: '#FACC15' }));
+      [[302,32,286,32],[308,48,294,58],[326,56,326,70]].forEach(function (r) {
+        svg.appendChild(s('line', { x1: r[0], y1: r[1], x2: r[2], y2: r[3], stroke: '#F59E0B', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-dasharray': '3 3' }));
+      });
+      // Layered soil cutaway + pebbles
+      svg.appendChild(s('rect', { x: 0, y: 124, width: 380, height: 22, fill: '#92400E', opacity: 0.32 }));
+      svg.appendChild(s('rect', { x: 0, y: 146, width: 380, height: 39, rx: 8, fill: '#78350F', opacity: 0.45 }));
+      svg.appendChild(s('line', { x1: 0, y1: 124, x2: 380, y2: 124, stroke: '#15803D', 'stroke-width': 3.5 }));
+      [[48,142],[92,162],[288,150],[328,166],[122,138]].forEach(function (pb) {
+        svg.appendChild(s('ellipse', { cx: pb[0], cy: pb[1], rx: 7, ry: 4, fill: '#78716C', opacity: 0.55 }));
+      });
+      // Roots (clickable)
+      var rG = s('g', { style: 'cursor:pointer' });
+      rG.addEventListener('click', function () { pickPart('roots'); });
+      var rCol = st.part === 'roots' ? '#EA580C' : '#B45309';
+      rG.appendChild(s('ellipse', { cx: 190, cy: 130, rx: 10, ry: 6, fill: '#D97706' }));
+      rG.appendChild(s('path', { d: 'M190 134 Q170 148 140 166 M190 134 Q178 156 164 176 M190 134 Q190 158 190 178 M190 134 Q202 156 218 174 M190 134 Q212 148 242 164', fill: 'none', stroke: rCol, 'stroke-width': st.part === 'roots' ? 3.5 : 2.2, 'stroke-linecap': 'round' }));
+      // Water absorption droplets
+      [[154,158],[226,156],[190,162]].forEach(function (w) { rG.appendChild(s('circle', { cx: w[0], cy: w[1], r: 3.5, fill: '#0EA5E9' })); });
+      svg.appendChild(rG);
+      // Stem + xylem blue water dots (clickable)
+      var stemTop = st.growth === 1 ? 112 : st.growth === 2 ? 86 : st.growth === 3 ? 60 : 42;
+      if (st.growth >= 2) {
+        var sG = s('g', { style: 'cursor:pointer' });
+        sG.addEventListener('click', function () { pickPart('stem'); });
+        sG.appendChild(s('line', { x1: 190, y1: 126, x2: 190, y2: stemTop, stroke: st.part === 'stem' ? '#059669' : '#16A34A', 'stroke-width': st.part === 'stem' ? 9 : 6.5, 'stroke-linecap': 'round' }));
+        for (var wy = 116; wy > stemTop + 6; wy -= 18) {
+          sG.appendChild(s('circle', { cx: 190, cy: wy, r: 2.3, fill: '#38BDF8' }));
+        }
+        svg.appendChild(sG);
+      }
+      // Veined Green Leaves (clickable)
+      if (st.growth >= 3) {
+        var lG = s('g', { style: 'cursor:pointer' });
+        lG.addEventListener('click', function () { pickPart('leaf'); });
+        var lFill = st.part === 'leaf' ? '#10B981' : '#22C55E', lStr = st.part === 'leaf' ? '#065F46' : '#15803D';
+        lG.appendChild(s('path', { d: 'M188 86 Q152 64 134 78 Q152 102 188 88 Z', fill: lFill, stroke: lStr, 'stroke-width': 2 }));
+        lG.appendChild(s('line', { x1: 186, y1: 86, x2: 144, y2: 80, stroke: '#ECFDF5', 'stroke-width': 1.5 }));
+        lG.appendChild(s('path', { d: 'M192 76 Q228 54 246 68 Q228 92 192 78 Z', fill: lFill, stroke: lStr, 'stroke-width': 2 }));
+        lG.appendChild(s('line', { x1: 194, y1: 76, x2: 236, y2: 70, stroke: '#ECFDF5', 'stroke-width': 1.5 }));
+        svg.appendChild(lG);
+      }
+      // Blooming Multi-Petal Flower (clickable)
+      if (st.growth >= 4) {
+        var fG = s('g', { style: 'cursor:pointer' });
+        fG.addEventListener('click', function () { pickPart('flower'); });
+        var fCol = st.part === 'flower' ? '#EC4899' : '#F472B6';
+        for (var a = 0; a < 6; a++) {
+          var rad = a * Math.PI / 3;
+          fG.appendChild(s('ellipse', { cx: (190 + Math.cos(rad) * 14).toFixed(1), cy: (38 + Math.sin(rad) * 14).toFixed(1), rx: 10, ry: 7, fill: fCol, stroke: '#BE185D', 'stroke-width': 1.2 }));
+        }
+        fG.appendChild(s('circle', { cx: 190, cy: 38, r: 9, fill: '#FACC15', stroke: '#D97706', 'stroke-width': 1.5 }));
+        svg.appendChild(fG);
+      }
+      // Interactive Callout Labels
+      svg.appendChild(s('text', { x: 14, y: 20, fill: '#0F172A', 'font-size': 11, 'font-weight': 900 }, T('👆 Tap Flower, Leaf, Stem or Roots!', '👆 फूल, पत्ती, तना या जड़ पर टैप करें!')));
+      svg.appendChild(s('text', { x: 300, y: 174, fill: '#FFFBEB', 'font-size': 10, 'font-weight': 800 }, T('Soil + H₂O', 'मिट्टी + जल')));
+      viz.appendChild(svg);
+      var cur = parts.filter(function (p) { return p.id === st.part; })[0];
+      steps.appendChild(h('div', { class: 'cd-step ans' }, cur.ico + ' ' + T(cur.en, cur.hi)));
+    }
+    draw();
+  };
+
+  /* 2. Animal Homes & Habitats (Class 1-3) */
+  LAB['animal-habitats'] = function (box) {
+    var habs = [
+      { id: 'jungle', ico: '🌴', bg: '#DCFCE7', col: '#15803D', en: 'Forest / Jungle', hi: 'जंगल', animals: '🐅 Tiger · 🐒 Monkey · 🦜 Parrot', adapt: { en: 'Strong legs to run/climb & colours that blend with trees!', hi: 'पेड़ों पर चढ़ने व दौड़ने के लिए मज़बूत पैर और छिपने वाला रंग!' } },
+      { id: 'pond', ico: '💧', bg: '#E0F2FE', col: '#0369A1', en: 'Pond & River', hi: 'तालाब और नदी', animals: '🐟 Fish · 🐸 Frog · 🦆 Duck', adapt: { en: 'Gills to breathe underwater & webbed feet or fins to swim!', hi: 'पानी में साँस लेने के लिए गलफड़े और तैरने के लिए जालीदार पैर या पंख!' } },
+      { id: 'desert', ico: '🏜️', bg: '#FEF3C7', col: '#B45309', en: 'Thar Desert', hi: 'थार रेगिस्तान', animals: '🐪 Camel · 🦎 Lizard · 🦂 Scorpion', adapt: { en: 'Wide padded feet for hot sand & fat-storing hump for long trips!', hi: 'गर्म रेत में चलने के लिए गद्देदार पैर और ऊर्जा के लिए कूबड़!' } },
+      { id: 'snow', ico: '🏔️', bg: '#F1F5F9', col: '#334155', en: 'Snowy Himalayas', hi: 'बर्फीला हिमालय', animals: '🦬 Yak · 🐆 Snow Leopard · 🐧 Penguin', adapt: { en: 'Thick warm fur coats and fat layers to block freezing cold!', hi: 'बर्फीली ठंड से बचने के लिए घने गर्म बाल और मोटी त्वचा!' } }
+    ];
+    var cur = 0;
+    var row = h('div', { class: 'seg', style: 'margin-bottom:10px' });
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(row); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      row.innerHTML = ''; viz.innerHTML = ''; steps.innerHTML = '';
+      habs.forEach(function (hb, i) {
+        row.appendChild(h('button', { class: 'chip' + (cur === i ? ' on' : ''), type: 'button', onclick: function () { cur = i; draw(); } }, hb.ico + ' ' + T(hb.en, hb.hi)));
+      });
+      var hb = habs[cur];
+      var svg = s('svg', { viewBox: '0 0 360 120', class: 'cd-svg', role: 'img', 'aria-label': hb.en });
+      svg.appendChild(s('rect', { x: 10, y: 10, width: 340, height: 100, rx: 16, fill: hb.bg, stroke: hb.col, 'stroke-width': 2.5 }));
+      svg.appendChild(s('text', { x: 180, y: 44, 'text-anchor': 'middle', fill: hb.col, 'font-size': 15, 'font-weight': 900 }, hb.ico + '  ' + T(hb.en, hb.hi)));
+      svg.appendChild(s('text', { x: 180, y: 80, 'text-anchor': 'middle', fill: '#0F172A', 'font-size': 17, 'font-weight': 800 }, hb.animals));
+      viz.appendChild(svg);
+      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Super Adaptation: ', 'विशेष अनुकूलन: ') + L(hb.adapt)));
+    }
+    draw();
+  };
+
+  /* 3. Day, Night & Earth's Spin (Class 3) */
+  LAB['day-night-seasons'] = function (box) {
+    var hr = 12;
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider(T('India Time (24-hr clock)', 'भारत का समय (24-घंटे)'), 0, 23, hr, 1, ':00', function (v) { hr = v; draw(); }));
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      viz.innerHTML = ''; steps.innerHTML = '';
+      // 12:00 -> India faces left (Sun at left); angle = (hr - 12) * 15 deg
+      var ang = ((hr - 12) * 15) * Math.PI / 180;
+      var cx = 225, cy = 68, r = 42;
+      var ix = cx - Math.cos(ang) * r, iy = cy - Math.sin(ang) * r;
+      var isDay = hr >= 6 && hr < 18;
+      var svg = s('svg', { viewBox: '0 0 360 136', class: 'cd-svg', role: 'img', 'aria-label': 'Earth day and night' });
+      svg.appendChild(s('rect', { x: 0, y: 0, width: 360, height: 136, rx: 14, fill: '#0F172A' }));
+      // Sun on left
+      svg.appendChild(s('circle', { cx: 48, cy: 68, r: 28, fill: '#FACC15' }));
+      svg.appendChild(s('text', { x: 48, y: 73, 'text-anchor': 'middle', fill: '#78350F', 'font-size': 11, 'font-weight': 900 }, T('SUN', 'सूर्य')));
+      // Sunlight rays
+      [34, 52, 68, 84, 102].forEach(function (ry) {
+        svg.appendChild(s('line', { x1: 82, y1: ry, x2: 168, y2: ry, stroke: '#FDE047', 'stroke-width': 2, 'stroke-dasharray': '5 5', opacity: 0.7 }));
+      });
+      // Earth lit half (left) + dark half (right)
+      svg.appendChild(s('circle', { cx: cx, cy: cy, r: r, fill: '#0EA5E9' }));
+      svg.appendChild(s('path', { d: 'M' + cx + ' ' + (cy - r) + ' A' + r + ' ' + r + ' 0 0 1 ' + cx + ' ' + (cy + r) + ' Z', fill: '#1E293B', opacity: 0.82 }));
+      svg.appendChild(s('circle', { cx: cx, cy: cy, r: r, fill: 'none', stroke: '#38BDF8', 'stroke-width': 2 }));
+      // India pin
+      svg.appendChild(s('circle', { cx: ix.toFixed(1), cy: iy.toFixed(1), r: 7, fill: isDay ? '#F59E0B' : '#A78BFA', stroke: '#fff', 'stroke-width': 2 }));
+      svg.appendChild(s('text', { x: cx, y: 125, 'text-anchor': 'middle', fill: '#E2E8F0', 'font-size': 11, 'font-weight': 800 }, T('DAY SIDE (Facing Sun)  |  NIGHT SIDE (In Shadow)', 'दिन (सूरज की ओर)  |  रात (छाया में)')));
+      viz.appendChild(svg);
+      var phase = hr >= 5 && hr < 9 ? T('🌅 Sunrise / Morning in India', '🌅 भारत में सूर्योदय / सुबह')
+        : hr >= 9 && hr < 16 ? T('☀️ Bright Day / Noon in India', '☀️ भारत में चमकदार दिन / दोपहर')
+        : hr >= 16 && hr < 19 ? T('🌇 Sunset / Evening in India', '🌇 भारत में सूर्यास्त / शाम')
+        : T('🌙 Starry Night in India (turned away from Sun)', '🌙 भारत में तारों भरी रात (सूरज से उल्टी दिशा)');
+      steps.appendChild(h('div', { class: 'cd-step ans' }, hr + ':00  →  ' + phase));
+    }
+    draw();
+  };
+
+  /* 4. The Water Cycle (Class 3-4) */
+  LAB['water-cycle'] = function (box) {
+    var heat = 70;
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider(T('Sun Heat', 'सूरज की गर्मी'), 10, 100, heat, 10, '%', function (v) { heat = v; draw(); }));
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      viz.innerHTML = ''; steps.innerHTML = '';
+      var rain = heat >= 60;
+      var svg = s('svg', { viewBox: '0 0 360 140', class: 'cd-svg', role: 'img', 'aria-label': 'Water cycle' });
+      // Sun
+      svg.appendChild(s('circle', { cx: 58, cy: 32, r: 14 + heat * 0.08, fill: '#FACC15' }));
+      // Sea/river
+      svg.appendChild(s('rect', { x: 16, y: 102, width: 170, height: 32, rx: 8, fill: '#0EA5E9' }));
+      // Hills
+      svg.appendChild(s('polygon', { points: '180,134 250,62 344,134', fill: '#10B981', opacity: 0.75 }));
+      // Evaporation arrows
+      var nArr = Math.max(1, Math.round(heat / 25));
+      for (var i = 0; i < nArr; i++) {
+        var ax = 48 + i * 32;
+        svg.appendChild(s('line', { x1: ax, y1: 98, x2: ax, y2: 58, stroke: '#38BDF8', 'stroke-width': 2.5, 'stroke-dasharray': '4 3' }));
+        svg.appendChild(s('polygon', { points: (ax - 5) + ',62 ' + ax + ',52 ' + (ax + 5) + ',62', fill: '#0284C7' }));
+      }
+      // Clouds
+      var cOp = (0.35 + heat * 0.0065).toFixed(2);
+      svg.appendChild(s('ellipse', { cx: 220, cy: 32, rx: 46, ry: 18, fill: rain ? '#64748B' : '#CBD5E1', opacity: cOp }));
+      svg.appendChild(s('ellipse', { cx: 256, cy: 36, rx: 32, ry: 14, fill: rain ? '#475569' : '#E2E8F0', opacity: cOp }));
+      // Raindrops
+      if (rain) {
+        [206, 224, 242, 260].forEach(function (rx) {
+          svg.appendChild(s('line', { x1: rx, y1: 52, x2: rx - 4, y2: 72, stroke: '#2563EB', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+        });
+      }
+      svg.appendChild(s('text', { x: 96, y: 122, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 900 }, T('1. Evaporation ↑', '1. वाष्पीकरण ↑')));
+      svg.appendChild(s('text', { x: 235, y: 24, 'text-anchor': 'middle', fill: '#fff', 'font-size': 10, 'font-weight': 900 }, T('2. Condensation', '2. संघनन')));
+      viz.appendChild(svg);
+      steps.appendChild(h('div', { class: 'cd-step ans' }, rain
+        ? T('🌧️ Heavy clouds formed → Monsoon Rain falls and flows back into rivers!', '🌧️ घने बादल बने → बारिश होकर पानी फिर नदियों में लौट रहा है!')
+        : T('☀️ Gentle warmth → Slow evaporation forming light clouds. Raise Sun Heat above 60% for rain!', '☀️ हल्की धूप → धीमा वाष्पीकरण। बारिश के लिए धूप 60% से ऊपर बढ़ाएँ!')));
+    }
+    draw();
+  };
+
+  /* 5. Food & Balanced Indian Thali (Class 4-6) */
+  LAB['balanced-thali'] = function (box) {
+    var items = [
+      { id: 'roti', ico: '🫓', en: 'Roti / Rice', hi: 'रोटी / चावल', grp: 'carbs', col: '#F59E0B' },
+      { id: 'dal', ico: '🥣', en: 'Dal / Paneer', hi: 'दाल / पनीर', grp: 'protein', col: '#EF4444' },
+      { id: 'palak', ico: '🥬', en: 'Palak & Fruit', hi: 'पालक व फल', grp: 'vit', col: '#10B981' },
+      { id: 'ghee', ico: '🥜', en: 'Ghee / Nuts', hi: 'घी / मूंगफली', grp: 'fat', col: '#8B5CF6' }
+    ];
+    var on = { roti: true, dal: true, palak: false, ghee: false };
+    var row = h('div', { class: 'seg', style: 'margin-bottom:10px' });
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(row); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      row.innerHTML = ''; viz.innerHTML = ''; steps.innerHTML = '';
+      items.forEach(function (it) {
+        row.appendChild(h('button', { class: 'chip' + (on[it.id] ? ' on' : ''), type: 'button', onclick: function () { on[it.id] = !on[it.id]; draw(); } }, it.ico + ' ' + T(it.en, it.hi)));
+      });
+      var count = items.filter(function (it) { return on[it.id]; }).length;
+      var svg = s('svg', { viewBox: '0 0 360 130', class: 'cd-svg', role: 'img', 'aria-label': 'Balanced Indian Thali' });
+      // Steel thali circle
+      svg.appendChild(s('circle', { cx: 180, cy: 65, r: 56, fill: '#E2E8F0', stroke: '#94A3B8', 'stroke-width': 4 }));
+      svg.appendChild(s('circle', { cx: 180, cy: 65, r: 48, fill: '#F8FAFC' }));
+      var pos = { roti: [152, 80], dal: [204, 48], palak: [156, 48], ghee: [208, 82] };
+      items.forEach(function (it) {
+        if (!on[it.id]) return;
+        var p = pos[it.id];
+        svg.appendChild(s('circle', { cx: p[0], cy: p[1], r: 18, fill: it.col, opacity: 0.22, stroke: it.col, 'stroke-width': 2 }));
+        svg.appendChild(s('text', { x: p[0], y: p[1] + 6, 'text-anchor': 'middle', 'font-size': 18 }, it.ico));
+      });
+      viz.appendChild(svg);
+      var msg = count === 4 ? T('🌟 Perfect Balanced Indian Thali! Energy + Muscles + Immunity + Brain Fuel!', '🌟 एकदम संतुलित भारतीय थाली! ऊर्जा + मांसपेशियाँ + सुरक्षा + दिमाग़ की शक्ति!')
+        : T('Selected ' + count + ' of 4 nutrient groups — tap the missing foods above to balance your thali!', '4 में से ' + count + ' पोषक समूह चुने — संतुलित थाली के लिए बाकी भोजन चुनें!');
+      steps.appendChild(h('div', { class: 'cd-step' + (count === 4 ? ' ans' : '') }, msg));
+    }
+    draw();
+  };
+
+  /* 6. Magnets, Poles & Attraction (Class 4-6) */
+  LAB['magnets-poles'] = function (box) {
+    var flip = false;
+    var objs = [
+      { ico: '🔩', en: 'Iron Nail', hi: 'लोहे की कील', mag: true },
+      { ico: '✏️', en: 'Wood Pencil', hi: 'लकड़ी पेंसिल', mag: false },
+      { ico: '🥄', en: 'Steel Spoon', hi: 'स्टील चम्मच', mag: true },
+      { ico: '🪙', en: 'Copper Coin', hi: 'ताँबे का सिक्का', mag: false }
+    ];
+    var pick = 0;
+    var topRow = h('div', { class: 'seg', style: 'margin-bottom:10px' });
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(topRow); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      topRow.innerHTML = ''; viz.innerHTML = ''; steps.innerHTML = '';
+      topRow.appendChild(h('button', { class: 'chip on', type: 'button', onclick: function () { flip = !flip; draw(); } },
+        flip ? T('🧲 Poles: N ↔ N (Like — REPEL!)', '🧲 ध्रुव: N ↔ N (समान — प्रतिकर्षण!)') : T('🧲 Poles: S ↔ N (Opposite — ATTRACT!)', '🧲 ध्रुव: S ↔ N (विपरीत — आकर्षण!)')));
+      objs.forEach(function (o, i) {
+        topRow.appendChild(h('button', { class: 'chip' + (pick === i ? ' on' : ''), type: 'button', onclick: function () { pick = i; draw(); } }, o.ico + ' ' + T(o.en, o.hi)));
+      });
+      var svg = s('svg', { viewBox: '0 0 360 110', class: 'cd-svg', role: 'img', 'aria-label': 'Bar magnets' });
+      var gap = flip ? 46 : 6;
+      var x1 = 180 - gap / 2 - 92, x2 = 180 + gap / 2;
+      // Magnet 1: N left, S right
+      svg.appendChild(s('rect', { x: x1, y: 34, width: 46, height: 36, rx: 4, fill: '#EF4444' }));
+      svg.appendChild(s('rect', { x: x1 + 46, y: 34, width: 46, height: 36, rx: 4, fill: '#2563EB' }));
+      svg.appendChild(s('text', { x: x1 + 23, y: 57, 'text-anchor': 'middle', fill: '#fff', 'font-size': 14, 'font-weight': 900 }, 'N'));
+      svg.appendChild(s('text', { x: x1 + 69, y: 57, 'text-anchor': 'middle', fill: '#fff', 'font-size': 14, 'font-weight': 900 }, 'S'));
+      // Magnet 2
+      var lCol = flip ? '#2563EB' : '#EF4444', rCol = flip ? '#EF4444' : '#2563EB';
+      svg.appendChild(s('rect', { x: x2, y: 34, width: 46, height: 36, rx: 4, fill: lCol }));
+      svg.appendChild(s('rect', { x: x2 + 46, y: 34, width: 46, height: 36, rx: 4, fill: rCol }));
+      svg.appendChild(s('text', { x: x2 + 23, y: 57, 'text-anchor': 'middle', fill: '#fff', 'font-size': 14, 'font-weight': 900 }, flip ? 'S' : 'N'));
+      svg.appendChild(s('text', { x: x2 + 69, y: 57, 'text-anchor': 'middle', fill: '#fff', 'font-size': 14, 'font-weight': 900 }, flip ? 'N' : 'S'));
+      svg.appendChild(s('text', { x: 180, y: 96, 'text-anchor': 'middle', fill: flip ? '#DC2626' : '#059669', 'font-size': 12, 'font-weight': 900 },
+        flip ? T('⬅ PUSHING APART (S faces S — Repel!) ➡', '⬅ दूर धकेल रहे हैं (S के सामने S — प्रतिकर्षण!) ➡')
+             : T('➡ SNAP TOGETHER (S faces N — Attract!) ⬅', '➡ चिपक रहे हैं (S के सामने N — आकर्षण!) ⬅')));
+      viz.appendChild(svg);
+      var ob = objs[pick];
+      steps.appendChild(h('div', { class: 'cd-step ans' }, ob.ico + ' ' + T(ob.en, ob.hi) + ': ' + (ob.mag
+        ? T('MAGNETIC — sticks strongly to a magnet!', 'चुंबकीय — चुंबक से कसकर चिपकता है!')
+        : T('NON-MAGNETIC — magnet cannot pull it.', 'अचुंबकीय — चुंबक इसे नहीं खींचता।'))));
+    }
+    draw();
+  };
+
+  /* 7. Simple Machines & Levers (Class 5) */
+  LAB['simple-machines'] = function (box) {
+    var ful = 30; // % from left (load at left, effort at right)
+    var load = 60;
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider(T('Fulcrum Position (closer to rock = easier!)', 'आलंब की स्थिति (पत्थर के पास = आसान!)'), 20, 70, ful, 5, '%', function (v) { ful = v; draw(); }));
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      viz.innerHTML = ''; steps.innerHTML = '';
+      var fx = 40 + (ful / 100) * 280;
+      var loadArm = ful, effArm = 100 - ful;
+      var effNeeded = (load * loadArm) / effArm;
+      var svg = s('svg', { viewBox: '0 0 360 120', class: 'cd-svg', role: 'img', 'aria-label': 'Lever simulator' });
+      // Ground
+      svg.appendChild(s('line', { x1: 20, y1: 102, x2: 340, y2: 102, stroke: '#94A3B8', 'stroke-width': 3 }));
+      // Fulcrum triangle
+      svg.appendChild(s('polygon', { points: (fx - 14) + ',102 ' + fx + ',74 ' + (fx + 14) + ',102', fill: '#F59E0B' }));
+      // Lever beam
+      svg.appendChild(s('line', { x1: 40, y1: 72, x2: 320, y2: 72, stroke: '#0F172A', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+      // Heavy Rock on left
+      svg.appendChild(s('circle', { cx: 56, cy: 52, r: 19, fill: '#64748B' }));
+      svg.appendChild(s('text', { x: 56, y: 56, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 900 }, load + 'N'));
+      // Effort arrow on right
+      svg.appendChild(s('line', { x1: 308, y1: 34, x2: 308, y2: 64, stroke: '#10B981', 'stroke-width': 4 }));
+      svg.appendChild(s('polygon', { points: '300,58 308,70 316,58', fill: '#10B981' }));
+      svg.appendChild(s('text', { x: 308, y: 26, 'text-anchor': 'middle', fill: '#059669', 'font-size': 12, 'font-weight': 900 }, effNeeded.toFixed(0) + 'N'));
+      viz.appendChild(svg);
+      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Push needed to lift 60 N rock: ', '60 N पत्थर उठाने का बल: ') + effNeeded.toFixed(1) + ' N  (' + T('Advantage: ', 'यांत्रिक लाभ: ') + (effArm / loadArm).toFixed(1) + '×)'));
+    }
+    draw();
+  };
+
+  /* 8. Solar System Explorer (Class 5-6) */
+  LAB['solar-system'] = function (box) {
+    var planets = [
+      { n: 'Mercury', hi: 'बुध', col: '#94A3B8', r: 7, fact: { en: 'Smallest & fastest planet — 1 year is just 88 Earth days!', hi: 'सबसे छोटा और तेज़ ग्रह — 1 साल सिर्फ़ 88 दिन का!' } },
+      { n: 'Venus', hi: 'शुक्र', col: '#F59E0B', r: 10, fact: { en: 'Hottest planet (~465°C) due to thick CO₂ clouds!', hi: 'घने CO₂ बादलों के कारण सबसे गर्म ग्रह (~465°C)!' } },
+      { n: 'Earth', hi: 'पृथ्वी', col: '#0EA5E9', r: 11, fact: { en: 'Our blue home — liquid water, oxygen & 1 Moon!', hi: 'हमारा नीला घर — तरल पानी, ऑक्सीजन और 1 चाँद!' } },
+      { n: 'Mars', hi: 'मंगल', col: '#EF4444', r: 9, fact: { en: 'The Red Planet! ISRO Mangalyaan orbited Mars in 2014.', hi: 'लाल ग्रह! ISRO का मंगलयान 2014 में यहाँ पहुँचा।' } },
+      { n: 'Jupiter', hi: 'बृहस्पति', col: '#D97706', r: 18, fact: { en: 'Giant of the Solar System — over 1,300 Earths fit inside!', hi: 'सौरमंडल का सबसे बड़ा ग्रह — 1,300 से अधिक पृथ्वी समा सकती हैं!' } },
+      { n: 'Saturn', hi: 'शनि', col: '#EAB308', r: 15, ring: true, fact: { en: 'Famous for its bright icy rings — lighter than water!', hi: 'चमकदार बर्फीले छल्लों के लिए प्रसिद्ध!' } },
+      { n: 'Uranus', hi: 'अरुण', col: '#38BDF8', r: 12, fact: { en: 'Ice giant that rolls sideways on its tilted axis!', hi: 'बर्फीला ग्रह जो झुकी धुरी पर लुढ़कता है!' } },
+      { n: 'Neptune', hi: 'वरुण', col: '#2563EB', r: 12, fact: { en: 'Farthest windy blue ice giant — 1 year = 165 Earth years!', hi: 'सबसे दूर का नीला बर्फीला ग्रह — 1 साल = 165 पृथ्वी वर्ष!' } }
+    ];
+    var pick = 2;
+    var row = h('div', { class: 'seg', style: 'margin-bottom:10px' });
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(row); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      row.innerHTML = ''; viz.innerHTML = ''; steps.innerHTML = '';
+      planets.forEach(function (p, i) {
+        row.appendChild(h('button', { class: 'chip' + (pick === i ? ' on' : ''), type: 'button', onclick: function () { pick = i; draw(); } }, T(p.n, p.hi)));
+      });
+      var svg = s('svg', { viewBox: '0 0 360 120', class: 'cd-svg', role: 'img', 'aria-label': 'Solar System' });
+      svg.appendChild(s('rect', { x: 0, y: 0, width: 360, height: 120, rx: 14, fill: '#090D16' }));
+      // Sun edge on left
+      svg.appendChild(s('circle', { cx: 10, cy: 60, r: 34, fill: '#FACC15' }));
+      var xs = [64, 94, 126, 158, 198, 246, 290, 330];
+      planets.forEach(function (p, i) {
+        var cx = xs[i], cy = 60;
+        if (pick === i) svg.appendChild(s('circle', { cx: cx, cy: cy, r: p.r + 6, fill: 'none', stroke: '#38BDF8', 'stroke-width': 2 }));
+        if (p.ring) svg.appendChild(s('ellipse', { cx: cx, cy: cy, rx: p.r + 9, ry: 5, fill: 'none', stroke: '#FDE047', 'stroke-width': 2.5 }));
+        svg.appendChild(s('circle', { cx: cx, cy: cy, r: p.r, fill: p.col }));
+      });
+      var sel = planets[pick];
+      svg.appendChild(s('text', { x: 180, y: 108, 'text-anchor': 'middle', fill: '#E2E8F0', 'font-size': 12, 'font-weight': 900 }, '#' + (pick + 1) + '  ' + T(sel.n, sel.hi)));
+      viz.appendChild(svg);
+      steps.appendChild(h('div', { class: 'cd-step ans' }, '🪐 ' + T(sel.n, sel.hi) + ': ' + L(sel.fact)));
+    }
+    draw();
+  };
+
+  /* 9. States of Matter & Temperature (Class 6-9) */
   LAB['states-of-matter'] = function (box) {
     var temp = 25;
     var ctrls = h('div', { class: 'cd-ctrls' });
@@ -72,7 +445,7 @@
     draw();
   };
 
-  /* 2. Light & Laws of Reflection */
+  /* 10. Light & Laws of Reflection — Realistic Silvered Mirror, Semicircular Protractor & Laser Torch */
   LAB['light-reflection'] = function (box) {
     var ang = 40;
     var ctrls = h('div', { class: 'cd-ctrls' });
@@ -82,20 +455,32 @@
 
     function draw() {
       viz.innerHTML = ''; steps.innerHTML = '';
-      var rad = ang * Math.PI / 180, len = 104, cx = 180, cy = 118;
+      var rad = ang * Math.PI / 180, len = 112, cx = 190, cy = 136;
       var x1 = cx - Math.sin(rad) * len, y1 = cy - Math.cos(rad) * len;
       var x2 = cx + Math.sin(rad) * len, y2 = cy - Math.cos(rad) * len;
-      var svg = s('svg', { viewBox: '0 0 360 142', class: 'cd-svg', role: 'img', 'aria-label': 'Reflection ' + ang + ' deg' });
-      // Mirror surface
-      svg.appendChild(s('rect', { x: 40, y: cy, width: 280, height: 10, rx: 3, fill: '#94A3B8' }));
+      var svg = s('svg', { viewBox: '0 0 380 166', class: 'cd-svg', role: 'img', 'aria-label': 'Reflection ' + ang + ' deg' });
+      // Semicircular Protractor
+      svg.appendChild(s('path', { d: 'M98 ' + cy + ' A92 92 0 0 1 282 ' + cy + ' Z', fill: 'rgba(14,165,233,0.07)', stroke: '#94A3B8', 'stroke-width': 1.5 }));
+      for (var d = 15; d <= 75; d += 15) {
+        var dr = d * Math.PI / 180;
+        svg.appendChild(s('line', { x1: (cx - Math.sin(dr) * 84).toFixed(1), y1: (cy - Math.cos(dr) * 84).toFixed(1), x2: (cx - Math.sin(dr) * 92).toFixed(1), y2: (cy - Math.cos(dr) * 92).toFixed(1), stroke: '#94A3B8', 'stroke-width': 1.5 }));
+        svg.appendChild(s('line', { x1: (cx + Math.sin(dr) * 84).toFixed(1), y1: (cy - Math.cos(dr) * 84).toFixed(1), x2: (cx + Math.sin(dr) * 92).toFixed(1), y2: (cy - Math.cos(dr) * 92).toFixed(1), stroke: '#94A3B8', 'stroke-width': 1.5 }));
+      }
+      // Silvered mirror + hatched backing
+      svg.appendChild(s('rect', { x: 40, y: cy, width: 300, height: 8, fill: '#CBD5E1', stroke: '#475569', 'stroke-width': 1.5 }));
+      for (var hx = 48; hx <= 332; hx += 14) {
+        svg.appendChild(s('line', { x1: hx, y1: cy + 8, x2: hx - 8, y2: cy + 18, stroke: '#64748B', 'stroke-width': 1.5 }));
+      }
       // Normal line
-      svg.appendChild(s('line', { x1: cx, y1: 14, x2: cx, y2: cy, stroke: 'currentColor', 'stroke-width': 2, 'stroke-dasharray': '5 4', opacity: 0.55 }));
-      // Incident & reflected rays
-      svg.appendChild(s('line', { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: cx, y2: cy, stroke: '#F59E0B', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
-      svg.appendChild(s('line', { x1: cx, y1: cy, x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: '#0EA5E9', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
-      svg.appendChild(s('text', { x: cx - 34, y: cy - 36, fill: '#D97706', 'font-size': 12, 'font-weight': 900 }, '∠i=' + ang + '°'));
-      svg.appendChild(s('text', { x: cx + 10, y: cy - 36, fill: '#0284C7', 'font-size': 12, 'font-weight': 900 }, '∠r=' + ang + '°'));
-      svg.appendChild(s('text', { x: cx + 5, y: 22, fill: 'currentColor', 'font-size': 10, 'font-weight': 800, opacity: 0.7 }, T('Normal (90°)', 'अभिलंब (90°)')));
+      svg.appendChild(s('line', { x1: cx, y1: 18, x2: cx, y2: cy, stroke: 'currentColor', 'stroke-width': 2, 'stroke-dasharray': '5 4', opacity: 0.55 }));
+      // Incident & reflected laser beams + torch head
+      svg.appendChild(s('line', { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: cx, y2: cy, stroke: '#F59E0B', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      svg.appendChild(s('circle', { cx: x1.toFixed(1), cy: y1.toFixed(1), r: 8, fill: '#334155', stroke: '#F59E0B', 'stroke-width': 2.5 }));
+      svg.appendChild(s('line', { x1: cx, y1: cy, x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: '#0EA5E9', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      svg.appendChild(s('circle', { cx: cx, cy: cy, r: 4.5, fill: '#FACC15' }));
+      svg.appendChild(s('text', { x: cx - 44, y: cy - 42, fill: '#D97706', 'font-size': 12, 'font-weight': 900 }, '∠i=' + ang + '°'));
+      svg.appendChild(s('text', { x: cx + 10, y: cy - 42, fill: '#0284C7', 'font-size': 12, 'font-weight': 900 }, '∠r=' + ang + '°'));
+      svg.appendChild(s('text', { x: cx + 6, y: 24, fill: 'currentColor', 'font-size': 10, 'font-weight': 800, opacity: 0.75 }, T('Normal (90°)', 'अभिलंब (90°)')));
       viz.appendChild(svg);
       steps.appendChild(h('div', { class: 'cd-step' }, T('Angle with mirror surface = 90° − ' + ang + '° = ' + (90 - ang) + '°', 'दर्पण की सतह से कोण = 90° − ' + ang + '° = ' + (90 - ang) + '°')));
       steps.appendChild(h('div', { class: 'cd-step ans' }, '∠i = ' + ang + '°   =   ∠r = ' + ang + '°   (' + T('Total bend = ', 'कुल कोण = ') + (2 * ang) + '°)'));
@@ -103,7 +488,7 @@
     draw();
   };
 
-  /* 3. Electric Circuits & Ohm's Law */
+  /* 11. Electric Circuits & Ohm's Law — Realistic Battery, Filament Bulb, Hinged Knife Switch & Live Analog Ammeter Dial */
   LAB['electric-circuits'] = function (box) {
     var st = { v: 12, r: 4, on: true };
     var swBtn = h('button', { class: 'chip on', type: 'button', style: 'margin-bottom:10px', onclick: function () {
@@ -113,7 +498,7 @@
     } }, T('🔌 Switch: CLOSED (ON)', '🔌 स्विच: बंद (चालू)'));
     var ctrls = h('div', { class: 'cd-ctrls' });
     ctrls.appendChild(slider(T('Battery Voltage (V)', 'बैटरी वोल्टेज (V)'), 3, 24, st.v, 3, 'V', function (v) { st.v = v; draw(); }));
-    ctrls.appendChild(slider(T('Resistance (R)', 'प्रतिरोध (R)'), 2, 12, st.r, 1, 'Ω', function (v) { st.r = v; draw(); }));
+    ctrls.appendChild(slider(T('Bulb Resistance (R)', 'प्रतिरोध (R)'), 2, 12, st.r, 1, 'Ω', function (v) { st.r = v; draw(); }));
     var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
     box.appendChild(swBtn); box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
 
@@ -121,29 +506,44 @@
       viz.innerHTML = ''; steps.innerHTML = '';
       var cur = st.on ? (st.v / st.r) : 0;
       var glow = Math.min(1, cur / 4);
-      var svg = s('svg', { viewBox: '0 0 360 124', class: 'cd-svg', role: 'img', 'aria-label': 'Electric circuit' });
-      // Circuit loop
-      svg.appendChild(s('rect', { x: 64, y: 24, width: 232, height: 76, rx: 14, fill: 'none', stroke: st.on ? '#0EA5E9' : '#94A3B8', 'stroke-width': 3.5 }));
-      // Battery on left
-      svg.appendChild(s('rect', { x: 46, y: 44, width: 36, height: 36, rx: 8, fill: '#2563EB' }));
-      svg.appendChild(s('text', { x: 64, y: 67, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12, 'font-weight': 900 }, st.v + 'V'));
-      // Bulb on right
-      if (st.on) svg.appendChild(s('circle', { cx: 296, cy: 62, r: 22 + glow * 12, fill: '#FACC15', opacity: (0.18 + glow * 0.45).toFixed(2) }));
-      svg.appendChild(s('circle', { cx: 296, cy: 62, r: 17, fill: st.on ? '#FDE047' : '#CBD5E1', stroke: '#D97706', 'stroke-width': 2 }));
-      svg.appendChild(s('text', { x: 296, y: 67, 'text-anchor': 'middle', fill: '#78350F', 'font-size': 11, 'font-weight': 900 }, st.r + 'Ω'));
-      // Switch gap at bottom
-      if (!st.on) {
-        svg.appendChild(s('rect', { x: 158, y: 92, width: 44, height: 16, fill: 'var(--bg, #fff)' }));
-        svg.appendChild(s('line', { x1: 160, y1: 100, x2: 196, y2: 84, stroke: '#EF4444', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+      var svg = s('svg', { viewBox: '0 0 380 156', class: 'cd-svg', role: 'img', 'aria-label': 'Interactive electric circuit with ammeter' });
+      // Copper loop wire
+      svg.appendChild(s('rect', { x: 64, y: 34, width: 252, height: 90, rx: 14, fill: 'none', stroke: st.on ? '#D97706' : '#94A3B8', 'stroke-width': 4 }));
+      // Electron flow beads when closed
+      if (st.on) {
+        [[115,34],[265,34],[115,124],[265,124]].forEach(function (e) {
+          svg.appendChild(s('circle', { cx: e[0], cy: e[1], r: 4, fill: '#38BDF8', stroke: '#0284C7', 'stroke-width': 1 }));
+        });
       }
+      // Realistic Battery Cell on left
+      svg.appendChild(s('rect', { x: 46, y: 54, width: 36, height: 48, rx: 6, fill: '#1E293B', stroke: '#0F172A', 'stroke-width': 2 }));
+      svg.appendChild(s('rect', { x: 56, y: 48, width: 16, height: 6, rx: 2, fill: '#F59E0B' }));
+      svg.appendChild(s('text', { x: 64, y: 74, 'text-anchor': 'middle', fill: '#FACC15', 'font-size': 11, 'font-weight': 900 }, '+' + st.v + 'V'));
+      svg.appendChild(s('text', { x: 64, y: 94, 'text-anchor': 'middle', fill: '#94A3B8', 'font-size': 10, 'font-weight': 900 }, '−'));
+      // Analog Ammeter Gauge at top center
+      svg.appendChild(s('circle', { cx: 190, cy: 34, r: 24, fill: '#F8FAFC', stroke: '#0D9488', 'stroke-width': 3 }));
+      var needleAng = (-140 + Math.min(1, cur / 6) * 100) * Math.PI / 180;
+      svg.appendChild(s('line', { x1: 190, y1: 42, x2: (190 + Math.cos(needleAng) * 16).toFixed(1), y2: (42 + Math.sin(needleAng) * 16).toFixed(1), stroke: '#EF4444', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+      svg.appendChild(s('text', { x: 190, y: 53, 'text-anchor': 'middle', fill: '#0F172A', 'font-size': 8.5, 'font-weight': 900 }, cur.toFixed(1) + 'A'));
+      // Realistic Glass Bulb + Filament on right
+      if (st.on) svg.appendChild(s('circle', { cx: 316, cy: 76, r: 24 + glow * 16, fill: '#FACC15', opacity: (0.2 + glow * 0.5).toFixed(2) }));
+      svg.appendChild(s('circle', { cx: 316, cy: 74, r: 20, fill: st.on ? '#FEF08A' : '#E2E8F0', stroke: '#D97706', 'stroke-width': 2 }));
+      svg.appendChild(s('path', { d: 'M309 84 L312 72 L316 78 L320 72 L323 84', fill: 'none', stroke: st.on ? '#EA580C' : '#64748B', 'stroke-width': 2 }));
+      svg.appendChild(s('rect', { x: 306, y: 92, width: 20, height: 10, rx: 3, fill: '#64748B' }));
+      svg.appendChild(s('text', { x: 316, y: 118, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 10, 'font-weight': 900 }, st.r + 'Ω'));
+      // Hinged Knife Switch at bottom
+      svg.appendChild(s('rect', { x: 164, y: 116, width: 52, height: 16, fill: 'var(--bg, #fff)' }));
+      svg.appendChild(s('circle', { cx: 168, cy: 124, r: 4, fill: '#334155' }));
+      svg.appendChild(s('circle', { cx: 212, cy: 124, r: 4, fill: '#334155' }));
+      svg.appendChild(s('line', { x1: 168, y1: 124, x2: st.on ? 212 : 206, y2: st.on ? 124 : 104, stroke: st.on ? '#10B981' : '#EF4444', 'stroke-width': 4, 'stroke-linecap': 'round' }));
       viz.appendChild(svg);
-      steps.appendChild(h('div', { class: 'cd-step' }, st.on ? ('I = V / R = ' + st.v + 'V / ' + st.r + 'Ω') : T('Circuit is OPEN — current cannot complete the loop!', 'परिपथ खुला है — धारा पूरा चक्कर नहीं लगा सकती!')));
-      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Current I = ', 'विद्युत धारा I = ') + cur.toFixed(2) + ' A   ·   ' + T('Power P = ', 'शक्ति P = ') + (st.v * cur).toFixed(1) + ' W'));
+      steps.appendChild(h('div', { class: 'cd-step' }, st.on ? ('I = V / R = ' + st.v + 'V / ' + st.r + 'Ω') : T('Switch is OPEN — air gap breaks the circuit!', 'स्विच खुला है — हवा का अंतराल धारा रोक देता है!')));
+      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Ammeter Reading I = ', 'एमीटर पाठ्यांक I = ') + cur.toFixed(2) + ' A   ·   ' + T('Bulb Power P = ', 'बल्ब शक्ति P = ') + (st.v * cur).toFixed(1) + ' W'));
     }
     draw();
   };
 
-  /* 4. Photosynthesis */
+  /* 12. Photosynthesis */
   LAB.photosynthesis = function (box) {
     var st = { sun: 70, water: 70 };
     var ctrls = h('div', { class: 'cd-ctrls' });
@@ -156,339 +556,502 @@
       viz.innerHTML = ''; steps.innerHTML = '';
       var rate = Math.round(Math.min(st.sun, st.water));
       var svg = s('svg', { viewBox: '0 0 360 120', class: 'cd-svg', role: 'img', 'aria-label': 'Photosynthesis leaf' });
-      // Sun
       svg.appendChild(s('circle', { cx: 64, cy: 34, r: 14 + st.sun * 0.1, fill: '#FACC15', opacity: (0.25 + st.sun * 0.0075).toFixed(2) }));
-      // Leaf
-      svg.appendChild(s('path', { d: 'M126 88 C130 34 218 26 244 62 C214 98 158 102 126 88 Z', fill: rate > 20 ? '#10B981' : '#84CC16', stroke: '#047857', 'stroke-width': 2.5 }));
-      svg.appendChild(s('line', { x1: 126, y1: 88, x2: 230, y2: 64, stroke: '#D1FAE5', 'stroke-width': 2 }));
-      // Oxygen bubbles proportional to rate
-      var bubbles = Math.floor(rate / 20);
-      for (var i = 0; i < bubbles; i++) {
-        svg.appendChild(s('circle', { cx: 266 + (i % 2) * 20, cy: 84 - i * 14, r: 6.5, fill: '#38BDF8', opacity: 0.85 }));
+      svg.appendChild(s('ellipse', { cx: 180, cy: 68, rx: 68, ry: 28, fill: rate > 15 ? '#10B981' : '#94A3B8' }));
+      svg.appendChild(s('line', { x1: 112, y1: 68, x2: 248, y2: 68, stroke: '#065F46', 'stroke-width': 2.5 }));
+      var nBub = Math.round(rate / 18);
+      for (var i = 0; i < nBub; i++) {
+        svg.appendChild(s('circle', { cx: 266 + (i % 3) * 24, cy: 86 - i * 13, r: 7, fill: '#38BDF8', opacity: 0.85 }));
+        svg.appendChild(s('text', { x: 266 + (i % 3) * 24, y: 89 - i * 13, 'text-anchor': 'middle', fill: '#fff', 'font-size': 7, 'font-weight': 900 }, 'O₂'));
       }
-      if (bubbles) svg.appendChild(s('text', { x: 298, y: 42, fill: '#0284C7', 'font-size': 12, 'font-weight': 900 }, 'O₂ ↑'));
+      svg.appendChild(s('text', { x: 180, y: 112, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 11, 'font-weight': 800 }, '6CO₂ + 6H₂O  +  ☀️  →  C₆H₁₂O₆ + 6O₂'));
       viz.appendChild(svg);
-      steps.appendChild(h('div', { class: 'cd-step' }, '6CO₂ + 6H₂O + ' + T('Sunlight', 'धूप') + ' → C₆H₁₂O₆ + 6O₂'));
-      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Food & O₂ production rate: ', 'भोजन व ऑक्सीजन दर: ') + rate + '%' + (rate === 0 ? T(' (Needs BOTH sunlight & water!)', ' (धूप और पानी दोनों चाहिए!)') : '')));
+      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Oxygen & Glucose Output: ', 'ऑक्सीजन और ग्लूकोज़ उत्पादन: ') + rate + '%'));
     }
     draw();
   };
 
-  /* 5. Acids, Bases & pH Scale */
+  /* 13. Acids, Bases & pH Scale — Realistic Glass Lab Beaker, Dipped Litmus Strip & Indian Kitchen Samples */
   LAB['acids-bases-ph'] = function (box) {
     var ph = 7;
-    var ctrls = h('div', { class: 'cd-ctrls' });
-    ctrls.appendChild(slider('pH', 0, 14, ph, 1, '', function (v) { ph = v; draw(); }));
-    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
-    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
-    var COLS = ['#DC2626','#EF4444','#F97316','#FB923C','#FACC15','#A3E635','#4ADE80','#10B981','#14B8A6','#06B6D4','#0EA5E9','#3B82F6','#6366F1','#7C3AED','#581C87'];
-    var EX = [
-      T('Battery Acid','बैटरी अम्ल'), T('Stomach Acid (HCl)','पेट का अम्ल'), T('Lemon Juice (नींबू)','नींबू का रस'),
-      T('Vinegar (सिरका)','सिरका'), T('Tomato Juice','टमाटर का रस'), T('Black Coffee','काली कॉफ़ी'),
-      T('Milk (दूध)','दूध'), T('Pure Water (शुद्ध जल)','शुद्ध जल'), T('Sea Water','समुद्री जल'),
-      T('Baking Soda','बेकिंग सोडा'), T('Milk of Magnesia (Antacid)','एंटासिड'), T('Ammonia Cleaner','अमोनिया'),
-      T('Soapy Water (साबुन)','साबुन का पानी'), T('Bleach','ब्लीच'), T('Drain Cleaner (NaOH)','कॉस्टिक सोडा (NaOH)')
+    var samples = [
+      { n: '🍋 Nimbu', p: 2 }, { n: '🥣 Curd', p: 4 }, { n: '🥛 Milk', p: 6 },
+      { n: '💧 Water', p: 7 }, { n: '🧁 Baking Soda', p: 9 }, { n: '🧼 Soap', p: 12 }
     ];
+    var sRow = h('div', { class: 'seg', style: 'margin-bottom:8px' });
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    var pSlider = slider(T('pH Value', 'pH मान'), 1, 14, ph, 1, '', function (v) { ph = v; draw(); });
+    ctrls.appendChild(pSlider);
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(sRow); box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
 
     function draw() {
-      viz.innerHTML = ''; steps.innerHTML = '';
-      var svg = s('svg', { viewBox: '0 0 360 76', class: 'cd-svg', role: 'img', 'aria-label': 'pH ' + ph });
-      for (var i = 0; i <= 14; i++) {
-        var sel = i === ph;
-        svg.appendChild(s('rect', { x: 10 + i * 22.8, y: sel ? 8 : 18, width: 20.5, height: sel ? 48 : 34, rx: 4, fill: COLS[i], stroke: sel ? '#0F172A' : 'none', 'stroke-width': 2 }));
-        svg.appendChild(s('text', { x: 20 + i * 22.8, y: 68, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 9.5, 'font-weight': sel ? 900 : 600 }, String(i)));
+      sRow.innerHTML = ''; viz.innerHTML = ''; steps.innerHTML = '';
+      samples.forEach(function (sp) {
+        sRow.appendChild(h('button', { class: 'chip' + (ph === sp.p ? ' on' : ''), type: 'button', onclick: function () {
+          ph = sp.p;
+          var inp = pSlider.querySelector('input'), valEl = pSlider.querySelector('.cd-val');
+          if (inp) inp.value = String(ph); if (valEl) valEl.textContent = String(ph);
+          draw();
+        } }, sp.n));
+      });
+      var cols = ['#DC2626','#EF4444','#F97316','#FB923C','#FACC15','#A3E635','#22C55E','#14B8A6','#0EA5E9','#3B82F6','#6366F1','#8B5CF6','#7C3AED','#6D28D9'];
+      var col = cols[ph - 1];
+      var svg = s('svg', { viewBox: '0 0 380 154', class: 'cd-svg', role: 'img', 'aria-label': 'pH beaker ' + ph });
+      // Glass Lab Beaker on left
+      svg.appendChild(s('rect', { x: 36, y: 66, width: 78, height: 64, rx: 6, fill: col, opacity: 0.72 }));
+      svg.appendChild(s('path', { d: 'M32 32 L32 126 Q32 134 40 134 L110 134 Q118 134 118 126 L118 32', fill: 'none', stroke: '#475569', 'stroke-width': 3.5 }));
+      // Dipped Litmus Paper Strip
+      svg.appendChild(s('rect', { x: 68, y: 18, width: 14, height: 52, rx: 2, fill: '#F8FAFC', stroke: '#94A3B8', 'stroke-width': 1.2 }));
+      svg.appendChild(s('rect', { x: 68, y: 66, width: 14, height: 34, rx: 2, fill: ph < 7 ? '#DC2626' : ph > 7 ? '#2563EB' : '#A855F7' }));
+      svg.appendChild(s('text', { x: 75, y: 148, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 10, 'font-weight': 900 }, T('Litmus + Beaker', 'लिटमस + बीकर')));
+      // 1-14 pH bar on right
+      for (var i = 0; i < 14; i++) {
+        svg.appendChild(s('rect', { x: 142 + i * 16, y: 40, width: 14, height: 32, rx: 3, fill: cols[i], stroke: (i + 1 === ph) ? '#0F172A' : 'none', 'stroke-width': 2.5 }));
+        svg.appendChild(s('text', { x: 149 + i * 16, y: 60, 'text-anchor': 'middle', fill: '#fff', 'font-size': 8.5, 'font-weight': 900 }, String(i + 1)));
       }
+      var mx = 149 + (ph - 1) * 16;
+      svg.appendChild(s('polygon', { points: mx + ',76 ' + (mx - 6) + ',88 ' + (mx + 6) + ',88', fill: col }));
+      svg.appendChild(s('text', { x: 254, y: 112, 'text-anchor': 'middle', fill: 'currentColor', 'font-size': 13, 'font-weight': 900 }, 'pH ' + ph + '  ·  ' + (ph < 7 ? T('ACID', 'अम्ल') : ph === 7 ? T('NEUTRAL', 'उदासीन') : T('BASE', 'क्षारक'))));
       viz.appendChild(svg);
-      var kind = ph < 7 ? T('ACIDIC (Turns blue litmus RED)', 'अम्लीय (नीले लिटमस को लाल करता है)') : ph === 7 ? T('NEUTRAL (No litmus change)', 'उदासीन (लिटमस में कोई बदलाव नहीं)') : T('BASIC / ALKALINE (Turns red litmus BLUE)', 'क्षारीय (लाल लिटमस को नीला करता है)');
-      steps.appendChild(h('div', { class: 'cd-step' }, 'pH ' + ph + '  ·  ' + kind));
-      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Everyday example: ', 'रोज़मर्रा का उदाहरण: ') + EX[ph]));
+      var lit = ph < 7 ? T('ACIDIC — Blue litmus dips RED! (Rich in H⁺ ions)', 'अम्लीय — नीला लिटमस लाल हो जाता है! (H⁺ आयन)')
+        : ph === 7 ? T('NEUTRAL — Pure water, balanced H⁺ & OH⁻ ions', 'उदासीन — शुद्ध पानी, संतुलित H⁺ और OH⁻ आयन')
+        : T('BASIC (Alkaline) — Red litmus dips BLUE! (Rich in OH⁻ ions)', 'क्षारीय — लाल लिटमस नीला हो जाता है! (OH⁻ आयन)');
+      steps.appendChild(h('div', { class: 'cd-step ans' }, lit));
     }
     draw();
   };
 
-  /* 6. Force, Mass & Newton's 2nd Law */
+  /* 14. Force, Friction & Motion — Switchable Real Surfaces (Ice, Wood, Rough Road) + Wheeled Trolley + Speedometer */
   LAB['force-motion'] = function (box) {
-    var st = { f: 20, m: 4 };
-    var ctrls = h('div', { class: 'cd-ctrls' });
-    ctrls.appendChild(slider(T('Push Force (F)', 'बल (F)'), 5, 60, st.f, 5, 'N', function (v) { st.f = v; draw(); }));
-    ctrls.appendChild(slider(T('Box Mass (m)', 'द्रव्यमान (m)'), 1, 15, st.m, 1, 'kg', function (v) { st.m = v; draw(); }));
-    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
-    box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
-
-    function draw() {
-      viz.innerHTML = ''; steps.innerHTML = '';
-      var a = st.f / st.m;
-      var bw = 38 + st.m * 3.4, bh = 32 + st.m * 2.2, bx = 148, by = 104 - bh;
-      var arrowLen = 28 + st.f * 1.4;
-      var svg = s('svg', { viewBox: '0 0 360 120', class: 'cd-svg', role: 'img', 'aria-label': 'Force on box' });
-      svg.appendChild(s('line', { x1: 20, y1: 104, x2: 340, y2: 104, stroke: 'currentColor', 'stroke-width': 2.5, opacity: 0.45 }));
-      svg.appendChild(s('line', { x1: bx - arrowLen, y1: by + bh / 2, x2: bx - 4, y2: by + bh / 2, stroke: '#EF4444', 'stroke-width': 5, 'stroke-linecap': 'round' }));
-      svg.appendChild(s('rect', { x: bx, y: by, width: bw, height: bh, rx: 10, fill: '#2563EB' }));
-      svg.appendChild(s('text', { x: bx + bw / 2, y: by + bh / 2 + 5, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13, 'font-weight': 900 }, st.m + ' kg'));
-      svg.appendChild(s('text', { x: bx - arrowLen / 2, y: by + bh / 2 - 10, 'text-anchor': 'middle', fill: '#DC2626', 'font-size': 12, 'font-weight': 900 }, 'F = ' + st.f + ' N →'));
-      viz.appendChild(svg);
-      steps.appendChild(h('div', { class: 'cd-step' }, 'a = F / m = ' + st.f + ' N ÷ ' + st.m + ' kg'));
-      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Acceleration a = ', 'त्वरण a = ') + a.toFixed(2) + ' m/s²'));
-    }
-    draw();
-  };
-
-  /* 7. Human Digestive System Journey */
-  LAB['human-digestion'] = function (box) {
-    var step = 0;
-    var ORGANS = [
-      { n: T('1. Mouth', '1. मुँह'), e: '👄', job: T('Teeth grind food; Salivary amylase starts turning starch into sweet sugar.', 'दाँत भोजन पीसते हैं; लार एमाइलेज़ स्टार्च को शर्करा में बदलना शुरू करता है।') },
-      { n: T('2. Oesophagus', '2. ग्रासनली'), e: '⬇️', job: T('Muscular waves (peristalsis) gently push chewed food down into the stomach.', 'मांसपेशियों की तरंगें (क्रमाकुंचन) भोजन को आमाशय तक पहुँचाती हैं।') },
-      { n: T('3. Stomach', '3. आमाशय (पेट)'), e: '🧪', job: T('HCl acid kills germs; Pepsin enzyme digests proteins for 3–4 hours.', 'HCl अम्ल कीटाणु मारता है; पेप्सिन प्रोटीन पचाता है।') },
-      { n: T('4. Small Intestine', '4. छोटी आँत'), e: '🌀', job: T('Bile & pancreatic juice finish digestion; millions of VILLI absorb nutrients into blood!', 'पित्त व अग्न्याशय रस पाचन पूरा करते हैं; रसांकुर (Villi) पोषक तत्व खून में सोखते हैं!') },
-      { n: T('5. Large Intestine', '5. बड़ी आँत'), e: '💧', job: T('Absorbs remaining water & salts before waste exits the body.', 'बचा हुआ पानी और लवण सोखती है।') }
+    var st = { push: 30, fric: 10, mass: 5, surf: 'wood' };
+    var surfs = [
+      { id: 'ice', ico: '🧊', en: 'Ice (Low Friction)', hi: 'बर्फ़ (कम घर्षण)', f: 2, col: '#BAE6FD' },
+      { id: 'wood', ico: '🪵', en: 'Wood Floor', hi: 'लकड़ी फ़र्श', f: 10, col: '#FDE68A' },
+      { id: 'road', ico: '🛣️', en: 'Rough Road', hi: 'खुरदरी सड़क', f: 22, col: '#CBD5E1' }
     ];
-    var bar = h('div', { class: 'chips', style: 'margin:0 0 10px' });
-    var btns = [];
+    var sRow = h('div', { class: 'seg', style: 'margin-bottom:8px' });
+    var ctrls = h('div', { class: 'cd-ctrls' });
+    ctrls.appendChild(slider(T('Push Force', 'धक्का बल'), 0, 50, st.push, 5, 'N', function (v) { st.push = v; draw(); }));
+    ctrls.appendChild(slider(T('Trolley Mass (m)', 'द्रव्यमान (m)'), 1, 10, st.mass, 1, 'kg', function (v) { st.mass = v; draw(); }));
     var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
-    ORGANS.forEach(function (o, i) {
-      var bt = h('button', { class: 'chip' + (i === 0 ? ' on' : ''), type: 'button', onclick: function () {
-        step = i; btns.forEach(function (x, xi) { x.classList.toggle('on', xi === i); }); draw();
-      } }, o.e + ' ' + o.n);
-      btns.push(bt); bar.appendChild(bt);
-    });
-    box.appendChild(bar); box.appendChild(viz); box.appendChild(steps);
+    box.appendChild(sRow); box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
 
     function draw() {
-      viz.innerHTML = ''; steps.innerHTML = '';
-      var svg = s('svg', { viewBox: '0 0 360 72', class: 'cd-svg', role: 'img', 'aria-label': 'Digestive journey' });
-      ORGANS.forEach(function (o, i) {
-        var cx = 36 + i * 72, active = i === step, done = i < step;
-        if (i < ORGANS.length - 1) svg.appendChild(s('line', { x1: cx + 16, y1: 36, x2: cx + 56, y2: 36, stroke: done ? '#10B981' : '#94A3B8', 'stroke-width': 3 }));
-        svg.appendChild(s('circle', { cx: cx, cy: 36, r: active ? 22 : 16, fill: active ? '#0EA5E9' : done ? '#10B981' : 'rgba(148,163,184,0.22)' }));
-        svg.appendChild(s('text', { x: cx, y: 41, 'text-anchor': 'middle', 'font-size': active ? 16 : 13 }, o.e));
+      sRow.innerHTML = ''; viz.innerHTML = ''; steps.innerHTML = '';
+      surfs.forEach(function (sf) {
+        sRow.appendChild(h('button', { class: 'chip' + (st.surf === sf.id ? ' on' : ''), type: 'button', onclick: function () { st.surf = sf.id; st.fric = sf.f; draw(); } }, sf.ico + ' ' + T(sf.en, sf.hi)));
       });
+      var curS = surfs.filter(function (x) { return x.id === st.surf; })[0];
+      var net = Math.max(0, st.push - st.fric), acc = net / st.mass;
+      var svg = s('svg', { viewBox: '0 0 380 132', class: 'cd-svg', role: 'img', 'aria-label': 'Force and motion lab' });
+      // Surface ground strip
+      svg.appendChild(s('rect', { x: 14, y: 98, width: 352, height: 18, rx: 6, fill: curS.col, stroke: '#64748B', 'stroke-width': 1.5 }));
+      // Wheeled Lab Trolley
+      svg.appendChild(s('rect', { x: 148, y: 42, width: 76, height: 46, rx: 10, fill: '#0D9488', stroke: '#0F766E', 'stroke-width': 2 }));
+      svg.appendChild(s('circle', { cx: 164, cy: 92, r: 8, fill: '#334155', stroke: '#94A3B8', 'stroke-width': 2 }));
+      svg.appendChild(s('circle', { cx: 208, cy: 92, r: 8, fill: '#334155', stroke: '#94A3B8', 'stroke-width': 2 }));
+      svg.appendChild(s('text', { x: 186, y: 70, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13, 'font-weight': 900 }, st.mass + ' kg'));
+      if (st.push > 0) {
+        var pw = 24 + st.push * 1.4;
+        svg.appendChild(s('line', { x1: 228, y1: 66, x2: 228 + pw, y2: 66, stroke: '#10B981', 'stroke-width': 4.5 }));
+        svg.appendChild(s('polygon', { points: (224 + pw) + ',58 ' + (236 + pw) + ',66 ' + (224 + pw) + ',74', fill: '#10B981' }));
+        svg.appendChild(s('text', { x: 234, y: 52, fill: '#059669', 'font-size': 11, 'font-weight': 900 }, 'Push ' + st.push + 'N'));
+      }
+      if (st.fric > 0) {
+        var fw = 20 + st.fric * 1.6;
+        svg.appendChild(s('line', { x1: 144, y1: 66, x2: 144 - fw, y2: 66, stroke: '#EF4444', 'stroke-width': 4.5 }));
+        svg.appendChild(s('polygon', { points: (148 - fw) + ',58 ' + (136 - fw) + ',66 ' + (148 - fw) + ',74', fill: '#EF4444' }));
+        svg.appendChild(s('text', { x: 40, y: 52, fill: '#DC2626', 'font-size': 11, 'font-weight': 900 }, 'Friction ' + st.fric + 'N'));
+      }
+      svg.appendChild(s('text', { x: 190, y: 111, 'text-anchor': 'middle', fill: '#334155', 'font-size': 10, 'font-weight': 800 }, curS.ico + ' ' + T(curS.en, curS.hi)));
       viz.appendChild(svg);
-      steps.appendChild(h('div', { class: 'cd-step ans' }, ORGANS[step].n + ' — ' + ORGANS[step].job));
+      steps.appendChild(h('div', { class: 'cd-step' }, 'F_net = ' + st.push + 'N − ' + st.fric + 'N = ' + net + ' N'));
+      steps.appendChild(h('div', { class: 'cd-step ans' }, net > 0
+        ? T('Trolley accelerates!  a = F/m = ', 'ट्रॉली त्वरित होती है!  a = F/m = ') + acc.toFixed(2) + ' m/s²'
+        : T('Friction holds Trolley still (0 m/s²) — push harder or switch to Ice!', 'घर्षण ने ट्रॉली को रोक दिया (0 m/s²) — अधिक धक्का दें या बर्फ़ चुनें!')));
     }
     draw();
   };
 
-  /* 8. Atoms, Shells & Valency (Bohr Model Z = 1..12) */
+  /* 15. Human Digestive System — Realistic Clickable Anatomical Organ Diagram */
+  LAB['human-digestion'] = function (box) {
+    var organs = [
+      { id: 'mouth', ico: '👄', en: 'Mouth (Saliva)', hi: 'मुँह (लार)', desc: { en: 'Teeth chew roti; salivary amylase begins breaking starch into simple sugars.', hi: 'दाँत रोटी चबाते हैं; लार (एमाइलेज़) स्टार्च को शर्करा में तोड़ती है।' } },
+      { id: 'stomach', ico: '🫃', en: 'Stomach (HCl & Pepsin)', hi: 'आमाशय (HCl व पेप्सिन)', desc: { en: 'J-shaped muscular bag! Acid kills germs and Pepsin breaks proteins into smaller pieces.', hi: 'J-आकार की थैली! अम्ल कीटाणु मारता है और पेप्सिन प्रोटीन तोड़ता है।' } },
+      { id: 'small', ico: '🌀', en: 'Small Intestine (Villi)', hi: 'छोटी आँत (विलाई)', desc: { en: '~6m coiled tube! Completes digestion and absorbs almost all nutrients into blood.', hi: 'लगभग 6m लंबी! पाचन पूरा कर पोषक तत्व रक्त में अवशोषित करती है।' } },
+      { id: 'large', ico: '💧', en: 'Large Intestine', hi: 'बड़ी आँत', desc: { en: 'Frames the abdomen and reclaims remaining water and salts before waste exits.', hi: 'बचे हुए पानी और लवणों को वापस सोख लेती है।' } }
+    ];
+    var pick = 1;
+    var row = h('div', { class: 'seg', style: 'margin-bottom:10px' });
+    var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
+    box.appendChild(row); box.appendChild(viz); box.appendChild(steps);
+
+    function draw() {
+      row.innerHTML = ''; viz.innerHTML = ''; steps.innerHTML = '';
+      organs.forEach(function (o, i) {
+        row.appendChild(h('button', { class: 'chip' + (pick === i ? ' on' : ''), type: 'button', onclick: function () { pick = i; draw(); } }, o.ico + ' ' + T(o.en, o.hi)));
+      });
+      var svg = s('svg', { viewBox: '0 0 380 185', class: 'cd-svg', role: 'img', 'aria-label': 'Interactive human digestive anatomy' });
+      // Torso outline
+      svg.appendChild(s('path', { d: 'M146 14 Q190 4 234 14 L256 64 L250 176 L130 176 L124 64 Z', fill: 'rgba(148,163,184,0.12)', stroke: '#94A3B8', 'stroke-width': 2 }));
+      // Mouth + Oesophagus (clickable 0)
+      var mG = s('g', { style: 'cursor:pointer' }); mG.addEventListener('click', function () { pick = 0; draw(); });
+      mG.appendChild(s('ellipse', { cx: 190, cy: 26, rx: 14, ry: 8, fill: pick === 0 ? '#10B981' : '#F472B6', stroke: '#BE185D', 'stroke-width': 2 }));
+      mG.appendChild(s('line', { x1: 190, y1: 34, x2: 190, y2: 68, stroke: pick === 0 ? '#10B981' : '#FB7185', 'stroke-width': 8, 'stroke-linecap': 'round' }));
+      svg.appendChild(mG);
+      // Liver silhouette (accent)
+      svg.appendChild(s('path', { d: 'M152 68 Q170 60 186 72 Q170 86 150 82 Z', fill: '#B45309', opacity: 0.55 }));
+      // J-shaped Stomach (clickable 1)
+      var sG = s('g', { style: 'cursor:pointer' }); sG.addEventListener('click', function () { pick = 1; draw(); });
+      sG.appendChild(s('path', { d: 'M190 66 Q224 64 224 90 Q222 112 192 106 Q180 100 186 86 Z', fill: pick === 1 ? '#10B981' : '#F59E0B', stroke: pick === 1 ? '#047857' : '#D97706', 'stroke-width': 2.5 }));
+      svg.appendChild(sG);
+      // Large Intestine outer frame (clickable 3)
+      var lG = s('g', { style: 'cursor:pointer' }); lG.addEventListener('click', function () { pick = 3; draw(); });
+      lG.appendChild(s('rect', { x: 148, y: 112, width: 84, height: 52, rx: 14, fill: 'none', stroke: pick === 3 ? '#10B981' : '#0EA5E9', 'stroke-width': 10 }));
+      svg.appendChild(lG);
+      // Coiled Small Intestine inside (clickable 2)
+      var smG = s('g', { style: 'cursor:pointer' }); smG.addEventListener('click', function () { pick = 2; draw(); });
+      smG.appendChild(s('path', { d: 'M162 124 Q190 118 218 126 Q190 134 162 138 Q190 146 218 150 Q190 158 168 154', fill: 'none', stroke: pick === 2 ? '#10B981' : '#EC4899', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+      svg.appendChild(smG);
+      // Callout labels
+      svg.appendChild(s('text', { x: 266, y: 30, fill: 'currentColor', 'font-size': 10.5, 'font-weight': 800 }, '← ' + T('Mouth', 'मुँह')));
+      svg.appendChild(s('text', { x: 266, y: 92, fill: 'currentColor', 'font-size': 10.5, 'font-weight': 800 }, '← ' + T('Stomach', 'आमाशय')));
+      svg.appendChild(s('text', { x: 266, y: 142, fill: 'currentColor', 'font-size': 10.5, 'font-weight': 800 }, '← ' + T('Intestines', 'आँतें')));
+      svg.appendChild(s('text', { x: 14, y: 24, fill: 'currentColor', 'font-size': 10.5, 'font-weight': 900 }, T('👆 Tap any organ!', '👆 किसी भी अंग पर टैप करें!')));
+      viz.appendChild(svg);
+      var sel = organs[pick];
+      steps.appendChild(h('div', { class: 'cd-step ans' }, sel.ico + ' ' + T(sel.en, sel.hi) + ': ' + L(sel.desc)));
+    }
+    draw();
+  };
+
+  /* 16. Atoms, Shells & Valency — Expanded Z=1 (H) to Z=18 (Ar) with 3 Shells (K, L, M) & Proton/Neutron Nucleus */
   LAB['atoms-molecules'] = function (box) {
+    var els = [
+      null,
+      ['H','Hydrogen','हाइड्रोजन',0], ['He','Helium','हीलियम',2], ['Li','Lithium','लिथियम',4], ['Be','Beryllium','बेरिलियम',5], ['B','Boron','बोरॉन',6],
+      ['C','Carbon','कार्बन',6], ['N','Nitrogen','नाइट्रोजन',7], ['O','Oxygen','ऑक्सीजन',8], ['F','Fluorine','फ़्लोरीन',10], ['Ne','Neon','नियॉन',10],
+      ['Na','Sodium','सोडियम',12], ['Mg','Magnesium','मैग्नीशियम',12], ['Al','Aluminium','एल्युमिनियम',14], ['Si','Silicon','सिलिकॉन',14], ['P','Phosphorus','फ़ॉस्फ़ोरस',16],
+      ['S','Sulfur','गंधक',16], ['Cl','Chlorine','क्लोरीन',18], ['Ar','Argon','आर्गन',22]
+    ];
     var z = 6;
-    var EL = [null, ['H','Hydrogen','हाइड्रोजन'],['He','Helium','हीलियम'],['Li','Lithium','लिथियम'],['Be','Beryllium','बेरिलियम'],['B','Boron','बोरॉन'],['C','Carbon','कार्बन'],['N','Nitrogen','नाइट्रोजन'],['O','Oxygen','ऑक्सीजन'],['F','Fluorine','फ्लोरीन'],['Ne','Neon','निऑन'],['Na','Sodium','सोडियम'],['Mg','Magnesium','मैग्नीशियम']];
     var ctrls = h('div', { class: 'cd-ctrls' });
-    ctrls.appendChild(slider(T('Atomic Number (Z)', 'परमाणु क्रमांक (Z)'), 1, 12, z, 1, '', function (v) { z = v; draw(); }));
+    ctrls.appendChild(slider(T('Atomic Number (Z = 1 to 18)', 'परमाणु संख्या (Z = 1 से 18)'), 1, 18, z, 1, '', function (v) { z = v; draw(); }));
     var viz = h('div', { class: 'cd-viz' }), steps = h('div', { class: 'cd-steps' });
     box.appendChild(ctrls); box.appendChild(viz); box.appendChild(steps);
 
     function draw() {
       viz.innerHTML = ''; steps.innerHTML = '';
-      var shells = [Math.min(2, z)];
-      if (z > 2) shells.push(Math.min(8, z - 2));
-      if (z > 10) shells.push(z - 10);
-      var outer = shells[shells.length - 1];
-      var valency = z === 2 ? 0 : outer <= 4 ? outer : 8 - outer;
-      var svg = s('svg', { viewBox: '0 0 360 156', class: 'cd-svg', role: 'img', 'aria-label': EL[z][1] + ' atom' });
-      var cx = 180, cy = 78;
-      shells.forEach(function (cnt, si) {
-        var r = 28 + si * 21;
-        svg.appendChild(s('circle', { cx: cx, cy: cy, r: r, fill: 'none', stroke: 'rgba(148,163,184,0.45)', 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }));
+      var k = Math.min(2, z), l = Math.min(8, Math.max(0, z - 2)), m = Math.max(0, z - 10);
+      var outer = m > 0 ? m : (l > 0 ? l : k);
+      var val = z <= 2 ? (2 - z) : (outer <= 4 ? outer : 8 - outer);
+      var info = els[z];
+      var svg = s('svg', { viewBox: '0 0 380 166', class: 'cd-svg', role: 'img', 'aria-label': info[1] + ' Bohr model' });
+      var cx = 190, cy = 83;
+      svg.appendChild(s('circle', { cx: cx, cy: cy, r: 30, fill: 'none', stroke: '#94A3B8', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
+      if (l > 0) svg.appendChild(s('circle', { cx: cx, cy: cy, r: 52, fill: 'none', stroke: '#94A3B8', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
+      if (m > 0) svg.appendChild(s('circle', { cx: cx, cy: cy, r: 74, fill: 'none', stroke: '#94A3B8', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
+      svg.appendChild(s('circle', { cx: cx, cy: cy, r: 19, fill: '#0D9488', stroke: '#5EEAD4', 'stroke-width': 2 }));
+      svg.appendChild(s('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13, 'font-weight': 900 }, info[0]));
+      function ring(cnt, rad, col) {
         for (var i = 0; i < cnt; i++) {
-          var a = (i / cnt) * Math.PI * 2 - Math.PI / 2;
-          svg.appendChild(s('circle', { cx: (cx + r * Math.cos(a)).toFixed(1), cy: (cy + r * Math.sin(a)).toFixed(1), r: 5, fill: '#0EA5E9', stroke: '#fff', 'stroke-width': 1.5 }));
+          var a = -Math.PI / 2 + i * (2 * Math.PI / cnt);
+          svg.appendChild(s('circle', { cx: (cx + Math.cos(a) * rad).toFixed(1), cy: (cy + Math.sin(a) * rad).toFixed(1), r: 5, fill: col, stroke: '#fff', 'stroke-width': 1 }));
         }
-      });
-      svg.appendChild(s('circle', { cx: cx, cy: cy, r: 15, fill: '#F59E0B' }));
-      svg.appendChild(s('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12, 'font-weight': 900 }, EL[z][0]));
+      }
+      ring(k, 30, '#F59E0B'); ring(l, 52, '#0EA5E9'); ring(m, 74, '#10B981');
+      svg.appendChild(s('text', { x: 16, y: 24, fill: 'currentColor', 'font-size': 10.5, 'font-weight': 800 }, 'p⁺ = ' + z + '   n⁰ = ' + info[3]));
+      svg.appendChild(s('text', { x: 16, y: 40, fill: 'currentColor', 'font-size': 10.5, 'font-weight': 800 }, 'e⁻ = ' + z));
       viz.appendChild(svg);
-      steps.appendChild(h('div', { class: 'cd-step' }, (hi() ? EL[z][2] : EL[z][1]) + ' (' + EL[z][0] + ', Z=' + z + ')  ·  ' + T('Shells (K,L,M): ', 'कोश (K,L,M): ') + shells.join(', ')));
-      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Valency = ', 'संयोजकता = ') + valency + (valency === 0 ? T('  ✨ Noble gas (stable full shell!)', '  ✨ अक्रिय गैस (पूरा स्थिर कोश!)') : '')));
+      var cfg = m > 0 ? (k + ', ' + l + ', ' + m) : (l > 0 ? (k + ', ' + l) : String(k));
+      steps.appendChild(h('div', { class: 'cd-step' }, info[0] + ' (' + T(info[1], info[2]) + ')  ·  ' + T('Shells (K, L, M): ', 'कोश (K, L, M): ') + cfg));
+      steps.appendChild(h('div', { class: 'cd-step ans' }, T('Valency = ', 'संयोजकता = ') + val + (val === 0 ? T('  (Stable Noble Gas!)', '  (स्थायी अक्रिय गैस!)') : '')));
     }
     draw();
   };
 
-  /* ===================== SCIENCE HOME & TOPIC DETAIL (#/science & #/science/<id>) ===================== */
-  V.science = function (el, args) {
-    var slug = args && args[0];
-    if (slug) { renderTopic(el, slug); return; }
+  /* ===================== HELPER: CLASS PICKER STRIP ===================== */
+  function classStrip(activeCls) {
+    var grid = h('div', { class: 'sci-cls-strip', role: 'navigation', 'aria-label': T('Science Classes 1 to 10', 'विज्ञान कक्षा 1 से 10') });
+    for (var c = 1; c <= 10; c++) {
+      grid.appendChild(h('a', {
+        class: 'sci-cls-pill' + (activeCls === c ? ' on' : ''),
+        href: '/science/class' + c
+      }, T('Class ' + c, 'कक्षा ' + c)));
+    }
+    return grid;
+  }
 
-    var curBranch = 'all', curCls = 0;
-    var all = topics(), earned = 0;
-    all.forEach(function (tp) { earned += bestOf(tp.id); });
+  /* ===================== HELPER: TOPIC CARD ===================== */
+  function topicCard(tp, clsOverride) {
+    var st = bestOf(tp.id);
+    var br = BRANCH[tp.branch] || BRANCH.all;
+    return h('a', { class: 'cd-card sci-card', href: topicUrl(tp, clsOverride) },
+      h('div', { class: 'cd-top' },
+        h('span', { class: 'cd-ico', 'aria-hidden': 'true' }, tp.icon),
+        h('span', { class: 'badge cls' }, T('Class ' + tp.cls, 'कक्षा ' + tp.cls) + ' · ' + br.ico)),
+      h('h3', null, L(tp.title)),
+      h('p', { class: 'muted small' }, L(tp.sub)),
+      h('div', { class: 'cd-foot' },
+        starsEl(st),
+        h('span', { class: 'sci-open-lbl' }, T('Open Lab →', 'लैब खोलें →'))));
+  }
 
-    el.appendChild(h('div', { class: 'row no-print', style: 'margin:0 0 12px;justify-content:space-between;align-items:center' },
-      h('a', { class: 'btn sm', href: '#/home' }, '← 📐 ' + T('Switch to Maths', 'गणित पर जाएँ')),
-      h('span', { class: 'badge cls' }, '⭐ ' + earned + ' / ' + (all.length * 3))));
+  /* ===================== 1. SCIENCE STUDIO HUB (/science/) ===================== */
+  function renderHub(el) {
+    var all = topics();
+    var earned = all.reduce(function (sum, tp) { return sum + bestOf(tp.id); }, 0);
+    var maxStars = all.length * 3;
+    var activeBranch = 'all';
 
     el.appendChild(h('div', { class: 'card sci-hero' },
-      h('div', { class: 'cd-meta', style: 'margin-bottom:6px' },
-        h('span', { class: 'badge cls' }, T('PILLALU SCIENCE · CLASSES 6–10', 'पिल्ललु विज्ञान · कक्षा 6–10')),
-        h('span', { class: 'badge' }, T('NCERT Curiosity & Science', 'NCERT जिज्ञासा और विज्ञान'))),
-      h('h1', { style: 'margin:4px 0' }, '🔬 ' + T('Science Concept Bridges & Live Labs', 'विज्ञान के पुल और लाइव प्रयोगशाला')),
-      h('p', { class: 'muted', style: 'margin:0' }, T(
-        'See how every NCERT Science idea connects across Classes 6 to 10 — experiment in live SVG labs and earn stars at your own pace.',
-        'देखें कक्षा 6 से 10 तक विज्ञान के विचार एक-दूसरे से कैसे जुड़ते हैं — लाइव प्रयोग करें और तारे कमाएँ।'))));
+      h('div', { class: 'sci-crumb' },
+        h('a', { href: '/' }, '🏠 Pillalu'),
+        h('span', null, '›'),
+        h('span', null, T('Science Studio', 'विज्ञान स्टूडियो'))),
+      h('span', { class: 'badge sci-badge' }, '🔬 ' + T('Pillalu Science · Classes 1–10 · NCERT Aligned', 'पिल्ललु विज्ञान · कक्षा 1–10 · NCERT आधारित')),
+      h('h1', null, T('Interactive Science Labs & Concept Bridges', 'इंटरैक्टिव विज्ञान लैब्स और कॉन्सेप्ट पुल')),
+      h('p', { class: 'muted' }, T(
+        'Touch, experiment, and see how Class 1–5 EVS ideas connect directly to Class 6–10 Physics, Chemistry & Biology — 100% free, zero ads, works offline.',
+        'छूकर प्रयोग करें और देखें कि कक्षा 1–5 के पर्यावरण विचार कक्षा 6–10 की भौतिकी, रसायन और जीव विज्ञान से कैसे जुड़ते हैं — पूरी तरह मुफ़्त और ऑफ़लाइन।'
+      )),
+      h('div', { class: 'sci-stats' },
+        h('span', { class: 'badge' }, '⭐ ' + earned + ' / ' + maxStars + ' ' + T('Stars', 'तारे')),
+        h('span', { class: 'badge' }, '🧪 ' + all.length + ' ' + T('Live SVG Labs', 'लाइव SVG लैब्स')),
+        h('span', { class: 'badge' }, '🌉 ' + T('Classes 1–10 Bridges', 'कक्षा 1–10 पुल')))));
 
-    var bChips = h('div', { class: 'chips', style: 'margin:0 0 10px' });
-    var cChips = h('div', { class: 'chips', style: 'margin:0 0 14px' });
-    var bBtns = {}, cBtns = {};
+    el.appendChild(h('div', { class: 'card' },
+      h('h2', { style: 'margin-top:0' }, '📚 ' + T('Browse Science by Class (1–10)', 'कक्षा के अनुसार विज्ञान चुनें (1–10)')),
+      h('p', { class: 'muted small' }, T('Every class has its own NCERT chapter map and live virtual experiments.', 'हर कक्षा का अपना NCERT अध्याय नक्शा और लाइव प्रयोग है।')),
+      classStrip(0)));
+
+    var filtRow = h('div', { class: 'seg', style: 'margin:14px 0 10px' });
     var grid = h('div', { class: 'cd-grid' });
-
-    function drawGrid() {
-      grid.innerHTML = '';
-      var items = all.filter(function (tp) {
-        if (curBranch !== 'all' && tp.branch !== curBranch) return false;
-        if (curCls && tp.cls.indexOf(curCls) < 0) return false;
-        return true;
-      });
-      if (!items.length) {
-        grid.appendChild(h('p', { class: 'muted' }, T('No Science modules match that filter yet.', 'इस फ़िल्टर के लिए अभी कोई मॉड्यूल नहीं है।')));
-        return;
-      }
-      items.forEach(function (tp) {
-        var bTxt = tp.bridge.map(function (b) { return b.cls; }).join(' → ');
-        grid.appendChild(h('a', { class: 'card item cd-card', href: '#/science/' + tp.id },
-          h('span', { class: 'cd-ico', 'aria-hidden': 'true' }, tp.icon),
-          h('div', { class: 'grow' },
-            h('div', { class: 'cd-meta' }, h('span', { class: 'badge cls' }, tp.classes), h('span', { class: 'badge' }, BRANCH[tp.branch].ico + ' ' + L(BRANCH[tp.branch]))),
-            h('div', { class: 't', style: 'margin-top:6px' }, L(tp.title)),
-            h('p', { class: 'muted small', style: 'margin:4px 0 6px' }, L(tp.tagline)),
-            h('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:8px' },
-              h('span', { class: 'muted small', style: 'font-weight:700' }, '🌉 ' + bTxt),
-              starsEl(bestOf(tp.id))))));
-      });
-    }
-
-    ['all', 'physics', 'chemistry', 'biology'].forEach(function (bk) {
-      var bt = h('button', { class: 'chip' + (bk === 'all' ? ' on' : ''), type: 'button', onclick: function () {
-        curBranch = bk; Object.keys(bBtns).forEach(function (k) { bBtns[k].classList.toggle('on', k === bk); }); drawGrid();
-      } }, BRANCH[bk].ico + ' ' + L(BRANCH[bk]));
-      bBtns[bk] = bt; bChips.appendChild(bt);
-    });
-    [0, 6, 7, 8, 9, 10].forEach(function (cn) {
-      var bt = h('button', { class: 'chip' + (cn === 0 ? ' on' : ''), type: 'button', onclick: function () {
-        curCls = cn; Object.keys(cBtns).forEach(function (k) { cBtns[k].classList.toggle('on', Number(k) === cn); }); drawGrid();
-      } }, cn === 0 ? T('All Classes', 'सभी कक्षाएँ') : A.clsText(cn));
-      cBtns[cn] = bt; cChips.appendChild(bt);
-    });
-
-    el.appendChild(bChips);
-    el.appendChild(cChips);
+    el.appendChild(filtRow);
     el.appendChild(grid);
-    drawGrid();
-  };
 
-  function renderTopic(el, id) {
-    var tp = byId(id);
-    if (!tp) { A.go('science'); return; }
-    document.title = L(tp.title) + ' · Pillalu Science';
-
-    el.appendChild(h('div', { class: 'row no-print', style: 'margin:0 0 12px;justify-content:space-between;align-items:center' },
-      h('div', { class: 'row', style: 'margin:0;gap:8px;flex:none' },
-        h('a', { class: 'btn sm', href: '#/science' }, '← ' + T('All Science', 'सभी विज्ञान')),
-        h('a', { class: 'btn sm', href: '#/home' }, '🏠 ' + T('Home', 'होम'))),
-      h('button', { class: 'btn sm', style: 'flex:none', type: 'button', onclick: function () { window.print(); } }, '🖨️ ' + T('Print', 'प्रिंट'))));
-
-    el.appendChild(h('div', { class: 'card cd-head' },
-      h('div', { class: 'cd-meta' },
-        h('span', { class: 'badge cls' }, tp.classes),
-        h('span', { class: 'badge' }, BRANCH[tp.branch].ico + ' ' + L(BRANCH[tp.branch])),
-        h('span', { class: 'badge' }, tp.ncert)),
-      h('h1', { style: 'margin:8px 0 4px' }, tp.icon + ' ' + L(tp.title)),
-      h('p', { class: 'muted', style: 'margin:0' }, L(tp.tagline))));
-
-    /* Prerequisite Bridge Chain */
-    var brRow = h('div', { class: 'sci-bridge' });
-    (tp.bridge || []).forEach(function (b, bi) {
-      if (bi > 0) brRow.appendChild(h('span', { class: 'sci-arr', 'aria-hidden': 'true' }, '→'));
-      brRow.appendChild(h('div', { class: 'sci-bnode' },
-        h('span', { class: 'badge cls', style: 'font-size:.7rem' }, b.cls),
-        h('b', null, L(b.label))));
-    });
-    el.appendChild(h('div', { class: 'card' },
-      h('h2', { style: 'margin:0 0 8px' }, '🌉 ' + T('How This Idea Builds Across Classes (Bridge Map)', 'यह विचार कक्षाओं में कैसे जुड़ता है (ब्रिज मैप)')),
-      brRow));
-
-    /* Live Interactive Science Lab */
-    if (LAB[tp.id]) {
-      var lbox = h('div', { class: 'card cd-sandbox' },
-        h('h2', { style: 'margin:0 0 4px' }, '🔬 ' + T('Interactive Science Lab (Try it yourself)', 'इंटरैक्टिव विज्ञान प्रयोगशाला')),
-        h('p', { class: 'muted small', style: 'margin:0 0 12px' }, T('Adjust the controls and watch the experiment respond live.', 'नियंत्रण बदलें और प्रयोग को लाइव बदलते देखें।')));
-      LAB[tp.id](lbox);
-      el.appendChild(lbox);
-    }
-
-    /* Big Idea & Real-Life Indian Connection */
-    el.appendChild(h('div', { class: 'card' },
-      h('h2', { style: 'margin:0 0 6px' }, '💡 ' + T('The Big Idea', 'मुख्य बात')),
-      h('p', { style: 'margin:0 0 12px;line-height:1.65' }, L(tp.bigIdea)),
-      h('div', { class: 'cd-ex' },
-        h('b', null, '🇮🇳 ' + T('In Real Life: ', 'असली ज़िंदगी में: ')),
-        h('span', null, L(tp.realLife)))));
-
-    /* Key Facts */
-    var ul = h('ul', { class: 'print-list', style: 'margin:0' });
-    (tp.facts || []).forEach(function (f) { ul.appendChild(h('li', null, L(f))); });
-    el.appendChild(h('div', { class: 'card' },
-      h('h2', { style: 'margin:0 0 8px' }, '📋 ' + T('Key Points to Remember', 'याद रखने की मुख्य बातें')),
-      ul));
-
-    /* Common Misconception */
-    if (tp.mistake) {
-      el.appendChild(h('div', { class: 'card' },
-        h('h2', { style: 'margin:0 0 8px' }, '⚠️ ' + T('Common Misconception', 'आम भ्रम और सही बात')),
-        h('div', { class: 'cd-mistake' },
-          h('div', { class: 'cd-trap' }, '❌ ' + L(tp.mistake.trap)),
-          h('div', { class: 'cd-fix' }, '✅ ' + L(tp.mistake.fix)))));
-    }
-
-    /* 3-Question Mini-Quiz with saved stars */
-    if (tp.quiz && tp.quiz.length) {
-      var answered = 0, correct = 0;
-      var resBanner = h('div', { class: 'cd-step ans', style: 'margin-top:12px', hidden: 'hidden' });
-      var qCard = h('div', { class: 'card no-print' },
-        h('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px' },
-          h('h2', { style: 'margin:0' }, '⚡ ' + T('Quick 3-Question Check', 'झटपट 3-सवाल जाँच')),
-          starsEl(bestOf(tp.id))));
-      tp.quiz.forEach(function (q, qi) {
-        var qWrap = h('div', { class: 'cd-qitem' });
-        qWrap.appendChild(h('p', { style: 'margin:0 0 8px;font-weight:800' }, (qi + 1) + '. ' + L(q.q)));
-        var row = h('div', { class: 'cd-qopts' });
-        var fb = h('p', { class: 'muted small', style: 'margin:6px 0 0;font-weight:700', role: 'status' });
-        var btns = [];
-        q.opts.forEach(function (opt, oi) {
-          var b = h('button', { class: 'btn sm', type: 'button' }, opt);
-          b.addEventListener('click', function () {
-            var ok = oi === q.a;
-            answered++; if (ok) correct++;
-            btns.forEach(function (x, xi) {
-              x.disabled = true;
-              if (xi === q.a) x.classList.add('cd-ok');
-              else if (xi === oi) x.classList.add('cd-try');
-            });
-            fb.textContent = (ok ? '✅ ' : '💡 ') + L(q.why);
-            if (MB.shell && MB.shell.parts && MB.shell.parts.sfx) MB.shell.parts.sfx(ok ? 'good' : 'hint');
-            if (answered === tp.quiz.length) {
-              var m = sciMap(); m[tp.id] = Math.max(m[tp.id] || 0, correct);
-              if (A.addMinutes) A.addMinutes(2);
-              A.save();
-              resBanner.textContent = (correct === 3 ? '🎉 ' : '⭐ ') + T('You got ' + correct + ' of ' + tp.quiz.length + ' right! Progress saved.', tp.quiz.length + ' में से ' + correct + ' सही! प्रगति सहेजी गई।');
-              resBanner.hidden = false;
-              if (MB.shell && MB.shell.parts && MB.shell.parts.sfx) MB.shell.parts.sfx('win');
-            }
-          });
-          btns.push(b); row.appendChild(b);
-        });
-        qWrap.appendChild(row); qWrap.appendChild(fb);
-        qCard.appendChild(qWrap);
+    function drawList() {
+      filtRow.innerHTML = ''; grid.innerHTML = '';
+      Object.keys(BRANCH).forEach(function (k) {
+        var b = BRANCH[k];
+        filtRow.appendChild(h('button', {
+          class: 'chip' + (activeBranch === k ? ' on' : ''), type: 'button',
+          onclick: function () { activeBranch = k; drawList(); }
+        }, b.ico + ' ' + T(b.en, b.hi)));
       });
-      qCard.appendChild(resBanner);
-      el.appendChild(qCard);
+      all.filter(function (tp) { return activeBranch === 'all' || tp.branch === activeBranch; }).forEach(function (tp) {
+        grid.appendChild(topicCard(tp));
+      });
+    }
+    drawList();
+
+    el.appendChild(h('div', { class: 'card note', style: 'margin-top:16px' },
+      h('b', null, '📐 ' + T('Looking for Maths?', 'गणित पढ़ना है?')),
+      h('p', { class: 'muted small' }, T('Switch to Pillalu Maths Studio for Classes 1–10 lessons, games, and 14 Maths Concept Sandboxes.', 'कक्षा 1–10 के गणित पाठ, खेल और 14 कॉन्सेप्ट सैंडबॉक्स के लिए पिल्ललु गणित स्टूडियो खोलें।')),
+      h('a', { class: 'btn sm', href: '/maths' }, '📐 ' + T('Open Pillalu Maths →', 'पिल्ललु गणित खोलें →'))));
+  }
+
+  /* ===================== 2. DEDICATED CLASS PAGE (/science/class<N>/) ===================== */
+  function renderClass(el, clsNum) {
+    var meta = classesMeta()[String(clsNum)];
+    if (!meta) { renderHub(el); return; }
+    var isJr = clsNum <= 5;
+    var matching = topics().filter(function (tp) {
+      return tp.cls === clsNum || (Array.isArray(tp.classes) && tp.classes.indexOf(clsNum) >= 0);
+    });
+
+    el.appendChild(h('div', { class: 'card sci-hero' + (isJr ? ' sci-jr' : '') },
+      h('div', { class: 'sci-crumb' },
+        h('a', { href: '/' }, '🏠 Pillalu'),
+        h('span', null, '›'),
+        h('a', { href: '/science' }, T('Science', 'विज्ञान')),
+        h('span', null, '›'),
+        h('span', null, T('Class ' + clsNum, 'कक्षा ' + clsNum))),
+      h('span', { class: 'badge sci-badge' }, (isJr ? '🌱 ' : '🔬 ') + L(meta.book)),
+      h('h1', null, T('Class ' + clsNum + ' Science & Bridges', 'कक्षा ' + clsNum + ' विज्ञान और कॉन्सेप्ट पुल')),
+      h('p', { class: 'muted' }, isJr
+        ? T('Playful tap-and-discover experiments for young explorers — no login, no ads, works offline!', 'नन्हे खोजकर्ताओं के लिए मज़ेदार प्रयोग — बिना लॉगिन, बिना विज्ञापन, ऑफ़लाइन भी!')
+        : T('Interactive virtual SVG labs, NCERT Curiosity/Science chapter maps, and cross-class prerequisite bridges.', 'इंटरैक्टिव वर्चुअल SVG लैब्स, NCERT अध्याय नक्शे और पिछली कक्षा के नींव पुल।')),
+      classStrip(clsNum)));
+
+    // Live interactive labs for this class
+    if (matching.length) {
+      el.appendChild(h('h2', { style: 'margin:16px 0 10px' }, '🧪 ' + T('Interactive Virtual Labs for Class ' + clsNum, 'कक्षा ' + clsNum + ' की लाइव वर्चुअल लैब्स')));
+      var grid = h('div', { class: 'cd-grid' });
+      matching.forEach(function (tp) { grid.appendChild(topicCard(tp, clsNum)); });
+      el.appendChild(grid);
     }
 
-    /* Prev / Next Science module */
-    var all = topics(), idx = -1;
-    for (var i = 0; i < all.length; i++) if (all[i].id === tp.id) { idx = i; break; }
-    var nav = h('div', { class: 'row no-print', style: 'justify-content:space-between;margin-top:8px' });
-    if (idx > 0) nav.appendChild(h('a', { class: 'btn sm', href: '#/science/' + all[idx - 1].id }, '← ' + all[idx - 1].icon + ' ' + L(all[idx - 1].title)));
-    if (idx >= 0 && idx < all.length - 1) nav.appendChild(h('a', { class: 'btn sm', href: '#/science/' + all[idx + 1].id }, all[idx + 1].icon + ' ' + L(all[idx + 1].title) + ' →'));
-    el.appendChild(nav);
+    // Chapter-by-chapter NCERT Roadmap + Official NCERT Science Textbook Link
+    el.appendChild(h('div', { class: 'card', style: 'margin-top:16px' },
+      h('div', { class: 'row wrap', style: 'justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px' },
+        h('h2', { style: 'margin:0' }, '📖 ' + T('Class ' + clsNum + ' NCERT Science Book & Chapters', 'कक्षा ' + clsNum + ' NCERT विज्ञान किताब और अध्याय')),
+        meta.ncertUrl ? h('a', { class: 'btn sm sci-btn', href: meta.ncertUrl, target: '_blank', rel: 'noopener' }, '📚 ' + T('Open Official NCERT Book ↗', 'आधिकारिक NCERT किताब खोलें ↗')) : null),
+      h('p', { class: 'muted small' }, L(meta.book) + (meta.ncertNote ? ' · ' + L(meta.ncertNote) : '')),
+      h('div', { class: 'list' }, meta.chapters.map(function (ch) {
+        var labTp = ch.lab ? byId(ch.lab) : null;
+        return h('a', { class: 'item', href: labTp ? topicUrl(labTp, clsNum) : '/science' },
+          h('span', { class: 'cd-ico', style: 'font-size:1.5rem;width:38px;height:38px', 'aria-hidden': 'true' }, ch.e),
+          h('div', { class: 'grow' },
+            h('div', { class: 't' }, T('Ch ' + ch.n + ': ', 'अध्याय ' + ch.n + ': ') + L(ch.t)),
+            h('div', { class: 'sub' }, labTp ? ('🧪 ' + T('Interactive Diagram Lab + 3Q Quiz', 'इंटरैक्टिव डायग्राम लैब + 3 सवाल क्विज़')) : T('Overview', 'परिचय'))),
+          labTp ? starsEl(bestOf(labTp.id)) : null);
+      }))));
+
+    // Cross-class & Cross-subject Navigation
+    var navRow = h('div', { class: 'row wrap', style: 'margin-top:14px;gap:8px' });
+    if (clsNum > 1) navRow.appendChild(h('a', { class: 'btn sm', href: '/science/class' + (clsNum - 1) }, '← ' + T('Class ' + (clsNum - 1) + ' Foundations', 'कक्षा ' + (clsNum - 1) + ' की नींव')));
+    navRow.appendChild(h('a', { class: 'btn sm', href: '/maths/class' + clsNum }, '📐 ' + T('Class ' + clsNum + ' Maths', 'कक्षा ' + clsNum + ' गणित')));
+    if (clsNum < 10) navRow.appendChild(h('a', { class: 'btn sm pri', href: '/science/class' + (clsNum + 1) }, T('Next: Class ' + (clsNum + 1) + ' Science →', 'अगला: कक्षा ' + (clsNum + 1) + ' विज्ञान →')));
+    el.appendChild(navRow);
   }
+
+  /* ===================== 3. DEDICATED TOPIC & VIRTUAL LAB PAGE (/science/class<N>/<slug>/) ===================== */
+  function renderTopic(el, tp, clsCtx) {
+    var cNum = clsCtx || tp.cls || 6;
+    var br = BRANCH[tp.branch] || BRANCH.all;
+
+    // Top Back + Breadcrumb bar
+    el.appendChild(h('div', { class: 'cd-nav' },
+      h('a', { class: 'btn sm', href: '/science/class' + cNum }, '← ' + T('Class ' + cNum + ' Science', 'कक्षा ' + cNum + ' विज्ञान')),
+      h('a', { class: 'btn sm', href: '/science' }, '🔬 ' + T('All Science', 'सभी विज्ञान')),
+      h('a', { class: 'btn sm', href: '/' }, '🏠 Pillalu')));
+
+    // Hero
+    el.appendChild(h('div', { class: 'card sci-hero' },
+      h('span', { class: 'badge sci-badge' }, tp.icon + ' ' + tp.ncert + ' · ' + br.ico + ' ' + T(br.en, br.hi)),
+      h('h1', null, L(tp.title)),
+      h('p', { class: 'muted' }, L(tp.sub))));
+
+    // 1. Clickable 3-Class Bridge Strip
+    var bCard = h('div', { class: 'card sci-bridge-card' },
+      h('h2', { style: 'margin-top:0' }, '🌉 ' + T('Concept Bridge Across Classes', 'कक्षाओं के बीच कॉन्सेप्ट पुल')),
+      h('p', { class: 'muted small' }, T('Stuck? Tap an earlier class step to strengthen your foundation first.', 'अटक रहे हो? पहले पिछली कक्षा का पुल मज़बूत करो।')));
+    var bRow = h('div', { class: 'sci-bridge-chain' });
+    (tp.bridge || []).forEach(function (step, idx) {
+      var target = step.linkId ? ('/science/class' + step.cls + '/' + step.linkId) : ('/science/class' + step.cls);
+      var isCurrent = step.cls === cNum && !step.linkId;
+      bRow.appendChild(h('a', { class: 'sci-bstep' + (isCurrent ? ' cur' : ''), href: target },
+        h('span', { class: 'badge cls' }, T('Class ' + step.cls, 'कक्षा ' + step.cls)),
+        h('span', null, L(step.label))));
+      if (idx < tp.bridge.length - 1) bRow.appendChild(h('span', { class: 'sci-barrow', 'aria-hidden': 'true' }, '→'));
+    });
+    bCard.appendChild(bRow);
+    el.appendChild(bCard);
+
+    // 2. Live Interactive Virtual SVG Lab
+    var labCard = h('div', { class: 'card cd-lab' },
+      h('h2', { style: 'margin-top:0' }, '🧪 ' + T('Interactive Virtual Lab — Touch & Experiment!', 'इंटरैक्टिव वर्चुअल लैब — छूकर प्रयोग करें!')));
+    if (LAB[tp.id]) LAB[tp.id](labCard);
+    el.appendChild(labCard);
+
+    // 3. Everyday India Hook + Spot the Myth (2-column on desktop)
+    var infoGrid = h('div', { class: 'sci-info-grid' });
+    if (tp.india) {
+      infoGrid.appendChild(h('div', { class: 'card note' },
+        h('h3', { style: 'margin-top:0' }, '🇮🇳 ' + T('See It Around You in India', 'भारत में अपने आस-पास देखें')),
+        h('p', null, L(tp.india))));
+    }
+    if (tp.myth) {
+      infoGrid.appendChild(h('div', { class: 'card sci-myth' },
+        h('h3', { style: 'margin-top:0' }, '💡 ' + T('Spot the Myth!', 'भ्रम बनाम सच!')),
+        h('p', null, L(tp.myth))));
+    }
+    el.appendChild(infoGrid);
+
+    // 4. 3-Question Star-Saving Mini-Quiz
+    var qCard = h('div', { class: 'card' },
+      h('div', { class: 'row', style: 'justify-content:space-between;align-items:center' },
+        h('h2', { style: 'margin:0' }, '⚡ ' + T('Quick 3-Question Check', 'त्वरित 3-सवाल जाँच')),
+        starsEl(bestOf(tp.id))));
+    var qWrap = h('div', { style: 'margin-top:12px' });
+    var answered = {}, score = 0;
+    (tp.quiz || []).forEach(function (q, qi) {
+      var qBox = h('div', { class: 'sci-q' }, h('p', { class: 't' }, (qi + 1) + '. ' + L(q.q)));
+      var opts = h('div', { class: 'opts' });
+      var fb = h('p', { class: 'muted small', style: 'margin:6px 0 0' });
+      q.opts.forEach(function (opt, oi) {
+        opts.appendChild(h('button', { class: 'opt', type: 'button', onclick: function (e) {
+          if (answered[qi]) return;
+          answered[qi] = 1;
+          var ok = oi === q.a;
+          if (ok) score++;
+          e.currentTarget.classList.add(ok ? 'ok' : 'no');
+          fb.textContent = (ok ? '✓ ' : '✗ ') + L(q.why);
+          fb.style.color = ok ? '#059669' : '#DC2626';
+          if (Object.keys(answered).length === tp.quiz.length) {
+            var m = sciMap();
+            if ((m[tp.id] || 0) < score) { m[tp.id] = score; A.save(); }
+            qWrap.appendChild(h('div', { class: 'cd-step ans', style: 'margin-top:12px' },
+              '⭐ ' + T('You earned ' + score + ' / ' + tp.quiz.length + ' stars! Saved on this device.', 'तुमने ' + score + ' / ' + tp.quiz.length + ' तारे जीते! प्रगति सेव हो गई।')));
+          }
+        } }, L(opt)));
+      });
+      qBox.appendChild(opts); qBox.appendChild(fb); qWrap.appendChild(qBox);
+    });
+    qCard.appendChild(qWrap);
+    el.appendChild(qCard);
+
+    // Bottom navigation to next lab
+    var all = topics(), idx = all.indexOf(tp);
+    var nextTp = all[(idx + 1) % all.length];
+    el.appendChild(h('div', { class: 'row wrap', style: 'margin-top:14px;gap:8px;justify-content:space-between' },
+      h('a', { class: 'btn sm', href: '/science/class' + cNum }, '← ' + T('Back to Class ' + cNum, 'वापस कक्षा ' + cNum)),
+      nextTp ? h('a', { class: 'btn sm pri', href: topicUrl(nextTp) }, T('Next Lab: ', 'अगली लैब: ') + nextTp.icon + ' ' + L(nextTp.title) + ' →') : null));
+  }
+
+  /* ===================== 4. NCERT SCIENCE BOOKS HUB (/science/books) ===================== */
+  function renderBooks(el) {
+    var cm = classesMeta();
+    el.appendChild(h('div', { class: 'card sci-hero' },
+      h('div', { class: 'sci-crumb' },
+        h('a', { href: '/' }, '🏠 Pillalu'),
+        h('span', null, '›'),
+        h('a', { href: '/science' }, T('Science', 'विज्ञान')),
+        h('span', null, '›'),
+        h('span', null, T('NCERT Science Books', 'NCERT विज्ञान किताबें'))),
+      h('span', { class: 'badge sci-badge' }, '📚 ' + T('Official NCERT Science & EVS Textbooks · Classes 1–10', 'आधिकारिक NCERT विज्ञान और पर्यावरण किताबें · कक्षा 1–10')),
+      h('h1', null, T('NCERT Science Textbooks & Interactive Labs', 'NCERT विज्ञान किताबें और इंटरैक्टिव लैब्स')),
+      h('p', { class: 'muted' }, T(
+        'Open official NCERT Science & EVS textbooks (Our Wondrous World, Curiosity & NCERT Science) directly on ncert.nic.in — paired with Pillalu interactive diagrams for every class.',
+        'ncert.nic.in पर आधिकारिक NCERT विज्ञान और पर्यावरण किताबें सीधे खोलें — हर कक्षा के लिए पिल्ललु के इंटरैक्टिव डायग्राम लैब्स के साथ।'
+      ))));
+
+    var list = h('div', { class: 'list', style: 'margin-top:14px' });
+    for (var c = 1; c <= 10; c++) {
+      var m = cm[String(c)];
+      if (!m) continue;
+      list.appendChild(h('div', { class: 'item', style: 'cursor:default;flex-wrap:wrap;gap:10px' },
+        h('span', { class: 'badge cls' }, T('Class ' + c, 'कक्षा ' + c)),
+        h('div', { class: 'grow' },
+          h('div', { class: 't' }, L(m.book)),
+          h('div', { class: 'sub' }, m.chapters.length + ' ' + T('mapped chapters with live interactive diagrams', 'अध्याय लाइव इंटरैक्टिव डायग्राम के साथ'))),
+        h('a', { class: 'btn sm', href: '/science/class' + c }, '🧪 ' + T('Class ' + c + ' Labs', 'कक्षा ' + c + ' लैब्स')),
+        m.ncertUrl ? h('a', { class: 'btn sm sci-btn', href: m.ncertUrl, target: '_blank', rel: 'noopener' }, '📖 NCERT ↗') : null));
+    }
+    el.appendChild(list);
+  }
+
+  /* ===================== ROUTER ENTRY: VIEWS.science ===================== */
+  V.science = function (el, args) {
+    args = args || [];
+    var a0 = args[0] || '', a1 = args[1] || '';
+    if (a0 === 'books') { renderBooks(el); return; }
+    var mCls = /^class([1-9]|10)$/i.exec(a0);
+    if (mCls) {
+      var clsNum = parseInt(mCls[1], 10);
+      if (a1) {
+        var tp1 = byId(a1);
+        if (tp1) { renderTopic(el, tp1, clsNum); return; }
+      }
+      renderClass(el, clsNum);
+      return;
+    }
+    if (a0) {
+      var tp0 = byId(a0);
+      if (tp0) { renderTopic(el, tp0, tp0.cls); return; }
+    }
+    renderHub(el);
+  };
 })();

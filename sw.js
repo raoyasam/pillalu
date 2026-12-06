@@ -2,14 +2,14 @@
    Strategy:
    - Audio clips (/audio/*): cache-first in a persistent cache that survives app updates (capped at 250 clips).
    - App shell & data: network with a 3-second timeout, falling back immediately to cache (fast on flaky 2G/3G). */
-var CACHE = 'mathbridge-v46';
+var CACHE = 'mathbridge-v47';
 var AUDIO_CACHE = 'mathbridge-audio-v2';   /* bumped Dec 2026: energetic female rate; male clips retired */
 var MAX_AUDIO = 250;
 /* Precache the shell only. Stage JS/JSON (junior/middle/secondary/learn) and voice clips load on demand
    and are cached by the fetch handler — a Class 2 install must not pull Class 9 chapters or male audio. */
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/core.js', 'js/graph.js', 'js/app.js', 'js/roles.js', 'js/stages.js', 'js/shell.js', 'js/voice.js', 'js/install.js',
+  'js/core.js', 'js/graph.js', 'js/app.js', 'js/portal.js', 'js/roles.js', 'js/stages.js', 'js/shell.js', 'js/voice.js', 'js/install.js',
   'data/graph.json', 'data/probes.json', 'data/ui.json', 'data/ncert.json', 'data/bites.json',
   'data/voice/f-en.json', 'data/voice/f-hi.json',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
@@ -95,6 +95,7 @@ self.addEventListener('fetch', function (e) {
     return res;
   }).catch(function () {
     // only a page load may fall back to the app shell; a missing script must fail cleanly, not get HTML ("Unexpected token '<'")
-    return caches.match(key).then(function (hit) { return hit || (req.mode === 'navigate' ? caches.match('index.html') : new Response('', { status: 504, statusText: 'offline' })); });
+    var shellUrl = new URL('index.html', self.registration.scope).href;
+    return caches.match(key).then(function (hit) { return hit || (req.mode === 'navigate' ? caches.match(shellUrl) : new Response('', { status: 504, statusText: 'offline' })); });
   }));
 });

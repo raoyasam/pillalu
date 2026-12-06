@@ -16,7 +16,14 @@
 
   function isDesktop() { return mq.matches; }
   function hi() { return MB.lang === 'hi'; }
-  function curRoute() { return location.hash.replace(/^#\/?/, '').split('/')[0] || 'home'; }
+  function curRoute() {
+    var hRaw = (location.hash || '').replace(/^#\/?/, '').split('/')[0];
+    if (hRaw) return hRaw;
+    var pRaw = (location.pathname || '/').replace(/^\/+|\/+$/g, '').split('/')[0];
+    if (!pRaw || pRaw === 'index.html') return 'portal';
+    if (pRaw === 'maths') return 'home';
+    return pRaw;
+  }
 
   function ensureShell() {
     if (!leftEl) {
@@ -51,20 +58,20 @@
     var hdr = document.getElementById('hdr');
     if (!hdr) return;
     var existing = hdr.querySelector('.desk-brand');
-    var onSci = curRoute() === 'science';
+    var rt = curRoute(), onSci = rt === 'science', onPortal = rt === 'portal';
     var mLbl = hi() ? 'गणित' : 'Maths', sLbl = hi() ? 'विज्ञान' : 'Science';
     if (!existing) {
       var brand = h('div', { class: 'desk-brand' },
-        h('a', { class: 'desk-brand-home', href: '#/home' },
+        h('a', { class: 'desk-brand-home', href: '/' },
           h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }),
           h('span', { class: 'desk-prod' }, 'Pillalu')),
         h('div', { class: 'subj-switch', role: 'navigation', 'aria-label': hi() ? 'विषय चुनें' : 'Switch subject' },
-          h('a', { class: 'subj-tab' + (!onSci ? ' on' : ''), href: '#/home', 'data-subj': 'maths' }, '📐 ' + mLbl),
-          h('a', { class: 'subj-tab' + (onSci ? ' on' : ''), href: '#/science', 'data-subj': 'science' }, '🔬 ' + sLbl)));
+          h('a', { class: 'subj-tab' + (!onSci && !onPortal ? ' on' : ''), href: '/maths', 'data-subj': 'maths' }, '📐 ' + mLbl),
+          h('a', { class: 'subj-tab' + (onSci ? ' on' : ''), href: '/science', 'data-subj': 'science' }, '🔬 ' + sLbl)));
       hdr.insertBefore(brand, hdr.firstChild);
     } else {
       var mEl = existing.querySelector('[data-subj="maths"]'), sEl = existing.querySelector('[data-subj="science"]');
-      if (mEl) { mEl.textContent = '📐 ' + mLbl; mEl.classList.toggle('on', !onSci); }
+      if (mEl) { mEl.textContent = '📐 ' + mLbl; mEl.classList.toggle('on', !onSci && !onPortal); }
       if (sEl) { sEl.textContent = '🔬 ' + sLbl; sEl.classList.toggle('on', onSci); }
     }
     var gear = hdr.lastElementChild;
@@ -94,31 +101,70 @@
     if (!leftEl) return;
     var s = A.st(), c = s.cls || 0;
     leftEl.innerHTML = '';
+    if (routeName === 'portal') { leftEl.style.display = 'none'; return; }
+
+    /* Dedicated 100% Science Studio Sidebar — zero Maths clutter! */
+    if (routeName === 'science') {
+      leftEl.style.display = '';
+      var path = (location.pathname || '').replace(/\/+$/, '');
+      var snav = h('nav', { class: 'dl-nav' });
+      [
+        ['/', '🏛️', hi() ? 'सभी विषय (होम)' : 'All Subjects'],
+        ['/science', '🔬', hi() ? 'विज्ञान लैब्स हब' : 'Science Labs Hub'],
+        ['/science/books', '📖', hi() ? 'NCERT विज्ञान किताबें' : 'NCERT Science Books'],
+        ['/maths', '📐', hi() ? 'गणित स्टूडियो बदलें' : 'Switch to Maths']
+      ].forEach(function (it) {
+        var on = (it[0] === '/science' && path === '/science') || (it[0] === '/science/books' && path === '/science/books');
+        snav.appendChild(h('a', { class: 'dl-link' + (on ? ' on' : ''), href: it[0] },
+          h('span', { class: 'ico', 'aria-hidden': 'true' }, it[1]), h('span', null, it[2])));
+      });
+      leftEl.appendChild(snav);
+      leftEl.appendChild(h('div', { class: 'dl-head' }, hi() ? '🔬 विज्ञान — कक्षा 1 से 10' : '🔬 Science · Classes 1–10'));
+      var clist = h('div', { class: 'dl-chapters' });
+      var stageE = ['', '🌱','🦁','🌍','💧','🪐','🧊','🌿','⚡','⚛️','🔬'];
+      for (var sc = 1; sc <= 10; sc++) {
+        var cUrl = '/science/class' + sc;
+        var cOn = path === cUrl || path.indexOf(cUrl + '/') === 0;
+        clist.appendChild(h('a', { class: 'dl-ch' + (cOn ? ' on' : ''), href: cUrl },
+          h('span', { class: 'ch-e', 'aria-hidden': 'true' }, stageE[sc]),
+          h('span', { class: 'ch-t' }, (hi() ? 'कक्षा ' + sc + ' विज्ञान' : 'Class ' + sc + ' Science') + (sc <= 5 ? ' (EVS)' : ''))));
+      }
+      leftEl.appendChild(clist);
+      leftEl.appendChild(h('footer', { class: 'dl-foot' },
+        h('a', { href: '/about' }, hi() ? 'हमारे बारे में' : 'About'),
+        h('span', { 'aria-hidden': 'true' }, '·'),
+        h('a', { href: '/privacy' }, hi() ? 'गोपनीयता' : 'Privacy'),
+        h('span', { 'aria-hidden': 'true' }, '·'),
+        h('a', { href: '/disclaimer' }, hi() ? 'अस्वीकरण' : 'Disclaimer')));
+      return;
+    }
+
     if (!c) { leftEl.style.display = 'none'; return; }
     leftEl.style.display = '';
 
     var nav = h('nav', { class: 'dl-nav' });
     var items = [
-      ['home', '🏠', hi() ? 'सीखें (गणित)' : 'Learn Maths'],
-      ['science', '🔬', hi() ? 'विज्ञान लैब्स' : 'Science Labs'],
-      ['concepts', '📘', hi() ? 'कॉन्सेप्ट गाइड' : 'Concept Guides'],
-      ['gym', '🏋️', hi() ? '2-मिनट मैथ्स जिम' : '2-Min Math Gym'],
-      ['playground', '🧱', hi() ? 'मैथ्स प्लेग्राउंड' : 'Maths Playground'],
-      ['practice', '⚡', hi() ? 'अभ्यास और लैब्स' : 'Practice & Labs'],
-      ['bridges', '🌉', hi() ? 'नींव के पुल' : 'Skill Bridges'],
-      ['stuck', '🔎', hi() ? 'कहाँ अटकन है?' : 'Find My Gap'],
-      ['book', '📚', hi() ? 'NCERT किताबें' : 'NCERT Textbooks'],
-      ['map', '⭐', hi() ? 'तारा-नक्शा' : 'Star Map'],
-      ['print', '🖨️', hi() ? 'प्रिंट गैप शीट' : 'Print Gap Sheet'],
-      ['family', '👪', hi() ? 'अभिभावक रिपोर्ट' : 'Parent & Report']
+      ['/', 'portal', '🏛️', hi() ? 'सभी विषय (होम)' : 'All Subjects'],
+      ['/maths', 'home', '📐', hi() ? 'गणित स्टूडियो' : 'Maths Studio'],
+      ['/science', 'science', '🔬', hi() ? 'विज्ञान लैब्स' : 'Science Labs'],
+      ['/maths/concepts', 'concepts', '📘', hi() ? 'कॉन्सेप्ट गाइड' : 'Concept Guides'],
+      ['#/gym', 'gym', '🏋️', hi() ? '2-मिनट मैथ्स जिम' : '2-Min Math Gym'],
+      ['#/playground', 'playground', '🧱', hi() ? 'मैथ्स प्लेग्राउंड' : 'Maths Playground'],
+      ['#/practice', 'practice', '⚡', hi() ? 'अभ्यास और लैब्स' : 'Practice & Labs'],
+      ['#/bridges', 'bridges', '🌉', hi() ? 'नींव के पुल' : 'Skill Bridges'],
+      ['#/stuck', 'stuck', '🔎', hi() ? 'कहाँ अटकन है?' : 'Find My Gap'],
+      ['#/book', 'book', '📚', hi() ? 'NCERT किताबें' : 'NCERT Textbooks'],
+      ['#/map', 'map', '⭐', hi() ? 'तारा-नक्शा' : 'Star Map'],
+      ['#/print', 'print', '🖨️', hi() ? 'प्रिंट गैप शीट' : 'Print Gap Sheet'],
+      ['#/family', 'family', '👪', hi() ? 'अभिभावक रिपोर्ट' : 'Parent & Report']
     ];
     if (c >= 2 && c <= 10) {
-      items.splice(5, 0, ['challenge/' + (c - 1) + '/start', '🧭', hi() ? 'शुरुआत जाँचो (8 सवाल)' : 'Starting Check (8Q)']);
+      items.splice(6, 0, ['#/challenge/' + (c - 1) + '/start', 'challenge', '🧭', hi() ? 'शुरुआत जाँचो (8 सवाल)' : 'Starting Check (8Q)']);
     }
     items.forEach(function (it) {
-      var active = routeName === it[0] || (it[0] === 'concepts' && routeName === 'concept') || (it[0].indexOf('challenge/') === 0 && routeName === 'challenge');
-      nav.appendChild(h('a', { class: 'dl-link' + (active ? ' on' : ''), href: '#/' + it[0] },
-        h('span', { class: 'ico', 'aria-hidden': 'true' }, it[1]), h('span', null, it[2])));
+      var active = routeName === it[1] || (it[1] === 'concepts' && routeName === 'concept') || (it[1] === 'home' && routeName === 'mathsclass');
+      nav.appendChild(h('a', { class: 'dl-link' + (active ? ' on' : ''), href: it[0] },
+        h('span', { class: 'ico', 'aria-hidden': 'true' }, it[2]), h('span', null, it[3])));
     });
     leftEl.appendChild(nav);
 
@@ -201,6 +247,34 @@
     if (!rightEl) return;
     var s = A.st(), c = s.cls || 0;
     rightEl.innerHTML = '';
+    if (routeName === 'portal') { rightEl.style.display = 'none'; return; }
+
+    /* Dedicated 100% Science Lab Dock — zero Maths missions or tools! */
+    if (routeName === 'science') {
+      rightEl.style.display = '';
+      var sm = (s.science && typeof s.science === 'object') ? s.science : {};
+      var earned = Object.keys(sm).reduce(function (a, k) { return a + (sm[k] || 0); }, 0);
+      rightEl.appendChild(h('div', { class: 'dr-card' },
+        h('h3', null, hi() ? '🔬 विज्ञान प्रगति' : '🔬 Science Lab Progress'),
+        h('p', { class: 'muted small', style: 'margin:4px 0 10px' },
+          hi() ? '⭐ ' + earned + ' / 48 तारे अर्जित · 16 इंटरैक्टिव प्रयोग' : '⭐ ' + earned + ' / 48 Stars Earned · 16 Interactive Labs'),
+        h('a', { class: 'btn pri block sci-btn', href: '/science/books' }, hi() ? '📖 NCERT विज्ञान किताबें' : '📖 NCERT Science Books')));
+      rightEl.appendChild(h('div', { class: 'dr-card' },
+        h('h3', null, hi() ? '🧪 लोकप्रिय लाइव डायग्राम' : '🧪 Featured Live Diagrams'),
+        h('div', { style: 'display:flex;flex-direction:column;gap:8px' },
+          h('a', { class: 'btn block', href: '/science/class1/plant-parts' }, '🌱 ' + (hi() ? 'पौधे के हिस्से' : 'Parts of a Plant')),
+          h('a', { class: 'btn block', href: '/science/class3/water-cycle' }, '💧 ' + (hi() ? 'जल चक्र और बारिश' : 'Water Cycle & Rain')),
+          h('a', { class: 'btn block', href: '/science/class8/electric-circuits' }, '⚡ ' + (hi() ? 'विद्युत परिपथ (ओम)' : 'Electric Circuits & Ohm')),
+          h('a', { class: 'btn block', href: '/science/class7/human-digestion' }, '🫁 ' + (hi() ? 'मानव पाचन तंत्र' : 'Human Digestion')),
+          h('a', { class: 'btn block', href: '/science/class5/solar-system' }, '🪐 ' + (hi() ? 'सौरमंडल' : 'Solar System')))));
+      rightEl.appendChild(h('div', { class: 'dr-card' },
+        h('h3', null, hi() ? '⌨️ कीबोर्ड शॉर्टकट' : '⌨️ Shortcuts'),
+        h('div', { class: 'dr-shortcuts' },
+          h('kbd', null, 'D'), h('span', null, hi() ? 'डार्क / लाइट मोड' : 'Dark / Light Mode'),
+          h('kbd', null, 'F'), h('span', null, hi() ? 'फ़ोकस मोड' : 'Calm Focus Mode'))));
+      return;
+    }
+
     if (!c) { rightEl.style.display = 'none'; return; }
     rightEl.style.display = '';
 

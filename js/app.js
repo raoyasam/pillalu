@@ -272,8 +272,45 @@
     }
     return svg;
   }
+  function cleanPathFor(r) {
+    r = String(r || '').replace(/^#?\/+/, '').replace(/\/+$/, '');
+    if (!r || r === 'portal') return '/';
+    if (r === 'home') return '/maths';
+    if (r === 'maths' || r.indexOf('maths/') === 0 || r === 'science' || r.indexOf('science/') === 0 || r === 'about' || r === 'privacy' || r === 'disclaimer') return '/' + r;
+    if (r === 'concepts') return '/maths/concepts';
+    if (r.indexOf('concept/') === 0) return '/maths/concepts/' + r.slice(8);
+    return '/maths/' + r;
+  }
+  function parseRoute() {
+    var rawHash = (location.hash || '').replace(/^#\/?/, '').replace(/\/+$/, '');
+    if (rawHash) {
+      var hp = rawHash.split('/');
+      if (hp[0] === 'maths') return parseMathsSub(hp.slice(1));
+      if (hp[0] === 'science') return ['science'].concat(hp.slice(1));
+      return hp;
+    }
+    var rawPath = (location.pathname || '/').replace(/^\/+|\/+$/g, '');
+    if (!rawPath || rawPath === 'index.html') return ['portal'];
+    var pp = rawPath.split('/');
+    if (pp[0] === 'maths') return parseMathsSub(pp.slice(1));
+    if (pp[0] === 'science') return ['science'].concat(pp.slice(1));
+    return pp;
+  }
+  function parseMathsSub(sub) {
+    if (!sub || !sub.length || !sub[0]) return ['home'];
+    var mCls = /^class([1-9]|10)$/i.exec(sub[0]);
+    if (mCls) return ['mathsclass', mCls[1]];
+    if (sub[0] === 'concepts') return sub[1] ? ['concept', sub[1]] : ['concepts'];
+    return sub;
+  }
   function go(r) {
-    var target = '#/' + r;
+    if (/^https?:$/.test(location.protocol) && window.history && history.pushState) {
+      var url = cleanPathFor(r);
+      if (location.pathname !== url || location.hash) history.pushState(null, '', url);
+      route();
+      return;
+    }
+    var target = '#/' + String(r || '').replace(/^#?\/+/, '');
     if (location.hash === target) route(); else location.hash = target;
   }
   function esc(str) { return String(str).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -345,46 +382,75 @@
     var other = MB.lang === 'en' ? MB.LANGS[1] : MB.LANGS[0];
     var stage = MB.stages ? MB.stages.of(state.cls) : null;
     if (stage) document.body.setAttribute('data-stage', stage); else document.body.removeAttribute('data-stage');
-    if (state.role === 'student' && state.cls) {
+    var curP = parseRoute(), onSci = curP[0] === 'science', onPortal = curP[0] === 'portal';
+    if (state.role === 'student' && state.cls && !onPortal) {
       var sg = MB.stages ? MB.stages.get(stage) : null;
       hdr.appendChild(h('button', {
         class: 'stat-cls', type: 'button',
         'aria-label': clsText(state.cls),
         onclick: function () { if (MB.stages && MB.stages.openSheet) MB.stages.openSheet(); else openSettings(); }
       }, h('span', { class: 'emo', 'aria-hidden': 'true' }, sg ? sg.e : '🎓'), h('span', null, clsText(state.cls)), h('span', { class: 'caret', 'aria-hidden': 'true' }, '▾')));
+      hdr.appendChild(h('div', { class: 'mob-subj', role: 'navigation', 'aria-label': MB.lang === 'hi' ? 'विषय' : 'Subject' },
+        h('a', { class: 'msub' + (!onSci ? ' on' : ''), href: '/maths', title: MB.lang === 'hi' ? 'गणित' : 'Maths' }, '📐'),
+        h('a', { class: 'msub' + (onSci ? ' on' : ''), href: '/science', title: MB.lang === 'hi' ? 'विज्ञान' : 'Science' }, '🔬')));
       hdr.appendChild(h('div', { class: 'stat-pills' },
         h('span', { class: 'stat-pill fire' }, '🔥 ', h('b', null, String(weekDays()))),
         h('span', { class: 'stat-pill star' }, '⭐ ', h('b', null, String(totalStars())))));
     } else {
-      hdr.appendChild(h('div', { class: 'logo' },
+      hdr.appendChild(h('a', { class: 'logo', href: '/' },
         h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }),
         'Pillalu',
-        h('span', { class: 'subj-pill' }, MB.lang === 'hi' ? 'गणित' : 'Maths')));
+        h('span', { class: 'subj-pill' }, onSci ? (MB.lang === 'hi' ? 'विज्ञान' : 'Science') : onPortal ? 'NCERT' : (MB.lang === 'hi' ? 'गणित' : 'Maths'))));
     }
     hdr.appendChild(h('button', { class: 'langbtn', type: 'button', 'aria-label': other.name, onclick: function () { setLang(other.id); } }, other.label));
     if (state.role === 'student' && state.cls) hdr.appendChild(h('a', { class: 'iconbtn grownup', href: '#/family', 'aria-label': t('tab.family') }, '👪'));
     hdr.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': t('settings'), onclick: openSettings }, icon('gear')));
     tabsEl.innerHTML = '';
     tabsEl.setAttribute('aria-label', t('nav.main'));
-    var tabKey = state.role;
-    if (state.role === 'student') {
-      if (state.cls >= 1 && state.cls <= 12) tabKey = 'learner';
-    }
-    var tabs = state.role && (state.role !== 'student' || state.cls) ? TABS[tabKey] : null;   // no tabs during the first-visit questions
-    tabsEl.hidden = !tabs;
-    if (tabs) {
-      var inner = h('div', { class: 'in' });
-      inner.appendChild(h('div', { class: 'nav-brand', 'aria-hidden': 'true' },
+    if (onPortal) {
+      tabsEl.hidden = true;
+    } else if (onSci) {
+      tabsEl.hidden = false;
+      var sInner = h('div', { class: 'in' });
+      sInner.appendChild(h('div', { class: 'nav-brand', 'aria-hidden': 'true' },
         h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '' }),
         'Pillalu',
-        h('span', { class: 'subj-pill' }, MB.lang === 'hi' ? 'गणित' : 'Maths')));
-      tabs.forEach(function (x) {
-        var em = TAB_EMO[x[0]];
-        inner.appendChild(h('a', { href: '#/' + x[0], 'data-tab': x[0] },
-          em ? h('span', { class: 'tab-ico tab-' + x[0], 'aria-hidden': 'true' }, em) : icon(x[2], !!x[3]),
-          h('span', { class: 'tab-lbl' }, t(x[1]))));
+        h('span', { class: 'subj-pill' }, MB.lang === 'hi' ? 'विज्ञान' : 'Science')));
+      var sCls = state.cls && state.cls <= 10 ? state.cls : 6;
+      [
+        ['/science', '🔬', MB.lang === 'hi' ? 'लैब्स' : 'Labs', 'sci-hub'],
+        ['/science/class' + sCls, '🎒', MB.lang === 'hi' ? 'कक्षा ' + sCls : 'Class ' + sCls, 'sci-cls'],
+        ['/science/books', '📖', MB.lang === 'hi' ? 'किताबें' : 'Books', 'sci-books'],
+        ['/', '🏛️', MB.lang === 'hi' ? 'विषय' : 'Subjects', 'portal'],
+        ['/maths', '📐', MB.lang === 'hi' ? 'गणित' : 'Maths', 'maths']
+      ].forEach(function (x) {
+        var on = (location.pathname === x[0]);
+        sInner.appendChild(h('a', { href: x[0], 'data-tab': x[3], class: on ? 'on' : '' },
+          h('span', { class: 'tab-ico', 'aria-hidden': 'true' }, x[1]),
+          h('span', { class: 'tab-lbl' }, x[2])));
       });
-      tabsEl.appendChild(inner);
+      tabsEl.appendChild(sInner);
+    } else {
+      var tabKey = state.role;
+      if (state.role === 'student') {
+        if (state.cls >= 1 && state.cls <= 12) tabKey = 'learner';
+      }
+      var tabs = state.role && (state.role !== 'student' || state.cls) ? TABS[tabKey] : null;   // no tabs during the first-visit questions
+      tabsEl.hidden = !tabs;
+      if (tabs) {
+        var inner = h('div', { class: 'in' });
+        inner.appendChild(h('div', { class: 'nav-brand', 'aria-hidden': 'true' },
+          h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '' }),
+          'Pillalu',
+          h('span', { class: 'subj-pill' }, MB.lang === 'hi' ? 'गणित' : 'Maths')));
+        tabs.forEach(function (x) {
+          var em = TAB_EMO[x[0]];
+          inner.appendChild(h('a', { href: '#/' + x[0], 'data-tab': x[0] },
+            em ? h('span', { class: 'tab-ico tab-' + x[0], 'aria-hidden': 'true' }, em) : icon(x[2], !!x[3]),
+            h('span', { class: 'tab-lbl' }, t(x[1]))));
+        });
+        tabsEl.appendChild(inner);
+      }
     }
     if (MB.onChrome) { try { MB.onChrome(); } catch (e) {} }
   }
@@ -394,9 +460,16 @@
     account: 'tab.account', stickers: 'tab.stickers', play: 'tab.play', practice: 'tab.practice', family: 'tab.family', me: 'tab.me', learn: 'tab.learn', bridges: 'tab.bridges', mlearn: 'tab.chapters', mplay: 'tab.chapters', tclass: 'tab.class', tsyl: 'tab.syllabus', tteach: 'tab.teach', signup: 'signup.title', login: 'login.title' };
   function setTitle(name, args) {
     var part = '';
-    if (name === 'lesson' && args[0] && hasLesson(args[0])) part = L(D.lessons[args[0]].title);
-    else if (name === 'concepts') part = MB.lang === 'hi' ? 'कॉन्सेप्ट गाइड' : 'Concept Guides';
-    else if (name === 'science') part = MB.lang === 'hi' ? 'विज्ञान' : 'Science';
+    if (name === 'portal') part = MB.lang === 'hi' ? 'मुफ़्त NCERT ब्रिज लर्निंग (गणित व विज्ञान)' : 'Free NCERT Bridge Learning (Maths & Science)';
+    else if (name === 'mathsclass' && args[0]) part = (MB.lang === 'hi' ? 'कक्षा ' + args[0] + ' गणित' : 'Class ' + args[0] + ' Maths');
+    else if (name === 'lesson' && args[0] && hasLesson(args[0])) part = L(D.lessons[args[0]].title);
+    else if (name === 'concepts') part = MB.lang === 'hi' ? 'गणित कॉन्सेप्ट गाइड' : 'Maths Concept Guides';
+    else if (name === 'concept' && args[0]) part = args[0].replace(/-/g, ' ') + ' · Maths';
+    else if (name === 'science') {
+      var mCls = args[0] && /^class([1-9]|10)$/i.exec(args[0]);
+      part = mCls ? (MB.lang === 'hi' ? 'कक्षा ' + mCls[1] + ' विज्ञान' : 'Class ' + mCls[1] + ' Science')
+        : (MB.lang === 'hi' ? 'विज्ञान लैब्स (कक्षा 1–10)' : 'Science Labs (Classes 1–10)');
+    }
     else if (own(TITLES, name)) part = t(TITLES[name]);
     document.title = part ? part + ' · Pillalu' : 'Pillalu — NCERT Bridge Learning';
   }
@@ -420,7 +493,7 @@
   var CON = ['data/concepts.json', 'js/concepts.js'];   // dedicated concept deep-dive pages + interactive SVG sandboxes
   var SCI = ['data/science.json', 'js/science.js'];     // Pillalu Science (Classes 6-10) bridge modules & interactive SVG labs
   var VIEW_NEEDS = { play: JR, learn: JR, stickers: JR, bridges: JR, mlearn: ALL.concat(LES), mplay: ALL, mistake: ALL, careers: SEC,
-    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB), gym: TAB, playground: ALL.concat(TAB), about: TAB, disclaimer: TAB, privacy: TAB, concepts: CON, concept: CON, science: SCI };
+    lesson: DRAW.concat(LES), stuck: DRAW.concat(LES), map: LES, book: LES, challenge: ALL.concat(TAB), practice: LES.concat(TAB), family: TAB, me: TAB, who: TAB, print: ALL.concat(TAB), gym: TAB, playground: ALL.concat(TAB), about: TAB, disclaimer: TAB, privacy: TAB, concepts: CON, concept: CON, science: SCI, mathsclass: LES.concat(CON) };
   function loadScript(src) {
     if (LOADED[src]) return Promise.resolve();
     if (!LOADING[src]) LOADING[src] = new Promise(function (res, rej) {
@@ -481,8 +554,8 @@
   }
   function route() {
     try { warmStage(); } catch (e) {}
-    var p = location.hash.replace(/^#\/?/, '').split('/');
-    var need = needsFor(p[0] || 'home', state.cls);
+    var p = parseRoute();
+    var need = needsFor(p[0] || 'portal', state.cls);
     if (need.length) {
       if (!main.firstChild || main.getAttribute('data-wait') !== '1') { main.innerHTML = ''; main.setAttribute('data-wait', '1'); main.appendChild(h('p', { id: 'loading', role: 'status', class: 'muted center', style: 'margin:40px 14px' }, '…')); }
       ensure(need).then(function () { main.removeAttribute('data-wait'); renderChrome(); route(); }, function (err) { main.removeAttribute('data-wait'); showProblem(err); });
@@ -492,15 +565,17 @@
     var GONE = { welcome: 1, signup: 1, login: 1, account: 1, parent: 1, pchild: 1, phelp: 1, tclass: 1, tsyl: 1, tteach: 1 };
     /* Old / alternate names: rewrite the hash so the URL matches what the child sees. */
     var ALIAS = { why: 'stuck', report: 'family', lessons: 'home' };
-    if (GONE[p[0]]) { location.replace('#/home'); return; }
+    if (GONE[p[0]]) { go('home'); return; }
     if (ALIAS[p[0]]) {
-      location.replace('#/' + ALIAS[p[0]] + (p.length > 1 ? '/' + p.slice(1).join('/') : ''));
+      go(ALIAS[p[0]] + (p.length > 1 ? '/' + p.slice(1).join('/') : ''));
       return;
     }
-    if (p[0] && !own(VIEWS, p[0])) { location.replace('#/home'); return; }
+    if (p[0] && !own(VIEWS, p[0])) { go('portal'); return; }
     state.role = 'student';
-    var name = own(VIEWS, p[0]) ? p[0] : 'home';
+    var name = own(VIEWS, p[0]) ? p[0] : 'portal';
     if (!state.role && !open[name]) name = 'welcome';
+    document.body.setAttribute('data-subject', name === 'science' ? 'science' : name === 'portal' ? 'portal' : 'maths');
+    renderChrome();
     document.body.classList.toggle('in-lesson', name === 'lesson');
     document.body.classList.toggle('in-play', name === 'play' || (name === 'learn' && !!p[1]) || name === 'mplay' || name === 'mlearn' || name === 'mistake' || name === 'challenge' || name === 'who' || name === 'gym');
     if (MB.shell && MB.shell.clearScratch) MB.shell.clearScratch();
@@ -1292,6 +1367,23 @@
       MB.lang = state.lang || 'en'; document.documentElement.lang = MB.lang;
       renderChrome();
       window.addEventListener('hashchange', route);
+      window.addEventListener('popstate', route);
+      // Clean SPA internal links (/maths, /maths/class7, /science/class1, /about, etc.)
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target && e.target.closest && e.target.closest('a[href]');
+        if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+        var href = a.getAttribute('href') || '';
+        if (href.charAt(0) === '/' && href.indexOf('//') !== 0 && href.indexOf('/admin') !== 0) {
+          e.preventDefault();
+          if (/^https?:$/.test(location.protocol) && window.history && history.pushState) {
+            if (location.pathname !== href || location.hash) history.pushState(null, '', href);
+            route();
+          } else {
+            location.hash = '#' + href;
+          }
+        }
+      });
       // NCERT PDF or Exam Prep Karo with no internet: say so instead of a browser error page
       document.addEventListener('click', function (e) {
         var a = e.target && e.target.closest && e.target.closest('a[href*="ncert.nic.in"], a[href*="examprepkaro.education.gov.in"]');
