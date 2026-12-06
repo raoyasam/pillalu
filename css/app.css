@@ -2259,10 +2259,11 @@ html[data-theme="dark"] .live-pill.sci { background: rgba(52, 211, 153, .22); co
 html[data-theme="dark"] .portal-step { background: rgba(15, 23, 42, .65); border-color: rgba(255, 255, 255, .09); }
 
 /* Class 1-10 Quick Strip, Breadcrumbs, Bridge Chain & Myth Card */
-.sci-cls-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-@media (min-width: 720px) { .sci-cls-strip { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+.sci-cls-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+@media (min-width: 960px) { body[data-subject="portal"] .sci-cls-strip { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
 .sci-cls-pill {
-  display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 4px;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 40px; padding: 6px 6px; white-space: nowrap;
   border-radius: 12px; text-decoration: none; font-weight: 800; font-size: .84rem;
   color: var(--ink); background: var(--card-solid, #fff); border: 1.5px solid var(--line);
   box-shadow: 0 2px 6px rgba(15, 23, 42, .05); transition: transform .15s var(--spring), border-color .15s, background .15s;
@@ -2332,3 +2333,29 @@ html[data-theme="dark"] .sci-q .opt { background: rgba(15, 23, 42, .8); border-c
 html[data-theme="dark"] .cd-card.sci-card { background: rgba(15, 23, 42, .78); border-color: rgba(52, 211, 153, .22); }
 a.item { text-decoration: none; color: inherit; }
 body[data-subject="science"] .seg, body[data-subject="portal"] .seg { flex-wrap: wrap; }
+
+/* v48: Crisp text alignment across Science books, roadmaps, labs & bridge strips */
+body[data-subject="science"] .card,
+body[data-subject="science"] .sci-hero,
+body[data-subject="science"] .sci-bstep,
+body[data-subject="science"] .sci-q,
+body[data-subject="science"] .cd-step,
+body[data-subject="science"] .item .grow { text-align: left; }
+body[data-subject="science"] .sci-hero h1 { margin: 4px 0 6px; line-height: 1.24; }
+body[data-subject="science"] .sci-hero p { margin: 0 0 8px; line-height: 1.55; }
+.sci-road-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.sci-road-head .grow { flex: 1 1 240px; min-width: 0; }
+.sci-books-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 680px) { .sci-books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sci-book-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; text-align: left; }
+.sci-book-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sci-book-title { margin: 0; font-size: 1.06rem; line-height: 1.32; }
+.sci-book-sub { margin: 0; flex: 1; line-height: 1.45; }
+.sci-book-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.sci-book-actions .btn { white-space: nowrap; }
+.sci-bridge-chain { align-items: stretch; }
+.sci-bstep { justify-content: flex-start; align-items: flex-start; line-height: 1.4; }
+.sci-barrow { align-self: center; }
+body[data-subject="science"] .cd-ctrl > span { display: flex; justify-content: space-between; align-items: baseline; width: 100%; gap: 8px; }
+body[data-subject="science"] .cd-nav { flex-wrap: wrap; }
+body[data-subject="science"] .cd-nav .btn { white-space: nowrap; }

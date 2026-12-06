@@ -883,13 +883,17 @@
       el.appendChild(grid);
     }
 
-    // Chapter-by-chapter NCERT Roadmap + Official NCERT Science Textbook Link
+    // Chapter-by-chapter NCERT Roadmap + Verified Official NCERT Science Textbook PDF Links
+    var bookBtns = h('div', { class: 'sci-book-actions' });
+    if (meta.ncertPdf) bookBtns.appendChild(h('a', { class: 'btn sm sci-btn', href: meta.ncertPdf, target: '_blank', rel: 'noopener' }, '📄 ' + T('Ch 1 PDF ↗', 'अध्याय 1 PDF ↗')));
+    if (meta.ncertUrl) bookBtns.appendChild(h('a', { class: 'btn sm', href: meta.ncertUrl, target: '_blank', rel: 'noopener' }, '📖 ' + T('All NCERT Chapters ↗', 'सभी NCERT अध्याय ↗')));
     el.appendChild(h('div', { class: 'card', style: 'margin-top:16px' },
-      h('div', { class: 'row wrap', style: 'justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px' },
-        h('h2', { style: 'margin:0' }, '📖 ' + T('Class ' + clsNum + ' NCERT Science Book & Chapters', 'कक्षा ' + clsNum + ' NCERT विज्ञान किताब और अध्याय')),
-        meta.ncertUrl ? h('a', { class: 'btn sm sci-btn', href: meta.ncertUrl, target: '_blank', rel: 'noopener' }, '📚 ' + T('Open Official NCERT Book ↗', 'आधिकारिक NCERT किताब खोलें ↗')) : null),
-      h('p', { class: 'muted small' }, L(meta.book) + (meta.ncertNote ? ' · ' + L(meta.ncertNote) : '')),
-      h('div', { class: 'list' }, meta.chapters.map(function (ch) {
+      h('div', { class: 'sci-road-head' },
+        h('div', { class: 'grow' },
+          h('h2', { style: 'margin:0' }, '📖 ' + T('Class ' + clsNum + ' NCERT Science Book & Chapters', 'कक्षा ' + clsNum + ' NCERT विज्ञान किताब और अध्याय')),
+          h('p', { class: 'muted small', style: 'margin:4px 0 0' }, L(meta.book) + (meta.ncertNote ? ' · ' + L(meta.ncertNote) : ''))),
+        bookBtns.childNodes.length ? bookBtns : null),
+      h('div', { class: 'list', style: 'margin-top:12px' }, meta.chapters.map(function (ch) {
         var labTp = ch.lab ? byId(ch.lab) : null;
         return h('a', { class: 'item', href: labTp ? topicUrl(labTp, clsNum) : '/science' },
           h('span', { class: 'cd-ico', style: 'font-size:1.5rem;width:38px;height:38px', 'aria-hidden': 'true' }, ch.e),
@@ -1018,17 +1022,21 @@
         'ncert.nic.in पर आधिकारिक NCERT विज्ञान और पर्यावरण किताबें सीधे खोलें — हर कक्षा के लिए पिल्ललु के इंटरैक्टिव डायग्राम लैब्स के साथ।'
       ))));
 
-    var list = h('div', { class: 'list', style: 'margin-top:14px' });
+    var list = h('div', { class: 'sci-books-grid', style: 'margin-top:14px' });
     for (var c = 1; c <= 10; c++) {
       var m = cm[String(c)];
       if (!m) continue;
-      list.appendChild(h('div', { class: 'item', style: 'cursor:default;flex-wrap:wrap;gap:10px' },
-        h('span', { class: 'badge cls' }, T('Class ' + c, 'कक्षा ' + c)),
-        h('div', { class: 'grow' },
-          h('div', { class: 't' }, L(m.book)),
-          h('div', { class: 'sub' }, m.chapters.length + ' ' + T('mapped chapters with live interactive diagrams', 'अध्याय लाइव इंटरैक्टिव डायग्राम के साथ'))),
-        h('a', { class: 'btn sm', href: '/science/class' + c }, '🧪 ' + T('Class ' + c + ' Labs', 'कक्षा ' + c + ' लैब्स')),
-        m.ncertUrl ? h('a', { class: 'btn sm sci-btn', href: m.ncertUrl, target: '_blank', rel: 'noopener' }, '📖 NCERT ↗') : null));
+      var actions = h('div', { class: 'sci-book-actions' },
+        h('a', { class: 'btn sm', href: '/science/class' + c }, '🧪 ' + T('Class ' + c + ' Labs', 'कक्षा ' + c + ' लैब्स')));
+      if (m.ncertPdf) actions.appendChild(h('a', { class: 'btn sm sci-btn', href: m.ncertPdf, target: '_blank', rel: 'noopener' }, '📄 ' + T('Ch 1 PDF ↗', 'अध्याय 1 PDF ↗')));
+      if (m.ncertUrl) actions.appendChild(h('a', { class: 'btn sm', href: m.ncertUrl, target: '_blank', rel: 'noopener' }, '📖 ' + T('All Chapters ↗', 'सभी अध्याय ↗')));
+      list.appendChild(h('div', { class: 'card sci-book-card' },
+        h('div', { class: 'sci-book-top' },
+          h('span', { class: 'badge cls' }, T('Class ' + c, 'कक्षा ' + c)),
+          h('span', { class: 'muted small' }, m.ncertPdf ? T('Official NCERT PDF', 'आधिकारिक NCERT PDF') : T('Integrated EVS', 'एकीकृत पर्यावरण'))),
+        h('h3', { class: 'sci-book-title' }, L(m.book)),
+        h('p', { class: 'muted small sci-book-sub' }, m.ncertNote ? L(m.ncertNote) : (m.chapters.length + ' ' + T('mapped chapters with live interactive diagrams', 'अध्याय लाइव इंटरैक्टिव डायग्राम के साथ'))),
+        actions));
     }
     el.appendChild(list);
   }

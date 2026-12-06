@@ -3,8 +3,7 @@
   "classes": {
     "1": {
       "book": { "en": "Exploring My World (Class 1)", "hi": "मेरी दुनिया (कक्षा 1)" },
-      "ncertUrl": "https://ncert.nic.in/textbook.php",
-      "ncertNote": { "en": "NCERT integrates EVS in Classes 1–2; explore official books on ncert.nic.in", "hi": "कक्षा 1–2 में पर्यावरण भाषा व गणित में जुड़ा है; ncert.nic.in पर आधिकारिक किताबें देखें" },
+      "ncertNote": { "en": "NCERT integrates EVS into Language & Maths for Class 1 — explore our hands-on labs below!", "hi": "कक्षा 1 में NCERT पर्यावरण को भाषा और गणित के साथ पढ़ाता है — नीचे हमारे इंटरैक्टिव लैब्स आज़माएँ!" },
       "stage": "junior",
       "chapters": [
         { "n": 1, "e": "🌱", "t": { "en": "Parts of a Plant & Seeds", "hi": "पौधे के हिस्से और बीज" }, "lab": "plant-parts" },
@@ -16,8 +15,7 @@
     },
     "2": {
       "book": { "en": "Exploring My World II (Class 2)", "hi": "मेरी दुनिया II (कक्षा 2)" },
-      "ncertUrl": "https://ncert.nic.in/textbook.php",
-      "ncertNote": { "en": "NCERT integrates EVS in Classes 1–2; explore official books on ncert.nic.in", "hi": "कक्षा 1–2 में पर्यावरण भाषा व गणित में जुड़ा है; ncert.nic.in पर आधिकारिक किताबें देखें" },
+      "ncertNote": { "en": "NCERT integrates EVS into Language & Maths for Class 2 — explore our hands-on labs below!", "hi": "कक्षा 2 में NCERT पर्यावरण को भाषा और गणित के साथ पढ़ाता है — नीचे हमारे इंटरैक्टिव लैब्स आज़माएँ!" },
       "stage": "junior",
       "chapters": [
         { "n": 1, "e": "🦁", "t": { "en": "Animal Homes & Habitats", "hi": "जानवरों के घर और आवास" }, "lab": "animal-habitats" },
@@ -29,7 +27,8 @@
     },
     "3": {
       "book": { "en": "Our Wondrous World — EVS (Class 3)", "hi": "हमारी अद्भुत दुनिया — पर्यावरण (कक्षा 3)" },
-      "ncertUrl": "https://ncert.nic.in/textbook.php?ceww1=0-12",
+      "ncertUrl": "https://ncert.nic.in/textbook.php?ceev1=0-12",
+      "ncertPdf": "https://ncert.nic.in/textbook/pdf/ceev101.pdf",
       "stage": "junior",
       "chapters": [
         { "n": 1, "e": "🌍", "t": { "en": "Day, Night & Earth's Spin", "hi": "दिन, रात और पृथ्वी का घूमना" }, "lab": "day-night-seasons" },
@@ -41,7 +40,8 @@
     },
     "4": {
       "book": { "en": "Our Wondrous World — EVS (Class 4)", "hi": "हमारी अद्भुत दुनिया — पर्यावरण (कक्षा 4)" },
-      "ncertUrl": "https://ncert.nic.in/textbook.php?deap1=0-27",
+      "ncertUrl": "https://ncert.nic.in/textbook.php?deev1=0-10",
+      "ncertPdf": "https://ncert.nic.in/textbook/pdf/deev101.pdf",
       "stage": "junior",
       "chapters": [
         { "n": 1, "e": "🍽️", "t": { "en": "Food & Balanced Thali", "hi": "भोजन और संतुलित थाली" }, "lab": "balanced-thali" },
@@ -53,7 +53,8 @@
     },
     "5": {
       "book": { "en": "Our Wondrous World — EVS (Class 5)", "hi": "हमारी अद्भुत दुनिया — पर्यावरण (कक्षा 5)" },
-      "ncertUrl": "https://ncert.nic.in/textbook.php?eeap1=0-22",
+      "ncertUrl": "https://ncert.nic.in/textbook.php?eeev1=0-10",
+      "ncertPdf": "https://ncert.nic.in/textbook/pdf/eeev101.pdf",
       "stage": "junior",
       "chapters": [
         { "n": 1, "e": "⚖️", "t": { "en": "Simple Machines & Levers", "hi": "सरल मशीनें और उत्तोलक" }, "lab": "simple-machines" },
@@ -66,6 +67,7 @@
     "6": {
       "book": { "en": "Curiosity — Science (Class 6)", "hi": "जिज्ञासा — विज्ञान (कक्षा 6)" },
       "ncertUrl": "https://ncert.nic.in/textbook.php?fecu1=0-12",
+      "ncertPdf": "https://ncert.nic.in/textbook/pdf/fecu101.pdf",
       "stage": "middle",
       "chapters": [
         { "n": 1, "e": "🧊", "t": { "en": "States of Matter & Temperature", "hi": "पदार्थ की अवस्थाएँ और तापमान" }, "lab": "states-of-matter" },
@@ -77,7 +79,8 @@
     },
     "7": {
       "book": { "en": "Curiosity — Science (Class 7)", "hi": "जिज्ञासा — विज्ञान (कक्षा 7)" },
-      "ncertUrl": "https://ncert.nic.in/textbook.php?gesc1=0-13",
+      "ncertUrl": "https://ncert.nic.in/textbook.php?gecu1=0-12",
+      "ncertPdf": "https://ncert.nic.in/textbook/pdf/gecu101.pdf",
       "stage": "middle",
       "chapters": [
         { "n": 1, "e": "🌿", "t": { "en": "Nutrition in Plants (Photosynthesis)", "hi": "पादपों में पोषण (प्रकाश संश्लेषण)" }, "lab": "photosynthesis" },
@@ -89,7 +92,8 @@
     },
     "8": {
       "book": { "en": "Curiosity — Science (Class 8)", "hi": "जिज्ञासा — विज्ञान (कक्षा 8)" },
-      "ncertUrl": "https://ncert.nic.in/textbook.php?hesc1=0-13",
+      "ncertUrl": "https://ncert.nic.in/textbook.php?hecu1=0-13",
+      "ncertPdf": "https://ncert.nic.in/textbook/pdf/hecu101.pdf",
       "stage": "middle",
       "chapters": [
         { "n": 1, "e": "🚀", "t": { "en": "Force, Friction & Motion", "hi": "बल, घर्षण और गति" }, "lab": "force-motion" },
@@ -101,7 +105,8 @@
     },
     "9": {
       "book": { "en": "NCERT Science (Class 9)", "hi": "NCERT विज्ञान (कक्षा 9)" },
-      "ncertUrl": "https://ncert.nic.in/textbook.php?iesc1=0-12",
+      "ncertUrl": "https://ncert.nic.in/textbook.php?iesc1=0-13",
+      "ncertPdf": "https://ncert.nic.in/textbook/pdf/iesc101.pdf",
       "stage": "secondary",
       "chapters": [
         { "n": 1, "e": "🧊", "t": { "en": "Matter in Our Surroundings", "hi": "हमारे आस-पास के पदार्थ" }, "lab": "states-of-matter" },
@@ -114,6 +119,7 @@
     "10": {
       "book": { "en": "NCERT Science (Class 10)", "hi": "NCERT विज्ञान (कक्षा 10)" },
       "ncertUrl": "https://ncert.nic.in/textbook.php?jesc1=0-13",
+      "ncertPdf": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
       "stage": "secondary",
       "chapters": [
         { "n": 1, "e": "⚡", "t": { "en": "Electricity & Ohm's Law", "hi": "विद्युत और ओम का नियम" }, "lab": "electric-circuits" },
