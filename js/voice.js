@@ -68,7 +68,8 @@
     list.forEach(function (el) {
       if (!el.isConnected || el.querySelector(':scope > .saybtn')) return;
       if (/^H[1-6]$/.test(el.tagName) || el.closest('button, a, label, select, option, summary, .jfeed, .jtop, .jopts, .jscene, [aria-hidden="true"], #tabs, #hdr')) return;
-      if (mode === 'auto') { var root = el.closest('.sheet, #app'); if (!root || root.querySelector('.saybtn')) return; }
+      var inSci = document.body.getAttribute('data-subject') === 'science';
+      if (mode === 'auto' && !inSci) { var root = el.closest('.sheet, #app'); if (!root || root.querySelector('.saybtn')) return; }
       var key = el.getAttribute('data-say');
       el.appendChild(h('button', { class: 'saybtn', type: 'button', 'data-key': key, 'aria-label': t(W.listen), onclick: function (e) { e.stopPropagation(); toggle(key); } }, '🔊'));
     });

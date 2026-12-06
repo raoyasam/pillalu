@@ -1,132 +1,1133 @@
 {
-  "_note": "Pillalu Science (Classes 1-10) — NCERT Exploring My World, Our Wondrous World (EVS), Curiosity & Science. Bilingual EN+HI, bridge-mapped, zero ads, offline-first.",
+  "_note": "Pillalu Science (Classes 1-10) — Official 2026-27 NCERT chapter lists (Our Wondrous World, Curiosity, Exploration & Science) verified from ncert.nic.in prelims PDFs.",
   "classes": {
     "1": {
-      "book": { "en": "Exploring My World (Class 1)", "hi": "मेरी दुनिया (कक्षा 1)" },
-      "ncertNote": { "en": "NCERT integrates EVS into Language & Maths for Class 1 — explore our hands-on labs below!", "hi": "कक्षा 1 में NCERT पर्यावरण को भाषा और गणित के साथ पढ़ाता है — नीचे हमारे इंटरैक्टिव लैब्स आज़माएँ!" },
+      "book": {
+        "en": "Class 1 — Early Nature & EVS (Mridang & Joyful Maths)",
+        "hi": "कक्षा 1 — प्रारंभिक पर्यावरण व प्रकृति (मृदंग और आनंदमय गणित)"
+      },
+      "ncertUrl": "https://ncert.nic.in/textbook.php?aemr1=0-9",
+      "ncertPdf": "https://ncert.nic.in/textbook/pdf/aemr101.pdf",
+      "ncertNote": {
+        "en": "NCERT integrates Class 1 EVS into Mridang & Joyful Mathematics — open the official Class 1 NCERT book or try our hands-on labs!",
+        "hi": "कक्षा 1 में NCERT पर्यावरण को मृदंग और गणित में जोड़ता है — आधिकारिक किताब खोलें या हमारे लैब्स आज़माएँ!"
+      },
       "stage": "junior",
       "chapters": [
-        { "n": 1, "e": "🌱", "t": { "en": "Parts of a Plant & Seeds", "hi": "पौधे के हिस्से और बीज" }, "lab": "plant-parts" },
-        { "n": 2, "e": "👀", "t": { "en": "My Body & Five Senses", "hi": "मेरा शरीर और पाँच इंद्रियाँ" }, "lab": "balanced-thali" },
-        { "n": 3, "e": "🐾", "t": { "en": "Animals Around Us", "hi": "हमारे आस-पास के जानवर" }, "lab": "animal-habitats" },
-        { "n": 4, "e": "☀️", "t": { "en": "Sun, Moon & Sky", "hi": "सूरज, चाँद और आसमान" }, "lab": "day-night-seasons" },
-        { "n": 5, "e": "💧", "t": { "en": "Water & Rain", "hi": "पानी और बारिश" }, "lab": "water-cycle" }
+        {
+          "n": 1,
+          "e": "🌱",
+          "t": {
+            "en": "Parts of a Plant & Seeds",
+            "hi": "पौधे के हिस्से और बीज"
+          },
+          "lab": "plant-parts"
+        },
+        {
+          "n": 2,
+          "e": "🦁",
+          "t": {
+            "en": "Animals Around Us",
+            "hi": "हमारे आस-पास के जानवर"
+          },
+          "lab": "animal-habitats"
+        },
+        {
+          "n": 3,
+          "e": "🍽️",
+          "t": {
+            "en": "Healthy Food & Our Senses",
+            "hi": "स्वस्थ भोजन और इंद्रियाँ"
+          },
+          "lab": "balanced-thali"
+        },
+        {
+          "n": 4,
+          "e": "☀️",
+          "t": {
+            "en": "Sun, Moon & Sky",
+            "hi": "सूरज, चाँद और आसमान"
+          },
+          "lab": "day-night-seasons"
+        },
+        {
+          "n": 5,
+          "e": "💧",
+          "t": {
+            "en": "Water & Rain Around Us",
+            "hi": "पानी और बारिश"
+          },
+          "lab": "water-cycle"
+        }
       ]
     },
     "2": {
-      "book": { "en": "Exploring My World II (Class 2)", "hi": "मेरी दुनिया II (कक्षा 2)" },
-      "ncertNote": { "en": "NCERT integrates EVS into Language & Maths for Class 2 — explore our hands-on labs below!", "hi": "कक्षा 2 में NCERT पर्यावरण को भाषा और गणित के साथ पढ़ाता है — नीचे हमारे इंटरैक्टिव लैब्स आज़माएँ!" },
+      "book": {
+        "en": "Class 2 — Early Nature & EVS (Mridang & Joyful Maths)",
+        "hi": "कक्षा 2 — प्रारंभिक पर्यावरण व प्रकृति (मृदंग और आनंदमय गणित)"
+      },
+      "ncertUrl": "https://ncert.nic.in/textbook.php?bemr1=0-13",
+      "ncertPdf": "https://ncert.nic.in/textbook/pdf/bemr101.pdf",
+      "ncertNote": {
+        "en": "NCERT integrates Class 2 EVS into Mridang & Joyful Mathematics — open the official Class 2 NCERT book or try our hands-on labs!",
+        "hi": "कक्षा 2 में NCERT पर्यावरण को मृदंग और गणित में जोड़ता है — आधिकारिक किताब खोलें या हमारे लैब्स आज़माएँ!"
+      },
       "stage": "junior",
       "chapters": [
-        { "n": 1, "e": "🦁", "t": { "en": "Animal Homes & Habitats", "hi": "जानवरों के घर और आवास" }, "lab": "animal-habitats" },
-        { "n": 2, "e": "🌿", "t": { "en": "How Plants Grow", "hi": "पौधे कैसे बढ़ते हैं" }, "lab": "plant-parts" },
-        { "n": 3, "e": "🥗", "t": { "en": "Healthy Food & Energy", "hi": "स्वस्थ भोजन और ऊर्जा" }, "lab": "balanced-thali" },
-        { "n": 4, "e": "🌤️", "t": { "en": "Seasons & Weather", "hi": "मौसम और ऋतुएँ" }, "lab": "day-night-seasons" },
-        { "n": 5, "e": "🌧️", "t": { "en": "Where Does Rain Come From?", "hi": "बारिश कहाँ से आती है?" }, "lab": "water-cycle" }
+        {
+          "n": 1,
+          "e": "🦁",
+          "t": {
+            "en": "Animal Homes & Habitats",
+            "hi": "जानवरों के घर और आवास"
+          },
+          "lab": "animal-habitats"
+        },
+        {
+          "n": 2,
+          "e": "🌱",
+          "t": {
+            "en": "How Plants Grow",
+            "hi": "पौधे कैसे बढ़ते हैं"
+          },
+          "lab": "plant-parts"
+        },
+        {
+          "n": 3,
+          "e": "🍽️",
+          "t": {
+            "en": "Food We Eat",
+            "hi": "हमारा भोजन"
+          },
+          "lab": "balanced-thali"
+        },
+        {
+          "n": 4,
+          "e": "🌍",
+          "t": {
+            "en": "Day, Night & Seasons",
+            "hi": "दिन, रात और मौसम"
+          },
+          "lab": "day-night-seasons"
+        },
+        {
+          "n": 5,
+          "e": "🌧️",
+          "t": {
+            "en": "Where Rain Comes From",
+            "hi": "बारिश कहाँ से आती है"
+          },
+          "lab": "water-cycle"
+        }
       ]
     },
     "3": {
-      "book": { "en": "Our Wondrous World — EVS (Class 3)", "hi": "हमारी अद्भुत दुनिया — पर्यावरण (कक्षा 3)" },
+      "book": {
+        "en": "Our Wondrous World — Class 3 (NCERT 2026-27)",
+        "hi": "हमारी अद्भुत दुनिया — कक्षा 3 (NCERT 2026-27)"
+      },
       "ncertUrl": "https://ncert.nic.in/textbook.php?ceev1=0-12",
       "ncertPdf": "https://ncert.nic.in/textbook/pdf/ceev101.pdf",
       "stage": "junior",
       "chapters": [
-        { "n": 1, "e": "🌍", "t": { "en": "Day, Night & Earth's Spin", "hi": "दिन, रात और पृथ्वी का घूमना" }, "lab": "day-night-seasons" },
-        { "n": 2, "e": "💧", "t": { "en": "Water Cycle & Clouds", "hi": "जल चक्र और बादल" }, "lab": "water-cycle" },
-        { "n": 3, "e": "🌱", "t": { "en": "Plants, Leaves & Roots", "hi": "पौधे, पत्तियाँ और जड़ें" }, "lab": "plant-parts" },
-        { "n": 4, "e": "🐦", "t": { "en": "Living Places of Animals", "hi": "जानवरों के रहने की जगह" }, "lab": "animal-habitats" },
-        { "n": 5, "e": "🍱", "t": { "en": "Food From Farm to Plate", "hi": "खेत से थाली तक भोजन" }, "lab": "balanced-thali" }
+        {
+          "n": 1,
+          "e": "👨‍👩‍👧",
+          "t": {
+            "en": "Family and Friends",
+            "hi": "परिवार और मित्र"
+          },
+          "pdf": "ceev101"
+        },
+        {
+          "n": 2,
+          "e": "🎡",
+          "t": {
+            "en": "Going to the Mela",
+            "hi": "मेले की सैर"
+          },
+          "pdf": "ceev102"
+        },
+        {
+          "n": 3,
+          "e": "🪔",
+          "t": {
+            "en": "Celebrating Festivals",
+            "hi": "त्योहारों का उत्सव"
+          },
+          "pdf": "ceev103"
+        },
+        {
+          "n": 4,
+          "e": "🌱",
+          "t": {
+            "en": "Getting to Know Plants",
+            "hi": "पौधों को जानना"
+          },
+          "pdf": "ceev104",
+          "lab": "plant-parts"
+        },
+        {
+          "n": 5,
+          "e": "🦁",
+          "t": {
+            "en": "Plants and Animals Live Together",
+            "hi": "पौधे और जानवर साथ रहते हैं"
+          },
+          "pdf": "ceev105",
+          "lab": "animal-habitats"
+        },
+        {
+          "n": 6,
+          "e": "🌿",
+          "t": {
+            "en": "Living in Harmony",
+            "hi": "मिलजुलकर रहना"
+          },
+          "pdf": "ceev106",
+          "lab": "animal-habitats"
+        },
+        {
+          "n": 7,
+          "e": "💧",
+          "t": {
+            "en": "Water — A Precious Gift",
+            "hi": "पानी — एक अनमोल उपहार"
+          },
+          "pdf": "ceev107",
+          "lab": "water-cycle"
+        },
+        {
+          "n": 8,
+          "e": "🍽️",
+          "t": {
+            "en": "Food We Eat",
+            "hi": "हम जो भोजन खाते हैं"
+          },
+          "pdf": "ceev108",
+          "lab": "balanced-thali"
+        },
+        {
+          "n": 9,
+          "e": "😊",
+          "t": {
+            "en": "Staying Healthy and Happy",
+            "hi": "स्वस्थ और खुश रहना"
+          },
+          "pdf": "ceev109",
+          "lab": "balanced-thali"
+        },
+        {
+          "n": 10,
+          "e": "🧊",
+          "t": {
+            "en": "This World of Things",
+            "hi": "चीज़ों की दुनिया"
+          },
+          "pdf": "ceev110",
+          "lab": "states-of-matter"
+        },
+        {
+          "n": 11,
+          "e": "🛠️",
+          "t": {
+            "en": "Making Things",
+            "hi": "चीज़ें बनाना"
+          },
+          "pdf": "ceev111",
+          "lab": "simple-machines"
+        },
+        {
+          "n": 12,
+          "e": "♻️",
+          "t": {
+            "en": "Taking Charge of Waste",
+            "hi": "कचरे का प्रबंधन"
+          },
+          "pdf": "ceev112"
+        }
       ]
     },
     "4": {
-      "book": { "en": "Our Wondrous World — EVS (Class 4)", "hi": "हमारी अद्भुत दुनिया — पर्यावरण (कक्षा 4)" },
+      "book": {
+        "en": "Our Wondrous World — Class 4 (NCERT 2026-27)",
+        "hi": "हमारी अद्भुत दुनिया — कक्षा 4 (NCERT 2026-27)"
+      },
       "ncertUrl": "https://ncert.nic.in/textbook.php?deev1=0-10",
       "ncertPdf": "https://ncert.nic.in/textbook/pdf/deev101.pdf",
       "stage": "junior",
       "chapters": [
-        { "n": 1, "e": "🍽️", "t": { "en": "Food & Balanced Thali", "hi": "भोजन और संतुलित थाली" }, "lab": "balanced-thali" },
-        { "n": 2, "e": "🧲", "t": { "en": "Magnets, Poles & Materials", "hi": "चुंबक, ध्रुव और पदार्थ" }, "lab": "magnets-poles" },
-        { "n": 3, "e": "🌧️", "t": { "en": "Evaporation, Clouds & Monsoon", "hi": "वाष्पीकरण, बादल और मानसून" }, "lab": "water-cycle" },
-        { "n": 4, "e": "⚙️", "t": { "en": "Push, Pull & Tools", "hi": "धक्का, खिंचाव और औज़ार" }, "lab": "simple-machines" },
-        { "n": 5, "e": "🌞", "t": { "en": "Earth, Sun & Shadows", "hi": "पृथ्वी, सूर्य और परछाई" }, "lab": "day-night-seasons" }
+        {
+          "n": 1,
+          "e": "🤝",
+          "t": {
+            "en": "Living Together",
+            "hi": "साथ मिलकर रहना"
+          },
+          "pdf": "deev101"
+        },
+        {
+          "n": 2,
+          "e": "🏘️",
+          "t": {
+            "en": "Exploring Our Neighbourhood",
+            "hi": "अपने आस-पड़ोस की खोज"
+          },
+          "pdf": "deev102"
+        },
+        {
+          "n": 3,
+          "e": "🌱",
+          "t": {
+            "en": "Nature Trail",
+            "hi": "प्रकृति की सैर"
+          },
+          "pdf": "deev103",
+          "lab": "plant-parts"
+        },
+        {
+          "n": 4,
+          "e": "🦋",
+          "t": {
+            "en": "Growing up with Nature",
+            "hi": "प्रकृति के साथ बढ़ना"
+          },
+          "pdf": "deev104",
+          "lab": "animal-habitats"
+        },
+        {
+          "n": 5,
+          "e": "🍽️",
+          "t": {
+            "en": "Food for Health",
+            "hi": "सेहत के लिए भोजन"
+          },
+          "pdf": "deev105",
+          "lab": "balanced-thali"
+        },
+        {
+          "n": 6,
+          "e": "💪",
+          "t": {
+            "en": "Happy and Healthy Living",
+            "hi": "खुशहाल और स्वस्थ जीवन"
+          },
+          "pdf": "deev106",
+          "lab": "balanced-thali"
+        },
+        {
+          "n": 7,
+          "e": "⚖️",
+          "t": {
+            "en": "How Things Work",
+            "hi": "चीज़ें कैसे काम करती हैं"
+          },
+          "pdf": "deev107",
+          "lab": "simple-machines"
+        },
+        {
+          "n": 8,
+          "e": "🧱",
+          "t": {
+            "en": "How Things are Made",
+            "hi": "चीज़ें कैसे बनती हैं"
+          },
+          "pdf": "deev108",
+          "lab": "states-of-matter"
+        },
+        {
+          "n": 9,
+          "e": "🗺️",
+          "t": {
+            "en": "Different Lands, Different Lives",
+            "hi": "अलग ज़मीन, अलग जीवन"
+          },
+          "pdf": "deev109",
+          "lab": "animal-habitats"
+        },
+        {
+          "n": 10,
+          "e": "🌍",
+          "t": {
+            "en": "Our Sky",
+            "hi": "हमारा आसमान"
+          },
+          "pdf": "deev110",
+          "lab": "day-night-seasons"
+        }
       ]
     },
     "5": {
-      "book": { "en": "Our Wondrous World — EVS (Class 5)", "hi": "हमारी अद्भुत दुनिया — पर्यावरण (कक्षा 5)" },
+      "book": {
+        "en": "Our Wondrous World — Class 5 (NCERT 2026-27)",
+        "hi": "हमारी अद्भुत दुनिया — कक्षा 5 (NCERT 2026-27)"
+      },
       "ncertUrl": "https://ncert.nic.in/textbook.php?eeev1=0-10",
       "ncertPdf": "https://ncert.nic.in/textbook/pdf/eeev101.pdf",
       "stage": "junior",
       "chapters": [
-        { "n": 1, "e": "⚖️", "t": { "en": "Simple Machines & Levers", "hi": "सरल मशीनें और उत्तोलक" }, "lab": "simple-machines" },
-        { "n": 2, "e": "🪐", "t": { "en": "Solar System & Planets", "hi": "सौरमंडल और ग्रह" }, "lab": "solar-system" },
-        { "n": 3, "e": "🧲", "t": { "en": "Magnetic Force & Compass", "hi": "चुंबकीय बल और कंपास" }, "lab": "magnets-poles" },
-        { "n": 4, "e": "🥗", "t": { "en": "From Tasting to Digesting", "hi": "चखने से पचने तक" }, "lab": "human-digestion" },
-        { "n": 5, "e": "🧊", "t": { "en": "Experiments with Water & Ice", "hi": "पानी और बर्फ़ के प्रयोग" }, "lab": "states-of-matter" }
+        {
+          "n": 1,
+          "e": "💧",
+          "t": {
+            "en": "Water — The Essence of Life",
+            "hi": "जल — जीवन का आधार"
+          },
+          "pdf": "eeev101",
+          "lab": "water-cycle"
+        },
+        {
+          "n": 2,
+          "e": "🏞️",
+          "t": {
+            "en": "Journey of a River",
+            "hi": "एक नदी की यात्रा"
+          },
+          "pdf": "eeev102",
+          "lab": "water-cycle"
+        },
+        {
+          "n": 3,
+          "e": "🍽️",
+          "t": {
+            "en": "The Mystery of Food",
+            "hi": "भोजन का रहस्य"
+          },
+          "pdf": "eeev103",
+          "lab": "balanced-thali"
+        },
+        {
+          "n": 4,
+          "e": "🏫",
+          "t": {
+            "en": "Our School — A Happy Place",
+            "hi": "हमारा स्कूल — एक खुशहाल जगह"
+          },
+          "pdf": "eeev104"
+        },
+        {
+          "n": 5,
+          "e": "🇮🇳",
+          "t": {
+            "en": "Our Vibrant Country",
+            "hi": "हमारा जीवंत देश"
+          },
+          "pdf": "eeev105"
+        },
+        {
+          "n": 6,
+          "e": "🏔️",
+          "t": {
+            "en": "Some Unique Places",
+            "hi": "कुछ अनोखे स्थान"
+          },
+          "pdf": "eeev106",
+          "lab": "animal-habitats"
+        },
+        {
+          "n": 7,
+          "e": "⚖️",
+          "t": {
+            "en": "Energy — How Things Work",
+            "hi": "ऊर्जा — चीज़ें कैसे काम करती हैं"
+          },
+          "pdf": "eeev107",
+          "lab": "simple-machines"
+        },
+        {
+          "n": 8,
+          "e": "👕",
+          "t": {
+            "en": "Clothes — How Things are Made",
+            "hi": "कपड़े — चीज़ें कैसे बनती हैं"
+          },
+          "pdf": "eeev108"
+        },
+        {
+          "n": 9,
+          "e": "🌍",
+          "t": {
+            "en": "Rhythms of Nature",
+            "hi": "प्रकृति की लय"
+          },
+          "pdf": "eeev109",
+          "lab": "day-night-seasons"
+        },
+        {
+          "n": 10,
+          "e": "🪐",
+          "t": {
+            "en": "Earth — Our Shared Home",
+            "hi": "पृथ्वी — हमारा साझा घर"
+          },
+          "pdf": "eeev110",
+          "lab": "solar-system"
+        }
       ]
     },
     "6": {
-      "book": { "en": "Curiosity — Science (Class 6)", "hi": "जिज्ञासा — विज्ञान (कक्षा 6)" },
+      "book": {
+        "en": "Curiosity — Science Class 6 (NCERT 2026-27)",
+        "hi": "जिज्ञासा — विज्ञान कक्षा 6 (NCERT 2026-27)"
+      },
       "ncertUrl": "https://ncert.nic.in/textbook.php?fecu1=0-12",
       "ncertPdf": "https://ncert.nic.in/textbook/pdf/fecu101.pdf",
       "stage": "middle",
       "chapters": [
-        { "n": 1, "e": "🧊", "t": { "en": "States of Matter & Temperature", "hi": "पदार्थ की अवस्थाएँ और तापमान" }, "lab": "states-of-matter" },
-        { "n": 2, "e": "🧲", "t": { "en": "Exploring Magnets", "hi": "चुंबकों की खोज" }, "lab": "magnets-poles" },
-        { "n": 3, "e": "🍽️", "t": { "en": "Mindful Eating & Nutrients", "hi": "संतुलित आहार और पोषक तत्व" }, "lab": "balanced-thali" },
-        { "n": 4, "e": "🔦", "t": { "en": "Light, Shadows & Reflections", "hi": "प्रकाश, छाया और परावर्तन" }, "lab": "light-reflection" },
-        { "n": 5, "e": "🪐", "t": { "en": "Beyond Earth — Solar System", "hi": "पृथ्वी से परे — सौरमंडल" }, "lab": "solar-system" }
+        {
+          "n": 1,
+          "e": "🔬",
+          "t": {
+            "en": "The Wonderful World of Science",
+            "hi": "विज्ञान की अद्भुत दुनिया"
+          },
+          "pdf": "fecu101"
+        },
+        {
+          "n": 2,
+          "e": "🦁",
+          "t": {
+            "en": "Diversity in the Living World",
+            "hi": "सजीव जगत में विविधता"
+          },
+          "pdf": "fecu102",
+          "lab": "animal-habitats"
+        },
+        {
+          "n": 3,
+          "e": "🍽️",
+          "t": {
+            "en": "Mindful Eating: A Path to a Healthy Body",
+            "hi": "उचित आहार: स्वस्थ शरीर का आधार"
+          },
+          "pdf": "fecu103",
+          "lab": "balanced-thali"
+        },
+        {
+          "n": 4,
+          "e": "🧲",
+          "t": {
+            "en": "Exploring Magnets",
+            "hi": "चुंबकों को जानें"
+          },
+          "pdf": "fecu104",
+          "lab": "magnets-poles"
+        },
+        {
+          "n": 5,
+          "e": "📏",
+          "t": {
+            "en": "Measurement of Length and Motion",
+            "hi": "लंबाई एवं गति का मापन"
+          },
+          "pdf": "fecu105",
+          "lab": "force-motion"
+        },
+        {
+          "n": 6,
+          "e": "🧊",
+          "t": {
+            "en": "Materials Around Us",
+            "hi": "हमारे आस-पास की सामग्री"
+          },
+          "pdf": "fecu106",
+          "lab": "states-of-matter"
+        },
+        {
+          "n": 7,
+          "e": "🌡️",
+          "t": {
+            "en": "Temperature and its Measurement",
+            "hi": "ताप और उसका मापन"
+          },
+          "pdf": "fecu107",
+          "lab": "states-of-matter"
+        },
+        {
+          "n": 8,
+          "e": "💧",
+          "t": {
+            "en": "A Journey through States of Water",
+            "hi": "जल की विविध अवस्थाओं की यात्रा"
+          },
+          "pdf": "fecu108",
+          "lab": "water-cycle"
+        },
+        {
+          "n": 9,
+          "e": "🥣",
+          "t": {
+            "en": "Methods of Separation in Everyday Life",
+            "hi": "दैनिक जीवन में पृथक्करण विधियाँ"
+          },
+          "pdf": "fecu109"
+        },
+        {
+          "n": 10,
+          "e": "🌱",
+          "t": {
+            "en": "Living Creatures: Exploring their Characteristics",
+            "hi": "सजीव: विशेषताओं का अन्वेषण"
+          },
+          "pdf": "fecu110",
+          "lab": "plant-parts"
+        },
+        {
+          "n": 11,
+          "e": "🌳",
+          "t": {
+            "en": "Nature's Treasures",
+            "hi": "प्रकृति की अमूल्य संपदा"
+          },
+          "pdf": "fecu111"
+        },
+        {
+          "n": 12,
+          "e": "🪐",
+          "t": {
+            "en": "Beyond Earth",
+            "hi": "पृथ्वी से परे"
+          },
+          "pdf": "fecu112",
+          "lab": "solar-system"
+        }
       ]
     },
     "7": {
-      "book": { "en": "Curiosity — Science (Class 7)", "hi": "जिज्ञासा — विज्ञान (कक्षा 7)" },
+      "book": {
+        "en": "Curiosity — Science Class 7 (NCERT 2026-27)",
+        "hi": "जिज्ञासा — विज्ञान कक्षा 7 (NCERT 2026-27)"
+      },
       "ncertUrl": "https://ncert.nic.in/textbook.php?gecu1=0-12",
       "ncertPdf": "https://ncert.nic.in/textbook/pdf/gecu101.pdf",
       "stage": "middle",
       "chapters": [
-        { "n": 1, "e": "🌿", "t": { "en": "Nutrition in Plants (Photosynthesis)", "hi": "पादपों में पोषण (प्रकाश संश्लेषण)" }, "lab": "photosynthesis" },
-        { "n": 2, "e": "🫁", "t": { "en": "Nutrition in Animals (Digestion)", "hi": "प्राणियों में पोषण (पाचन तंत्र)" }, "lab": "human-digestion" },
-        { "n": 3, "e": "🧪", "t": { "en": "Acids, Bases and Salts", "hi": "अम्ल, क्षारक और लवण" }, "lab": "acids-bases-ph" },
-        { "n": 4, "e": "🔦", "t": { "en": "Light & Laws of Reflection", "hi": "प्रकाश और परावर्तन के नियम" }, "lab": "light-reflection" },
-        { "n": 5, "e": "⚡", "t": { "en": "Electric Current and Its Effects", "hi": "विद्युत धारा और इसके प्रभाव" }, "lab": "electric-circuits" }
+        {
+          "n": 1,
+          "e": "🔬",
+          "t": {
+            "en": "The Ever-Evolving World of Science",
+            "hi": "विज्ञान की निरंतर बदलती दुनिया"
+          },
+          "pdf": "gecu101"
+        },
+        {
+          "n": 2,
+          "e": "🧪",
+          "t": {
+            "en": "Exploring Substances: Acidic, Basic, and Neutral",
+            "hi": "पदार्थों की खोज: अम्लीय, क्षारीय और उदासीन"
+          },
+          "pdf": "gecu102",
+          "lab": "acids-bases-ph"
+        },
+        {
+          "n": 3,
+          "e": "⚡",
+          "t": {
+            "en": "Electricity: Circuits and their Components",
+            "hi": "विद्युत: परिपथ और उनके घटक"
+          },
+          "pdf": "gecu103",
+          "lab": "electric-circuits"
+        },
+        {
+          "n": 4,
+          "e": "⚙️",
+          "t": {
+            "en": "The World of Metals and Non-metals",
+            "hi": "धातु और अधातु की दुनिया"
+          },
+          "pdf": "gecu104"
+        },
+        {
+          "n": 5,
+          "e": "🧊",
+          "t": {
+            "en": "Changes Around Us: Physical and Chemical",
+            "hi": "हमारे आस-पास के परिवर्तन: भौतिक और रासायनिक"
+          },
+          "pdf": "gecu105",
+          "lab": "states-of-matter"
+        },
+        {
+          "n": 6,
+          "e": "🌱",
+          "t": {
+            "en": "Adolescence: A Stage of Growth and Change",
+            "hi": "किशोरावस्था: वृद्धि और परिवर्तन का चरण"
+          },
+          "pdf": "gecu106"
+        },
+        {
+          "n": 7,
+          "e": "🔥",
+          "t": {
+            "en": "Heat Transfer in Nature",
+            "hi": "प्रकृति में ऊष्मा स्थानांतरण"
+          },
+          "pdf": "gecu107",
+          "lab": "states-of-matter"
+        },
+        {
+          "n": 8,
+          "e": "⏱️",
+          "t": {
+            "en": "Measurement of Time and Motion",
+            "hi": "समय और गति का मापन"
+          },
+          "pdf": "gecu108",
+          "lab": "force-motion"
+        },
+        {
+          "n": 9,
+          "e": "🫁",
+          "t": {
+            "en": "Life Processes in Animals",
+            "hi": "प्राणियों में जैव प्रक्रम"
+          },
+          "pdf": "gecu109",
+          "lab": "human-digestion"
+        },
+        {
+          "n": 10,
+          "e": "🌿",
+          "t": {
+            "en": "Life Processes in Plants",
+            "hi": "पादपों में जैव प्रक्रम"
+          },
+          "pdf": "gecu110",
+          "lab": "photosynthesis"
+        },
+        {
+          "n": 11,
+          "e": "🔦",
+          "t": {
+            "en": "Light: Shadows and Reflections",
+            "hi": "प्रकाश: छाया और परावर्तन"
+          },
+          "pdf": "gecu111",
+          "lab": "light-reflection"
+        },
+        {
+          "n": 12,
+          "e": "🌍",
+          "t": {
+            "en": "Earth, Moon, and the Sun",
+            "hi": "पृथ्वी, चंद्रमा और सूर्य"
+          },
+          "pdf": "gecu112",
+          "lab": "day-night-seasons"
+        }
       ]
     },
     "8": {
-      "book": { "en": "Curiosity — Science (Class 8)", "hi": "जिज्ञासा — विज्ञान (कक्षा 8)" },
+      "book": {
+        "en": "Curiosity — Science Class 8 (NCERT 2026-27)",
+        "hi": "जिज्ञासा — विज्ञान कक्षा 8 (NCERT 2026-27)"
+      },
       "ncertUrl": "https://ncert.nic.in/textbook.php?hecu1=0-13",
       "ncertPdf": "https://ncert.nic.in/textbook/pdf/hecu101.pdf",
       "stage": "middle",
       "chapters": [
-        { "n": 1, "e": "🚀", "t": { "en": "Force, Friction & Motion", "hi": "बल, घर्षण और गति" }, "lab": "force-motion" },
-        { "n": 2, "e": "⚡", "t": { "en": "Chemical Effects of Electric Current", "hi": "विद्युत धारा के रासायनिक प्रभाव" }, "lab": "electric-circuits" },
-        { "n": 3, "e": "🔦", "t": { "en": "Light & Multiple Reflections", "hi": "प्रकाश और परावर्तन" }, "lab": "light-reflection" },
-        { "n": 4, "e": "🧊", "t": { "en": "Materials & Particle Changes", "hi": "पदार्थ और कण परिवर्तन" }, "lab": "states-of-matter" },
-        { "n": 5, "e": "🌿", "t": { "en": "Crop Production & Plant Life", "hi": "फसल उत्पादन और पादप जीवन" }, "lab": "photosynthesis" }
+        {
+          "n": 1,
+          "e": "🔬",
+          "t": {
+            "en": "Exploring the Investigative World of Science",
+            "hi": "विज्ञान की खोजी दुनिया"
+          },
+          "pdf": "hecu101"
+        },
+        {
+          "n": 2,
+          "e": "🦠",
+          "t": {
+            "en": "The Invisible Living World: Beyond Our Naked Eye",
+            "hi": "अदृश्य जीव जगत"
+          },
+          "pdf": "hecu102"
+        },
+        {
+          "n": 3,
+          "e": "🍽️",
+          "t": {
+            "en": "Health: The Ultimate Treasure",
+            "hi": "स्वास्थ्य: सबसे बड़ा खज़ाना"
+          },
+          "pdf": "hecu103",
+          "lab": "balanced-thali"
+        },
+        {
+          "n": 4,
+          "e": "⚡",
+          "t": {
+            "en": "Electricity: Magnetic and Heating Effects",
+            "hi": "विद्युत: चुंबकीय और ऊष्मीय प्रभाव"
+          },
+          "pdf": "hecu104",
+          "lab": "electric-circuits"
+        },
+        {
+          "n": 5,
+          "e": "🚀",
+          "t": {
+            "en": "Exploring Forces",
+            "hi": "बलों की खोज"
+          },
+          "pdf": "hecu105",
+          "lab": "force-motion"
+        },
+        {
+          "n": 6,
+          "e": "🌪️",
+          "t": {
+            "en": "Pressure, Winds, Storms, and Cyclones",
+            "hi": "दाब, पवन, तूफ़ान और चक्रवात"
+          },
+          "pdf": "hecu106",
+          "lab": "force-motion"
+        },
+        {
+          "n": 7,
+          "e": "🧊",
+          "t": {
+            "en": "Particulate Nature of Matter",
+            "hi": "पदार्थ की कणीय प्रकृति"
+          },
+          "pdf": "hecu107",
+          "lab": "states-of-matter"
+        },
+        {
+          "n": 8,
+          "e": "⚛️",
+          "t": {
+            "en": "Nature of Matter: Elements, Compounds, and Mixtures",
+            "hi": "तत्व, यौगिक और मिश्रण"
+          },
+          "pdf": "hecu108",
+          "lab": "atoms-molecules"
+        },
+        {
+          "n": 9,
+          "e": "🧪",
+          "t": {
+            "en": "The Amazing World of Solutes, Solvents, and Solutions",
+            "hi": "विलेय, विलायक और विलयन"
+          },
+          "pdf": "hecu109"
+        },
+        {
+          "n": 10,
+          "e": "🔦",
+          "t": {
+            "en": "Light: Mirrors and Lenses",
+            "hi": "प्रकाश: दर्पण और लेंस"
+          },
+          "pdf": "hecu110",
+          "lab": "light-reflection"
+        },
+        {
+          "n": 11,
+          "e": "🌍",
+          "t": {
+            "en": "Keeping Time with the Skies",
+            "hi": "आकाश के साथ समय की गणना"
+          },
+          "pdf": "hecu111",
+          "lab": "day-night-seasons"
+        },
+        {
+          "n": 12,
+          "e": "🌿",
+          "t": {
+            "en": "How Nature Works in Harmony",
+            "hi": "प्रकृति सामंजस्य में कैसे काम करती है"
+          },
+          "pdf": "hecu112",
+          "lab": "photosynthesis"
+        },
+        {
+          "n": 13,
+          "e": "🪐",
+          "t": {
+            "en": "Our Home: Earth, a Unique Life Sustaining Planet",
+            "hi": "हमारा घर: पृथ्वी"
+          },
+          "pdf": "hecu113",
+          "lab": "solar-system"
+        }
       ]
     },
     "9": {
-      "book": { "en": "NCERT Science (Class 9)", "hi": "NCERT विज्ञान (कक्षा 9)" },
+      "book": {
+        "en": "Exploration — Science Class 9 (NCERT 2026-27)",
+        "hi": "अन्वेषण — विज्ञान कक्षा 9 (NCERT 2026-27)"
+      },
       "ncertUrl": "https://ncert.nic.in/textbook.php?iesc1=0-13",
       "ncertPdf": "https://ncert.nic.in/textbook/pdf/iesc101.pdf",
       "stage": "secondary",
       "chapters": [
-        { "n": 1, "e": "🧊", "t": { "en": "Matter in Our Surroundings", "hi": "हमारे आस-पास के पदार्थ" }, "lab": "states-of-matter" },
-        { "n": 2, "e": "⚛️", "t": { "en": "Atoms, Molecules & Valency", "hi": "परमाणु, अणु और संयोजकता" }, "lab": "atoms-molecules" },
-        { "n": 3, "e": "🚀", "t": { "en": "Force & Newton's Laws of Motion", "hi": "बल तथा गति के नियम" }, "lab": "force-motion" },
-        { "n": 4, "e": "🪐", "t": { "en": "Gravitation & Planetary Orbits", "hi": "गुरुत्वाकर्षण और ग्रहों की कक्षाएँ" }, "lab": "solar-system" },
-        { "n": 5, "e": "⚖️", "t": { "en": "Work, Energy & Simple Machines", "hi": "कार्य, ऊर्जा और यांत्रिकी" }, "lab": "simple-machines" }
+        {
+          "n": 1,
+          "e": "🔬",
+          "t": {
+            "en": "Exploration: Entering the World of Secondary Science",
+            "hi": "माध्यमिक विज्ञान की दुनिया में प्रवेश"
+          },
+          "pdf": "iesc101"
+        },
+        {
+          "n": 2,
+          "e": "🧫",
+          "t": {
+            "en": "Cell: The Building Block of Life",
+            "hi": "कोशिका: जीवन की आधारभूत इकाई"
+          },
+          "pdf": "iesc102"
+        },
+        {
+          "n": 3,
+          "e": "🧬",
+          "t": {
+            "en": "Tissues in Action",
+            "hi": "ऊतक क्रियाशील"
+          },
+          "pdf": "iesc103"
+        },
+        {
+          "n": 4,
+          "e": "🚗",
+          "t": {
+            "en": "Describing Motion Around Us",
+            "hi": "हमारे आस-पास की गति का वर्णन"
+          },
+          "pdf": "iesc104",
+          "lab": "force-motion"
+        },
+        {
+          "n": 5,
+          "e": "🧪",
+          "t": {
+            "en": "Exploring Mixtures and their Separation",
+            "hi": "मिश्रण और उनका पृथक्करण"
+          },
+          "pdf": "iesc105"
+        },
+        {
+          "n": 6,
+          "e": "🚀",
+          "t": {
+            "en": "How Forces Affect Motion",
+            "hi": "बल गति को कैसे प्रभावित करते हैं"
+          },
+          "pdf": "iesc106",
+          "lab": "force-motion"
+        },
+        {
+          "n": 7,
+          "e": "⚖️",
+          "t": {
+            "en": "Work, Energy, and Simple Machines",
+            "hi": "कार्य, ऊर्जा और सरल मशीनें"
+          },
+          "pdf": "iesc107",
+          "lab": "simple-machines"
+        },
+        {
+          "n": 8,
+          "e": "⚛️",
+          "t": {
+            "en": "Journey Inside the Atom",
+            "hi": "परमाणु के अंदर की यात्रा"
+          },
+          "pdf": "iesc108",
+          "lab": "atoms-molecules"
+        },
+        {
+          "n": 9,
+          "e": "⚛️",
+          "t": {
+            "en": "Atomic Foundations of Matter",
+            "hi": "पदार्थ की परमाण्विक नींव"
+          },
+          "pdf": "iesc109",
+          "lab": "atoms-molecules"
+        },
+        {
+          "n": 10,
+          "e": "🔊",
+          "t": {
+            "en": "Sound Waves: Characteristics and Applications",
+            "hi": "ध्वनि तरंगें: गुण और उपयोग"
+          },
+          "pdf": "iesc110"
+        },
+        {
+          "n": 11,
+          "e": "🌱",
+          "t": {
+            "en": "Reproduction: How Life Continues",
+            "hi": "जनन: जीवन कैसे जारी रहता है"
+          },
+          "pdf": "iesc111"
+        },
+        {
+          "n": 12,
+          "e": "🦁",
+          "t": {
+            "en": "Patterns in Life: Diversity and Classification",
+            "hi": "जीवन में विविधता और वर्गीकरण"
+          },
+          "pdf": "iesc112",
+          "lab": "animal-habitats"
+        },
+        {
+          "n": 13,
+          "e": "🌍",
+          "t": {
+            "en": "Earth as a System: Energy, Matter, and Life",
+            "hi": "पृथ्वी एक तंत्र: ऊर्जा, पदार्थ और जीवन"
+          },
+          "pdf": "iesc113",
+          "lab": "water-cycle"
+        }
       ]
     },
     "10": {
-      "book": { "en": "NCERT Science (Class 10)", "hi": "NCERT विज्ञान (कक्षा 10)" },
+      "book": {
+        "en": "NCERT Science — Class 10 (Reprint 2026-27)",
+        "hi": "NCERT विज्ञान — कक्षा 10 (2026-27)"
+      },
       "ncertUrl": "https://ncert.nic.in/textbook.php?jesc1=0-13",
       "ncertPdf": "https://ncert.nic.in/textbook/pdf/jesc101.pdf",
       "stage": "secondary",
       "chapters": [
-        { "n": 1, "e": "⚡", "t": { "en": "Electricity & Ohm's Law", "hi": "विद्युत और ओम का नियम" }, "lab": "electric-circuits" },
-        { "n": 2, "e": "🧪", "t": { "en": "Acids, Bases & pH Scale", "hi": "अम्ल, क्षारक एवं लवण (pH पैमाना)" }, "lab": "acids-bases-ph" },
-        { "n": 3, "e": "🔦", "t": { "en": "Light — Reflection & Mirrors", "hi": "प्रकाश — परावर्तन और दर्पण" }, "lab": "light-reflection" },
-        { "n": 4, "e": "🫁", "t": { "en": "Life Processes — Human Digestion", "hi": "जैव प्रक्रम — मानव पाचन तंत्र" }, "lab": "human-digestion" },
-        { "n": 5, "e": "⚛️", "t": { "en": "Chemical Bonding & Valency", "hi": "रासायनिक आबंध और संयोजकता" }, "lab": "atoms-molecules" }
+        {
+          "n": 1,
+          "e": "⚗️",
+          "t": {
+            "en": "Chemical Reactions and Equations",
+            "hi": "रासायनिक अभिक्रियाएँ एवं समीकरण"
+          },
+          "pdf": "jesc101"
+        },
+        {
+          "n": 2,
+          "e": "🧪",
+          "t": {
+            "en": "Acids, Bases and Salts",
+            "hi": "अम्ल, क्षारक एवं लवण"
+          },
+          "pdf": "jesc102",
+          "lab": "acids-bases-ph"
+        },
+        {
+          "n": 3,
+          "e": "⚙️",
+          "t": {
+            "en": "Metals and Non-metals",
+            "hi": "धातु एवं अधातु"
+          },
+          "pdf": "jesc103"
+        },
+        {
+          "n": 4,
+          "e": "⚛️",
+          "t": {
+            "en": "Carbon and its Compounds",
+            "hi": "कार्बन एवं उसके यौगिक"
+          },
+          "pdf": "jesc104",
+          "lab": "atoms-molecules"
+        },
+        {
+          "n": 5,
+          "e": "🫁",
+          "t": {
+            "en": "Life Processes",
+            "hi": "जैव प्रक्रम"
+          },
+          "pdf": "jesc105",
+          "lab": "human-digestion"
+        },
+        {
+          "n": 6,
+          "e": "🧠",
+          "t": {
+            "en": "Control and Coordination",
+            "hi": "नियंत्रण एवं समन्वय"
+          },
+          "pdf": "jesc106"
+        },
+        {
+          "n": 7,
+          "e": "🌱",
+          "t": {
+            "en": "How do Organisms Reproduce?",
+            "hi": "जीव जनन कैसे करते हैं?"
+          },
+          "pdf": "jesc107"
+        },
+        {
+          "n": 8,
+          "e": "🧬",
+          "t": {
+            "en": "Heredity",
+            "hi": "आनुवंशिकता"
+          },
+          "pdf": "jesc108"
+        },
+        {
+          "n": 9,
+          "e": "🔦",
+          "t": {
+            "en": "Light – Reflection and Refraction",
+            "hi": "प्रकाश – परावर्तन तथा अपवर्तन"
+          },
+          "pdf": "jesc109",
+          "lab": "light-reflection"
+        },
+        {
+          "n": 10,
+          "e": "👁️",
+          "t": {
+            "en": "The Human Eye and the Colourful World",
+            "hi": "मानव नेत्र तथा रंगबिरंगा संसार"
+          },
+          "pdf": "jesc110",
+          "lab": "light-reflection"
+        },
+        {
+          "n": 11,
+          "e": "⚡",
+          "t": {
+            "en": "Electricity",
+            "hi": "विद्युत"
+          },
+          "pdf": "jesc111",
+          "lab": "electric-circuits"
+        },
+        {
+          "n": 12,
+          "e": "🧲",
+          "t": {
+            "en": "Magnetic Effects of Electric Current",
+            "hi": "विद्युत धारा के चुंबकीय प्रभाव"
+          },
+          "pdf": "jesc112",
+          "lab": "magnets-poles"
+        },
+        {
+          "n": 13,
+          "e": "🌿",
+          "t": {
+            "en": "Our Environment",
+            "hi": "हमारा पर्यावरण"
+          },
+          "pdf": "jesc113",
+          "lab": "photosynthesis"
+        }
       ]
     }
   },
@@ -134,592 +1135,2062 @@
     {
       "id": "plant-parts",
       "cls": 1,
-      "classes": [1, 2, 3],
+      "classes": [
+        1,
+        2,
+        3
+      ],
       "branch": "evs",
       "icon": "🌱",
-      "title": { "en": "Parts of a Plant & Growth", "hi": "पौधे के हिस्से और बढ़ना" },
-      "sub": { "en": "Roots drink water, stems carry it up, leaves make food, flowers make seeds.", "hi": "जड़ें पानी पीती हैं, तना ऊपर पहुँचाता है, पत्तियाँ भोजन बनाती हैं और फूल बीज बनाते हैं।" },
+      "title": {
+        "en": "Parts of a Plant & Growth",
+        "hi": "पौधे के हिस्से और बढ़ना"
+      },
+      "sub": {
+        "en": "Roots drink water, stems carry it up, leaves make food, flowers make seeds.",
+        "hi": "जड़ें पानी पीती हैं, तना ऊपर पहुँचाता है, पत्तियाँ भोजन बनाती हैं और फूल बीज बनाते हैं।"
+      },
       "ncert": "Class 1–3 · Exploring My World & EVS",
       "bridge": [
-        { "cls": 1, "label": { "en": "See roots, stem, leaf & flower", "hi": "जड़, तना, पत्ती और फूल पहचानना" } },
-        { "cls": 3, "label": { "en": "How seeds sprout with sun & water", "hi": "धूप और पानी से बीज अंकुरित होना" } },
-        { "cls": 7, "label": { "en": "Photosynthesis inside green leaves", "hi": "हरी पत्तियों में प्रकाश संश्लेषण" }, "linkId": "photosynthesis" }
+        {
+          "cls": 1,
+          "label": {
+            "en": "See roots, stem, leaf & flower",
+            "hi": "जड़, तना, पत्ती और फूल पहचानना"
+          }
+        },
+        {
+          "cls": 3,
+          "label": {
+            "en": "How seeds sprout with sun & water",
+            "hi": "धूप और पानी से बीज अंकुरित होना"
+          }
+        },
+        {
+          "cls": 7,
+          "label": {
+            "en": "Photosynthesis inside green leaves",
+            "hi": "हरी पत्तियों में प्रकाश संश्लेषण"
+          },
+          "linkId": "photosynthesis"
+        }
       ],
-      "india": { "en": "Watch a tulsi plant on the balcony or chana seeds soaked overnight in wet cotton — tiny white roots pop out first!", "hi": "बालकनी में तुलसी के पौधे या गीली रुई में भीगे चने को देखो — सबसे पहले छोटी सफ़ेद जड़ बाहर आती है!" },
-      "myth": { "en": "Myth: Plants eat soil through their roots. Truth: Roots mostly drink water & minerals — green leaves cook the plant's food using sunlight!", "hi": "भ्रम: पौधे जड़ों से मिट्टी खाते हैं। सच: जड़ें पानी और खनिज सोखती हैं — भोजन तो हरी पत्तियाँ धूप से बनाती हैं!" },
+      "india": {
+        "en": "Watch a tulsi plant on the balcony or chana seeds soaked overnight in wet cotton — tiny white roots pop out first!",
+        "hi": "बालकनी में तुलसी के पौधे या गीली रुई में भीगे चने को देखो — सबसे पहले छोटी सफ़ेद जड़ बाहर आती है!"
+      },
+      "myth": {
+        "en": "Myth: Plants eat soil through their roots. Truth: Roots mostly drink water & minerals — green leaves cook the plant's food using sunlight!",
+        "hi": "भ्रम: पौधे जड़ों से मिट्टी खाते हैं। सच: जड़ें पानी और खनिज सोखती हैं — भोजन तो हरी पत्तियाँ धूप से बनाती हैं!"
+      },
       "quiz": [
         {
-          "q": { "en": "Which part of a plant grows underground and drinks water?", "hi": "पौधे का कौन-सा हिस्सा ज़मीन के नीचे उगता है और पानी पीता है?" },
-          "opts": [{ "en": "Roots", "hi": "जड़ें" }, { "en": "Flower", "hi": "फूल" }, { "en": "Fruit", "hi": "फल" }],
+          "q": {
+            "en": "Which part of a plant grows underground and drinks water?",
+            "hi": "पौधे का कौन-सा हिस्सा ज़मीन के नीचे उगता है और पानी पीता है?"
+          },
+          "opts": [
+            {
+              "en": "Roots",
+              "hi": "जड़ें"
+            },
+            {
+              "en": "Flower",
+              "hi": "फूल"
+            },
+            {
+              "en": "Fruit",
+              "hi": "फल"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Roots hold the plant firmly in soil and absorb water.", "hi": "जड़ें पौधे को मिट्टी में थामती हैं और पानी सोखती हैं।" }
+          "why": {
+            "en": "Roots hold the plant firmly in soil and absorb water.",
+            "hi": "जड़ें पौधे को मिट्टी में थामती हैं और पानी सोखती हैं।"
+          }
         },
         {
-          "q": { "en": "Which part is called the 'kitchen' of the plant?", "hi": "पौधे की 'रसोई' किस हिस्से को कहा जाता है?" },
-          "opts": [{ "en": "Green leaves", "hi": "हरी पत्तियाँ" }, { "en": "Bark", "hi": "छाल" }, { "en": "Roots", "hi": "जड़ें" }],
+          "q": {
+            "en": "Which part is called the 'kitchen' of the plant?",
+            "hi": "पौधे की 'रसोई' किस हिस्से को कहा जाता है?"
+          },
+          "opts": [
+            {
+              "en": "Green leaves",
+              "hi": "हरी पत्तियाँ"
+            },
+            {
+              "en": "Bark",
+              "hi": "छाल"
+            },
+            {
+              "en": "Roots",
+              "hi": "जड़ें"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Green leaves use sunlight to make food for the whole plant.", "hi": "हरी पत्तियाँ धूप की मदद से पूरे पौधे के लिए भोजन बनाती हैं।" }
+          "why": {
+            "en": "Green leaves use sunlight to make food for the whole plant.",
+            "hi": "हरी पत्तियाँ धूप की मदद से पूरे पौधे के लिए भोजन बनाती हैं।"
+          }
         },
         {
-          "q": { "en": "What does a tiny seed need most to start sprouting?", "hi": "एक छोटे बीज को अंकुरित होने के लिए सबसे ज़्यादा क्या चाहिए?" },
-          "opts": [{ "en": "Water & warmth", "hi": "पानी और गरमाहट" }, { "en": "Ice cubes", "hi": "बर्फ़ के टुकड़े" }, { "en": "Plastic cover", "hi": "प्लास्टिक का कवर" }],
+          "q": {
+            "en": "What does a tiny seed need most to start sprouting?",
+            "hi": "एक छोटे बीज को अंकुरित होने के लिए सबसे ज़्यादा क्या चाहिए?"
+          },
+          "opts": [
+            {
+              "en": "Water & warmth",
+              "hi": "पानी और गरमाहट"
+            },
+            {
+              "en": "Ice cubes",
+              "hi": "बर्फ़ के टुकड़े"
+            },
+            {
+              "en": "Plastic cover",
+              "hi": "प्लास्टिक का कवर"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Water softens the seed coat and wakes up the baby plant inside.", "hi": "पानी बीज के छिलके को नरम करता है और अंदर के नन्हे पौधे को जगाता है।" }
+          "why": {
+            "en": "Water softens the seed coat and wakes up the baby plant inside.",
+            "hi": "पानी बीज के छिलके को नरम करता है और अंदर के नन्हे पौधे को जगाता है।"
+          }
         }
       ]
     },
     {
       "id": "animal-habitats",
       "cls": 2,
-      "classes": [1, 2, 3],
+      "classes": [
+        1,
+        2,
+        3
+      ],
       "branch": "evs",
       "icon": "🦁",
-      "title": { "en": "Animal Homes & Habitats", "hi": "जानवरों के घर और आवास" },
-      "sub": { "en": "Every animal has special body parts suited to its home — jungle, pond, desert, or snowy hills.", "hi": "हर जानवर का शरीर उसके घर — जंगल, तालाब, रेगिस्तान या पहाड़ों — के अनुसार बना होता है।" },
+      "title": {
+        "en": "Animal Homes & Habitats",
+        "hi": "जानवरों के घर और आवास"
+      },
+      "sub": {
+        "en": "Every animal has special body parts suited to its home — jungle, pond, desert, or snowy hills.",
+        "hi": "हर जानवर का शरीर उसके घर — जंगल, तालाब, रेगिस्तान या पहाड़ों — के अनुसार बना होता है।"
+      },
       "ncert": "Class 1–3 · Exploring My World",
       "bridge": [
-        { "cls": 2, "label": { "en": "Match animals to land, water & desert", "hi": "जानवरों को ज़मीन, पानी और रेगिस्तान से जोड़ना" } },
-        { "cls": 6, "label": { "en": "Habitats & structural adaptations", "hi": "आवास और शारीरिक अनुकूलन" } },
-        { "cls": 9, "label": { "en": "Biodiversity & ecosystems", "hi": "जैव विविधता और पारिस्थितिकी तंत्र" } }
+        {
+          "cls": 2,
+          "label": {
+            "en": "Match animals to land, water & desert",
+            "hi": "जानवरों को ज़मीन, पानी और रेगिस्तान से जोड़ना"
+          }
+        },
+        {
+          "cls": 6,
+          "label": {
+            "en": "Habitats & structural adaptations",
+            "hi": "आवास और शारीरिक अनुकूलन"
+          }
+        },
+        {
+          "cls": 9,
+          "label": {
+            "en": "Biodiversity & ecosystems",
+            "hi": "जैव विविधता और पारिस्थितिकी तंत्र"
+          }
+        }
       ],
-      "india": { "en": "Camels in Rajasthan's Thar Desert have wide padded feet so they don't sink in hot sand, while frogs in monsoon ponds have webbed feet to swim!", "hi": "राजस्थान के थार रेगिस्तान में ऊँट के चौड़े गद्देदार पैर रेत में नहीं धँसते, और बारिश के तालाब में मेंढक के जालीदार पैर तैरने में मदद करते हैं!" },
-      "myth": { "en": "Myth: Camels store liquid water in their humps. Truth: A camel's hump stores fat for energy during long desert trips!", "hi": "भ्रम: ऊँट के कूबड़ में पानी भरा होता है। सच: ऊँट का कूबड़ वसा (ऊर्जा) जमा करता है, पानी नहीं!" },
+      "india": {
+        "en": "Camels in Rajasthan's Thar Desert have wide padded feet so they don't sink in hot sand, while frogs in monsoon ponds have webbed feet to swim!",
+        "hi": "राजस्थान के थार रेगिस्तान में ऊँट के चौड़े गद्देदार पैर रेत में नहीं धँसते, और बारिश के तालाब में मेंढक के जालीदार पैर तैरने में मदद करते हैं!"
+      },
+      "myth": {
+        "en": "Myth: Camels store liquid water in their humps. Truth: A camel's hump stores fat for energy during long desert trips!",
+        "hi": "भ्रम: ऊँट के कूबड़ में पानी भरा होता है। सच: ऊँट का कूबड़ वसा (ऊर्जा) जमा करता है, पानी नहीं!"
+      },
       "quiz": [
         {
-          "q": { "en": "How do fish breathe underwater?", "hi": "मछलियाँ पानी के अंदर कैसे साँस लेती हैं?" },
-          "opts": [{ "en": "Using gills", "hi": "गलफड़ों (gills) से" }, { "en": "Using wings", "hi": "पंखों से" }, { "en": "Using humps", "hi": "कूबड़ से" }],
+          "q": {
+            "en": "How do fish breathe underwater?",
+            "hi": "मछलियाँ पानी के अंदर कैसे साँस लेती हैं?"
+          },
+          "opts": [
+            {
+              "en": "Using gills",
+              "hi": "गलफड़ों (gills) से"
+            },
+            {
+              "en": "Using wings",
+              "hi": "पंखों से"
+            },
+            {
+              "en": "Using humps",
+              "hi": "कूबड़ से"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Gills take dissolved oxygen straight out of water.", "hi": "गलफड़े पानी में घुली ऑक्सीजन को सीधे सोख लेते हैं।" }
+          "why": {
+            "en": "Gills take dissolved oxygen straight out of water.",
+            "hi": "गलफड़े पानी में घुली ऑक्सीजन को सीधे सोख लेते हैं।"
+          }
         },
         {
-          "q": { "en": "Why do polar bears & mountain yaks have thick fur?", "hi": "ध्रुवीय भालू और पहाड़ी याक के घने बाल क्यों होते हैं?" },
-          "opts": [{ "en": "To stay warm in cold snow", "hi": "बर्फ़ीली ठंड में गर्म रहने के लिए" }, { "en": "To swim faster", "hi": "तेज़ तैरने के लिए" }, { "en": "To fly in wind", "hi": "हवा में उड़ने के लिए" }],
+          "q": {
+            "en": "Why do polar bears & mountain yaks have thick fur?",
+            "hi": "ध्रुवीय भालू और पहाड़ी याक के घने बाल क्यों होते हैं?"
+          },
+          "opts": [
+            {
+              "en": "To stay warm in cold snow",
+              "hi": "बर्फ़ीली ठंड में गर्म रहने के लिए"
+            },
+            {
+              "en": "To swim faster",
+              "hi": "तेज़ तैरने के लिए"
+            },
+            {
+              "en": "To fly in wind",
+              "hi": "हवा में उड़ने के लिए"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Thick fur traps warm air close to the body.", "hi": "घने बाल शरीर के पास गर्म हवा को रोककर रखते हैं।" }
+          "why": {
+            "en": "Thick fur traps warm air close to the body.",
+            "hi": "घने बाल शरीर के पास गर्म हवा को रोककर रखते हैं।"
+          }
         },
         {
-          "q": { "en": "Which animal can live happily both on land and in pond water?", "hi": "कौन-सा जानवर ज़मीन और तालाब के पानी दोनों में रह सकता है?" },
-          "opts": [{ "en": "Frog", "hi": "मेंढक" }, { "en": "Camel", "hi": "ऊँट" }, { "en": "Giraffe", "hi": "जिराफ़" }],
+          "q": {
+            "en": "Which animal can live happily both on land and in pond water?",
+            "hi": "कौन-सा जानवर ज़मीन और तालाब के पानी दोनों में रह सकता है?"
+          },
+          "opts": [
+            {
+              "en": "Frog",
+              "hi": "मेंढक"
+            },
+            {
+              "en": "Camel",
+              "hi": "ऊँट"
+            },
+            {
+              "en": "Giraffe",
+              "hi": "जिराफ़"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Frogs are amphibians — they have lungs for land and moist skin for water.", "hi": "मेंढक उभयचर हैं — वे ज़मीन और पानी दोनों में रह सकते हैं।" }
+          "why": {
+            "en": "Frogs are amphibians — they have lungs for land and moist skin for water.",
+            "hi": "मेंढक उभयचर हैं — वे ज़मीन और पानी दोनों में रह सकते हैं।"
+          }
         }
       ]
     },
     {
       "id": "day-night-seasons",
       "cls": 3,
-      "classes": [1, 2, 3, 4],
+      "classes": [
+        1,
+        2,
+        3,
+        4
+      ],
       "branch": "space",
       "icon": "🌍",
-      "title": { "en": "Day, Night & Earth's Spin", "hi": "दिन, रात और पृथ्वी का घूमना" },
-      "sub": { "en": "The Sun doesn't move around us — Earth spins once every 24 hours, giving us sunrise and starry nights.", "hi": "सूरज हमारे चारों ओर नहीं घूमता — पृथ्वी हर 24 घंटे में एक बार घूमती है, जिससे दिन और रात होते हैं।" },
+      "title": {
+        "en": "Day, Night & Earth's Spin",
+        "hi": "दिन, रात और पृथ्वी का घूमना"
+      },
+      "sub": {
+        "en": "The Sun doesn't move around us — Earth spins once every 24 hours, giving us sunrise and starry nights.",
+        "hi": "सूरज हमारे चारों ओर नहीं घूमता — पृथ्वी हर 24 घंटे में एक बार घूमती है, जिससे दिन और रात होते हैं।"
+      },
       "ncert": "Class 3 · Our Wondrous World",
       "bridge": [
-        { "cls": 1, "label": { "en": "Sun in daytime, Moon & stars at night", "hi": "दिन में सूरज, रात में चाँद और तारे" } },
-        { "cls": 3, "label": { "en": "Earth spins (rotation) → 24-hour day", "hi": "पृथ्वी का घूर्णन → 24 घंटे का दिन-रात" } },
-        { "cls": 5, "label": { "en": "Earth orbits Sun → Solar System", "hi": "पृथ्वी की परिक्रमा → सौरमंडल" }, "linkId": "solar-system" }
+        {
+          "cls": 1,
+          "label": {
+            "en": "Sun in daytime, Moon & stars at night",
+            "hi": "दिन में सूरज, रात में चाँद और तारे"
+          }
+        },
+        {
+          "cls": 3,
+          "label": {
+            "en": "Earth spins (rotation) → 24-hour day",
+            "hi": "पृथ्वी का घूर्णन → 24 घंटे का दिन-रात"
+          }
+        },
+        {
+          "cls": 5,
+          "label": {
+            "en": "Earth orbits Sun → Solar System",
+            "hi": "पृथ्वी की परिक्रमा → सौरमंडल"
+          },
+          "linkId": "solar-system"
+        }
       ],
-      "india": { "en": "Because Earth spins from West to East, Arunachal Pradesh sees sunrise nearly 2 hours before Gujarat!", "hi": "पृथ्वी पश्चिम से पूर्व की ओर घूमती है, इसलिए अरुणाचल प्रदेश में गुजरात से लगभग 2 घंटे पहले सूर्योदय होता है!" },
-      "myth": { "en": "Myth: The Sun goes to sleep behind mountains at night. Truth: The Sun always shines — our side of Earth simply turns away into Earth's own shadow!", "hi": "भ्रम: रात में सूरज पहाड़ों के पीछे सो जाता है। सच: सूरज हमेशा चमकता है — हमारी तरफ़ की पृथ्वी बस छाया में घूम जाती है!" },
+      "india": {
+        "en": "Because Earth spins from West to East, Arunachal Pradesh sees sunrise nearly 2 hours before Gujarat!",
+        "hi": "पृथ्वी पश्चिम से पूर्व की ओर घूमती है, इसलिए अरुणाचल प्रदेश में गुजरात से लगभग 2 घंटे पहले सूर्योदय होता है!"
+      },
+      "myth": {
+        "en": "Myth: The Sun goes to sleep behind mountains at night. Truth: The Sun always shines — our side of Earth simply turns away into Earth's own shadow!",
+        "hi": "भ्रम: रात में सूरज पहाड़ों के पीछे सो जाता है। सच: सूरज हमेशा चमकता है — हमारी तरफ़ की पृथ्वी बस छाया में घूम जाती है!"
+      },
       "quiz": [
         {
-          "q": { "en": "What causes day and night on Earth?", "hi": "पृथ्वी पर दिन और रात किस कारण होते हैं?" },
-          "opts": [{ "en": "Earth spinning on its axis", "hi": "पृथ्वी का अपनी धुरी पर घूमना" }, { "en": "The Moon blocking the Sun every night", "hi": "चाँद का हर रात सूरज को ढकना" }, { "en": "Clouds turning off sunlight", "hi": "बादलों का धूप बंद करना" }],
+          "q": {
+            "en": "What causes day and night on Earth?",
+            "hi": "पृथ्वी पर दिन और रात किस कारण होते हैं?"
+          },
+          "opts": [
+            {
+              "en": "Earth spinning on its axis",
+              "hi": "पृथ्वी का अपनी धुरी पर घूमना"
+            },
+            {
+              "en": "The Moon blocking the Sun every night",
+              "hi": "चाँद का हर रात सूरज को ढकना"
+            },
+            {
+              "en": "Clouds turning off sunlight",
+              "hi": "बादलों का धूप बंद करना"
+            }
+          ],
           "a": 0,
-          "why": { "en": "As Earth rotates every 24 hours, each side faces the Sun (day) then turns away (night).", "hi": "पृथ्वी के 24 घंटे में घूमने से हर हिस्सा बारी-बारी से सूरज के सामने और छाया में आता है।" }
+          "why": {
+            "en": "As Earth rotates every 24 hours, each side faces the Sun (day) then turns away (night).",
+            "hi": "पृथ्वी के 24 घंटे में घूमने से हर हिस्सा बारी-बारी से सूरज के सामने और छाया में आता है।"
+          }
         },
         {
-          "q": { "en": "When it is bright noon in India, what is it on the exact opposite side of Earth?", "hi": "जब भारत में तेज दोपहर होती है, तो पृथ्वी के ठीक उल्टी तरफ़ क्या होता है?" },
-          "opts": [{ "en": "Midnight (Night)", "hi": "आधी रात" }, { "en": "Afternoon", "hi": "दोपहर" }, { "en": "Morning", "hi": "सुबह" }],
+          "q": {
+            "en": "When it is bright noon in India, what is it on the exact opposite side of Earth?",
+            "hi": "जब भारत में तेज दोपहर होती है, तो पृथ्वी के ठीक उल्टी तरफ़ क्या होता है?"
+          },
+          "opts": [
+            {
+              "en": "Midnight (Night)",
+              "hi": "आधी रात"
+            },
+            {
+              "en": "Afternoon",
+              "hi": "दोपहर"
+            },
+            {
+              "en": "Morning",
+              "hi": "सुबह"
+            }
+          ],
           "a": 0,
-          "why": { "en": "The side facing away from the Sun is in shadow — midnight!", "hi": "सूरज से विपरीत दिशा वाला हिस्सा छाया में होता है — यानी आधी रात!" }
+          "why": {
+            "en": "The side facing away from the Sun is in shadow — midnight!",
+            "hi": "सूरज से विपरीत दिशा वाला हिस्सा छाया में होता है — यानी आधी रात!"
+          }
         },
         {
-          "q": { "en": "How long does Earth take to complete one full spin?", "hi": "पृथ्वी को एक पूरा चक्कर (घूर्णन) लगाने में कितना समय लगता है?" },
-          "opts": [{ "en": "24 hours (1 day)", "hi": "24 घंटे (1 दिन)" }, { "en": "1 hour", "hi": "1 घंटा" }, { "en": "365 hours", "hi": "365 घंटे" }],
+          "q": {
+            "en": "How long does Earth take to complete one full spin?",
+            "hi": "पृथ्वी को एक पूरा चक्कर (घूर्णन) लगाने में कितना समय लगता है?"
+          },
+          "opts": [
+            {
+              "en": "24 hours (1 day)",
+              "hi": "24 घंटे (1 दिन)"
+            },
+            {
+              "en": "1 hour",
+              "hi": "1 घंटा"
+            },
+            {
+              "en": "365 hours",
+              "hi": "365 घंटे"
+            }
+          ],
           "a": 0,
-          "why": { "en": "One full rotation takes 24 hours; one orbit around the Sun takes 365 days.", "hi": "अपनी धुरी पर एक चक्कर में 24 घंटे लगते हैं।" }
+          "why": {
+            "en": "One full rotation takes 24 hours; one orbit around the Sun takes 365 days.",
+            "hi": "अपनी धुरी पर एक चक्कर में 24 घंटे लगते हैं।"
+          }
         }
       ]
     },
     {
       "id": "water-cycle",
       "cls": 3,
-      "classes": [2, 3, 4, 6],
+      "classes": [
+        2,
+        3,
+        4,
+        6
+      ],
       "branch": "evs",
       "icon": "💧",
-      "title": { "en": "The Water Cycle & Rain", "hi": "जल चक्र और बारिश" },
-      "sub": { "en": "Sun heats water into invisible vapour → cools into clouds → falls back as rain!", "hi": "धूप पानी को भाप बनाती है → ठंडी होकर बादल बनते हैं → बारिश बनकर धरती पर लौटती है!" },
+      "title": {
+        "en": "The Water Cycle & Rain",
+        "hi": "जल चक्र और बारिश"
+      },
+      "sub": {
+        "en": "Sun heats water into invisible vapour → cools into clouds → falls back as rain!",
+        "hi": "धूप पानी को भाप बनाती है → ठंडी होकर बादल बनते हैं → बारिश बनकर धरती पर लौटती है!"
+      },
       "ncert": "Class 3–4 · Our Wondrous World",
       "bridge": [
-        { "cls": 3, "label": { "en": "Evaporation, clouds & rain", "hi": "वाष्पीकरण, बादल और बारिश" } },
-        { "cls": 6, "label": { "en": "States of matter: solid, liquid, gas", "hi": "पदार्थ की अवस्थाएँ: ठोस, द्रव, गैस" }, "linkId": "states-of-matter" },
-        { "cls": 9, "label": { "en": "Latent heat & particle energy", "hi": "गुप्त ऊष्मा और कण ऊर्जा" } }
+        {
+          "cls": 3,
+          "label": {
+            "en": "Evaporation, clouds & rain",
+            "hi": "वाष्पीकरण, बादल और बारिश"
+          }
+        },
+        {
+          "cls": 6,
+          "label": {
+            "en": "States of matter: solid, liquid, gas",
+            "hi": "पदार्थ की अवस्थाएँ: ठोस, द्रव, गैस"
+          },
+          "linkId": "states-of-matter"
+        },
+        {
+          "cls": 9,
+          "label": {
+            "en": "Latent heat & particle energy",
+            "hi": "गुप्त ऊष्मा और कण ऊर्जा"
+          }
+        }
       ],
-      "india": { "en": "Every June, warm air lifts trillions of litres of water vapour from the Indian Ocean to bring the Indian Monsoon!", "hi": "हर जून में गर्म हवा हिंद महासागर से अरबों लीटर भाप उठाकर भारत में मानसून की बारिश लाती है!" },
-      "myth": { "en": "Myth: Wet clothes 'absorb' water into thin air and it vanishes forever. Truth: Water never vanishes — it turns into invisible water vapour and joins the sky!", "hi": "भ्रम: सूखते कपड़ों का पानी हमेशा के लिए गायब हो जाता है। सच: पानी गायब नहीं होता — वह अदृश्य भाप बनकर हवा में मिल जाता है!" },
+      "india": {
+        "en": "Every June, warm air lifts trillions of litres of water vapour from the Indian Ocean to bring the Indian Monsoon!",
+        "hi": "हर जून में गर्म हवा हिंद महासागर से अरबों लीटर भाप उठाकर भारत में मानसून की बारिश लाती है!"
+      },
+      "myth": {
+        "en": "Myth: Wet clothes 'absorb' water into thin air and it vanishes forever. Truth: Water never vanishes — it turns into invisible water vapour and joins the sky!",
+        "hi": "भ्रम: सूखते कपड़ों का पानी हमेशा के लिए गायब हो जाता है। सच: पानी गायब नहीं होता — वह अदृश्य भाप बनकर हवा में मिल जाता है!"
+      },
       "quiz": [
         {
-          "q": { "en": "What is it called when sunlight turns liquid water into water vapour?", "hi": "धूप से पानी का भाप बनने की प्रक्रिया को क्या कहते हैं?" },
-          "opts": [{ "en": "Evaporation", "hi": "वाष्पीकरण (Evaporation)" }, { "en": "Freezing", "hi": "जमना" }, { "en": "Melting", "hi": "पिघलना" }],
+          "q": {
+            "en": "What is it called when sunlight turns liquid water into water vapour?",
+            "hi": "धूप से पानी का भाप बनने की प्रक्रिया को क्या कहते हैं?"
+          },
+          "opts": [
+            {
+              "en": "Evaporation",
+              "hi": "वाष्पीकरण (Evaporation)"
+            },
+            {
+              "en": "Freezing",
+              "hi": "जमना"
+            },
+            {
+              "en": "Melting",
+              "hi": "पिघलना"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Heat gives water particles energy to escape into air as vapour (evaporation).", "hi": "गर्मी से पानी भाप बनकर हवा में उड़ता है — इसे वाष्पीकरण कहते हैं।" }
+          "why": {
+            "en": "Heat gives water particles energy to escape into air as vapour (evaporation).",
+            "hi": "गर्मी से पानी भाप बनकर हवा में उड़ता है — इसे वाष्पीकरण कहते हैं।"
+          }
         },
         {
-          "q": { "en": "How do clouds form high up in the sky?", "hi": "आसमान में ऊँचाई पर बादल कैसे बनते हैं?" },
-          "opts": [{ "en": "Water vapour cools and condenses into tiny droplets", "hi": "भाप ठंडी होकर छोटी बूँदों में बदल जाती है (संघनन)" }, { "en": "Smoke turns into cotton", "hi": "धुआँ रुई बन जाता है" }, { "en": "Wind blows snow upward", "hi": "हवा बर्फ़ ऊपर उड़ाती है" }],
+          "q": {
+            "en": "How do clouds form high up in the sky?",
+            "hi": "आसमान में ऊँचाई पर बादल कैसे बनते हैं?"
+          },
+          "opts": [
+            {
+              "en": "Water vapour cools and condenses into tiny droplets",
+              "hi": "भाप ठंडी होकर छोटी बूँदों में बदल जाती है (संघनन)"
+            },
+            {
+              "en": "Smoke turns into cotton",
+              "hi": "धुआँ रुई बन जाता है"
+            },
+            {
+              "en": "Wind blows snow upward",
+              "hi": "हवा बर्फ़ ऊपर उड़ाती है"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Cooling turns vapour back into tiny liquid droplets — condensation!", "hi": "ठंडा होने पर भाप फिर से पानी की नन्ही बूँदें बन जाती है — इसे संघनन कहते हैं।" }
+          "why": {
+            "en": "Cooling turns vapour back into tiny liquid droplets — condensation!",
+            "hi": "ठंडा होने पर भाप फिर से पानी की नन्ही बूँदें बन जाती है — इसे संघनन कहते हैं।"
+          }
         },
         {
-          "q": { "en": "Why do clothes dry faster on a hot sunny day?", "hi": "तेज़ धूप वाले दिन कपड़े जल्दी क्यों सूखते हैं?" },
-          "opts": [{ "en": "Higher heat speeds up evaporation", "hi": "ज़्यादा गर्मी से वाष्पीकरण तेज़ होता है" }, { "en": "Clothes get heavier", "hi": "कपड़े भारी हो जाते हैं" }, { "en": "Water freezes", "hi": "पानी जम जाता है" }],
+          "q": {
+            "en": "Why do clothes dry faster on a hot sunny day?",
+            "hi": "तेज़ धूप वाले दिन कपड़े जल्दी क्यों सूखते हैं?"
+          },
+          "opts": [
+            {
+              "en": "Higher heat speeds up evaporation",
+              "hi": "ज़्यादा गर्मी से वाष्पीकरण तेज़ होता है"
+            },
+            {
+              "en": "Clothes get heavier",
+              "hi": "कपड़े भारी हो जाते हैं"
+            },
+            {
+              "en": "Water freezes",
+              "hi": "पानी जम जाता है"
+            }
+          ],
           "a": 0,
-          "why": { "en": "More heat means faster evaporation of water from the cloth.", "hi": "अधिक गर्मी से कपड़े का पानी तेज़ी से भाप बन जाता है।" }
+          "why": {
+            "en": "More heat means faster evaporation of water from the cloth.",
+            "hi": "अधिक गर्मी से कपड़े का पानी तेज़ी से भाप बन जाता है।"
+          }
         }
       ]
     },
     {
       "id": "balanced-thali",
       "cls": 4,
-      "classes": [2, 3, 4, 6],
+      "classes": [
+        2,
+        3,
+        4,
+        6
+      ],
       "branch": "biology",
       "icon": "🍽️",
-      "title": { "en": "Food & Balanced Indian Thali", "hi": "भोजन और संतुलित भारतीय थाली" },
-      "sub": { "en": "Build a healthy plate with Energy foods (Carbs), Body-building foods (Protein), and Protective foods (Vitamins).", "hi": "ऊर्जा (कार्ब्स), शरीर निर्माण (प्रोटीन) और सुरक्षा (विटामिन) वाले भोजन से संतुलित थाली बनाएँ।" },
+      "title": {
+        "en": "Food & Balanced Indian Thali",
+        "hi": "भोजन और संतुलित भारतीय थाली"
+      },
+      "sub": {
+        "en": "Build a healthy plate with Energy foods (Carbs), Body-building foods (Protein), and Protective foods (Vitamins).",
+        "hi": "ऊर्जा (कार्ब्स), शरीर निर्माण (प्रोटीन) और सुरक्षा (विटामिन) वाले भोजन से संतुलित थाली बनाएँ।"
+      },
       "ncert": "Class 4 EVS & Class 6 Curiosity Ch 3",
       "bridge": [
-        { "cls": 4, "label": { "en": "Food groups in our daily thali", "hi": "हमारी रोज़ की थाली के पोषक समूह" } },
-        { "cls": 6, "label": { "en": "Nutrients & deficiency diseases", "hi": "पोषक तत्व और अभावजन्य रोग" } },
-        { "cls": 7, "label": { "en": "How our body digests food", "hi": "हमारा शरीर भोजन कैसे पचाता है" }, "linkId": "human-digestion" }
+        {
+          "cls": 4,
+          "label": {
+            "en": "Food groups in our daily thali",
+            "hi": "हमारी रोज़ की थाली के पोषक समूह"
+          }
+        },
+        {
+          "cls": 6,
+          "label": {
+            "en": "Nutrients & deficiency diseases",
+            "hi": "पोषक तत्व और अभावजन्य रोग"
+          }
+        },
+        {
+          "cls": 7,
+          "label": {
+            "en": "How our body digests food",
+            "hi": "हमारा शरीर भोजन कैसे पचाता है"
+          },
+          "linkId": "human-digestion"
+        }
       ],
-      "india": { "en": "A traditional Indian thali — roti/rice + dal/paneer + palak sabzi + curd + salad — is naturally a scientifically balanced meal!", "hi": "पारंपरिक भारतीय थाली — रोटी/चावल + दाल/पनीर + पालक सब्ज़ी + दही + सलाद — अपने आप में एक वैज्ञानिक संतुलित आहार है!" },
-      "myth": { "en": "Myth: All fats are bad for kids. Truth: Small amounts of healthy fats (ghee, groundnuts, almonds) help your brain grow and absorb vitamins!", "hi": "भ्रम: सभी वसा (फैट) बच्चों के लिए ख़राब होते हैं। सच: थोड़ी मात्रा में घी, मूंगफली और बादाम दिमाग़ के विकास के लिए ज़रूरी हैं!" },
+      "india": {
+        "en": "A traditional Indian thali — roti/rice + dal/paneer + palak sabzi + curd + salad — is naturally a scientifically balanced meal!",
+        "hi": "पारंपरिक भारतीय थाली — रोटी/चावल + दाल/पनीर + पालक सब्ज़ी + दही + सलाद — अपने आप में एक वैज्ञानिक संतुलित आहार है!"
+      },
+      "myth": {
+        "en": "Myth: All fats are bad for kids. Truth: Small amounts of healthy fats (ghee, groundnuts, almonds) help your brain grow and absorb vitamins!",
+        "hi": "भ्रम: सभी वसा (फैट) बच्चों के लिए ख़राब होते हैं। सच: थोड़ी मात्रा में घी, मूंगफली और बादाम दिमाग़ के विकास के लिए ज़रूरी हैं!"
+      },
       "quiz": [
         {
-          "q": { "en": "Which nutrient in Dal, Eggs & Paneer helps build strong muscles?", "hi": "दाल, अंडे और पनीर में कौन-सा पोषक तत्व मांसपेशियाँ बनाता है?" },
-          "opts": [{ "en": "Proteins", "hi": "प्रोटीन" }, { "en": "Water only", "hi": "केवल पानी" }, { "en": "Salt", "hi": "नमक" }],
+          "q": {
+            "en": "Which nutrient in Dal, Eggs & Paneer helps build strong muscles?",
+            "hi": "दाल, अंडे और पनीर में कौन-सा पोषक तत्व मांसपेशियाँ बनाता है?"
+          },
+          "opts": [
+            {
+              "en": "Proteins",
+              "hi": "प्रोटीन"
+            },
+            {
+              "en": "Water only",
+              "hi": "केवल पानी"
+            },
+            {
+              "en": "Salt",
+              "hi": "नमक"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Proteins are body-building nutrients essential for growing children.", "hi": "प्रोटीन शरीर का निर्माण और मरम्मत करते हैं।" }
+          "why": {
+            "en": "Proteins are body-building nutrients essential for growing children.",
+            "hi": "प्रोटीन शरीर का निर्माण और मरम्मत करते हैं।"
+          }
         },
         {
-          "q": { "en": "Roti, Rice, and Idli mainly give us quick energy because they are rich in:", "hi": "रोटी, चावल और इडली हमें तुरंत ऊर्जा देते हैं क्योंकि इनमें भरपूर होता है:" },
-          "opts": [{ "en": "Carbohydrates", "hi": "कार्बोहाइड्रेट" }, { "en": "Iron only", "hi": "केवल आयरन" }, { "en": "Calcium only", "hi": "केवल कैल्शियम" }],
+          "q": {
+            "en": "Roti, Rice, and Idli mainly give us quick energy because they are rich in:",
+            "hi": "रोटी, चावल और इडली हमें तुरंत ऊर्जा देते हैं क्योंकि इनमें भरपूर होता है:"
+          },
+          "opts": [
+            {
+              "en": "Carbohydrates",
+              "hi": "कार्बोहाइड्रेट"
+            },
+            {
+              "en": "Iron only",
+              "hi": "केवल आयरन"
+            },
+            {
+              "en": "Calcium only",
+              "hi": "केवल कैल्शियम"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Carbohydrates are our body's primary energy fuel.", "hi": "कार्बोहाइड्रेट शरीर को काम करने और खेलने की मुख्य ऊर्जा देते हैं।" }
+          "why": {
+            "en": "Carbohydrates are our body's primary energy fuel.",
+            "hi": "कार्बोहाइड्रेट शरीर को काम करने और खेलने की मुख्य ऊर्जा देते हैं।"
+          }
         },
         {
-          "q": { "en": "Why should we eat green leafy vegetables and seasonal fruits daily?", "hi": "हमें रोज़ हरी पत्तेदार सब्ज़ियाँ और मौसमी फल क्यों खाने चाहिए?" },
-          "opts": [{ "en": "They give Vitamins & Minerals that fight illness", "hi": "ये विटामिन और खनिज देते हैं जो बीमारियों से बचाते हैं" }, { "en": "They replace sleep", "hi": "ये नींद की जगह लेते हैं" }, { "en": "They have zero nutrients", "hi": "इनमें कोई पोषक तत्व नहीं होता" }],
+          "q": {
+            "en": "Why should we eat green leafy vegetables and seasonal fruits daily?",
+            "hi": "हमें रोज़ हरी पत्तेदार सब्ज़ियाँ और मौसमी फल क्यों खाने चाहिए?"
+          },
+          "opts": [
+            {
+              "en": "They give Vitamins & Minerals that fight illness",
+              "hi": "ये विटामिन और खनिज देते हैं जो बीमारियों से बचाते हैं"
+            },
+            {
+              "en": "They replace sleep",
+              "hi": "ये नींद की जगह लेते हैं"
+            },
+            {
+              "en": "They have zero nutrients",
+              "hi": "इनमें कोई पोषक तत्व नहीं होता"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Vitamins and minerals are protective nutrients that keep immunity strong.", "hi": "विटामिन और खनिज हमारे शरीर की रोग-प्रतिरोधक क्षमता मज़बूत रखते हैं।" }
+          "why": {
+            "en": "Vitamins and minerals are protective nutrients that keep immunity strong.",
+            "hi": "विटामिन और खनिज हमारे शरीर की रोग-प्रतिरोधक क्षमता मज़बूत रखते हैं।"
+          }
         }
       ]
     },
     {
       "id": "magnets-poles",
       "cls": 4,
-      "classes": [4, 5, 6],
+      "classes": [
+        4,
+        5,
+        6
+      ],
       "branch": "physics",
       "icon": "🧲",
-      "title": { "en": "Magnets, Poles & Attraction", "hi": "चुंबक, ध्रुव और आकर्षण" },
-      "sub": { "en": "Opposite poles attract (N–S), like poles push apart (N–N), and magnets pull iron, nickel & cobalt!", "hi": "विपरीत ध्रुव आकर्षित करते हैं (N–S), समान ध्रुव दूर धकेलते हैं (N–N), और चुंबक लोहे को खींचता है!" },
+      "title": {
+        "en": "Magnets, Poles & Attraction",
+        "hi": "चुंबक, ध्रुव और आकर्षण"
+      },
+      "sub": {
+        "en": "Opposite poles attract (N–S), like poles push apart (N–N), and magnets pull iron, nickel & cobalt!",
+        "hi": "विपरीत ध्रुव आकर्षित करते हैं (N–S), समान ध्रुव दूर धकेलते हैं (N–N), और चुंबक लोहे को खींचता है!"
+      },
       "ncert": "Class 4 EVS & Class 6 Curiosity Ch 4",
       "bridge": [
-        { "cls": 4, "label": { "en": "Magnetic vs non-magnetic objects", "hi": "चुंबकीय और अचुंबकीय वस्तुएँ" } },
-        { "cls": 6, "label": { "en": "North–South poles & magnetic compass", "hi": "उत्तर-दक्षिण ध्रुव और चुंबकीय कंपास" } },
-        { "cls": 10, "label": { "en": "Electromagnets & electric motors", "hi": "विद्युत चुंबक और इलेक्ट्रिक मोटर" }, "linkId": "electric-circuits" }
+        {
+          "cls": 4,
+          "label": {
+            "en": "Magnetic vs non-magnetic objects",
+            "hi": "चुंबकीय और अचुंबकीय वस्तुएँ"
+          }
+        },
+        {
+          "cls": 6,
+          "label": {
+            "en": "North–South poles & magnetic compass",
+            "hi": "उत्तर-दक्षिण ध्रुव और चुंबकीय कंपास"
+          }
+        },
+        {
+          "cls": 10,
+          "label": {
+            "en": "Electromagnets & electric motors",
+            "hi": "विद्युत चुंबक और इलेक्ट्रिक मोटर"
+          },
+          "linkId": "electric-circuits"
+        }
       ],
-      "india": { "en": "Look at your fridge door seal, pencil-box clasp, or speaker inside a phone — all of them use hidden magnets!", "hi": "फ़्रिज के दरवाज़े की रबर, पेंसिल बॉक्स का ढक्कन या फ़ोन का स्पीकर — इन सबमें छिपे हुए चुंबक काम करते हैं!" },
-      "myth": { "en": "Myth: Magnets stick to ALL shiny metals. Truth: Magnets do NOT stick to gold, silver, copper, or aluminium — only iron, steel, nickel & cobalt!", "hi": "भ्रम: चुंबक हर चमकदार धातु से चिपकता है। सच: चुंबक सोने, चाँदी, ताँबे या एल्युमिनियम से नहीं चिपकता — केवल लोहे, स्टील, निकल और कोबाल्ट से!" },
+      "india": {
+        "en": "Look at your fridge door seal, pencil-box clasp, or speaker inside a phone — all of them use hidden magnets!",
+        "hi": "फ़्रिज के दरवाज़े की रबर, पेंसिल बॉक्स का ढक्कन या फ़ोन का स्पीकर — इन सबमें छिपे हुए चुंबक काम करते हैं!"
+      },
+      "myth": {
+        "en": "Myth: Magnets stick to ALL shiny metals. Truth: Magnets do NOT stick to gold, silver, copper, or aluminium — only iron, steel, nickel & cobalt!",
+        "hi": "भ्रम: चुंबक हर चमकदार धातु से चिपकता है। सच: चुंबक सोने, चाँदी, ताँबे या एल्युमिनियम से नहीं चिपकता — केवल लोहे, स्टील, निकल और कोबाल्ट से!"
+      },
       "quiz": [
         {
-          "q": { "en": "What happens when you bring two North (N) poles close together?", "hi": "जब दो उत्तरी (N) ध्रुवों को पास लाया जाता है, तो क्या होता है?" },
-          "opts": [{ "en": "They repel (push apart)", "hi": "वे एक-दूसरे को दूर धकेलते हैं (प्रतिकर्षण)" }, { "en": "They stick tightly", "hi": "वे कसकर चिपक जाते हैं" }, { "en": "They melt", "hi": "वे पिघल जाते हैं" }],
+          "q": {
+            "en": "What happens when you bring two North (N) poles close together?",
+            "hi": "जब दो उत्तरी (N) ध्रुवों को पास लाया जाता है, तो क्या होता है?"
+          },
+          "opts": [
+            {
+              "en": "They repel (push apart)",
+              "hi": "वे एक-दूसरे को दूर धकेलते हैं (प्रतिकर्षण)"
+            },
+            {
+              "en": "They stick tightly",
+              "hi": "वे कसकर चिपक जाते हैं"
+            },
+            {
+              "en": "They melt",
+              "hi": "वे पिघल जाते हैं"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Like poles (N–N or S–S) always repel; unlike poles (N–S) attract.", "hi": "समान ध्रुव (N–N या S–S) हमेशा प्रतिकर्षित करते हैं।" }
+          "why": {
+            "en": "Like poles (N–N or S–S) always repel; unlike poles (N–S) attract.",
+            "hi": "समान ध्रुव (N–N या S–S) हमेशा प्रतिकर्षित करते हैं।"
+          }
         },
         {
-          "q": { "en": "Which of these will stick to a magnet?", "hi": "इनमें से कौन-सी चीज़ चुंबक से चिपकेगी?" },
-          "opts": [{ "en": "Iron nail", "hi": "लोहे की कील" }, { "en": "Wooden pencil", "hi": "लकड़ी की पेंसिल" }, { "en": "Rubber eraser", "hi": "रबर" }],
+          "q": {
+            "en": "Which of these will stick to a magnet?",
+            "hi": "इनमें से कौन-सी चीज़ चुंबक से चिपकेगी?"
+          },
+          "opts": [
+            {
+              "en": "Iron nail",
+              "hi": "लोहे की कील"
+            },
+            {
+              "en": "Wooden pencil",
+              "hi": "लकड़ी की पेंसिल"
+            },
+            {
+              "en": "Rubber eraser",
+              "hi": "रबर"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Iron is a magnetic material; wood and rubber are non-magnetic.", "hi": "लोहा चुंबकीय पदार्थ है, जबकि लकड़ी और रबर अचुंबकीय हैं।" }
+          "why": {
+            "en": "Iron is a magnetic material; wood and rubber are non-magnetic.",
+            "hi": "लोहा चुंबकीय पदार्थ है, जबकि लकड़ी और रबर अचुंबकीय हैं।"
+          }
         },
         {
-          "q": { "en": "If you break a bar magnet in half, how many poles does each piece have?", "hi": "अगर एक छड़ चुंबक को बीच से तोड़ दिया जाए, तो हर टुकड़े के कितने ध्रुव होंगे?" },
-          "opts": [{ "en": "2 poles (both N and S)", "hi": "2 ध्रुव (N और S दोनों)" }, { "en": "1 pole only", "hi": "केवल 1 ध्रुव" }, { "en": "0 poles", "hi": "कोई ध्रुव नहीं" }],
+          "q": {
+            "en": "If you break a bar magnet in half, how many poles does each piece have?",
+            "hi": "अगर एक छड़ चुंबक को बीच से तोड़ दिया जाए, तो हर टुकड़े के कितने ध्रुव होंगे?"
+          },
+          "opts": [
+            {
+              "en": "2 poles (both N and S)",
+              "hi": "2 ध्रुव (N और S दोनों)"
+            },
+            {
+              "en": "1 pole only",
+              "hi": "केवल 1 ध्रुव"
+            },
+            {
+              "en": "0 poles",
+              "hi": "कोई ध्रुव नहीं"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Magnetic poles always exist in pairs — each half becomes a complete magnet!", "hi": "चुंबकीय ध्रुव हमेशा जोड़े में होते हैं — हर टुकड़ा नया चुंबक बन जाता है!" }
+          "why": {
+            "en": "Magnetic poles always exist in pairs — each half becomes a complete magnet!",
+            "hi": "चुंबकीय ध्रुव हमेशा जोड़े में होते हैं — हर टुकड़ा नया चुंबक बन जाता है!"
+          }
         }
       ]
     },
     {
       "id": "simple-machines",
       "cls": 5,
-      "classes": [4, 5, 9],
+      "classes": [
+        4,
+        5,
+        9
+      ],
       "branch": "physics",
       "icon": "⚖️",
-      "title": { "en": "Simple Machines & Levers", "hi": "सरल मशीनें और उत्तोलक (लीवर)" },
-      "sub": { "en": "Move the fulcrum closer to the heavy load, and a tiny push can lift a giant rock!", "hi": "आलंब (fulcrum) को भारी बोझ के पास ले आओ, और हल्के धक्के से भारी पत्थर उठ जाएगा!" },
+      "title": {
+        "en": "Simple Machines & Levers",
+        "hi": "सरल मशीनें और उत्तोलक (लीवर)"
+      },
+      "sub": {
+        "en": "Move the fulcrum closer to the heavy load, and a tiny push can lift a giant rock!",
+        "hi": "आलंब (fulcrum) को भारी बोझ के पास ले आओ, और हल्के धक्के से भारी पत्थर उठ जाएगा!"
+      },
       "ncert": "Class 5 EVS & Class 9 Work & Energy",
       "bridge": [
-        { "cls": 5, "label": { "en": "Levers, pulleys & ramps make work easier", "hi": "लीवर, घिरनी और ढलान काम आसान बनाते हैं" } },
-        { "cls": 8, "label": { "en": "Force, pressure & friction", "hi": "बल, दाब और घर्षण" }, "linkId": "force-motion" },
-        { "cls": 9, "label": { "en": "Work = Force × Distance (Energy)", "hi": "कार्य = बल × विस्थापन (ऊर्जा)" } }
+        {
+          "cls": 5,
+          "label": {
+            "en": "Levers, pulleys & ramps make work easier",
+            "hi": "लीवर, घिरनी और ढलान काम आसान बनाते हैं"
+          }
+        },
+        {
+          "cls": 8,
+          "label": {
+            "en": "Force, pressure & friction",
+            "hi": "बल, दाब और घर्षण"
+          },
+          "linkId": "force-motion"
+        },
+        {
+          "cls": 9,
+          "label": {
+            "en": "Work = Force × Distance (Energy)",
+            "hi": "कार्य = बल × विस्थापन (ऊर्जा)"
+          }
+        }
       ],
-      "india": { "en": "A village well pulley, a pair of scissors, a chapati chimta (tongs), and a playground see-saw are all clever levers!", "hi": "कुएँ की घिरनी, कैंची, रोटी सेकने का चिमटा और पार्क का सी-सॉ झूला — ये सब सरल मशीनें (लीवर) हैं!" },
-      "myth": { "en": "Myth: A lever creates extra energy out of nowhere. Truth: You use less force, but your hand moves a longer distance — total work stays balanced!", "hi": "भ्रम: लीवर अपने आप नई ऊर्जा बना देता है। सच: बल कम लगता है, लेकिन हाथ को ज़्यादा दूरी तय करनी पड़ती है!" },
+      "india": {
+        "en": "A village well pulley, a pair of scissors, a chapati chimta (tongs), and a playground see-saw are all clever levers!",
+        "hi": "कुएँ की घिरनी, कैंची, रोटी सेकने का चिमटा और पार्क का सी-सॉ झूला — ये सब सरल मशीनें (लीवर) हैं!"
+      },
+      "myth": {
+        "en": "Myth: A lever creates extra energy out of nowhere. Truth: You use less force, but your hand moves a longer distance — total work stays balanced!",
+        "hi": "भ्रम: लीवर अपने आप नई ऊर्जा बना देता है। सच: बल कम लगता है, लेकिन हाथ को ज़्यादा दूरी तय करनी पड़ती है!"
+      },
       "quiz": [
         {
-          "q": { "en": "To lift a heavy rock easily with a crowbar, where should you place the fulcrum (pivot)?", "hi": "सरिये से भारी पत्थर आसानी से उठाने के लिए आलंब (fulcrum) कहाँ रखना चाहिए?" },
-          "opts": [{ "en": "Close to the heavy rock", "hi": "भारी पत्थर के पास" }, { "en": "Far away from the rock", "hi": "पत्थर से बहुत दूर" }, { "en": "On top of the rock", "hi": "पत्थर के ऊपर" }],
+          "q": {
+            "en": "To lift a heavy rock easily with a crowbar, where should you place the fulcrum (pivot)?",
+            "hi": "सरिये से भारी पत्थर आसानी से उठाने के लिए आलंब (fulcrum) कहाँ रखना चाहिए?"
+          },
+          "opts": [
+            {
+              "en": "Close to the heavy rock",
+              "hi": "भारी पत्थर के पास"
+            },
+            {
+              "en": "Far away from the rock",
+              "hi": "पत्थर से बहुत दूर"
+            },
+            {
+              "en": "On top of the rock",
+              "hi": "पत्थर के ऊपर"
+            }
+          ],
           "a": 0,
-          "why": { "en": "A longer effort arm multiplies your pushing force!", "hi": "लंबी प्रयास भुजा आपके बल को कई गुना बढ़ा देती है!" }
+          "why": {
+            "en": "A longer effort arm multiplies your pushing force!",
+            "hi": "लंबी प्रयास भुजा आपके बल को कई गुना बढ़ा देती है!"
+          }
         },
         {
-          "q": { "en": "Which everyday object is an example of a lever?", "hi": "इनमें से कौन-सी रोज़मर्रा की चीज़ लीवर (उत्तोलक) का उदाहरण है?" },
-          "opts": [{ "en": "See-saw & scissors", "hi": "सी-सॉ झूला और कैंची" }, { "en": "Glass of water", "hi": "पानी का गिलास" }, { "en": "Cotton pillow", "hi": "रुई का तकिया" }],
+          "q": {
+            "en": "Which everyday object is an example of a lever?",
+            "hi": "इनमें से कौन-सी रोज़मर्रा की चीज़ लीवर (उत्तोलक) का उदाहरण है?"
+          },
+          "opts": [
+            {
+              "en": "See-saw & scissors",
+              "hi": "सी-सॉ झूला और कैंची"
+            },
+            {
+              "en": "Glass of water",
+              "hi": "पानी का गिलास"
+            },
+            {
+              "en": "Cotton pillow",
+              "hi": "रुई का तकिया"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Both see-saws and scissors rotate around a central pivot (fulcrum).", "hi": "सी-सॉ और कैंची दोनों एक मध्य बिंदु (आलंब) के चारों ओर घूमते हैं।" }
+          "why": {
+            "en": "Both see-saws and scissors rotate around a central pivot (fulcrum).",
+            "hi": "सी-सॉ और कैंची दोनों एक मध्य बिंदु (आलंब) के चारों ओर घूमते हैं।"
+          }
         },
         {
-          "q": { "en": "If Effort Arm is 3× longer than Load Arm, how much force lifts a 60 N rock?", "hi": "अगर प्रयास भुजा, भार भुजा से 3 गुना लंबी है, तो 60 N पत्थर उठाने के लिए कितना बल चाहिए?" },
-          "opts": [{ "en": "20 N", "hi": "20 N" }, { "en": "180 N", "hi": "180 N" }, { "en": "60 N", "hi": "60 N" }],
+          "q": {
+            "en": "If Effort Arm is 3× longer than Load Arm, how much force lifts a 60 N rock?",
+            "hi": "अगर प्रयास भुजा, भार भुजा से 3 गुना लंबी है, तो 60 N पत्थर उठाने के लिए कितना बल चाहिए?"
+          },
+          "opts": [
+            {
+              "en": "20 N",
+              "hi": "20 N"
+            },
+            {
+              "en": "180 N",
+              "hi": "180 N"
+            },
+            {
+              "en": "60 N",
+              "hi": "60 N"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Mechanical advantage = 3, so needed effort = 60 ÷ 3 = 20 N!", "hi": "यांत्रिक लाभ = 3, इसलिए आवश्यक बल = 60 ÷ 3 = 20 N!" }
+          "why": {
+            "en": "Mechanical advantage = 3, so needed effort = 60 ÷ 3 = 20 N!",
+            "hi": "यांत्रिक लाभ = 3, इसलिए आवश्यक बल = 60 ÷ 3 = 20 N!"
+          }
         }
       ]
     },
     {
       "id": "solar-system",
       "cls": 5,
-      "classes": [5, 6, 9],
+      "classes": [
+        5,
+        6,
+        9
+      ],
       "branch": "space",
       "icon": "🪐",
-      "title": { "en": "Solar System & Our 8 Planets", "hi": "सौरमंडल और हमारे 8 ग्रह" },
-      "sub": { "en": "Explore the Sun and all 8 planets — from scorching Mercury to giant Jupiter and icy Neptune.", "hi": "सूर्य और सभी 8 ग्रहों की सैर करें — तप्त बुध से विशाल बृहस्पति और बर्फीले वरुण तक।" },
+      "title": {
+        "en": "Solar System & Our 8 Planets",
+        "hi": "सौरमंडल और हमारे 8 ग्रह"
+      },
+      "sub": {
+        "en": "Explore the Sun and all 8 planets — from scorching Mercury to giant Jupiter and icy Neptune.",
+        "hi": "सूर्य और सभी 8 ग्रहों की सैर करें — तप्त बुध से विशाल बृहस्पति और बर्फीले वरुण तक।"
+      },
       "ncert": "Class 5 EVS & Class 6 Curiosity Ch 12",
       "bridge": [
-        { "cls": 3, "label": { "en": "Day & night from Earth's spin", "hi": "पृथ्वी के घूमने से दिन और रात" }, "linkId": "day-night-seasons" },
-        { "cls": 5, "label": { "en": "8 planets orbiting the Sun", "hi": "सूर्य की परिक्रमा करते 8 ग्रह" } },
-        { "cls": 9, "label": { "en": "Gravity keeps planets in orbit", "hi": "गुरुत्वाकर्षण ग्रहों को कक्षा में रखता है" } }
+        {
+          "cls": 3,
+          "label": {
+            "en": "Day & night from Earth's spin",
+            "hi": "पृथ्वी के घूमने से दिन और रात"
+          },
+          "linkId": "day-night-seasons"
+        },
+        {
+          "cls": 5,
+          "label": {
+            "en": "8 planets orbiting the Sun",
+            "hi": "सूर्य की परिक्रमा करते 8 ग्रह"
+          }
+        },
+        {
+          "cls": 9,
+          "label": {
+            "en": "Gravity keeps planets in orbit",
+            "hi": "गुरुत्वाकर्षण ग्रहों को कक्षा में रखता है"
+          }
+        }
       ],
-      "india": { "en": "ISRO's Mangalyaan reached Mars on its very first try, and Chandrayaan-3 became the first mission to land near the Moon's South Pole!", "hi": "ISRO का मंगलयान पहले ही प्रयास में मंगल पर पहुँचा, और चंद्रयान-3 चाँद के दक्षिणी ध्रुव के पास उतरने वाला पहला मिशन बना!" },
-      "myth": { "en": "Myth: Mercury is the hottest planet because it is closest to the Sun. Truth: Venus is actually hotter (~465°C) because its thick CO₂ blanket traps heat!", "hi": "भ्रम: बुध सूरज के सबसे पास है, इसलिए सबसे गर्म है। सच: शुक्र (Venus) सबसे गर्म (~465°C) है क्योंकि उसकी घनी CO₂ गैस गर्मी को रोक लेती है!" },
+      "india": {
+        "en": "ISRO's Mangalyaan reached Mars on its very first try, and Chandrayaan-3 became the first mission to land near the Moon's South Pole!",
+        "hi": "ISRO का मंगलयान पहले ही प्रयास में मंगल पर पहुँचा, और चंद्रयान-3 चाँद के दक्षिणी ध्रुव के पास उतरने वाला पहला मिशन बना!"
+      },
+      "myth": {
+        "en": "Myth: Mercury is the hottest planet because it is closest to the Sun. Truth: Venus is actually hotter (~465°C) because its thick CO₂ blanket traps heat!",
+        "hi": "भ्रम: बुध सूरज के सबसे पास है, इसलिए सबसे गर्म है। सच: शुक्र (Venus) सबसे गर्म (~465°C) है क्योंकि उसकी घनी CO₂ गैस गर्मी को रोक लेती है!"
+      },
       "quiz": [
         {
-          "q": { "en": "Which is the largest planet in our Solar System?", "hi": "हमारे सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?" },
-          "opts": [{ "en": "Jupiter", "hi": "बृहस्पति (Jupiter)" }, { "en": "Earth", "hi": "पृथ्वी" }, { "en": "Mars", "hi": "मंगल" }],
+          "q": {
+            "en": "Which is the largest planet in our Solar System?",
+            "hi": "हमारे सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?"
+          },
+          "opts": [
+            {
+              "en": "Jupiter",
+              "hi": "बृहस्पति (Jupiter)"
+            },
+            {
+              "en": "Earth",
+              "hi": "पृथ्वी"
+            },
+            {
+              "en": "Mars",
+              "hi": "मंगल"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Jupiter is a gas giant so big that over 1,300 Earths could fit inside it!", "hi": "बृहस्पति इतना विशाल है कि उसके अंदर 1,300 से अधिक पृथ्वी समा सकती हैं!" }
+          "why": {
+            "en": "Jupiter is a gas giant so big that over 1,300 Earths could fit inside it!",
+            "hi": "बृहस्पति इतना विशाल है कि उसके अंदर 1,300 से अधिक पृथ्वी समा सकती हैं!"
+          }
         },
         {
-          "q": { "en": "Which planet is known as the 'Red Planet'?", "hi": "किस ग्रह को 'लाल ग्रह' कहा जाता है?" },
-          "opts": [{ "en": "Mars", "hi": "मंगल (Mars)" }, { "en": "Saturn", "hi": "शनि" }, { "en": "Neptune", "hi": "वरुण" }],
+          "q": {
+            "en": "Which planet is known as the 'Red Planet'?",
+            "hi": "किस ग्रह को 'लाल ग्रह' कहा जाता है?"
+          },
+          "opts": [
+            {
+              "en": "Mars",
+              "hi": "मंगल (Mars)"
+            },
+            {
+              "en": "Saturn",
+              "hi": "शनि"
+            },
+            {
+              "en": "Neptune",
+              "hi": "वरुण"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Iron-rich rusty dust on Mars's surface gives it a reddish glow.", "hi": "मंगल की सतह पर आयरन ऑक्साइड (जंग) की धूल इसे लाल रंग देती है।" }
+          "why": {
+            "en": "Iron-rich rusty dust on Mars's surface gives it a reddish glow.",
+            "hi": "मंगल की सतह पर आयरन ऑक्साइड (जंग) की धूल इसे लाल रंग देती है।"
+          }
         },
         {
-          "q": { "en": "Which planet is famous for its bright icy rings?", "hi": "कौन-सा ग्रह अपने चमकदार बर्फीले छल्लों के लिए प्रसिद्ध है?" },
-          "opts": [{ "en": "Saturn", "hi": "शनि (Saturn)" }, { "en": "Mercury", "hi": "बुध" }, { "en": "Venus", "hi": "शुक्र" }],
+          "q": {
+            "en": "Which planet is famous for its bright icy rings?",
+            "hi": "कौन-सा ग्रह अपने चमकदार बर्फीले छल्लों के लिए प्रसिद्ध है?"
+          },
+          "opts": [
+            {
+              "en": "Saturn",
+              "hi": "शनि (Saturn)"
+            },
+            {
+              "en": "Mercury",
+              "hi": "बुध"
+            },
+            {
+              "en": "Venus",
+              "hi": "शुक्र"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Saturn has stunning wide rings made of ice and rock chunks.", "hi": "शनि के चारों ओर बर्फ़ और चट्टानों के सुंदर विशाल छल्ले हैं।" }
+          "why": {
+            "en": "Saturn has stunning wide rings made of ice and rock chunks.",
+            "hi": "शनि के चारों ओर बर्फ़ और चट्टानों के सुंदर विशाल छल्ले हैं।"
+          }
         }
       ]
     },
     {
       "id": "states-of-matter",
       "cls": 6,
-      "classes": [5, 6, 8, 9],
+      "classes": [
+        5,
+        6,
+        8,
+        9
+      ],
       "branch": "chemistry",
       "icon": "🧊",
-      "title": { "en": "States of Matter & Particle Motion", "hi": "पदार्थ की अवस्थाएँ और कण गति" },
-      "sub": { "en": "Heat changes how tightly particles pack — turning solid ice into flowing water and fast steam.", "hi": "गर्मी कणों की गति बदल देती है — ठोस बर्फ़ को बहते पानी और तेज़ भाप में बदल देती है।" },
+      "title": {
+        "en": "States of Matter & Particle Motion",
+        "hi": "पदार्थ की अवस्थाएँ और कण गति"
+      },
+      "sub": {
+        "en": "Heat changes how tightly particles pack — turning solid ice into flowing water and fast steam.",
+        "hi": "गर्मी कणों की गति बदल देती है — ठोस बर्फ़ को बहते पानी और तेज़ भाप में बदल देती है।"
+      },
       "ncert": "Class 6 Curiosity & Class 9 Ch 1",
       "bridge": [
-        { "cls": 4, "label": { "en": "Water cycle: ice, water, clouds", "hi": "जल चक्र: बर्फ़, पानी, बादल" }, "linkId": "water-cycle" },
-        { "cls": 6, "label": { "en": "Solid, Liquid & Gas properties", "hi": "ठोस, द्रव और गैस के गुण" } },
-        { "cls": 9, "label": { "en": "Kinetic energy & latent heat", "hi": "गतिज ऊर्जा और गुप्त ऊष्मा" } }
+        {
+          "cls": 4,
+          "label": {
+            "en": "Water cycle: ice, water, clouds",
+            "hi": "जल चक्र: बर्फ़, पानी, बादल"
+          },
+          "linkId": "water-cycle"
+        },
+        {
+          "cls": 6,
+          "label": {
+            "en": "Solid, Liquid & Gas properties",
+            "hi": "ठोस, द्रव और गैस के गुण"
+          }
+        },
+        {
+          "cls": 9,
+          "label": {
+            "en": "Kinetic energy & latent heat",
+            "hi": "गतिज ऊर्जा और गुप्त ऊष्मा"
+          }
+        }
       ],
-      "india": { "en": "Watch a pressure cooker whistle in the kitchen — liquid water heats past 100°C into high-energy steam that lifts the steel weight!", "hi": "रसोई में प्रेशर कुकर की सीटी देखो — पानी 100°C से ऊपर भाप बनकर भारी सीटी को उठा देता है!" },
-      "myth": { "en": "Myth: Particles inside a solid rock are completely frozen still. Truth: Solid particles vibrate in place — they only stop moving at Absolute Zero (−273°C)!", "hi": "भ्रम: ठोस पत्थर के अंदर कण बिल्कुल स्थिर रहते हैं। सच: ठोस के कण भी अपनी जगह पर कंपन करते रहते हैं!" },
+      "india": {
+        "en": "Watch a pressure cooker whistle in the kitchen — liquid water heats past 100°C into high-energy steam that lifts the steel weight!",
+        "hi": "रसोई में प्रेशर कुकर की सीटी देखो — पानी 100°C से ऊपर भाप बनकर भारी सीटी को उठा देता है!"
+      },
+      "myth": {
+        "en": "Myth: Particles inside a solid rock are completely frozen still. Truth: Solid particles vibrate in place — they only stop moving at Absolute Zero (−273°C)!",
+        "hi": "भ्रम: ठोस पत्थर के अंदर कण बिल्कुल स्थिर रहते हैं। सच: ठोस के कण भी अपनी जगह पर कंपन करते रहते हैं!"
+      },
       "quiz": [
         {
-          "q": { "en": "At 105°C (normal air pressure), what state is pure water in?", "hi": "105°C पर (सामान्य दाब में) शुद्ध पानी किस अवस्था में होता है?" },
-          "opts": [{ "en": "Gas (Steam)", "hi": "गैस (भाप)" }, { "en": "Solid (Ice)", "hi": "ठोस (बर्फ़)" }, { "en": "Liquid", "hi": "द्रव" }],
+          "q": {
+            "en": "At 105°C (normal air pressure), what state is pure water in?",
+            "hi": "105°C पर (सामान्य दाब में) शुद्ध पानी किस अवस्था में होता है?"
+          },
+          "opts": [
+            {
+              "en": "Gas (Steam)",
+              "hi": "गैस (भाप)"
+            },
+            {
+              "en": "Solid (Ice)",
+              "hi": "ठोस (बर्फ़)"
+            },
+            {
+              "en": "Liquid",
+              "hi": "द्रव"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Water boils at 100°C, so at 105°C it turns into steam (gas).", "hi": "पानी 100°C पर उबलता है, इसलिए 105°C पर वह भाप (गैस) बन जाता है।" }
+          "why": {
+            "en": "Water boils at 100°C, so at 105°C it turns into steam (gas).",
+            "hi": "पानी 100°C पर उबलता है, इसलिए 105°C पर वह भाप (गैस) बन जाता है।"
+          }
         },
         {
-          "q": { "en": "Why can you easily compress a syringe full of air, but not water?", "hi": "हवा से भरी सिरिंज आसानी से दब जाती है, लेकिन पानी से भरी नहीं — क्यों?" },
-          "opts": [{ "en": "Gas particles have huge empty spaces between them", "hi": "गैस के कणों के बीच बहुत खाली जगह होती है" }, { "en": "Air has no particles", "hi": "हवा में कण नहीं होते" }, { "en": "Water is solid", "hi": "पानी ठोस होता है" }],
+          "q": {
+            "en": "Why can you easily compress a syringe full of air, but not water?",
+            "hi": "हवा से भरी सिरिंज आसानी से दब जाती है, लेकिन पानी से भरी नहीं — क्यों?"
+          },
+          "opts": [
+            {
+              "en": "Gas particles have huge empty spaces between them",
+              "hi": "गैस के कणों के बीच बहुत खाली जगह होती है"
+            },
+            {
+              "en": "Air has no particles",
+              "hi": "हवा में कण नहीं होते"
+            },
+            {
+              "en": "Water is solid",
+              "hi": "पानी ठोस होता है"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Gas particles are far apart, so pushing brings them closer together.", "hi": "गैस के कण दूर-दूर होते हैं, इसलिए दबाने पर वे पास आ सकते हैं।" }
+          "why": {
+            "en": "Gas particles are far apart, so pushing brings them closer together.",
+            "hi": "गैस के कण दूर-दूर होते हैं, इसलिए दबाने पर वे पास आ सकते हैं।"
+          }
         },
         {
-          "q": { "en": "What happens to particle motion when you cool liquid water to 0°C?", "hi": "जब पानी को 0°C तक ठंडा किया जाता है, तो कणों की गति का क्या होता है?" },
-          "opts": [{ "en": "Particles slow down and lock into a fixed pattern (ice)", "hi": "कण धीमे होकर एक निश्चित ढाँचे (बर्फ़) में बँध जाते हैं" }, { "en": "Particles move faster", "hi": "कण तेज़ चलने लगते हैं" }, { "en": "Particles disappear", "hi": "कण गायब हो जाते हैं" }],
+          "q": {
+            "en": "What happens to particle motion when you cool liquid water to 0°C?",
+            "hi": "जब पानी को 0°C तक ठंडा किया जाता है, तो कणों की गति का क्या होता है?"
+          },
+          "opts": [
+            {
+              "en": "Particles slow down and lock into a fixed pattern (ice)",
+              "hi": "कण धीमे होकर एक निश्चित ढाँचे (बर्फ़) में बँध जाते हैं"
+            },
+            {
+              "en": "Particles move faster",
+              "hi": "कण तेज़ चलने लगते हैं"
+            },
+            {
+              "en": "Particles disappear",
+              "hi": "कण गायब हो जाते हैं"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Removing heat lowers kinetic energy so particles lock into solid ice.", "hi": "ठंडा करने पर ऊर्जा घटती है और कण बर्फ़ के रूप में जम जाते हैं।" }
+          "why": {
+            "en": "Removing heat lowers kinetic energy so particles lock into solid ice.",
+            "hi": "ठंडा करने पर ऊर्जा घटती है और कण बर्फ़ के रूप में जम जाते हैं।"
+          }
         }
       ]
     },
     {
       "id": "light-reflection",
       "cls": 7,
-      "classes": [6, 7, 8, 10],
+      "classes": [
+        6,
+        7,
+        8,
+        10
+      ],
       "branch": "physics",
       "icon": "🔦",
-      "title": { "en": "Light, Shadows & Reflection", "hi": "प्रकाश, छाया और परावर्तन" },
-      "sub": { "en": "Light travels in straight lines and bounces off mirrors so Angle of Incidence always equals Angle of Reflection (∠i = ∠r).", "hi": "प्रकाश सीधी रेखा में चलता है और दर्पण से टकराकर उसी कोण पर लौटता है (∠i = ∠r)।" },
+      "title": {
+        "en": "Light, Shadows & Reflection",
+        "hi": "प्रकाश, छाया और परावर्तन"
+      },
+      "sub": {
+        "en": "Light travels in straight lines and bounces off mirrors so Angle of Incidence always equals Angle of Reflection (∠i = ∠r).",
+        "hi": "प्रकाश सीधी रेखा में चलता है और दर्पण से टकराकर उसी कोण पर लौटता है (∠i = ∠r)।"
+      },
       "ncert": "Class 7 Curiosity & Class 10 Ch 9",
       "bridge": [
-        { "cls": 6, "label": { "en": "Straight light rays & shadows", "hi": "प्रकाश की सीधी रेखा और परछाई" } },
-        { "cls": 7, "label": { "en": "Law of reflection: ∠i = ∠r", "hi": "परावर्तन का नियम: ∠i = ∠r" } },
-        { "cls": 10, "label": { "en": "Spherical mirrors & refraction", "hi": "गोलीय दर्पण और अपवर्तन" } }
+        {
+          "cls": 6,
+          "label": {
+            "en": "Straight light rays & shadows",
+            "hi": "प्रकाश की सीधी रेखा और परछाई"
+          }
+        },
+        {
+          "cls": 7,
+          "label": {
+            "en": "Law of reflection: ∠i = ∠r",
+            "hi": "परावर्तन का नियम: ∠i = ∠r"
+          }
+        },
+        {
+          "cls": 10,
+          "label": {
+            "en": "Spherical mirrors & refraction",
+            "hi": "गोलीय दर्पण और अपवर्तन"
+          }
+        }
       ],
-      "india": { "en": "A barber's two mirrors let you see the back of your head, and steel spoons act like both concave and convex mirrors!", "hi": "नाई की दुकान के दो शीशे पीछे का सिर दिखाते हैं, और स्टील का चम्मच अवतल व उत्तल दोनों दर्पण की तरह काम करता है!" },
-      "myth": { "en": "Myth: Angle of incidence is measured from the mirror surface. Truth: Always measure ∠i and ∠r from the dotted Normal line (90° to the mirror)!", "hi": "भ्रम: आपतन कोण दर्पण की सतह से मापा जाता है। सच: ∠i और ∠r हमेशा अभिलंब (Normal, 90°) से मापे जाते हैं!" },
+      "india": {
+        "en": "A barber's two mirrors let you see the back of your head, and steel spoons act like both concave and convex mirrors!",
+        "hi": "नाई की दुकान के दो शीशे पीछे का सिर दिखाते हैं, और स्टील का चम्मच अवतल व उत्तल दोनों दर्पण की तरह काम करता है!"
+      },
+      "myth": {
+        "en": "Myth: Angle of incidence is measured from the mirror surface. Truth: Always measure ∠i and ∠r from the dotted Normal line (90° to the mirror)!",
+        "hi": "भ्रम: आपतन कोण दर्पण की सतह से मापा जाता है। सच: ∠i और ∠r हमेशा अभिलंब (Normal, 90°) से मापे जाते हैं!"
+      },
       "quiz": [
         {
-          "q": { "en": "If a light ray hits a plane mirror at ∠i = 35° to the normal, what is ∠r?", "hi": "यदि प्रकाश किरण अभिलंब से ∠i = 35° पर दर्पण से टकराए, तो ∠r कितना होगा?" },
-          "opts": [{ "en": "35°", "hi": "35°" }, { "en": "55°", "hi": "55°" }, { "en": "70°", "hi": "70°" }],
+          "q": {
+            "en": "If a light ray hits a plane mirror at ∠i = 35° to the normal, what is ∠r?",
+            "hi": "यदि प्रकाश किरण अभिलंब से ∠i = 35° पर दर्पण से टकराए, तो ∠r कितना होगा?"
+          },
+          "opts": [
+            {
+              "en": "35°",
+              "hi": "35°"
+            },
+            {
+              "en": "55°",
+              "hi": "55°"
+            },
+            {
+              "en": "70°",
+              "hi": "70°"
+            }
+          ],
           "a": 0,
-          "why": { "en": "By the Law of Reflection, ∠r always equals ∠i = 35°.", "hi": "परावर्तन के नियम से ∠r हमेशा ∠i के बराबर (35°) होता है।" }
+          "why": {
+            "en": "By the Law of Reflection, ∠r always equals ∠i = 35°.",
+            "hi": "परावर्तन के नियम से ∠r हमेशा ∠i के बराबर (35°) होता है।"
+          }
         },
         {
-          "q": { "en": "If ∠i = 30°, what is the angle between the incident ray and the mirror surface?", "hi": "यदि ∠i = 30° है, तो आपतित किरण और दर्पण की सतह के बीच कितना कोण होगा?" },
-          "opts": [{ "en": "60°", "hi": "60°" }, { "en": "30°", "hi": "30°" }, { "en": "90°", "hi": "90°" }],
+          "q": {
+            "en": "If ∠i = 30°, what is the angle between the incident ray and the mirror surface?",
+            "hi": "यदि ∠i = 30° है, तो आपतित किरण और दर्पण की सतह के बीच कितना कोण होगा?"
+          },
+          "opts": [
+            {
+              "en": "60°",
+              "hi": "60°"
+            },
+            {
+              "en": "30°",
+              "hi": "30°"
+            },
+            {
+              "en": "90°",
+              "hi": "90°"
+            }
+          ],
           "a": 0,
-          "why": { "en": "The normal is at 90° to the mirror, so 90° − 30° = 60°.", "hi": "अभिलंब दर्पण से 90° पर होता है, इसलिए 90° − 30° = 60°।" }
+          "why": {
+            "en": "The normal is at 90° to the mirror, so 90° − 30° = 60°.",
+            "hi": "अभिलंब दर्पण से 90° पर होता है, इसलिए 90° − 30° = 60°।"
+          }
         },
         {
-          "q": { "en": "What is the total angle between incident ray and reflected ray when ∠i = 45°?", "hi": "जब ∠i = 45° हो, तो आपतित और परावर्तित किरण के बीच कुल कोण कितना होगा?" },
-          "opts": [{ "en": "90°", "hi": "90°" }, { "en": "45°", "hi": "45°" }, { "en": "180°", "hi": "180°" }],
+          "q": {
+            "en": "What is the total angle between incident ray and reflected ray when ∠i = 45°?",
+            "hi": "जब ∠i = 45° हो, तो आपतित और परावर्तित किरण के बीच कुल कोण कितना होगा?"
+          },
+          "opts": [
+            {
+              "en": "90°",
+              "hi": "90°"
+            },
+            {
+              "en": "45°",
+              "hi": "45°"
+            },
+            {
+              "en": "180°",
+              "hi": "180°"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Total angle = ∠i + ∠r = 45° + 45° = 90°.", "hi": "कुल कोण = ∠i + ∠r = 45° + 45° = 90°।" }
+          "why": {
+            "en": "Total angle = ∠i + ∠r = 45° + 45° = 90°.",
+            "hi": "कुल कोण = ∠i + ∠r = 45° + 45° = 90°।"
+          }
         }
       ]
     },
     {
       "id": "photosynthesis",
       "cls": 7,
-      "classes": [7, 8, 10],
+      "classes": [
+        7,
+        8,
+        10
+      ],
       "branch": "biology",
       "icon": "🌿",
-      "title": { "en": "Photosynthesis & Plant Food", "hi": "प्रकाश संश्लेषण और पौधों का भोजन" },
-      "sub": { "en": "Green leaves use sunlight, water & CO₂ to make glucose food and release oxygen we breathe.", "hi": "हरी पत्तियाँ धूप, पानी और CO₂ से ग्लूकोज़ भोजन बनाती हैं और साँस लेने के लिए ऑक्सीजन छोड़ती हैं।" },
+      "title": {
+        "en": "Photosynthesis & Plant Food",
+        "hi": "प्रकाश संश्लेषण और पौधों का भोजन"
+      },
+      "sub": {
+        "en": "Green leaves use sunlight, water & CO₂ to make glucose food and release oxygen we breathe.",
+        "hi": "हरी पत्तियाँ धूप, पानी और CO₂ से ग्लूकोज़ भोजन बनाती हैं और साँस लेने के लिए ऑक्सीजन छोड़ती हैं।"
+      },
       "ncert": "Class 7 Ch 1 & Class 10 Life Processes",
       "bridge": [
-        { "cls": 1, "label": { "en": "Roots, stem & green leaves", "hi": "जड़, तना और हरी पत्तियाँ" }, "linkId": "plant-parts" },
-        { "cls": 7, "label": { "en": "Chlorophyll + Sun + H₂O + CO₂ → Glucose + O₂", "hi": "क्लोरोफिल + धूप + पानी + CO₂ → भोजन + O₂" } },
-        { "cls": 10, "label": { "en": "Stomata & autotrophic nutrition", "hi": "रंध्र (Stomata) और स्वपोषी पोषण" } }
+        {
+          "cls": 1,
+          "label": {
+            "en": "Roots, stem & green leaves",
+            "hi": "जड़, तना और हरी पत्तियाँ"
+          },
+          "linkId": "plant-parts"
+        },
+        {
+          "cls": 7,
+          "label": {
+            "en": "Chlorophyll + Sun + H₂O + CO₂ → Glucose + O₂",
+            "hi": "क्लोरोफिल + धूप + पानी + CO₂ → भोजन + O₂"
+          }
+        },
+        {
+          "cls": 10,
+          "label": {
+            "en": "Stomata & autotrophic nutrition",
+            "hi": "रंध्र (Stomata) और स्वपोषी पोषण"
+          }
+        }
       ],
-      "india": { "en": "Neem and Peepal trees in Indian courtyards act like giant solar food factories, cooling the air and releasing fresh oxygen!", "hi": "आँगन के नीम और पीपल के पेड़ विशाल सौर-रसोई की तरह काम करते हैं और ताज़ी ऑक्सीजन छोड़ते हैं!" },
-      "myth": { "en": "Myth: Plants only breathe out oxygen and never respire. Truth: Plants also respire (use oxygen) 24×7, just like us — in sunlight they release far more O₂ than they use!", "hi": "भ्रम: पौधे कभी श्वसन नहीं करते। सच: पौधे भी 24 घंटे श्वसन करते हैं, लेकिन दिन में धूप से बहुत अधिक ऑक्सीजन बनाते हैं!" },
+      "india": {
+        "en": "Neem and Peepal trees in Indian courtyards act like giant solar food factories, cooling the air and releasing fresh oxygen!",
+        "hi": "आँगन के नीम और पीपल के पेड़ विशाल सौर-रसोई की तरह काम करते हैं और ताज़ी ऑक्सीजन छोड़ते हैं!"
+      },
+      "myth": {
+        "en": "Myth: Plants only breathe out oxygen and never respire. Truth: Plants also respire (use oxygen) 24×7, just like us — in sunlight they release far more O₂ than they use!",
+        "hi": "भ्रम: पौधे कभी श्वसन नहीं करते। सच: पौधे भी 24 घंटे श्वसन करते हैं, लेकिन दिन में धूप से बहुत अधिक ऑक्सीजन बनाते हैं!"
+      },
       "quiz": [
         {
-          "q": { "en": "Which green pigment inside leaves traps sunlight energy?", "hi": "पत्तियों में कौन-सा हरा वर्णक धूप की ऊर्जा सोखता है?" },
-          "opts": [{ "en": "Chlorophyll", "hi": "क्लोरोफिल (पर्णहरित)" }, { "en": "Haemoglobin", "hi": "हीमोग्लोबिन" }, { "en": "Starch", "hi": "स्टार्च" }],
+          "q": {
+            "en": "Which green pigment inside leaves traps sunlight energy?",
+            "hi": "पत्तियों में कौन-सा हरा वर्णक धूप की ऊर्जा सोखता है?"
+          },
+          "opts": [
+            {
+              "en": "Chlorophyll",
+              "hi": "क्लोरोफिल (पर्णहरित)"
+            },
+            {
+              "en": "Haemoglobin",
+              "hi": "हीमोग्लोबिन"
+            },
+            {
+              "en": "Starch",
+              "hi": "स्टार्च"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Chlorophyll gives leaves their green colour and captures solar energy.", "hi": "क्लोरोफिल पत्तियों को हरा रंग देता है और सूर्य की ऊर्जा सोखता है।" }
+          "why": {
+            "en": "Chlorophyll gives leaves their green colour and captures solar energy.",
+            "hi": "क्लोरोफिल पत्तियों को हरा रंग देता है और सूर्य की ऊर्जा सोखता है।"
+          }
         },
         {
-          "q": { "en": "Through which tiny pores on leaves does CO₂ enter?", "hi": "पत्तियों के किन छोटे छिद्रों से CO₂ अंदर जाती है?" },
-          "opts": [{ "en": "Stomata", "hi": "रंध्र (Stomata)" }, { "en": "Roots", "hi": "जड़ें" }, { "en": "Petals", "hi": "पंखुड़ियाँ" }],
+          "q": {
+            "en": "Through which tiny pores on leaves does CO₂ enter?",
+            "hi": "पत्तियों के किन छोटे छिद्रों से CO₂ अंदर जाती है?"
+          },
+          "opts": [
+            {
+              "en": "Stomata",
+              "hi": "रंध्र (Stomata)"
+            },
+            {
+              "en": "Roots",
+              "hi": "जड़ें"
+            },
+            {
+              "en": "Petals",
+              "hi": "पंखुड़ियाँ"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Microscopic pores called stomata exchange CO₂ and O₂ gases.", "hi": "रंध्र (Stomata) गैसों के आदान-प्रदान का काम करते हैं।" }
+          "why": {
+            "en": "Microscopic pores called stomata exchange CO₂ and O₂ gases.",
+            "hi": "रंध्र (Stomata) गैसों के आदान-प्रदान का काम करते हैं।"
+          }
         },
         {
-          "q": { "en": "If a potted plant is kept in complete darkness for 3 days, what happens to photosynthesis?", "hi": "यदि गमले के पौधे को 3 दिन पूरे अँधेरे में रखा जाए, तो प्रकाश संश्लेषण का क्या होगा?" },
-          "opts": [{ "en": "It stops because sunlight is needed", "hi": "रुक जाएगा क्योंकि धूप ज़रूरी है" }, { "en": "It doubles", "hi": "दोगुना हो जाएगा" }, { "en": "Leaves turn blue", "hi": "पत्तियाँ नीली हो जाएँगी" }],
+          "q": {
+            "en": "If a potted plant is kept in complete darkness for 3 days, what happens to photosynthesis?",
+            "hi": "यदि गमले के पौधे को 3 दिन पूरे अँधेरे में रखा जाए, तो प्रकाश संश्लेषण का क्या होगा?"
+          },
+          "opts": [
+            {
+              "en": "It stops because sunlight is needed",
+              "hi": "रुक जाएगा क्योंकि धूप ज़रूरी है"
+            },
+            {
+              "en": "It doubles",
+              "hi": "दोगुना हो जाएगा"
+            },
+            {
+              "en": "Leaves turn blue",
+              "hi": "पत्तियाँ नीली हो जाएँगी"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Without light energy, leaves cannot synthesize glucose.", "hi": "सूर्य के प्रकाश के बिना पत्तियाँ भोजन नहीं बना सकतीं।" }
+          "why": {
+            "en": "Without light energy, leaves cannot synthesize glucose.",
+            "hi": "सूर्य के प्रकाश के बिना पत्तियाँ भोजन नहीं बना सकतीं।"
+          }
         }
       ]
     },
     {
       "id": "acids-bases-ph",
       "cls": 7,
-      "classes": [7, 10],
+      "classes": [
+        7,
+        10
+      ],
       "branch": "chemistry",
       "icon": "🧪",
-      "title": { "en": "Acids, Bases & the pH Scale", "hi": "अम्ल, क्षारक और pH पैमाना" },
-      "sub": { "en": "Test lemon juice, pure water, and soap on the 0–14 pH scale and watch litmus & indicators change colour!", "hi": "नींबू के रस, शुद्ध पानी और साबुन को 0–14 pH पैमाने पर जाँचें और लिटमस का रंग बदलते देखें!" },
+      "title": {
+        "en": "Acids, Bases & the pH Scale",
+        "hi": "अम्ल, क्षारक और pH पैमाना"
+      },
+      "sub": {
+        "en": "Test lemon juice, pure water, and soap on the 0–14 pH scale and watch litmus & indicators change colour!",
+        "hi": "नींबू के रस, शुद्ध पानी और साबुन को 0–14 pH पैमाने पर जाँचें और लिटमस का रंग बदलते देखें!"
+      },
       "ncert": "Class 7 Ch 4 & Class 10 Ch 2",
       "bridge": [
-        { "cls": 7, "label": { "en": "Sour acids vs bitter soapy bases", "hi": "खट्टे अम्ल बनाम कड़वे-चिकने क्षारक" } },
-        { "cls": 8, "label": { "en": "Neutralization: Acid + Base → Salt + Water", "hi": "उदासीनीकरण: अम्ल + क्षारक → लवण + जल" } },
-        { "cls": 10, "label": { "en": "pH scale (0–14) & H⁺ ions", "hi": "pH पैमाना (0–14) और H⁺ आयन" } }
+        {
+          "cls": 7,
+          "label": {
+            "en": "Sour acids vs bitter soapy bases",
+            "hi": "खट्टे अम्ल बनाम कड़वे-चिकने क्षारक"
+          }
+        },
+        {
+          "cls": 8,
+          "label": {
+            "en": "Neutralization: Acid + Base → Salt + Water",
+            "hi": "उदासीनीकरण: अम्ल + क्षारक → लवण + जल"
+          }
+        },
+        {
+          "cls": 10,
+          "label": {
+            "en": "pH scale (0–14) & H⁺ ions",
+            "hi": "pH पैमाना (0–14) और H⁺ आयन"
+          }
+        }
       ],
-      "india": { "en": "Ever noticed a haldi (turmeric) curry stain on a white shirt turn bright red when washed with soap? Turmeric is a natural base indicator!", "hi": "सफ़ेद कमीज़ पर हल्दी का दाग साबुन लगाने से लाल हो जाता है — क्योंकि हल्दी एक प्राकृतिक क्षारक सूचक है!" },
-      "myth": { "en": "Myth: All acids are dangerous lab poisons. Truth: Mild natural acids are in our kitchen every day — citric acid in nimbu, lactic acid in dahi, acetic acid in vinegar!", "hi": "भ्रम: सभी अम्ल ख़तरनाक ज़हर होते हैं। सच: नींबू, दही और सिरके में प्राकृतिक सौम्य अम्ल रोज़ हमारे खाने में होते हैं!" },
+      "india": {
+        "en": "Ever noticed a haldi (turmeric) curry stain on a white shirt turn bright red when washed with soap? Turmeric is a natural base indicator!",
+        "hi": "सफ़ेद कमीज़ पर हल्दी का दाग साबुन लगाने से लाल हो जाता है — क्योंकि हल्दी एक प्राकृतिक क्षारक सूचक है!"
+      },
+      "myth": {
+        "en": "Myth: All acids are dangerous lab poisons. Truth: Mild natural acids are in our kitchen every day — citric acid in nimbu, lactic acid in dahi, acetic acid in vinegar!",
+        "hi": "भ्रम: सभी अम्ल ख़तरनाक ज़हर होते हैं। सच: नींबू, दही और सिरके में प्राकृतिक सौम्य अम्ल रोज़ हमारे खाने में होते हैं!"
+      },
       "quiz": [
         {
-          "q": { "en": "What is the pH of pure neutral water?", "hi": "शुद्ध उदासीन पानी का pH कितना होता है?" },
-          "opts": [{ "en": "7", "hi": "7" }, { "en": "2", "hi": "2" }, { "en": "12", "hi": "12" }],
+          "q": {
+            "en": "What is the pH of pure neutral water?",
+            "hi": "शुद्ध उदासीन पानी का pH कितना होता है?"
+          },
+          "opts": [
+            {
+              "en": "7",
+              "hi": "7"
+            },
+            {
+              "en": "2",
+              "hi": "2"
+            },
+            {
+              "en": "12",
+              "hi": "12"
+            }
+          ],
           "a": 0,
-          "why": { "en": "pH 7 is neutral; below 7 is acidic, above 7 is basic.", "hi": "pH 7 उदासीन है; 7 से कम अम्लीय और 7 से अधिक क्षारीय होता है।" }
+          "why": {
+            "en": "pH 7 is neutral; below 7 is acidic, above 7 is basic.",
+            "hi": "pH 7 उदासीन है; 7 से कम अम्लीय और 7 से अधिक क्षारीय होता है।"
+          }
         },
         {
-          "q": { "en": "What colour does blue litmus paper turn in lemon juice (acid)?", "hi": "नींबू के रस (अम्ल) में नीला लिटमस पेपर किस रंग का हो जाता है?" },
-          "opts": [{ "en": "Red", "hi": "लाल" }, { "en": "Green", "hi": "हरा" }, { "en": "Stays blue", "hi": "नीला ही रहता है" }],
+          "q": {
+            "en": "What colour does blue litmus paper turn in lemon juice (acid)?",
+            "hi": "नींबू के रस (अम्ल) में नीला लिटमस पेपर किस रंग का हो जाता है?"
+          },
+          "opts": [
+            {
+              "en": "Red",
+              "hi": "लाल"
+            },
+            {
+              "en": "Green",
+              "hi": "हरा"
+            },
+            {
+              "en": "Stays blue",
+              "hi": "नीला ही रहता है"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Acids turn Blue litmus Red (remember: A-B-R!).", "hi": "अम्ल नीले लिटमस को लाल कर देते हैं।" }
+          "why": {
+            "en": "Acids turn Blue litmus Red (remember: A-B-R!).",
+            "hi": "अम्ल नीले लिटमस को लाल कर देते हैं।"
+          }
         },
         {
-          "q": { "en": "To soothe an acidic ant bite (formic acid), what mild base is rubbed on skin?", "hi": "चींटी के डंक (अम्ल) की जलन शांत करने के लिए त्वचा पर कौन-सा सौम्य क्षारक लगाया जाता है?" },
-          "opts": [{ "en": "Baking soda paste", "hi": "बेकिंग सोडा का लेप" }, { "en": "Lemon juice", "hi": "नींबू का रस" }, { "en": "Vinegar", "hi": "सिरका" }],
+          "q": {
+            "en": "To soothe an acidic ant bite (formic acid), what mild base is rubbed on skin?",
+            "hi": "चींटी के डंक (अम्ल) की जलन शांत करने के लिए त्वचा पर कौन-सा सौम्य क्षारक लगाया जाता है?"
+          },
+          "opts": [
+            {
+              "en": "Baking soda paste",
+              "hi": "बेकिंग सोडा का लेप"
+            },
+            {
+              "en": "Lemon juice",
+              "hi": "नींबू का रस"
+            },
+            {
+              "en": "Vinegar",
+              "hi": "सिरका"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Baking soda is a mild base that neutralizes the acid.", "hi": "बेकिंग सोडा सौम्य क्षारक है जो अम्ल को उदासीन कर देता है।" }
+          "why": {
+            "en": "Baking soda is a mild base that neutralizes the acid.",
+            "hi": "बेकिंग सोडा सौम्य क्षारक है जो अम्ल को उदासीन कर देता है।"
+          }
         }
       ]
     },
     {
       "id": "human-digestion",
       "cls": 7,
-      "classes": [5, 7, 10],
+      "classes": [
+        5,
+        7,
+        10
+      ],
       "branch": "biology",
       "icon": "🫁",
-      "title": { "en": "Human Digestive System", "hi": "मानव पाचन तंत्र" },
-      "sub": { "en": "Follow a bite of roti from mouth to small intestine — tap each organ to see its enzyme and job.", "hi": "रोटी के एक कौर का सफ़र मुँह से छोटी आँत तक देखें — हर अंग पर टैप करके उसका काम जानें।" },
+      "title": {
+        "en": "Human Digestive System",
+        "hi": "मानव पाचन तंत्र"
+      },
+      "sub": {
+        "en": "Follow a bite of roti from mouth to small intestine — tap each organ to see its enzyme and job.",
+        "hi": "रोटी के एक कौर का सफ़र मुँह से छोटी आँत तक देखें — हर अंग पर टैप करके उसका काम जानें।"
+      },
       "ncert": "Class 5 EVS, Class 7 Ch 2 & Class 10 Ch 5",
       "bridge": [
-        { "cls": 4, "label": { "en": "Nutrients in our food plate", "hi": "हमारी थाली के पोषक तत्व" }, "linkId": "balanced-thali" },
-        { "cls": 7, "label": { "en": "Mouth → Stomach → Small & Large Intestine", "hi": "मुँह → आमाशय → छोटी व बड़ी आँत" } },
-        { "cls": 10, "label": { "en": "Enzymes (Amylase, Pepsin) & Villi", "hi": "एंज़ाइम (एमाइलेज़, पेप्सिन) और विलाई" } }
+        {
+          "cls": 4,
+          "label": {
+            "en": "Nutrients in our food plate",
+            "hi": "हमारी थाली के पोषक तत्व"
+          },
+          "linkId": "balanced-thali"
+        },
+        {
+          "cls": 7,
+          "label": {
+            "en": "Mouth → Stomach → Small & Large Intestine",
+            "hi": "मुँह → आमाशय → छोटी व बड़ी आँत"
+          }
+        },
+        {
+          "cls": 10,
+          "label": {
+            "en": "Enzymes (Amylase, Pepsin) & Villi",
+            "hi": "एंज़ाइम (एमाइलेज़, पेप्सिन) और विलाई"
+          }
+        }
       ],
-      "india": { "en": "Chew a piece of plain roti slowly for 30 seconds — it starts tasting sweet because salivary amylase turns starch into sugar right in your mouth!", "hi": "सादी रोटी का टुकड़ा 30 सेकंड धीरे-धीरे चबाओ — वह मीठा लगने लगता है क्योंकि लार स्टार्च को शर्करा में बदल देती है!" },
-      "myth": { "en": "Myth: Most food absorption happens in the stomach. Truth: The stomach churns & breaks proteins, while the ~6-metre Small Intestine absorbs almost all nutrients into blood!", "hi": "भ्रम: ज़्यादातर भोजन आमाशय (पेट) में अवशोषित होता है। सच: लगभग सभी पोषक तत्व लगभग 6 मीटर लंबी छोटी आँत में रक्त में जाते हैं!" },
+      "india": {
+        "en": "Chew a piece of plain roti slowly for 30 seconds — it starts tasting sweet because salivary amylase turns starch into sugar right in your mouth!",
+        "hi": "सादी रोटी का टुकड़ा 30 सेकंड धीरे-धीरे चबाओ — वह मीठा लगने लगता है क्योंकि लार स्टार्च को शर्करा में बदल देती है!"
+      },
+      "myth": {
+        "en": "Myth: Most food absorption happens in the stomach. Truth: The stomach churns & breaks proteins, while the ~6-metre Small Intestine absorbs almost all nutrients into blood!",
+        "hi": "भ्रम: ज़्यादातर भोजन आमाशय (पेट) में अवशोषित होता है। सच: लगभग सभी पोषक तत्व लगभग 6 मीटर लंबी छोटी आँत में रक्त में जाते हैं!"
+      },
       "quiz": [
         {
-          "q": { "en": "Where does digestion of starch begin?", "hi": "स्टार्च का पाचन कहाँ शुरू होता है?" },
-          "opts": [{ "en": "In the Mouth (Saliva)", "hi": "मुँह में (लार द्वारा)" }, { "en": "In the Large Intestine", "hi": "बड़ी आँत में" }, { "en": "In the Lungs", "hi": "फेफड़ों में" }],
+          "q": {
+            "en": "Where does digestion of starch begin?",
+            "hi": "स्टार्च का पाचन कहाँ शुरू होता है?"
+          },
+          "opts": [
+            {
+              "en": "In the Mouth (Saliva)",
+              "hi": "मुँह में (लार द्वारा)"
+            },
+            {
+              "en": "In the Large Intestine",
+              "hi": "बड़ी आँत में"
+            },
+            {
+              "en": "In the Lungs",
+              "hi": "फेफड़ों में"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Salivary amylase in our mouth starts breaking starch into simple sugars.", "hi": "मुँह की लार (एमाइलेज़) स्टार्च को शर्करा में तोड़ना शुरू कर देती है।" }
+          "why": {
+            "en": "Salivary amylase in our mouth starts breaking starch into simple sugars.",
+            "hi": "मुँह की लार (एमाइलेज़) स्टार्च को शर्करा में तोड़ना शुरू कर देती है।"
+          }
         },
         {
-          "q": { "en": "Which organ absorbs almost all digested nutrients into the bloodstream?", "hi": "कौन-सा अंग लगभग सभी पचे हुए पोषक तत्वों को रक्त में अवशोषित करता है?" },
-          "opts": [{ "en": "Small Intestine", "hi": "छोटी आँत" }, { "en": "Food pipe (Oesophagus)", "hi": "ग्रासनली" }, { "en": "Teeth", "hi": "दाँत" }],
+          "q": {
+            "en": "Which organ absorbs almost all digested nutrients into the bloodstream?",
+            "hi": "कौन-सा अंग लगभग सभी पचे हुए पोषक तत्वों को रक्त में अवशोषित करता है?"
+          },
+          "opts": [
+            {
+              "en": "Small Intestine",
+              "hi": "छोटी आँत"
+            },
+            {
+              "en": "Food pipe (Oesophagus)",
+              "hi": "ग्रासनली"
+            },
+            {
+              "en": "Teeth",
+              "hi": "दाँत"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Finger-like villi inside the small intestine absorb nutrients into blood.", "hi": "छोटी आँत में मौजूद विलाई पोषक तत्वों को रक्त में पहुँचाते हैं।" }
+          "why": {
+            "en": "Finger-like villi inside the small intestine absorb nutrients into blood.",
+            "hi": "छोटी आँत में मौजूद विलाई पोषक तत्वों को रक्त में पहुँचाते हैं।"
+          }
         },
         {
-          "q": { "en": "What is the main job of the Large Intestine?", "hi": "बड़ी आँत का मुख्य काम क्या है?" },
-          "opts": [{ "en": "Absorb remaining water & salts", "hi": "बचे हुए पानी और लवणों को सोखना" }, { "en": "Chew food", "hi": "भोजन चबाना" }, { "en": "Pump blood", "hi": "रक्त पंप करना" }],
+          "q": {
+            "en": "What is the main job of the Large Intestine?",
+            "hi": "बड़ी आँत का मुख्य काम क्या है?"
+          },
+          "opts": [
+            {
+              "en": "Absorb remaining water & salts",
+              "hi": "बचे हुए पानी और लवणों को सोखना"
+            },
+            {
+              "en": "Chew food",
+              "hi": "भोजन चबाना"
+            },
+            {
+              "en": "Pump blood",
+              "hi": "रक्त पंप करना"
+            }
+          ],
           "a": 0,
-          "why": { "en": "The large intestine reclaims water before waste leaves the body.", "hi": "बड़ी आँत अपशिष्ट से बचा हुआ पानी वापस सोख लेती है।" }
+          "why": {
+            "en": "The large intestine reclaims water before waste leaves the body.",
+            "hi": "बड़ी आँत अपशिष्ट से बचा हुआ पानी वापस सोख लेती है।"
+          }
         }
       ]
     },
     {
       "id": "electric-circuits",
       "cls": 8,
-      "classes": [7, 8, 10],
+      "classes": [
+        7,
+        8,
+        10
+      ],
       "branch": "physics",
       "icon": "⚡",
-      "title": { "en": "Electric Circuits & Ohm's Law", "hi": "विद्युत परिपथ और ओम का नियम" },
-      "sub": { "en": "Close the switch, tune battery voltage (V) and resistance (R), and watch current I = V / R light the bulb!", "hi": "स्विच बंद करें, वोल्टेज (V) और प्रतिरोध (R) बदलें और धारा I = V / R से बल्ब चमकते देखें!" },
+      "title": {
+        "en": "Electric Circuits & Ohm's Law",
+        "hi": "विद्युत परिपथ और ओम का नियम"
+      },
+      "sub": {
+        "en": "Close the switch, tune battery voltage (V) and resistance (R), and watch current I = V / R light the bulb!",
+        "hi": "स्विच बंद करें, वोल्टेज (V) और प्रतिरोध (R) बदलें और धारा I = V / R से बल्ब चमकते देखें!"
+      },
       "ncert": "Class 7 Ch 10, Class 8 & Class 10 Ch 11",
       "bridge": [
-        { "cls": 6, "label": { "en": "Cell, bulb & closed switch loop", "hi": "सेल, बल्ब और बंद परिपथ" } },
-        { "cls": 8, "label": { "en": "Conductors, insulators & heating effect", "hi": "सुचालक, कुचालक और ऊष्मीय प्रभाव" } },
-        { "cls": 10, "label": { "en": "Ohm's Law: V = I × R & Power P = V × I", "hi": "ओम का नियम: V = I × R और शक्ति P = V × I" } }
+        {
+          "cls": 6,
+          "label": {
+            "en": "Cell, bulb & closed switch loop",
+            "hi": "सेल, बल्ब और बंद परिपथ"
+          }
+        },
+        {
+          "cls": 8,
+          "label": {
+            "en": "Conductors, insulators & heating effect",
+            "hi": "सुचालक, कुचालक और ऊष्मीय प्रभाव"
+          }
+        },
+        {
+          "cls": 10,
+          "label": {
+            "en": "Ohm's Law: V = I × R & Power P = V × I",
+            "hi": "ओम का नियम: V = I × R और शक्ति P = V × I"
+          }
+        }
       ],
-      "india": { "en": "Every home MCB fuse box in India protects appliances by tripping open the circuit the instant current gets too high!", "hi": "घर का MCB स्विच ज़्यादा धारा बहते ही परिपथ को खोलकर उपकरणों को जलने से बचाता है!" },
-      "myth": { "en": "Myth: Current gets 'used up' as it passes through a bulb. Truth: The same current flows into and out of the bulb — what gets converted is electrical energy into light & heat!", "hi": "भ्रम: बल्ब से गुज़रने पर धारा ख़त्म हो जाती है। सच: जितनी धारा बल्ब में जाती है उतनी ही बाहर आती है — केवल विद्युत ऊर्जा प्रकाश और ऊष्मा में बदलती है!" },
+      "india": {
+        "en": "Every home MCB fuse box in India protects appliances by tripping open the circuit the instant current gets too high!",
+        "hi": "घर का MCB स्विच ज़्यादा धारा बहते ही परिपथ को खोलकर उपकरणों को जलने से बचाता है!"
+      },
+      "myth": {
+        "en": "Myth: Current gets 'used up' as it passes through a bulb. Truth: The same current flows into and out of the bulb — what gets converted is electrical energy into light & heat!",
+        "hi": "भ्रम: बल्ब से गुज़रने पर धारा ख़त्म हो जाती है। सच: जितनी धारा बल्ब में जाती है उतनी ही बाहर आती है — केवल विद्युत ऊर्जा प्रकाश और ऊष्मा में बदलती है!"
+      },
       "quiz": [
         {
-          "q": { "en": "If Battery V = 12 V and Bulb Resistance R = 4 Ω, what is the current I?", "hi": "यदि बैटरी V = 12 V और प्रतिरोध R = 4 Ω है, तो विद्युत धारा I कितनी होगी?" },
-          "opts": [{ "en": "3 A", "hi": "3 A" }, { "en": "48 A", "hi": "48 A" }, { "en": "8 A", "hi": "8 A" }],
+          "q": {
+            "en": "If Battery V = 12 V and Bulb Resistance R = 4 Ω, what is the current I?",
+            "hi": "यदि बैटरी V = 12 V और प्रतिरोध R = 4 Ω है, तो विद्युत धारा I कितनी होगी?"
+          },
+          "opts": [
+            {
+              "en": "3 A",
+              "hi": "3 A"
+            },
+            {
+              "en": "48 A",
+              "hi": "48 A"
+            },
+            {
+              "en": "8 A",
+              "hi": "8 A"
+            }
+          ],
           "a": 0,
-          "why": { "en": "By Ohm's Law, I = V / R = 12 / 4 = 3 Amperes.", "hi": "ओम के नियम से I = V / R = 12 / 4 = 3 एम्पीयर।" }
+          "why": {
+            "en": "By Ohm's Law, I = V / R = 12 / 4 = 3 Amperes.",
+            "hi": "ओम के नियम से I = V / R = 12 / 4 = 3 एम्पीयर।"
+          }
         },
         {
-          "q": { "en": "What happens to the current if you double the Resistance while keeping Voltage same?", "hi": "यदि वोल्टेज वही रखकर प्रतिरोध दोगुना कर दें, तो धारा का क्या होगा?" },
-          "opts": [{ "en": "Current becomes half", "hi": "धारा आधी हो जाएगी" }, { "en": "Current doubles", "hi": "धारा दोगुनी हो जाएगी" }, { "en": "No change", "hi": "कोई बदलाव नहीं" }],
+          "q": {
+            "en": "What happens to the current if you double the Resistance while keeping Voltage same?",
+            "hi": "यदि वोल्टेज वही रखकर प्रतिरोध दोगुना कर दें, तो धारा का क्या होगा?"
+          },
+          "opts": [
+            {
+              "en": "Current becomes half",
+              "hi": "धारा आधी हो जाएगी"
+            },
+            {
+              "en": "Current doubles",
+              "hi": "धारा दोगुनी हो जाएगी"
+            },
+            {
+              "en": "No change",
+              "hi": "कोई बदलाव नहीं"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Current is inversely proportional to resistance (I = V / R).", "hi": "धारा प्रतिरोध के व्युत्क्रमानुपाती होती है।" }
+          "why": {
+            "en": "Current is inversely proportional to resistance (I = V / R).",
+            "hi": "धारा प्रतिरोध के व्युत्क्रमानुपाती होती है।"
+          }
         },
         {
-          "q": { "en": "Why does the bulb turn off immediately when the switch is OPEN?", "hi": "स्विच खुला होने पर बल्ब तुरंत क्यों बुझ जाता है?" },
-          "opts": [{ "en": "Air gap breaks the closed path for electrons", "hi": "हवा के अंतराल से बंद पथ टूट जाता है" }, { "en": "Battery becomes empty", "hi": "बैटरी ख़त्म हो जाती है" }, { "en": "Wire melts", "hi": "तार पिघल जाता है" }],
+          "q": {
+            "en": "Why does the bulb turn off immediately when the switch is OPEN?",
+            "hi": "स्विच खुला होने पर बल्ब तुरंत क्यों बुझ जाता है?"
+          },
+          "opts": [
+            {
+              "en": "Air gap breaks the closed path for electrons",
+              "hi": "हवा के अंतराल से बंद पथ टूट जाता है"
+            },
+            {
+              "en": "Battery becomes empty",
+              "hi": "बैटरी ख़त्म हो जाती है"
+            },
+            {
+              "en": "Wire melts",
+              "hi": "तार पिघल जाता है"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Electric current needs an unbroken closed loop to flow.", "hi": "विद्युत धारा केवल बंद परिपथ में ही बह सकती है।" }
+          "why": {
+            "en": "Electric current needs an unbroken closed loop to flow.",
+            "hi": "विद्युत धारा केवल बंद परिपथ में ही बह सकती है।"
+          }
         }
       ]
     },
     {
       "id": "force-motion",
       "cls": 8,
-      "classes": [8, 9],
+      "classes": [
+        8,
+        9
+      ],
       "branch": "physics",
       "icon": "🚀",
-      "title": { "en": "Force, Friction & Newton's Laws", "hi": "बल, घर्षण और न्यूटन के नियम" },
-      "sub": { "en": "Push a box across ice, wood, or rough road — see how net force and mass decide acceleration (F = m × a)!", "hi": "बर्फ़, लकड़ी या खुरदरी सड़क पर बक्सा धकेलें — देखें कि शुद्ध बल और द्रव्यमान त्वरण (F = m × a) कैसे तय करते हैं!" },
+      "title": {
+        "en": "Force, Friction & Newton's Laws",
+        "hi": "बल, घर्षण और न्यूटन के नियम"
+      },
+      "sub": {
+        "en": "Push a box across ice, wood, or rough road — see how net force and mass decide acceleration (F = m × a)!",
+        "hi": "बर्फ़, लकड़ी या खुरदरी सड़क पर बक्सा धकेलें — देखें कि शुद्ध बल और द्रव्यमान त्वरण (F = m × a) कैसे तय करते हैं!"
+      },
       "ncert": "Class 8 Ch 8–9 & Class 9 Ch 8",
       "bridge": [
-        { "cls": 5, "label": { "en": "Push, pull & simple machines", "hi": "धक्का, खिंचाव और सरल मशीनें" }, "linkId": "simple-machines" },
-        { "cls": 8, "label": { "en": "Friction opposes sliding motion", "hi": "घर्षण फिसलने की गति का विरोध करता है" } },
-        { "cls": 9, "label": { "en": "Newton's 2nd Law: F_net = m × a", "hi": "न्यूटन का दूसरा नियम: F_net = m × a" } }
+        {
+          "cls": 5,
+          "label": {
+            "en": "Push, pull & simple machines",
+            "hi": "धक्का, खिंचाव और सरल मशीनें"
+          },
+          "linkId": "simple-machines"
+        },
+        {
+          "cls": 8,
+          "label": {
+            "en": "Friction opposes sliding motion",
+            "hi": "घर्षण फिसलने की गति का विरोध करता है"
+          }
+        },
+        {
+          "cls": 9,
+          "label": {
+            "en": "Newton's 2nd Law: F_net = m × a",
+            "hi": "न्यूटन का दूसरा नियम: F_net = m × a"
+          }
+        }
       ],
-      "india": { "en": "Carrom players sprinkle boric powder on the board to cut friction so the striker glides smoothly, while cricket shoes have spikes to increase friction!", "hi": "कैरम बोर्ड पर पाउडर घर्षण कम करने के लिए छिड़कते हैं, जबकि क्रिकेट जूतों के स्पाइक्स घर्षण बढ़ाने के लिए होते हैं!" },
-      "myth": { "en": "Myth: An object needs a continuous force just to keep moving. Truth: On frictionless ice or in space, a moving object keeps gliding forever at constant speed (Newton's 1st Law)!", "hi": "भ्रम: किसी वस्तु को चलते रहने के लिए लगातार बल चाहिए। सच: घर्षण न हो तो चलती वस्तु बिना बल के भी एक समान चाल से चलती रहेगी (जड़त्व)!" },
+      "india": {
+        "en": "Carrom players sprinkle boric powder on the board to cut friction so the striker glides smoothly, while cricket shoes have spikes to increase friction!",
+        "hi": "कैरम बोर्ड पर पाउडर घर्षण कम करने के लिए छिड़कते हैं, जबकि क्रिकेट जूतों के स्पाइक्स घर्षण बढ़ाने के लिए होते हैं!"
+      },
+      "myth": {
+        "en": "Myth: An object needs a continuous force just to keep moving. Truth: On frictionless ice or in space, a moving object keeps gliding forever at constant speed (Newton's 1st Law)!",
+        "hi": "भ्रम: किसी वस्तु को चलते रहने के लिए लगातार बल चाहिए। सच: घर्षण न हो तो चलती वस्तु बिना बल के भी एक समान चाल से चलती रहेगी (जड़त्व)!"
+      },
       "quiz": [
         {
-          "q": { "en": "If Push = 25 N and Friction = 10 N, what is the Net Force moving the box?", "hi": "यदि धक्का = 25 N और घर्षण = 10 N है, तो बक्से पर शुद्ध बल कितना होगा?" },
-          "opts": [{ "en": "15 N forward", "hi": "15 N आगे की ओर" }, { "en": "35 N forward", "hi": "35 N आगे की ओर" }, { "en": "0 N", "hi": "0 N" }],
+          "q": {
+            "en": "If Push = 25 N and Friction = 10 N, what is the Net Force moving the box?",
+            "hi": "यदि धक्का = 25 N और घर्षण = 10 N है, तो बक्से पर शुद्ध बल कितना होगा?"
+          },
+          "opts": [
+            {
+              "en": "15 N forward",
+              "hi": "15 N आगे की ओर"
+            },
+            {
+              "en": "35 N forward",
+              "hi": "35 N आगे की ओर"
+            },
+            {
+              "en": "0 N",
+              "hi": "0 N"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Friction opposes motion, so Net Force = 25 N − 10 N = 15 N.", "hi": "घर्षण गति का विरोध करता है, इसलिए शुद्ध बल = 25 − 10 = 15 N।" }
+          "why": {
+            "en": "Friction opposes motion, so Net Force = 25 N − 10 N = 15 N.",
+            "hi": "घर्षण गति का विरोध करता है, इसलिए शुद्ध बल = 25 − 10 = 15 N।"
+          }
         },
         {
-          "q": { "en": "A net force of 20 N pushes a 4 kg box. What is its acceleration (a = F/m)?", "hi": "20 N का शुद्ध बल 4 kg बक्से को धकेलता है। उसका त्वरण (a = F/m) क्या होगा?" },
-          "opts": [{ "en": "5 m/s²", "hi": "5 m/s²" }, { "en": "80 m/s²", "hi": "80 m/s²" }, { "en": "16 m/s²", "hi": "16 m/s²" }],
+          "q": {
+            "en": "A net force of 20 N pushes a 4 kg box. What is its acceleration (a = F/m)?",
+            "hi": "20 N का शुद्ध बल 4 kg बक्से को धकेलता है। उसका त्वरण (a = F/m) क्या होगा?"
+          },
+          "opts": [
+            {
+              "en": "5 m/s²",
+              "hi": "5 m/s²"
+            },
+            {
+              "en": "80 m/s²",
+              "hi": "80 m/s²"
+            },
+            {
+              "en": "16 m/s²",
+              "hi": "16 m/s²"
+            }
+          ],
           "a": 0,
-          "why": { "en": "a = F_net / m = 20 / 4 = 5 m/s².", "hi": "a = 20 / 4 = 5 m/s²।" }
+          "why": {
+            "en": "a = F_net / m = 20 / 4 = 5 m/s².",
+            "hi": "a = 20 / 4 = 5 m/s²।"
+          }
         },
         {
-          "q": { "en": "Why do tyres have deep grooves (treads)?", "hi": "गाड़ियों के टायरों में गहरी धारियाँ क्यों होती हैं?" },
-          "opts": [{ "en": "To increase grip (friction) on wet roads", "hi": "गीली सड़क पर पकड़ (घर्षण) बढ़ाने के लिए" }, { "en": "To make tyres lighter", "hi": "टायर हल्का करने के लिए" }, { "en": "Only for decoration", "hi": "केवल सजावट के लिए" }],
+          "q": {
+            "en": "Why do tyres have deep grooves (treads)?",
+            "hi": "गाड़ियों के टायरों में गहरी धारियाँ क्यों होती हैं?"
+          },
+          "opts": [
+            {
+              "en": "To increase grip (friction) on wet roads",
+              "hi": "गीली सड़क पर पकड़ (घर्षण) बढ़ाने के लिए"
+            },
+            {
+              "en": "To make tyres lighter",
+              "hi": "टायर हल्का करने के लिए"
+            },
+            {
+              "en": "Only for decoration",
+              "hi": "केवल सजावट के लिए"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Treads channel rainwater away and boost road grip.", "hi": "धारियाँ बारिश के पानी को बाहर निकालकर सड़क पर मज़बूत पकड़ देती हैं।" }
+          "why": {
+            "en": "Treads channel rainwater away and boost road grip.",
+            "hi": "धारियाँ बारिश के पानी को बाहर निकालकर सड़क पर मज़बूत पकड़ देती हैं।"
+          }
         }
       ]
     },
     {
       "id": "atoms-molecules",
       "cls": 9,
-      "classes": [9, 10],
+      "classes": [
+        9,
+        10
+      ],
       "branch": "chemistry",
       "icon": "⚛️",
-      "title": { "en": "Atoms, Shells & Valency", "hi": "परमाणु, कोश और संयोजकता" },
-      "sub": { "en": "Build elements from Hydrogen (Z=1) to Neon (Z=10) — see K/L electron shells fill up and discover valency!", "hi": "हाइड्रोजन (Z=1) से नियॉन (Z=10) तक परमाणु बनाएँ — K/L इलेक्ट्रॉन कोश भरते देखें और संयोजकता समझें!" },
+      "title": {
+        "en": "Atoms, Shells & Valency",
+        "hi": "परमाणु, कोश और संयोजकता"
+      },
+      "sub": {
+        "en": "Build elements from Hydrogen (Z=1) to Neon (Z=10) — see K/L electron shells fill up and discover valency!",
+        "hi": "हाइड्रोजन (Z=1) से नियॉन (Z=10) तक परमाणु बनाएँ — K/L इलेक्ट्रॉन कोश भरते देखें और संयोजकता समझें!"
+      },
       "ncert": "Class 9 Ch 3–4 & Class 10 Ch 4",
       "bridge": [
-        { "cls": 6, "label": { "en": "Matter is made of tiny particles", "hi": "पदार्थ छोटे कणों से बना है" }, "linkId": "states-of-matter" },
-        { "cls": 9, "label": { "en": "Protons, Neutrons & 2,8,8 Bohr shells", "hi": "प्रोटॉन, न्यूट्रॉन और 2,8,8 बोर कोश" } },
-        { "cls": 10, "label": { "en": "Ionic & covalent chemical bonds", "hi": "आयनिक और सहसंयोजक आबंध" } }
+        {
+          "cls": 6,
+          "label": {
+            "en": "Matter is made of tiny particles",
+            "hi": "पदार्थ छोटे कणों से बना है"
+          },
+          "linkId": "states-of-matter"
+        },
+        {
+          "cls": 9,
+          "label": {
+            "en": "Protons, Neutrons & 2,8,8 Bohr shells",
+            "hi": "प्रोटॉन, न्यूट्रॉन और 2,8,8 बोर कोश"
+          }
+        },
+        {
+          "cls": 10,
+          "label": {
+            "en": "Ionic & covalent chemical bonds",
+            "hi": "आयनिक और सहसंयोजक आबंध"
+          }
+        }
       ],
-      "india": { "en": "Over 2,500 years ago, Indian sage Maharishi Kanad proposed that matter breaks down into indivisible tiny 'Parmanu' — the very idea of atoms!", "hi": "2,500 वर्ष से भी पहले भारतीय ऋषि महर्षि कणाद ने बताया था कि पदार्थ अविभाज्य 'परमाणु' से बना है!" },
-      "myth": { "en": "Myth: Atoms are solid tiny marbles. Truth: Over 99.99% of an atom is empty space — a tiny dense nucleus in the centre with electrons orbiting far outside!", "hi": "भ्रम: परमाणु ठोस कंचे जैसा भरा होता है। सच: परमाणु का 99.99% से ज़्यादा हिस्सा खाली स्थान है!" },
+      "india": {
+        "en": "Over 2,500 years ago, Indian sage Maharishi Kanad proposed that matter breaks down into indivisible tiny 'Parmanu' — the very idea of atoms!",
+        "hi": "2,500 वर्ष से भी पहले भारतीय ऋषि महर्षि कणाद ने बताया था कि पदार्थ अविभाज्य 'परमाणु' से बना है!"
+      },
+      "myth": {
+        "en": "Myth: Atoms are solid tiny marbles. Truth: Over 99.99% of an atom is empty space — a tiny dense nucleus in the centre with electrons orbiting far outside!",
+        "hi": "भ्रम: परमाणु ठोस कंचे जैसा भरा होता है। सच: परमाणु का 99.99% से ज़्यादा हिस्सा खाली स्थान है!"
+      },
       "quiz": [
         {
-          "q": { "en": "What is the maximum number of electrons the first shell (K shell) can hold?", "hi": "पहले कोश (K कोश) में अधिकतम कितने इलेक्ट्रॉन आ सकते हैं?" },
-          "opts": [{ "en": "2", "hi": "2" }, { "en": "8", "hi": "8" }, { "en": "18", "hi": "18" }],
+          "q": {
+            "en": "What is the maximum number of electrons the first shell (K shell) can hold?",
+            "hi": "पहले कोश (K कोश) में अधिकतम कितने इलेक्ट्रॉन आ सकते हैं?"
+          },
+          "opts": [
+            {
+              "en": "2",
+              "hi": "2"
+            },
+            {
+              "en": "8",
+              "hi": "8"
+            },
+            {
+              "en": "18",
+              "hi": "18"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Shell capacity = 2n². For n = 1 (K shell), 2 × 1² = 2 electrons.", "hi": "कोश क्षमता = 2n²। पहले कोश (n=1) में अधिकतम 2 इलेक्ट्रॉन आते हैं।" }
+          "why": {
+            "en": "Shell capacity = 2n². For n = 1 (K shell), 2 × 1² = 2 electrons.",
+            "hi": "कोश क्षमता = 2n²। पहले कोश (n=1) में अधिकतम 2 इलेक्ट्रॉन आते हैं।"
+          }
         },
         {
-          "q": { "en": "Carbon has 6 electrons (2, 4). What is Carbon's valency?", "hi": "कार्बन में 6 इलेक्ट्रॉन (2, 4) हैं। कार्बन की संयोजकता क्या है?" },
-          "opts": [{ "en": "4", "hi": "4" }, { "en": "2", "hi": "2" }, { "en": "6", "hi": "6" }],
+          "q": {
+            "en": "Carbon has 6 electrons (2, 4). What is Carbon's valency?",
+            "hi": "कार्बन में 6 इलेक्ट्रॉन (2, 4) हैं। कार्बन की संयोजकता क्या है?"
+          },
+          "opts": [
+            {
+              "en": "4",
+              "hi": "4"
+            },
+            {
+              "en": "2",
+              "hi": "2"
+            },
+            {
+              "en": "6",
+              "hi": "6"
+            }
+          ],
           "a": 0,
-          "why": { "en": "Carbon shares 4 outer electrons to complete its octet (8).", "hi": "कार्बन अपना अष्टक पूरा करने के लिए 4 बाहरी इलेक्ट्रॉन साझा करता है।" }
+          "why": {
+            "en": "Carbon shares 4 outer electrons to complete its octet (8).",
+            "hi": "कार्बन अपना अष्टक पूरा करने के लिए 4 बाहरी इलेक्ट्रॉन साझा करता है।"
+          }
         },
         {
-          "q": { "en": "Why is Neon (Z=10, config 2, 8) an unreactive noble gas?", "hi": "नियॉन (Z=10, विन्यास 2, 8) निष्क्रिय अक्रिय गैस क्यों है?" },
-          "opts": [{ "en": "Its outer L shell is completely full (8 electrons)", "hi": "इसका बाहरी L कोश पूरी तरह भरा (8 इलेक्ट्रॉन) है" }, { "en": "It has no protons", "hi": "इसमें प्रोटॉन नहीं हैं" }, { "en": "It is a metal", "hi": "यह एक धातु है" }],
+          "q": {
+            "en": "Why is Neon (Z=10, config 2, 8) an unreactive noble gas?",
+            "hi": "नियॉन (Z=10, विन्यास 2, 8) निष्क्रिय अक्रिय गैस क्यों है?"
+          },
+          "opts": [
+            {
+              "en": "Its outer L shell is completely full (8 electrons)",
+              "hi": "इसका बाहरी L कोश पूरी तरह भरा (8 इलेक्ट्रॉन) है"
+            },
+            {
+              "en": "It has no protons",
+              "hi": "इसमें प्रोटॉन नहीं हैं"
+            },
+            {
+              "en": "It is a metal",
+              "hi": "यह एक धातु है"
+            }
+          ],
           "a": 0,
-          "why": { "en": "A full outer shell means valency = 0, so Neon is chemically stable.", "hi": "बाहरी कोश पूरा होने से संयोजकता 0 होती है, इसलिए नियॉन स्थिर है।" }
+          "why": {
+            "en": "A full outer shell means valency = 0, so Neon is chemically stable.",
+            "hi": "बाहरी कोश पूरा होने से संयोजकता 0 होती है, इसलिए नियॉन स्थिर है।"
+          }
         }
       ]
     }

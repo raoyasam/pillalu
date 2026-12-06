@@ -874,12 +874,19 @@
         e: ch.e,
         t: ch.t,
         best: labTp ? bestOf(labTp.id) : 0,
-        labTp: labTp
+        labTp: labTp,
+        pdf: ch.pdf || null
       };
     });
     var doneCount = pathItems.filter(function (x) { return x.best >= 2; }).length;
-    var nextItem = pathItems.filter(function (x) { return x.best < 2 && x.labTp; })[0] || pathItems[0];
+    var nextItem = pathItems.filter(function (x) { return x.best < 2 && x.labTp; })[0] || pathItems.filter(function (x) { return x.labTp; })[0] || pathItems[0];
     var pct = pathItems.length ? Math.round((doneCount / pathItems.length) * 100) : 0;
+
+    // Clean top breadcrumb for easy navigation
+    el.appendChild(h('div', { class: 'cd-nav' },
+      h('a', { class: 'btn sm', href: '/science' }, '← ' + T('All Science Classes', 'सभी विज्ञान कक्षाएँ')),
+      h('a', { class: 'btn sm', href: '/science/books' }, '📖 ' + T('NCERT Books', 'NCERT किताबें')),
+      h('a', { class: 'btn sm', href: '/' }, '🏠 ' + T('Home', 'होम'))));
 
     // 1. Bold Gradient Class Hero Banner (matches Maths .mhero)
     el.appendChild(h('div', { class: 'card mhero sci-mhero' },
@@ -947,10 +954,19 @@
     }
 
     // 5. Iconic Winding 3D Stepping-Stone Path (exact same MB.shell.path as Pillalu Maths!)
-    el.appendChild(h('h2', { class: 'mgroup' }, '🗺️ ' + T('Chapter Path — Tap a Stepping Stone', 'अध्याय पथ — किसी भी पत्थर पर टैप करें')));
+    el.appendChild(h('h2', { class: 'mgroup' }, '🗺️ ' + T('Official NCERT Chapter Path — Tap a Stepping Stone', 'आधिकारिक NCERT अध्याय पथ — किसी भी पत्थर पर टैप करें')));
     if (MB.shell && MB.shell.path) {
       MB.shell.path(el, pathItems, nextItem ? nextItem.id : null, function (it) {
-        if (it.labTp) A.go(topicUrl(it.labTp, clsNum));
+        if (it.labTp) {
+          var st = A.st();
+          st.lastUsed = { subj: 'science', cls: clsNum, url: topicUrl(it.labTp, clsNum), title: L(it.labTp.title) };
+          if (!st.cls) st.cls = clsNum;
+          st.demo = false;
+          A.save();
+          A.go(topicUrl(it.labTp, clsNum));
+        } else if (it.pdf) {
+          window.open('https://ncert.nic.in/textbook/pdf/' + it.pdf + '.pdf', '_blank', 'noopener');
+        }
       }, 0, null);
     }
 
@@ -973,6 +989,12 @@
   function renderTopic(el, tp, clsCtx) {
     var cNum = clsCtx || tp.cls || 6;
     var br = BRANCH[tp.branch] || BRANCH.all;
+    var stObj = A.st();
+    if (stObj) {
+      stObj.lastUsed = { subj: 'science', cls: cNum, url: topicUrl(tp, cNum), title: L(tp.title) };
+      stObj.demo = false;
+      A.save();
+    }
 
     // Top Back + Breadcrumb bar
     el.appendChild(h('div', { class: 'cd-nav' },
@@ -1030,7 +1052,7 @@
     var qWrap = h('div', { style: 'margin-top:12px' });
     var answered = {}, score = 0;
     (tp.quiz || []).forEach(function (q, qi) {
-      var qBox = h('div', { class: 'sci-q' }, h('p', { class: 't' }, (qi + 1) + '. ' + L(q.q)));
+      var qBox = h('div', { class: 'sci-q' }, h('p', { class: 't' }, h('span', null, (qi + 1) + '. '), L(q.q)));
       var opts = h('div', { class: 'opts' });
       var fb = h('p', { class: 'muted small', style: 'margin:6px 0 0' });
       q.opts.forEach(function (opt, oi) {
