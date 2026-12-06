@@ -316,6 +316,14 @@
     box-shadow: 0 6px 0 #040710, 0 16px 32px -10px rgba(56, 189, 248, .28), inset 0 1px 0 rgba(255, 255, 255, .14) !important;
   }
 
+  /* Portal (/): hide sidebars -> center main canvas cleanly with zero offset */
+  html.is-desktop body[data-subject="portal"] #app {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 920px !important;
+    width: calc(100% - 32px) !important;
+  }
+
   /* Reduced motion: keep hover colour, drop spring lifts on the studio chrome */
   @media (prefers-reduced-motion: reduce) {
     .desk-brand:hover, .desk-brand:hover .brand-mark, .dl-link:hover, .dl-link:hover .ico,

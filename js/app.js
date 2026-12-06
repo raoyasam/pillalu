@@ -383,7 +383,7 @@
     var stage = MB.stages ? MB.stages.of(state.cls) : null;
     if (stage) document.body.setAttribute('data-stage', stage); else document.body.removeAttribute('data-stage');
     var curP = parseRoute(), onSci = curP[0] === 'science', onPortal = curP[0] === 'portal';
-    if (state.role === 'student' && state.cls && !onPortal) {
+    if (state.role === 'student' && state.cls && !onPortal && !onSci) {
       var sg = MB.stages ? MB.stages.get(stage) : null;
       hdr.appendChild(h('button', {
         class: 'stat-cls', type: 'button',
@@ -416,14 +416,16 @@
         h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '' }),
         'Pillalu',
         h('span', { class: 'subj-pill' }, MB.lang === 'hi' ? 'विज्ञान' : 'Science')));
-      var sCls = state.cls && state.cls <= 10 ? state.cls : 6;
+      var pm = /^\/science\/class([1-9]|10)(\/|$)/.exec(location.pathname);   // the class being viewed, else the child's class
+      var sCls = pm ? parseInt(pm[1], 10) : (state.cls && state.cls <= 10 ? state.cls : 0);
       [
-        ['/science', '🔬', MB.lang === 'hi' ? 'लैब्स' : 'Labs', 'sci-hub'],
-        ['/science/class' + sCls, '🎒', MB.lang === 'hi' ? 'कक्षा ' + sCls : 'Class ' + sCls, 'sci-cls'],
+        ['/science', '🔬', MB.lang === 'hi' ? 'विज्ञान' : 'Science', 'sci-hub'],
+        sCls ? ['/science/class' + sCls, '🎒', MB.lang === 'hi' ? 'कक्षा ' + sCls : 'Class ' + sCls, 'sci-cls'] : null,
         ['/science/books', '📖', MB.lang === 'hi' ? 'किताबें' : 'Books', 'sci-books'],
         ['/', '🏛️', MB.lang === 'hi' ? 'विषय' : 'Subjects', 'portal'],
         ['/maths', '📐', MB.lang === 'hi' ? 'गणित' : 'Maths', 'maths']
       ].forEach(function (x) {
+        if (!x) return;
         var on = (location.pathname === x[0]);
         sInner.appendChild(h('a', { href: x[0], 'data-tab': x[3], class: on ? 'on' : '' },
           h('span', { class: 'tab-ico', 'aria-hidden': 'true' }, x[1]),
@@ -584,6 +586,16 @@
     if (name !== 'stuck') diagSess = null;
     closeSheet(false); sheetOpener = null;
     main.innerHTML = '';
+    if (name === 'lesson' && p[1] && hasLesson(p[1])) {
+      state.lastUsed = { subj: 'maths', cls: state.cls || G.c[p[1]].cls, url: '#/lesson/' + p[1], title: L(D.lessons[p[1]].title) };
+      state.demo = false; save();
+    } else if ((name === 'mlearn' || name === 'mplay' || name === 'play') && p[1]) {
+      var tpObj = MB.shell && MB.shell.find ? MB.shell.find(p[1]) : null;
+      if (tpObj) {
+        state.lastUsed = { subj: 'maths', cls: tpObj.cls || state.cls, url: '#/' + name + '/' + p[1], title: L(tpObj.t) };
+        state.demo = false; save();
+      }
+    }
     try { VIEWS[name](main, p.slice(1)); } catch (err) { showProblem(err); return; }
     if (MB.count && name !== lastCounted) { lastCounted = name; MB.count('v', { p: name, c: state.cls, l: MB.lang }); }   // screen name only, not the address or anything typed
     if (MB.afterRoute) { try { MB.afterRoute(name, main); } catch (e) {} }   // e.g. the install banner (js/install.js), whatever drew the screen

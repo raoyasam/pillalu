@@ -3194,5 +3194,2231 @@
         }
       ]
     }
-  ]
+  ],
+  "guides": {
+    "c3_ch1": {
+      "big": {
+        "en": "Families come in many shapes — joint or nuclear — and everyone helps, shares, and cares for one another.",
+        "hi": "परिवार छोटे या बड़े हो सकते हैं — सब एक-दूसरे की मदद और देखभाल करते हैं।"
+      },
+      "pts": [
+        {
+          "en": "Notice how family members share daily chores and traditions.",
+          "hi": "परिवार के सदस्य रोज़ के काम और परंपराएँ बाँटते हैं।"
+        },
+        {
+          "en": "Friends and neighbours form our wider support circle.",
+          "hi": "दोस्त और पड़ोसी हमारे समाज का हिस्सा हैं।"
+        },
+        {
+          "en": "Respecting elders and helping at home builds strong bonds.",
+          "hi": "बड़ों का सम्मान और घर में मदद करने से रिश्ते मज़बूत होते हैं।"
+        }
+      ],
+      "india": {
+        "en": "In many Indian homes, grandparents, parents, and children eat together and share stories during dinner.",
+        "hi": "कई भारतीय घरों में दादा-दादी, माता-पिता और बच्चे साथ भोजन करते हैं और कहानियाँ सुनाते हैं।"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "What makes a family happy and strong?",
+            "hi": "परिवार को खुश और मज़बूत क्या बनाता है?"
+          },
+          "opts": [
+            {
+              "en": "Helping and caring for each other",
+              "hi": "एक-दूसरे की मदद और देखभाल"
+            },
+            {
+              "en": "Never talking",
+              "hi": "कभी बात न करना"
+            },
+            {
+              "en": "Only watching TV",
+              "hi": "केवल टीवी देखना"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Caring and sharing work together keeps every family strong.",
+            "hi": "मिलकर मदद और देखभाल करने से परिवार मज़बूत रहता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Who are our neighbours?",
+            "hi": "हमारे पड़ोसी कौन होते हैं?"
+          },
+          "opts": [
+            {
+              "en": "People living near our home",
+              "hi": "हमारे घर के पास रहने वाले लोग"
+            },
+            {
+              "en": "People on Mars",
+              "hi": "मंगल पर रहने वाले"
+            },
+            {
+              "en": "Only shopkeepers",
+              "hi": "केवल दुकानदार"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Neighbours live around us and help during festivals and emergencies.",
+            "hi": "पड़ोसी हमारे आस-पास रहते हैं और हर समय काम आते हैं।"
+          }
+        }
+      ]
+    },
+    "c3_ch2": {
+      "big": {
+        "en": "A village or town Mela (fair) brings together local artisans, farmers, games, food stalls, and community joy.",
+        "hi": "मेला स्थानीय कारीगरों, किसानों, खेलों, पकवानों और समाज की खुशी को एक साथ लाता है।"
+      },
+      "pts": [
+        {
+          "en": "Melas showcase handmade toys, pottery, and local crafts.",
+          "hi": "मेलों में मिट्टी के खिलौने, बर्तन और स्थानीय कला दिखती है।"
+        },
+        {
+          "en": "Always stay with your family and know emergency help desks in a crowd.",
+          "hi": "भीड़ में हमेशा परिवार के साथ रहें और सहायता केंद्र जानें।"
+        },
+        {
+          "en": "Local fairs support small artisans and farmers.",
+          "hi": "मेले छोटे कारीगरों और किसानों की मदद करते हैं।"
+        }
+      ],
+      "india": {
+        "en": "From Pushkar Mela to village Dussehra fairs, Indian melas celebrate crafts, folk music, and seasonal harvests.",
+        "hi": "पुष्कर मेले से लेकर गाँव के दशहरा मेलों तक, भारतीय मेले कला और लोक संस्कृति का उत्सव हैं।"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "What should you do if you get separated from family in a busy mela?",
+            "hi": "भीड़ वाले मेले में परिवार से बिछड़ जाने पर क्या करना चाहिए?"
+          },
+          "opts": [
+            {
+              "en": "Go to the Police / Help Desk",
+              "hi": "पुलिस या सहायता केंद्र पर जाएँ"
+            },
+            {
+              "en": "Run outside alone",
+              "hi": "अकेले बाहर भाग जाएँ"
+            },
+            {
+              "en": "Hide quietly",
+              "hi": "चुपचाप छिप जाएँ"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Help desks announce your name and reunite you safely with family.",
+            "hi": "सहायता केंद्र सुरक्षित रूप से आपको परिवार से मिलवाते हैं।"
+          }
+        },
+        {
+          "q": {
+            "en": "Buying handmade clay toys at a mela helps:",
+            "hi": "मेले में मिट्टी के खिलौने खरीदने से किसे मदद मिलती है?"
+          },
+          "opts": [
+            {
+              "en": "Local potters and artisans",
+              "hi": "स्थानीय कुम्हारों और कारीगरों को"
+            },
+            {
+              "en": "Big factories abroad",
+              "hi": "विदेशी कारखानों को"
+            },
+            {
+              "en": "Nobody",
+              "hi": "किसी को नहीं"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Local craftspeople earn their livelihood from village fairs.",
+            "hi": "स्थानीय कारीगरों को अपनी कला से रोज़गार मिलता है।"
+          }
+        }
+      ]
+    },
+    "c3_ch3": {
+      "big": {
+        "en": "India celebrates harvest, seasonal, and cultural festivals together — sharing sweets, songs, and gratitude to nature.",
+        "hi": "भारत में फसल, मौसम और संस्कृति के त्योहार मिलकर मनाए जाते हैं — मिठाइयाँ, गीत और प्रकृति के प्रति आभार के साथ।"
+      },
+      "pts": [
+        {
+          "en": "Many festivals like Pongal, Baisakhi, Onam & Bihu celebrate harvests.",
+          "hi": "पोंगल, बैसाखी, ओणम और बिहू फसल के त्योहार हैं।"
+        },
+        {
+          "en": "Festivals bring neighbours of all backgrounds together.",
+          "hi": "त्योहार सभी पड़ोसियों को एक साथ लाते हैं।"
+        },
+        {
+          "en": "Eco-friendly celebrations keep air and water clean.",
+          "hi": "पर्यावरण-अनुकूल उत्सव हवा और पानी को साफ़ रखते हैं।"
+        }
+      ],
+      "india": {
+        "en": "Diwali diyas, Eid sewaiyan, Gurpurab langar, Christmas cakes, and Pongal sweet rice show India's unity in diversity.",
+        "hi": "दीवाली के दीये, ईद की सेवइयाँ, गुरुपुरब का लंगर, क्रिसमस केक और पोंगल — भारत की विविधता में एकता दिखाते हैं।"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Pongal, Bihu, and Baisakhi mainly celebrate:",
+            "hi": "पोंगल, बिहू और बैसाखी मुख्य रूप से किसका उत्सव हैं?"
+          },
+          "opts": [
+            {
+              "en": "New harvest and farmers",
+              "hi": "नई फसल और किसानों का"
+            },
+            {
+              "en": "Winter snow",
+              "hi": "बर्फ़बारी का"
+            },
+            {
+              "en": "School exams",
+              "hi": "परीक्षाओं का"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "They thank nature and farmers for a rich crop harvest.",
+            "hi": "ये अच्छी फसल के लिए प्रकृति और किसानों का धन्यवाद करते हैं।"
+          }
+        },
+        {
+          "q": {
+            "en": "Which way of celebrating Diwali keeps our air cleaner?",
+            "hi": "दीवाली मनाने का कौन-सा तरीका हवा को साफ़ रखता है?"
+          },
+          "opts": [
+            {
+              "en": "Lighting clay diyas & rangoli",
+              "hi": "मिट्टी के दीये और रंगोली"
+            },
+            {
+              "en": "Burning loud smoky crackers",
+              "hi": "धुएँ वाले पटाखे फोड़ना"
+            },
+            {
+              "en": "Burning plastic",
+              "hi": "प्लास्टिक जलाना"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Clay diyas and rangoli brighten homes without air pollution.",
+            "hi": "मिट्टी के दीये बिना प्रदूषण के घर रोशन करते हैं।"
+          }
+        }
+      ]
+    },
+    "c3_ch12": {
+      "big": {
+        "en": "Separating wet kitchen waste (compost) from dry recyclable waste keeps our streets, rivers, and soil clean.",
+        "hi": "गीले रसोई कचरे (खाद) को सूखे पुनर्चक्रण कचरे से अलग रखने से सड़कें, नदियाँ और मिट्टी साफ़ रहती हैं।"
+      },
+      "pts": [
+        {
+          "en": "Green bin = Wet biodegradable waste (peels, leftover food) → turns into compost!",
+          "hi": "हरा डिब्बा = गीला कचरा (छिलके, बचा खाना) → खाद बनती है!"
+        },
+        {
+          "en": "Blue bin = Dry recyclable waste (paper, glass, metal, clean plastic).",
+          "hi": "नीला डिब्बा = सूखा कचरा (कागज़, काँच, धातु, प्लास्टिक)।"
+        },
+        {
+          "en": "Follow the 3Rs: Reduce, Reuse, Recycle.",
+          "hi": "3R अपनाएँ: कम करें, दोबारा उपयोग करें, रीसायकल करें।"
+        }
+      ],
+      "india": {
+        "en": "Swachh Bharat green & blue dustbins in Indian schools and towns turn vegetable peels into rich garden compost!",
+        "hi": "भारतीय स्कूलों और शहरों के हरे और नीले डस्टबिन सब्ज़ी के छिलकों से उपजाऊ खाद बनाते हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which dustbin is used for fruit and vegetable peels?",
+            "hi": "फल और सब्ज़ी के छिलके किस रंग के डिब्बे में डालते हैं?"
+          },
+          "opts": [
+            {
+              "en": "Green bin (Wet waste)",
+              "hi": "हरा डिब्बा (गीला कचरा)"
+            },
+            {
+              "en": "Blue bin (Dry waste)",
+              "hi": "नीला डिब्बा (सूखा कचरा)"
+            },
+            {
+              "en": "On the road",
+              "hi": "सड़क पर"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Peels rot naturally and make great plant compost in the green bin.",
+            "hi": "छिलके प्राकृतिक रूप से सड़कर पौधों के लिए खाद बनते हैं।"
+          }
+        },
+        {
+          "q": {
+            "en": "Using a cloth bag instead of single-use plastic bags is an example of:",
+            "hi": "प्लास्टिक की थैली की जगह कपड़े का थैला उपयोग करना किसका उदाहरण है?"
+          },
+          "opts": [
+            {
+              "en": "Reduce & Reuse",
+              "hi": "कम उपयोग और पुन: उपयोग"
+            },
+            {
+              "en": "Polluting",
+              "hi": "प्रदूषण"
+            },
+            {
+              "en": "Wasting",
+              "hi": "बर्बादी"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Reusable cloth bags cut down plastic waste dramatically.",
+            "hi": "कपड़े के थैले प्लास्टिक कचरे को बहुत कम करते हैं।"
+          }
+        }
+      ]
+    },
+    "c4_ch1": {
+      "big": {
+        "en": "Communities thrive when people cooperate, respect shared spaces like parks and water taps, and help neighbours.",
+        "hi": "जब लोग सहयोग करते हैं, पार्क और पानी जैसे साझा स्थानों का ध्यान रखते हैं, तो पूरा समुदाय खुशहाल बनता है।"
+      },
+      "pts": [
+        {
+          "en": "Shared resources (parks, wells, roads) belong to everyone.",
+          "hi": "साझा संसाधन (पार्क, कुएँ, सड़कें) सबके होते हैं।"
+        },
+        {
+          "en": "Teamwork solves neighbourhood problems faster.",
+          "hi": "टीमवर्क से मोहल्ले की समस्याएँ जल्दी हल होती हैं।"
+        },
+        {
+          "en": "Every worker — farmer, sanitation helper, teacher, doctor — is vital.",
+          "hi": "हर कामगार — किसान, सफ़ाई कर्मी, शिक्षक, डॉक्टर — ज़रूरी है।"
+        }
+      ],
+      "india": {
+        "en": "During floods or festivals in India, whole neighbourhoods come together to cook, clean, and support one another.",
+        "hi": "भारत में बाढ़ हो या त्योहार, पूरा मोहल्ला मिलकर मदद, सफ़ाई और सहयोग करता है।"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Why should we keep public parks and streets clean?",
+            "hi": "हमें सार्वजनिक पार्क और सड़कें साफ़ क्यों रखनी चाहिए?"
+          },
+          "opts": [
+            {
+              "en": "They belong to everyone in the community",
+              "hi": "ये पूरे समाज की साझा जगह हैं"
+            },
+            {
+              "en": "Only for tourists",
+              "hi": "केवल पर्यटकों के लिए"
+            },
+            {
+              "en": "They clean themselves",
+              "hi": "वे अपने आप साफ़ हो जाते हैं"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Clean shared spaces keep the whole neighbourhood healthy.",
+            "hi": "साफ़ साझा स्थान पूरे मोहल्ले को स्वस्थ रखते हैं।"
+          }
+        },
+        {
+          "q": {
+            "en": "Who helps keep our neighbourhood healthy and running smoothly?",
+            "hi": "हमारे मोहल्ले को स्वस्थ और सुचारु रखने में कौन मदद करता है?"
+          },
+          "opts": [
+            {
+              "en": "Sanitation workers, doctors, teachers & neighbours together",
+              "hi": "सफ़ाई कर्मी, डॉक्टर, शिक्षक और पड़ोसी सभी मिलकर"
+            },
+            {
+              "en": "Only one person",
+              "hi": "केवल एक व्यक्ति"
+            },
+            {
+              "en": "Nobody",
+              "hi": "कोई नहीं"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Every community helper plays an important role.",
+            "hi": "हर समुदाय सहायक की भूमिका महत्वपूर्ण है।"
+          }
+        }
+      ]
+    },
+    "c4_ch2": {
+      "big": {
+        "en": "Mapping our neighbourhood — schools, clinics, post offices, bus stops & landmarks — helps us navigate safely.",
+        "hi": "अपने आस-पड़ोस के स्कूल, अस्पताल, डाकघर, बस स्टॉप और चिह्नों को समझना हमें सुरक्षित रास्ता जानने में मदद करता है।"
+      },
+      "pts": [
+        {
+          "en": "Landmarks (big tree, temple, bank, park) help give clear directions.",
+          "hi": "मुख्य चिह्न (बड़ा पेड़, बैंक, पार्क) रास्ता बताने में मदद करते हैं।"
+        },
+        {
+          "en": "Maps use simple symbols and North/South/East/West directions.",
+          "hi": "नक्शे सरल प्रतीकों और उत्तर/दक्षिण/पूर्व/पश्चिम दिशाओं का उपयोग करते हैं।"
+        },
+        {
+          "en": "Know emergency services near home: hospital, fire station, police.",
+          "hi": "घर के पास अस्पताल, पुलिस और फ़ायर स्टेशन जानना ज़रूरी है।"
+        }
+      ],
+      "india": {
+        "en": "Notice the PIN code on Indian post offices — those 6 digits pinpoint your exact neighbourhood across India!",
+        "hi": "भारतीय डाकघर का 6 अंकों का PIN कोड पूरे भारत में आपके मोहल्ले का सटीक पता बताता है!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which direction does the Sun rise in every morning?",
+            "hi": "सूरज हर सुबह किस दिशा में उगता है?"
+          },
+          "opts": [
+            {
+              "en": "East",
+              "hi": "पूर्व"
+            },
+            {
+              "en": "West",
+              "hi": "पश्चिम"
+            },
+            {
+              "en": "North",
+              "hi": "उत्तर"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "The Sun rises in the East and sets in the West.",
+            "hi": "सूरज पूर्व में उगता है और पश्चिम में अस्त होता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "What is a 'landmark' on a neighbourhood map?",
+            "hi": "मोहल्ले के नक्शे में 'लैंडमार्क' (चिह्न) क्या होता है?"
+          },
+          "opts": [
+            {
+              "en": "An easy-to-spot place like a school or park",
+              "hi": "स्कूल या पार्क जैसी आसानी से दिखने वाली जगह"
+            },
+            {
+              "en": "A secret code",
+              "hi": "कोई गुप्त कोड"
+            },
+            {
+              "en": "A cloud in the sky",
+              "hi": "आसमान का बादल"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Landmarks help anyone find their way easily.",
+            "hi": "लैंडमार्क से कोई भी आसानी से रास्ता पहचान सकता है।"
+          }
+        }
+      ]
+    },
+    "c5_ch4": {
+      "big": {
+        "en": "A happy school is safe, clean, green, inclusive, and built on teamwork between students, teachers, and staff.",
+        "hi": "एक खुशहाल स्कूल सुरक्षित, साफ़, हरा-भरा और सबके सहयोग से बनता है।"
+      },
+      "pts": [
+        {
+          "en": "Students can audit school water taps, electricity switches, and green corners.",
+          "hi": "छात्र स्कूल के नल, बिजली स्विच और हरियाली का ध्यान रख सकते हैं।"
+        },
+        {
+          "en": "Kindness and inclusion ensure every child feels welcome.",
+          "hi": "दयालुता और समावेशन से हर बच्चा सुरक्षित महसूस करता है।"
+        },
+        {
+          "en": "Saving water & switching off fans when leaving saves resources.",
+          "hi": "कमरा छोड़ते समय पंखे और नल बंद करने से संसाधन बचते हैं।"
+        }
+      ],
+      "india": {
+        "en": "Many Indian schools run Eco-Clubs where kids plant trees, harvest rainwater, and manage waste.",
+        "hi": "कई भारतीय स्कूलों में इको-क्लब होते हैं जहाँ बच्चे पेड़ लगाते हैं और पानी बचाते हैं।"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "If you see a leaking tap at school, what is the best action?",
+            "hi": "स्कूल में टपकता नल देखकर सबसे अच्छा काम क्या है?"
+          },
+          "opts": [
+            {
+              "en": "Turn it off tightly or report it for repair",
+              "hi": "कसकर बंद करें या मरम्मत के लिए बताएँ"
+            },
+            {
+              "en": "Ignore it",
+              "hi": "अनदेखा करें"
+            },
+            {
+              "en": "Splash water",
+              "hi": "पानी उड़ाएँ"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Fixing one dripping tap saves hundreds of litres of water every week.",
+            "hi": "एक टपकता नल ठीक करने से हर हफ़्ते सैकड़ों लीटर पानी बचता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "What makes a classroom inclusive and happy?",
+            "hi": "कक्षा को खुशहाल और समावेशी क्या बनाता है?"
+          },
+          "opts": [
+            {
+              "en": "Respecting & helping every classmate",
+              "hi": "हर सहपाठी का सम्मान और मदद करना"
+            },
+            {
+              "en": "Teasing others",
+              "hi": "दूसरों को चिढ़ाना"
+            },
+            {
+              "en": "Keeping windows shut",
+              "hi": "खिड़कियाँ बंद रखना"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Mutual respect helps every child learn better.",
+            "hi": "आपसी सम्मान से हर बच्चा बेहतर सीखता है।"
+          }
+        }
+      ]
+    },
+    "c5_ch5": {
+      "big": {
+        "en": "India's vibrant diversity shines through its 28 states, 8 UTs, languages, classical dances, monuments, and national symbols.",
+        "hi": "भारत की जीवंत विविधता इसके 28 राज्यों, 8 केंद्र शासित प्रदेशों, भाषाओं, लोकनृत्यों और राष्ट्रीय प्रतीकों में चमकती है।"
+      },
+      "pts": [
+        {
+          "en": "Examine an Indian currency note: it shows 15+ Indian languages, Ashoka Pillar & heritage sites!",
+          "hi": "भारतीय नोट पर 15+ भाषाएँ, अशोक स्तंभ और धरोहर स्थल दिखते हैं!"
+        },
+        {
+          "en": "Different climates shape our regional foods, clothes, and festivals.",
+          "hi": "अलग-अलग जलवायु हमारे भोजन, पहनावे और त्योहारों को आकार देती है।"
+        },
+        {
+          "en": "Respecting every language and culture strengthens India.",
+          "hi": "हर भाषा और संस्कृति का सम्मान भारत को मज़बूत बनाता है।"
+        }
+      ],
+      "india": {
+        "en": "Look closely at a ₹100 or ₹500 note — you'll spot Rani ki Vav, Red Fort, the Swachh Bharat logo, and 15 languages on the back!",
+        "hi": "₹100 या ₹500 के नोट को ध्यान से देखें — उस पर रानी की वाव, लाल किला और 15 भाषाएँ छपी होती हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which emblem with four lions appears on Indian currency notes?",
+            "hi": "भारतीय नोटों पर चार शेरों वाला कौन-सा प्रतीक छपा होता है?"
+          },
+          "opts": [
+            {
+              "en": "Ashoka Pillar (Lion Capital of Sarnath)",
+              "hi": "अशोक स्तंभ (सारनाथ का सिंह शीर्ष)"
+            },
+            {
+              "en": "Eiffel Tower",
+              "hi": "एफिल टॉवर"
+            },
+            {
+              "en": "Pyramids",
+              "hi": "पिरामिड"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "The Lion Capital of Ashoka at Sarnath is India's National Emblem.",
+            "hi": "सारनाथ का अशोक स्तंभ भारत का राष्ट्रीय प्रतीक है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Why do people wear woollen pherans in Kashmir and light cotton in Tamil Nadu?",
+            "hi": "कश्मीर में ऊनी फेरन और तमिलनाडु में हल्के सूती कपड़े क्यों पहने जाते हैं?"
+          },
+          "opts": [
+            {
+              "en": "Clothes match each region's climate",
+              "hi": "पहनावा उस क्षेत्र की जलवायु के अनुसार होता है"
+            },
+            {
+              "en": "By accident",
+              "hi": "संयोग से"
+            },
+            {
+              "en": "Only for TV",
+              "hi": "केवल टीवी के लिए"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Climate and geography naturally shape regional clothing and food.",
+            "hi": "जलवायु और भूगोल स्थानीय पहनावे व भोजन को तय करते हैं।"
+          }
+        }
+      ]
+    },
+    "c5_ch8": {
+      "big": {
+        "en": "Every shirt or saree begins as natural fibres (cotton, silk, wool, jute) or synthetic fibres, spun into yarn and woven into fabric!",
+        "hi": "हर कमीज़ या साड़ी कपास, रेशम, ऊन या जूट के रेशों से धागा कातकर और बुनकर बनाई जाती है!"
+      },
+      "pts": [
+        {
+          "en": "Fibre → Spinning into Yarn → Weaving / Knitting into Fabric.",
+          "hi": "रेशा → कताई से धागा → बुनाई से कपड़ा बनता है।"
+        },
+        {
+          "en": "Natural fibres: Cotton & Jute (plants), Wool & Silk (animals).",
+          "hi": "प्राकृतिक रेशे: कपास व जूट (पौधे), ऊन व रेशम (जानवर)।"
+        },
+        {
+          "en": "India's handloom weavers create Pochampally, Banarasi, Kanjeevaram & Khadi.",
+          "hi": "भारत के बुनकर पोचमपल्ली, बनारसी, कांजीवरम और खादी बनाते हैं।"
+        }
+      ],
+      "india": {
+        "en": "Mahatma Gandhi's charkha (spinning wheel) turned raw cotton into Khadi yarn — a symbol of Indian self-reliance!",
+        "hi": "महात्मा गांधी के चरखे ने कच्ची कपास से खादी का धागा काता — जो भारतीय स्वावलंबन का प्रतीक बना!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which of these is a plant fibre?",
+            "hi": "इनमें से कौन-सा पौधे से मिलने वाला रेशा है?"
+          },
+          "opts": [
+            {
+              "en": "Cotton",
+              "hi": "कपास"
+            },
+            {
+              "en": "Wool",
+              "hi": "ऊन"
+            },
+            {
+              "en": "Silk",
+              "hi": "रेशम"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Cotton grows as soft bolls on cotton plants; wool and silk come from animals.",
+            "hi": "कपास पौधे से मिलती है, जबकि ऊन और रेशम जानवरों से।"
+          }
+        },
+        {
+          "q": {
+            "en": "What is the correct order to make cloth?",
+            "hi": "कपड़ा बनाने का सही क्रम क्या है?"
+          },
+          "opts": [
+            {
+              "en": "Fibre → Yarn → Fabric",
+              "hi": "रेशा → धागा → कपड़ा"
+            },
+            {
+              "en": "Fabric → Fibre → Yarn",
+              "hi": "कपड़ा → रेशा → धागा"
+            },
+            {
+              "en": "Yarn → Plant → Seed",
+              "hi": "धागा → पौधा → बीज"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Fibres are spun into yarn, then woven or knitted into fabric.",
+            "hi": "पहले रेशों से धागा काता जाता है, फिर उससे कपड़ा बुना जाता है।"
+          }
+        }
+      ]
+    },
+    "c6_ch1": {
+      "big": {
+        "en": "Science is not memorising facts — it is a joyful way of asking 'Why?', observing carefully, testing ideas, and discovering how nature works!",
+        "hi": "विज्ञान रटना नहीं है — यह 'क्यों?' पूछने, ध्यान से देखने, प्रयोग करने और प्रकृति के रहस्य खोजने का तरीका है!"
+      },
+      "pts": [
+        {
+          "en": "The Scientific Method: Observe → Ask a Question → Guess (Hypothesis) → Test/Experiment → Conclude.",
+          "hi": "वैज्ञानिक विधि: अवलोकन → प्रश्न पूछना → अनुमान → प्रयोग → निष्कर्ष।"
+        },
+        {
+          "en": "Science connects everything — from stars and rain to food, magnets, and water.",
+          "hi": "विज्ञान हर चीज़ को जोड़ता है — तारे, बारिश, भोजन, चुंबक और पानी।"
+        },
+        {
+          "en": "Even a broken pen or blooming flower can start a scientific investigation!",
+          "hi": "एक साधारण घटना से भी वैज्ञानिक खोज शुरू हो सकती है!"
+        }
+      ],
+      "india": {
+        "en": "Indian scientist Sir C.V. Raman asked 'Why is the sea blue?' on a ship voyage — and won the Nobel Prize for discovering the Raman Effect!",
+        "hi": "भारतीय वैज्ञानिक सर सी.वी. रमन ने समुद्री यात्रा में पूछा 'समुद्र नीला क्यों है?' — और रमन प्रभाव के लिए नोबेल पुरस्कार जीता!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "What is the very first step of scientific inquiry?",
+            "hi": "वैज्ञानिक खोज का सबसे पहला चरण क्या होता है?"
+          },
+          "opts": [
+            {
+              "en": "Observing & asking curious questions",
+              "hi": "ध्यान से देखना और जिज्ञासु प्रश्न पूछना"
+            },
+            {
+              "en": "Memorising answers without testing",
+              "hi": "बिना जाँचे उत्तर रटना"
+            },
+            {
+              "en": "Stopping experiments",
+              "hi": "प्रयोग बंद करना"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Curiosity and careful observation spark every scientific discovery.",
+            "hi": "जिज्ञासा और ध्यान से अवलोकन हर खोज की शुरुआत है।"
+          }
+        },
+        {
+          "q": {
+            "en": "When an experiment gives a surprise result, a good scientist:",
+            "hi": "जब प्रयोग का परिणाम उम्मीद से अलग आए, तो अच्छा वैज्ञानिक क्या करता है?"
+          },
+          "opts": [
+            {
+              "en": "Tests again and learns why",
+              "hi": "दोबारा जाँचता है और कारण समझता है"
+            },
+            {
+              "en": "Hides the result",
+              "hi": "परिणाम छिपा देता है"
+            },
+            {
+              "en": "Quits science",
+              "hi": "विज्ञान छोड़ देता है"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Unexpected results often lead to the biggest discoveries!",
+            "hi": "अप्रत्याशित परिणाम अक्सर बड़ी खोजों की ओर ले जाते हैं!"
+          }
+        }
+      ]
+    },
+    "c6_ch9": {
+      "big": {
+        "en": "In kitchens and farms, we separate useful substances from mixtures using Handpicking, Winnowing, Sieving, Filtration, Evaporation & Magnetic Separation.",
+        "hi": "रसोई और खेतों में हम हस्तचयन, निष्पावन, चालन, निस्यंदन, वाष्पीकरण और चुंबकीय पृथक्करण से मिश्रण अलग करते हैं।"
+      },
+      "pts": [
+        {
+          "en": "Handpicking: remove small stones from dal/rice.",
+          "hi": "हस्तचयन: दाल-चावल से कंकड़ निकालना।"
+        },
+        {
+          "en": "Winnowing: wind blows lighter husk away from heavier grain.",
+          "hi": "निष्पावन: हवा से हल्का भूसा भारी अनाज से अलग करना।"
+        },
+        {
+          "en": "Filtration: tea strainer or filter paper traps solid tea leaves from liquid tea.",
+          "hi": "निस्यंदन: छन्नी से चाय की पत्ती अलग करना।"
+        },
+        {
+          "en": "Evaporation: sun dries seawater in salt pans to leave behind solid salt!",
+          "hi": "वाष्पीकरण: समुद्री पानी सुखाकर नमक प्राप्त करना!"
+        }
+      ],
+      "india": {
+        "en": "In Gujarat's Rann of Kutch, seawater is evaporated in huge shallow pans under the sun to produce most of India's edible salt!",
+        "hi": "गुजरात के कच्छ के रण में समुद्री पानी को धूप में सुखाकर भारत का ज़्यादातर नमक बनाया जाता है!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which method separates heavier wheat grains from lighter chaff using wind?",
+            "hi": "हवा की मदद से भारी गेहूँ के दानों से हल्का भूसा किस विधि से अलग करते हैं?"
+          },
+          "opts": [
+            {
+              "en": "Winnowing",
+              "hi": "निष्पावन (Winnowing)"
+            },
+            {
+              "en": "Evaporation",
+              "hi": "वाष्पीकरण"
+            },
+            {
+              "en": "Condensation",
+              "hi": "संघनन"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Wind carries lighter husk farther while heavier grains fall straight down.",
+            "hi": "हवा हल्के भूसे को दूर उड़ा देती है और भारी अनाज नीचे गिरता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "How is dissolved salt recovered from salty seawater?",
+            "hi": "खारे समुद्री पानी से घुला हुआ नमक कैसे निकाला जाता है?"
+          },
+          "opts": [
+            {
+              "en": "Evaporation",
+              "hi": "वाष्पीकरण"
+            },
+            {
+              "en": "Handpicking",
+              "hi": "हस्तचयन"
+            },
+            {
+              "en": "Magnetic separation",
+              "hi": "चुंबकीय पृथक्करण"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Water evaporates as vapour, leaving solid salt crystals behind.",
+            "hi": "पानी भाप बनकर उड़ जाता है और ठोस नमक बच जाता है।"
+          }
+        }
+      ]
+    },
+    "c6_ch11": {
+      "big": {
+        "en": "Air, water, sunlight, soil, forests, and minerals are Nature's precious treasures — some are renewable (sun, wind), while fossil fuels are non-renewable.",
+        "hi": "वायु, जल, सूर्य का प्रकाश, मिट्टी, वन और खनिज प्रकृति की अमूल्य संपदा हैं — कुछ नवीकरणीय हैं और जीवाश्म ईंधन अनवीकरणीय।"
+      },
+      "pts": [
+        {
+          "en": "Renewable resources replenish naturally: Sunlight, Wind, Forests (if replanted), Water cycle.",
+          "hi": "नवीकरणीय संसाधन अपने आप बनते हैं: धूप, पवन, वन, जल।"
+        },
+        {
+          "en": "Non-renewable resources take millions of years: Coal, Petroleum, Natural Gas.",
+          "hi": "अनवीकरणीय संसाधन लाखों साल में बनते हैं: कोयला, पेट्रोलियम, प्राकृतिक गैस।"
+        },
+        {
+          "en": "Rainwater harvesting and solar rooftops protect our future.",
+          "hi": "वर्षा जल संचयन और सौर ऊर्जा भविष्य की रक्षा करते हैं।"
+        }
+      ],
+      "india": {
+        "en": "Rajasthan's traditional stepwells (Bawdis) and India's massive solar parks show both ancient and modern wisdom in saving nature's treasures!",
+        "hi": "राजस्थान की पारंपरिक बावड़ियाँ और भारत के सौर पार्क प्रकृति के संसाधन बचाने की समझ दिखाते हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which of these is a RENEWABLE natural resource?",
+            "hi": "इनमें से कौन-सा नवीकरणीय (Renewable) संसाधन है?"
+          },
+          "opts": [
+            {
+              "en": "Sunlight & Wind",
+              "hi": "सूर्य का प्रकाश और पवन"
+            },
+            {
+              "en": "Coal",
+              "hi": "कोयला"
+            },
+            {
+              "en": "Petrol",
+              "hi": "पेट्रोल"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Sunlight and wind replenish continuously without running out.",
+            "hi": "धूप और हवा कभी ख़त्म न होने वाले नवीकरणीय संसाधन हैं।"
+          }
+        },
+        {
+          "q": {
+            "en": "Why must we use coal and petrol very carefully?",
+            "hi": "हमें कोयला और पेट्रोल बहुत सोच-समझकर क्यों उपयोग करने चाहिए?"
+          },
+          "opts": [
+            {
+              "en": "They are non-renewable and cause air pollution",
+              "hi": "ये अनवीकरणीय हैं और वायु प्रदूषण फैलाते हैं"
+            },
+            {
+              "en": "They grow on trees overnight",
+              "hi": "ये रातों-रात पेड़ों पर उगते हैं"
+            },
+            {
+              "en": "They are unlimited",
+              "hi": "ये असीमित हैं"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Fossil fuels take millions of years to form and release CO₂ when burned.",
+            "hi": "जीवाश्म ईंधन बनने में लाखों साल लगते हैं और जलने पर प्रदूषण होता है।"
+          }
+        }
+      ]
+    },
+    "c7_ch1": {
+      "big": {
+        "en": "Science keeps evolving as we ask deeper questions — connecting chemistry (acids/metals), electricity, heat, life processes, light, and space!",
+        "hi": "विज्ञान गहरे प्रश्नों के साथ लगातार विकसित होता है — रसायन, विद्युत, ऊष्मा, जैव प्रक्रम, प्रकाश और अंतरिक्ष को जोड़ते हुए!"
+      },
+      "pts": [
+        {
+          "en": "Observation + fair testing (changing one variable at a time) reveals real causes.",
+          "hi": "एक बार में एक ही कारक बदलकर प्रयोग करने से असली कारण पता चलता है।"
+        },
+        {
+          "en": "Everything in nature is connected: sunlight drives both plant life and weather.",
+          "hi": "प्रकृति में सब जुड़ा है: धूप पौधों और मौसम दोनों को चलाती है।"
+        },
+        {
+          "en": "Always verify claims with evidence, not guesswork.",
+          "hi": "हर दावे को प्रमाण से जाँचना ही वैज्ञानिक सोच है।"
+        }
+      ],
+      "india": {
+        "en": "From ancient Indian metallurgy (Delhi's rust-free Iron Pillar) to ISRO's Aditya-L1 solar mission, curiosity drives Indian science!",
+        "hi": "दिल्ली के जंग-रहित लौह स्तंभ से लेकर ISRO के आदित्य-L1 मिशन तक, जिज्ञासा ही भारतीय विज्ञान की शक्ति है!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "In a fair science experiment, how many variables should you change at a time?",
+            "hi": "एक सही वैज्ञानिक प्रयोग में एक बार में कितने कारक (variables) बदलने चाहिए?"
+          },
+          "opts": [
+            {
+              "en": "Only ONE variable at a time",
+              "hi": "एक बार में केवल एक कारक"
+            },
+            {
+              "en": "All variables randomly",
+              "hi": "सभी कारक एक साथ"
+            },
+            {
+              "en": "None",
+              "hi": "कोई नहीं"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Changing one variable at a time proves which factor caused the result.",
+            "hi": "एक कारक बदलने से सटीक कारण का पता चलता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "What helps a scientist decide if an idea is correct?",
+            "hi": "वैज्ञानिक यह कैसे तय करते हैं कि कोई विचार सही है?"
+          },
+          "opts": [
+            {
+              "en": "Repeatable experimental evidence",
+              "hi": "दोहराए जा सकने वाले प्रयोगात्मक प्रमाण"
+            },
+            {
+              "en": "Loudest voice",
+              "hi": "सबसे तेज़ आवाज़"
+            },
+            {
+              "en": "Random guess",
+              "hi": "अंधा अनुमान"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Evidence from repeatable experiments is the foundation of science.",
+            "hi": "प्रयोगात्मक प्रमाण ही विज्ञान की नींव है।"
+          }
+        }
+      ]
+    },
+    "c7_ch4": {
+      "big": {
+        "en": "Metals are shiny, malleable, ductile & conduct heat/electricity (iron, copper, aluminium); Non-metals are dull, brittle & mostly insulators (sulfur, carbon, oxygen).",
+        "hi": "धातुएँ चमकदार, आघातवर्ध्य, तन्य और सुचालक होती हैं (लोहा, ताँबा); अधातुएँ भंगुर और अधिकतर कुचालक होती हैं (सल्फ़र, ऑक्सीजन)।"
+      },
+      "pts": [
+        {
+          "en": "Malleability: metals can be hammered into thin sheets (aluminium foil!).",
+          "hi": "आघातवर्ध्यता: धातुओं को पीटकर पतली चादर बनाई जा सकती है (एल्युमिनियम फ़ॉइल)।"
+        },
+        {
+          "en": "Ductility: metals can be drawn into thin wires (copper electric wires!).",
+          "hi": "तन्यता: धातुओं से पतले तार खींचे जा सकते हैं (ताँबे के तार)।"
+        },
+        {
+          "en": "Sonorous: metals ring when struck (school bell!).",
+          "hi": "ध्वानिक: टकराने पर धातुएँ घंटी जैसी आवाज़ करती हैं।"
+        },
+        {
+          "en": "Iron rusts in moist air (Iron + O₂ + H₂O → Rust); painting or galvanising prevents rust.",
+          "hi": "नमी और हवा में लोहे पर जंग लगती है; पेंट या गैल्वनीकरण से बचाव होता है।"
+        }
+      ],
+      "india": {
+        "en": "Copper wires power Indian homes, aluminium foil wraps school tiffins, and the 1,600-year-old Iron Pillar in Delhi still resists rust!",
+        "hi": "ताँबे के तार घरों में बिजली लाते हैं, एल्युमिनियम फ़ॉइल टिफ़िन पैक करता है और दिल्ली का लौह स्तंभ 1,600 साल से जंग-मुक्त है!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which property allows copper to be stretched into long electrical wires?",
+            "hi": "ताँबे को लंबे बिजली के तारों में खींचने का गुण क्या कहलाता है?"
+          },
+          "opts": [
+            {
+              "en": "Ductility",
+              "hi": "तन्यता (Ductility)"
+            },
+            {
+              "en": "Brittleness",
+              "hi": "भंगुरता"
+            },
+            {
+              "en": "Evaporation",
+              "hi": "वाष्पीकरण"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Ductility is the ability of metals to be drawn into thin wires.",
+            "hi": "धातुओं को पतले तारों में खींचने के गुण को तन्यता कहते हैं।"
+          }
+        },
+        {
+          "q": {
+            "en": "What two things are required for iron to rust?",
+            "hi": "लोहे में जंग लगने के लिए किन दो चीज़ों की ज़रूरत होती है?"
+          },
+          "opts": [
+            {
+              "en": "Oxygen (air) and Water (moisture)",
+              "hi": "ऑक्सीजन (हवा) और पानी (नमी)"
+            },
+            {
+              "en": "Only dry sand",
+              "hi": "केवल सूखी रेत"
+            },
+            {
+              "en": "Only sunlight",
+              "hi": "केवल धूप"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Both air (oxygen) and moisture are needed for rusting.",
+            "hi": "जंग लगने के लिए हवा और नमी दोनों आवश्यक हैं।"
+          }
+        }
+      ]
+    },
+    "c7_ch6": {
+      "big": {
+        "en": "Adolescence (ages ~10–19) is a natural, healthy bridge from childhood to adulthood marked by rapid growth, voice/body changes, and emotional maturity.",
+        "hi": "किशोरावस्था (लगभग 10–19 वर्ष) बचपन से वयस्कता तक का प्राकृतिक और स्वस्थ चरण है, जिसमें तेज़ शारीरिक और मानसिक विकास होता है।"
+      },
+      "pts": [
+        {
+          "en": "Growth spurts happen at different speeds for every teenager — that is completely normal.",
+          "hi": "हर किशोर की लंबाई और बदलाव अपनी गति से होते हैं — यह बिल्कुल सामान्य है।"
+        },
+        {
+          "en": "Balanced nutrition (iron, protein, calcium), daily exercise, and 8+ hours of sleep fuel healthy growth.",
+          "hi": "संतुलित आहार (आयरन, प्रोटीन, कैल्शियम), व्यायाम और अच्छी नींद ज़रूरी हैं।"
+        },
+        {
+          "en": "Personal hygiene and saying 'No' to harmful habits keep mind & body strong.",
+          "hi": "स्वच्छता और बुरी आदतों से दूरी शरीर व मन को मज़बूत रखती है।"
+        }
+      ],
+      "india": {
+        "en": "During adolescence, eating iron-rich Indian foods like palak, jaggery (gud), chana, and ragi prevents anaemia and boosts energy!",
+        "hi": "किशोरावस्था में पालक, गुड़, चना और रागी जैसे आयरन-युक्त भोजन एनीमिया से बचाते हैं और ऊर्जा देते हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Why do teenagers need extra iron, protein, and calcium in their diet?",
+            "hi": "किशोरों को भोजन में अतिरिक्त आयरन, प्रोटीन और कैल्शियम क्यों चाहिए?"
+          },
+          "opts": [
+            {
+              "en": "To support rapid bone, muscle & blood growth",
+              "hi": "हड्डियों, मांसपेशियों और रक्त के तेज़ विकास के लिए"
+            },
+            {
+              "en": "Only for taste",
+              "hi": "केवल स्वाद के लिए"
+            },
+            {
+              "en": "They don't need them",
+              "hi": "उन्हें ज़रूरत नहीं"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Rapid physical growth during adolescence requires nutrient-rich balanced food.",
+            "hi": "किशोरावस्था में तेज़ विकास के लिए पौष्टिक संतुलित आहार ज़रूरी है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Is it normal for two friends of the same age to grow at different rates?",
+            "hi": "क्या एक ही उम्र के दो दोस्तों का अलग-अलग गति से बढ़ना सामान्य है?"
+          },
+          "opts": [
+            {
+              "en": "Yes, completely normal",
+              "hi": "हाँ, बिल्कुल सामान्य है"
+            },
+            {
+              "en": "No, never",
+              "hi": "नहीं, कभी नहीं"
+            },
+            {
+              "en": "Only in winter",
+              "hi": "केवल सर्दियों में"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Every child's body has its own natural growth clock.",
+            "hi": "हर बच्चे के शरीर की अपनी प्राकृतिक विकास गति होती है।"
+          }
+        }
+      ]
+    },
+    "c8_ch1": {
+      "big": {
+        "en": "Investigative science goes beyond reading — you design controlled experiments, measure accurately, spot patterns in data, and explain WHY things happen!",
+        "hi": "खोजी विज्ञान पढ़ने से आगे जाता है — आप नियंत्रित प्रयोग बनाते हैं, सटीक मापन करते हैं, आँकड़ों में पैटर्न खोजते हैं और कारण समझाते हैं!"
+      },
+      "pts": [
+        {
+          "en": "Every investigation has 3 parts: Independent Variable (what you change), Dependent Variable (what you measure), Controlled Variables (kept constant).",
+          "hi": "हर जाँच के 3 भाग: स्वतंत्र चर (जो बदलें), आश्रित चर (जो मापें), नियंत्रित चर (स्थिर रखें)।"
+        },
+        {
+          "en": "Repeating trials reduces measurement errors.",
+          "hi": "प्रयोग दोहराने से मापन की त्रुटियाँ कम होती हैं।"
+        },
+        {
+          "en": "Graphs and tables turn raw measurements into clear scientific conclusions.",
+          "hi": "ग्राफ़ और तालिकाएँ आँकड़ों से स्पष्ट निष्कर्ष निकालने में मदद करती हैं।"
+        }
+      ],
+      "india": {
+        "en": "When testing if a roti puffs better on high vs medium flame, keeping dough size & tawa constant while changing ONLY flame heat is a true controlled experiment!",
+        "hi": "रोटी के फूलने की जाँच में आटे की लोई और तवा एक जैसा रखकर केवल आँच बदलना एक असली नियंत्रित प्रयोग है!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "In an experiment testing how sunlight affects plant height, what is the Independent Variable?",
+            "hi": "धूप का पौधे की ऊँचाई पर असर जाँचने में स्वतंत्र चर (जो आप बदलते हैं) क्या है?"
+          },
+          "opts": [
+            {
+              "en": "Amount of sunlight given",
+              "hi": "दी गई धूप की मात्रा"
+            },
+            {
+              "en": "Type of soil (kept same)",
+              "hi": "मिट्टी का प्रकार (समान)"
+            },
+            {
+              "en": "Pot size (kept same)",
+              "hi": "गमले का आकार (समान)"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "The factor you deliberately change to test its effect is the independent variable.",
+            "hi": "जिस कारक को आप जानबूझकर बदलते हैं, वह स्वतंत्र चर है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Why do scientists repeat an experiment 3 or more times?",
+            "hi": "वैज्ञानिक किसी प्रयोग को 3 या अधिक बार क्यों दोहराते हैं?"
+          },
+          "opts": [
+            {
+              "en": "To make sure results are reliable and not a one-time mistake",
+              "hi": "ताकि परिणाम विश्वसनीय हों और कोई गलती न रहे"
+            },
+            {
+              "en": "To waste time",
+              "hi": "समय बर्बाद करने के लिए"
+            },
+            {
+              "en": "To change the rules",
+              "hi": "नियम बदलने के लिए"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Repeating trials confirms accuracy and reduces random error.",
+            "hi": "दोहराने से सटीकता और विश्वसनीयता की पुष्टि होती है।"
+          }
+        }
+      ]
+    },
+    "c8_ch2": {
+      "big": {
+        "en": "A hidden world of microorganisms — Bacteria, Fungi, Protozoa, Algae & Viruses — lives all around us; many are helpful friends (curd, idli, vaccines) while a few cause disease.",
+        "hi": "सूक्ष्मजीवों (जीवाणु, कवक, प्रोटोजोआ, शैवाल और विषाणु) की एक अदृश्य दुनिया हमारे चारों ओर है — कई हमारे मित्र हैं (दही, इडली, टीके) और कुछ रोग फैलाते हैं।"
+      },
+      "pts": [
+        {
+          "en": "Lactobacillus bacteria turn warm milk into dahi (curd)!",
+          "hi": "लैक्टोबैसिलस जीवाणु गुनगुने दूध को दही में बदलते हैं!"
+        },
+        {
+          "en": "Yeast (a fungus) releases CO₂ gas that makes idli/dosa batter and bread fluffy.",
+          "hi": "यीस्ट (कवक) CO₂ गैस छोड़कर इडली/डोसा के घोल और ब्रेड को फूला हुआ बनाता है।"
+        },
+        {
+          "en": "Rhizobium bacteria in pea/dal roots fix nitrogen from air to enrich soil.",
+          "hi": "राइज़ोबियम जीवाणु दालों की जड़ों में नाइट्रोजन स्थिरीकरण करते हैं।"
+        },
+        {
+          "en": "Vaccines train our immune system to fight disease-causing microbes safely.",
+          "hi": "टीके (Vaccines) हमारे शरीर की रोग-प्रतिरोधक क्षमता को तैयार करते हैं।"
+        }
+      ],
+      "india": {
+        "en": "Every Indian kitchen uses friendly microbes daily — Lactobacillus for dahi, and wild yeast/bacteria for fermenting idli, dosa, dhokla, and jalebi batter!",
+        "hi": "हर भारतीय रसोई में रोज़ मित्र सूक्ष्मजीव काम करते हैं — दही जमाने में और इडली, डोसा, ढोकला का घोल फुलाने में!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which helpful bacterium converts warm milk into curd (dahi)?",
+            "hi": "कौन-सा उपयोगी जीवाणु दूध को दही में बदलता है?"
+          },
+          "opts": [
+            {
+              "en": "Lactobacillus",
+              "hi": "लैक्टोबैसिलस"
+            },
+            {
+              "en": "Amoeba",
+              "hi": "अमीबा"
+            },
+            {
+              "en": "Mosquito",
+              "hi": "मच्छर"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Lactobacillus multiplies in warm milk and produces lactic acid, forming curd.",
+            "hi": "लैक्टोबैसिलस दूध में लैक्टिक अम्ल बनाकर दही जमाता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "What makes idli batter and bread dough rise and become fluffy?",
+            "hi": "इडली का घोल और ब्रेड का आटा किस कारण फूलकर नरम हो जाता है?"
+          },
+          "opts": [
+            {
+              "en": "CO₂ gas released by yeast/fermentation",
+              "hi": "यीस्ट/किण्वन से निकलने वाली CO₂ गैस"
+            },
+            {
+              "en": "Cold ice",
+              "hi": "ठंडी बर्फ़"
+            },
+            {
+              "en": "Iron filings",
+              "hi": "लोहे का बुरादा"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Bubbles of carbon dioxide trapped in the batter make it soft and spongy.",
+            "hi": "घोल में फंसे CO₂ के बुलबुले उसे फूला और स्पंजी बनाते हैं।"
+          }
+        }
+      ]
+    },
+    "c8_ch9": {
+      "big": {
+        "en": "A Solution forms when a Solute (like sugar or salt) dissolves completely in a Solvent (like water) — and temperature decides how much can dissolve!",
+        "hi": "जब विलेय (जैसे चीनी या नमक) विलायक (जैसे पानी) में पूरी तरह घुल जाता है, तो विलयन बनता है — और तापमान तय करता है कि कितना घुल सकता है!"
+      },
+      "pts": [
+        {
+          "en": "Solute (smaller amount that dissolves) + Solvent (dissolving medium) = Solution.",
+          "hi": "विलेय (जो घुलता है) + विलायक (जिसमें घुलता है) = विलयन।"
+        },
+        {
+          "en": "Saturated solution: no more solute can dissolve at that temperature.",
+          "hi": "संतृप्त विलयन: उस तापमान पर और अधिक विलेय नहीं घुल सकता।"
+        },
+        {
+          "en": "Heating water usually increases solubility of solids (hot tea dissolves sugar faster!), while gases dissolve better in cold water.",
+          "hi": "पानी गर्म करने पर ठोस (चीनी/नमक) ज़्यादा घुलते हैं, जबकि गैसें ठंडे पानी में बेहतर घुलती हैं।"
+        }
+      ],
+      "india": {
+        "en": "Making nimbu-pani or gulab jamun chashni (sugar syrup) shows solubility in action — hot water dissolves huge amounts of sugar to make thick syrup!",
+        "hi": "नींबू-पानी या गुलाब जामुन की चाशनी बनाना घुलनशीलता का बेहतरीन उदाहरण है — गर्म पानी में बहुत ज़्यादा चीनी घुल जाती है!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "In sweet sugar-water (sharbat), what is the Solute and what is the Solvent?",
+            "hi": "मीठे शरबत में विलेय (Solute) और विलायक (Solvent) क्या हैं?"
+          },
+          "opts": [
+            {
+              "en": "Sugar = Solute, Water = Solvent",
+              "hi": "चीनी = विलेय, पानी = विलायक"
+            },
+            {
+              "en": "Water = Solute, Sugar = Solvent",
+              "hi": "पानी = विलेय, चीनी = विलायक"
+            },
+            {
+              "en": "Both are solids",
+              "hi": "दोनों ठोस हैं"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Sugar dissolves (solute) inside water (solvent).",
+            "hi": "चीनी घुलती है (विलेय) और पानी उसे घोलता है (विलायक)।"
+          }
+        },
+        {
+          "q": {
+            "en": "What happens when you heat a saturated sugar-water solution?",
+            "hi": "संतृप्त चीनी-पानी के घोल को गर्म करने पर क्या होता है?"
+          },
+          "opts": [
+            {
+              "en": "More sugar can now dissolve",
+              "hi": "अब और अधिक चीनी घुल सकती है"
+            },
+            {
+              "en": "Sugar turns into ice",
+              "hi": "चीनी बर्फ़ बन जाती है"
+            },
+            {
+              "en": "Water becomes solid",
+              "hi": "पानी ठोस हो जाता है"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Higher temperature increases the solubility of most solids in water.",
+            "hi": "तापमान बढ़ने पर पानी में ठोस पदार्थों की घुलनशीलता बढ़ जाती है।"
+          }
+        }
+      ]
+    },
+    "c9_ch1": {
+      "big": {
+        "en": "Secondary science moves from 'what happens' to quantitative laws, atomic models, cellular biology, and Earth systems — uniting Physics, Chemistry & Biology.",
+        "hi": "माध्यमिक विज्ञान 'क्या होता है' से आगे बढ़कर गणितीय नियमों, परमाणु मॉडल, कोशिका विज्ञान और पृथ्वी तंत्र को जोड़ता है।"
+      },
+      "pts": [
+        {
+          "en": "SI Units (metre, kilogram, second, kelvin, ampere) let scientists worldwide compare measurements.",
+          "hi": "SI मात्रक (मीटर, किलोग्राम, सेकंड, केल्विन, एम्पीयर) पूरी दुनिया में एक समान मापन देते हैं।"
+        },
+        {
+          "en": "Models (like Bohr's atom or cell diagrams) help visualise things too tiny to see.",
+          "hi": "मॉडल (परमाणु या कोशिका आरेख) सूक्ष्म चीज़ों को समझने में मदद करते हैं।"
+        },
+        {
+          "en": "Always check units, significant patterns, and experimental evidence.",
+          "hi": "हमेशा मात्रक और प्रयोगात्मक प्रमाण की जाँच करें।"
+        }
+      ],
+      "india": {
+        "en": "India's CSIR labs and ISRO engineers rely on precise SI units and mathematical models to land spacecraft on the Moon!",
+        "hi": "भारत की CSIR प्रयोगशालाएँ और ISRO इंजीनियर सटीक SI मात्रकों से चंद्रमा पर अंतरिक्ष यान उतारते हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "What is the SI unit of Mass?",
+            "hi": "द्रव्यमान (Mass) का SI मात्रक क्या है?"
+          },
+          "opts": [
+            {
+              "en": "Kilogram (kg)",
+              "hi": "किलोग्राम (kg)"
+            },
+            {
+              "en": "Metre (m)",
+              "hi": "मीटर (m)"
+            },
+            {
+              "en": "Litre (L)",
+              "hi": "लीटर (L)"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Kilogram (kg) is the standard SI unit of mass.",
+            "hi": "द्रव्यमान का मानक SI मात्रक किलोग्राम (kg) है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Why do scientists use diagrams and models for atoms and cells?",
+            "hi": "वैज्ञानिक परमाणुओं और कोशिकाओं के लिए मॉडल और आरेख क्यों बनाते हैं?"
+          },
+          "opts": [
+            {
+              "en": "To understand structures too small to see with naked eyes",
+              "hi": "उन सूक्ष्म संरचनाओं को समझने के लिए जो नंगी आँखों से नहीं दिखतीं"
+            },
+            {
+              "en": "Only for art class",
+              "hi": "केवल कला के लिए"
+            },
+            {
+              "en": "Because atoms don't exist",
+              "hi": "क्योंकि परमाणु नहीं होते"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Models make invisible microscopic systems clear and testable.",
+            "hi": "मॉडल सूक्ष्म संरचनाओं को स्पष्ट और समझने योग्य बनाते हैं।"
+          }
+        }
+      ]
+    },
+    "c9_ch2": {
+      "big": {
+        "en": "Every living organism is built of tiny Cells — with a Plasma Membrane, Nucleus (control centre), Mitochondria (powerhouse), and in plants, a Cell Wall & Chloroplasts!",
+        "hi": "हर जीवित प्राणी सूक्ष्म कोशिकाओं (Cells) से बना है — जिसमें झिल्ली, केंद्रक (नियंत्रण केंद्र), माइटोकॉन्ड्रिया (ऊर्जाघर) और पौधों में कोशिका भित्ति व क्लोरोप्लास्ट होते हैं!"
+      },
+      "pts": [
+        {
+          "en": "Cell Theory: All living things are made of cells; new cells arise from pre-existing cells.",
+          "hi": "कोशिका सिद्धांत: सभी जीव कोशिकाओं से बने हैं और नई कोशिकाएँ पुरानी से बनती हैं।"
+        },
+        {
+          "en": "Mitochondria produce ATP energy ('Powerhouse of the cell').",
+          "hi": "माइटोकॉन्ड्रिया ATP ऊर्जा बनाते हैं ('कोशिका का बिजलीघर')।"
+        },
+        {
+          "en": "Plant cells have a rigid Cell Wall, Chloroplasts & large Vacuole; Animal cells do not.",
+          "hi": "पादप कोशिका में कोशिका भित्ति, क्लोरोप्लास्ट और बड़ी रसधानी होती है।"
+        },
+        {
+          "en": "Osmosis moves water across membranes from higher to lower water concentration.",
+          "hi": "परासरण (Osmosis) द्वारा पानी झिल्ली के पार जाता है।"
+        }
+      ],
+      "india": {
+        "en": "Soak dry kishmish (raisins) in a bowl of plain water overnight — they swell up plump by morning because of Osmosis!",
+        "hi": "सूखी किशमिश को रात भर पानी में भिगोएँ — परासरण (Osmosis) के कारण सुबह तक वे फूल जाती हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which organelle is called the 'Powerhouse of the Cell'?",
+            "hi": "किस कोशिकांग को 'कोशिका का बिजलीघर' कहा जाता है?"
+          },
+          "opts": [
+            {
+              "en": "Mitochondria",
+              "hi": "माइटोकॉन्ड्रिया"
+            },
+            {
+              "en": "Cell wall",
+              "hi": "कोशिका भित्ति"
+            },
+            {
+              "en": "Vacuole",
+              "hi": "रसधानी"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Mitochondria release energy in the form of ATP for cellular work.",
+            "hi": "माइटोकॉन्ड्रिया कोशिका के लिए ATP के रूप में ऊर्जा बनाते हैं।"
+          }
+        },
+        {
+          "q": {
+            "en": "Which structure is found in Plant cells but NOT in Animal cells?",
+            "hi": "कौन-सी संरचना पादप कोशिका में होती है, जंतु कोशिका में नहीं?"
+          },
+          "opts": [
+            {
+              "en": "Cell Wall & Chloroplasts",
+              "hi": "कोशिका भित्ति और क्लोरोप्लास्ट"
+            },
+            {
+              "en": "Nucleus",
+              "hi": "केंद्रक"
+            },
+            {
+              "en": "Cytoplasm",
+              "hi": "कोशिकाद्रव्य"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Plant cells need a rigid cell wall for support and chloroplasts for photosynthesis.",
+            "hi": "पौधों को सहारे के लिए कोशिका भित्ति और भोजन के लिए क्लोरोप्लास्ट चाहिए।"
+          }
+        }
+      ]
+    },
+    "c9_ch3": {
+      "big": {
+        "en": "A Tissue is a team of similar cells working together — Xylem & Phloem transport water/food in plants, while Muscular, Nervous, Epithelial & Connective tissues run animal bodies.",
+        "hi": "ऊतक (Tissue) एक जैसे कार्यों वाली कोशिकाओं का समूह है — पौधों में जाइलम व फ़्लोएम परिवहन करते हैं और जंतुओं में पेशीय, तंत्रिका व संयोजी ऊतक काम करते हैं।"
+      },
+      "pts": [
+        {
+          "en": "Plant tissues: Meristematic (growing tips) & Permanent (Parenchyma, Collenchyma, Sclerenchyma).",
+          "hi": "पादप ऊतक: विभज्योतक (बढ़ते सिरे) और स्थायी ऊतक।"
+        },
+        {
+          "en": "Xylem carries water UP from roots; Phloem transports food both ways.",
+          "hi": "जाइलम जड़ों से पानी ऊपर ले जाता है; फ़्लोएम भोजन पहुँचाता है।"
+        },
+        {
+          "en": "Animal tissues: Epithelial (lining), Connective (blood, bone), Muscular (movement), Nervous (signals).",
+          "hi": "जंतु ऊतक: उपकला, संयोजी (रक्त, हड्डी), पेशीय और तंत्रिका ऊतक।"
+        }
+      ],
+      "india": {
+        "en": "The tough brown husk of a coconut is made of dead Sclerenchyma tissue — nature's natural armour protecting the coconut!",
+        "hi": "नारियल का सख़्त छिलका दृढ़ोतक (Sclerenchyma) ऊतक से बना होता है — जो नारियल की प्राकृतिक सुरक्षा कवच है!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which plant tissue transports water and minerals upward from roots to leaves?",
+            "hi": "कौन-सा पादप ऊतक जड़ों से पत्तियों तक पानी और खनिज ऊपर ले जाता है?"
+          },
+          "opts": [
+            {
+              "en": "Xylem",
+              "hi": "जाइलम (Xylem)"
+            },
+            {
+              "en": "Phloem",
+              "hi": "फ़्लोएम"
+            },
+            {
+              "en": "Epidermis",
+              "hi": "एपिडर्मिस"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Xylem vessels act like microscopic upward water pipes.",
+            "hi": "जाइलम जड़ों से पत्तियों तक पानी ऊपर पहुँचाता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Blood is an example of which type of animal tissue?",
+            "hi": "रक्त (Blood) किस प्रकार के जंतु ऊतक का उदाहरण है?"
+          },
+          "opts": [
+            {
+              "en": "Connective tissue",
+              "hi": "संयोजी ऊतक (Connective)"
+            },
+            {
+              "en": "Nervous tissue",
+              "hi": "तंत्रिका ऊतक"
+            },
+            {
+              "en": "Muscular tissue",
+              "hi": "पेशीय ऊतक"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Blood is a fluid connective tissue linking all organs.",
+            "hi": "रक्त एक तरल संयोजी ऊतक है जो सभी अंगों को जोड़ता है।"
+          }
+        }
+      ]
+    },
+    "c9_ch5": {
+      "big": {
+        "en": "Pure substances (elements & compounds) have fixed composition, while Mixtures (solutions, colloids, suspensions) can be separated by physical methods like distillation & chromatography.",
+        "hi": "शुद्ध पदार्थों (तत्व व यौगिक) की संरचना निश्चित होती है, जबकि मिश्रणों (विलयन, कोलाइड, निलंबन) को आसवन व क्रोमैटोग्राफ़ी से अलग किया जा सकता है।"
+      },
+      "pts": [
+        {
+          "en": "True Solution (salt water): tiny particles, does NOT scatter light.",
+          "hi": "वास्तविक विलयन (नमक पानी): कण बहुत छोटे, प्रकाश नहीं फैलाते।"
+        },
+        {
+          "en": "Colloid (milk, fog): medium particles, scatters a light beam (Tyndall Effect!).",
+          "hi": "कोलाइड (दूध, कोहरा): प्रकाश की किरण फैलाते हैं (टिंडल प्रभाव!)।"
+        },
+        {
+          "en": "Chromatography separates colours in black ink; Distillation separates liquids with different boiling points.",
+          "hi": "क्रोमैटोग्राफ़ी स्याही के रंग अलग करती है; आसवन अलग क्वथनांक वाले द्रव अलग करता है।"
+        }
+      ],
+      "india": {
+        "en": "Sunlight streaming through dusty morning air or forest canopy creates glowing beams — that's the Tyndall Effect in action!",
+        "hi": "सुबह की धूल भरी हवा या घने पेड़ों से छनकर आती धूप की चमकदार किरणें टिंडल प्रभाव का जीवंत उदाहरण हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which effect makes a beam of light visible when passing through milk or fog?",
+            "hi": "दूध या कोहरे से गुज़रने पर प्रकाश की किरण किस प्रभाव के कारण दिखाई देती है?"
+          },
+          "opts": [
+            {
+              "en": "Tyndall Effect",
+              "hi": "टिंडल प्रभाव (Tyndall Effect)"
+            },
+            {
+              "en": "Magnetism",
+              "hi": "चुंबकत्व"
+            },
+            {
+              "en": "Photosynthesis",
+              "hi": "प्रकाश संश्लेषण"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Colloidal particles scatter light, making the beam's path visible.",
+            "hi": "कोलाइड के कण प्रकाश को प्रकीर्णित करते हैं जिसे टिंडल प्रभाव कहते हैं।"
+          }
+        },
+        {
+          "q": {
+            "en": "Which technique separates the different coloured dyes inside black ink?",
+            "hi": "काली स्याही में मिले अलग-अलग रंगों को किस विधि से अलग किया जाता है?"
+          },
+          "opts": [
+            {
+              "en": "Chromatography",
+              "hi": "क्रोमैटोग्राफ़ी"
+            },
+            {
+              "en": "Winnowing",
+              "hi": "निष्पावन"
+            },
+            {
+              "en": "Sieving",
+              "hi": "चालन"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Chromatography separates dissolved dyes moving at different speeds on filter paper.",
+            "hi": "क्रोमैटोग्राफ़ी फ़िल्टर पेपर पर अलग-अलग गति से रंगों को पृथक करती है।"
+          }
+        }
+      ]
+    },
+    "c9_ch10": {
+      "big": {
+        "en": "Sound is produced by vibrating objects and travels as longitudinal waves (compressions & rarefactions) through solids, liquids & gases — never through a vacuum!",
+        "hi": "ध्वनि कंपन करती वस्तुओं से उत्पन्न होती है और अनुदैर्ध्य तरंगों के रूप में ठोस, द्रव और गैस में चलती है — निर्वात (अंतरिक्ष) में नहीं!"
+      },
+      "pts": [
+        {
+          "en": "Speed of sound: Fastest in Solids > Liquids > Gases (~343 m/s in air).",
+          "hi": "ध्वनि की चाल: ठोस में सबसे तेज़ > द्रव > गैस (हवा में ~343 m/s)।"
+        },
+        {
+          "en": "Pitch depends on Frequency (Hz); Loudness depends on Amplitude.",
+          "hi": "तारत्व (Pitch) आवृत्ति पर और प्रबलता (Loudness) आयाम पर निर्भर करती है।"
+        },
+        {
+          "en": "Humans hear 20 Hz to 20,000 Hz; Ultrasound (>20 kHz) is used in SONAR & medical scans.",
+          "hi": "मानव 20 Hz से 20,000 Hz सुन सकते हैं; पराध्वनि (Ultrasound) SONAR व जाँच में काम आती है।"
+        },
+        {
+          "en": "Echo needs a reflecting wall at least ~17.2 m away!",
+          "hi": "प्रतिध्वनि (Echo) के लिए परावर्तक दीवार कम से कम ~17.2 m दूर होनी चाहिए!"
+        }
+      ],
+      "india": {
+        "en": "Tabla vibrations, whispering galleries like Gol Gumbaz in Bijapur, and bats navigating at night all showcase sound wave physics!",
+        "hi": "तबले का कंपन, बीजापुर का गोल गुंबज़ और चमगादड़ों की पराध्वनि — सब ध्वनि तरंगों के अद्भुत उदाहरण हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Can astronauts hear each other talk directly in the vacuum of space without radios?",
+            "hi": "क्या अंतरिक्ष के निर्वात में अंतरिक्ष यात्री बिना रेडियो के एक-दूसरे की आवाज़ सुन सकते हैं?"
+          },
+          "opts": [
+            {
+              "en": "No — sound needs a material medium to travel",
+              "hi": "नहीं — ध्वनि को चलने के लिए माध्यम चाहिए"
+            },
+            {
+              "en": "Yes, very loudly",
+              "hi": "हाँ, बहुत तेज़"
+            },
+            {
+              "en": "Only at night",
+              "hi": "केवल रात में"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Sound is a mechanical wave and cannot travel through empty vacuum.",
+            "hi": "ध्वनि एक यांत्रिक तरंग है जो निर्वात में नहीं चल सकती।"
+          }
+        },
+        {
+          "q": {
+            "en": "Which property of a sound wave determines its Pitch (shrill vs deep)?",
+            "hi": "ध्वनि तरंग का कौन-सा गुण उसका तारत्व (तीखी बनाम भारी आवाज़) तय करता है?"
+          },
+          "opts": [
+            {
+              "en": "Frequency (Hz)",
+              "hi": "आवृत्ति (Frequency)"
+            },
+            {
+              "en": "Colour",
+              "hi": "रंग"
+            },
+            {
+              "en": "Mass",
+              "hi": "द्रव्यमान"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Higher frequency produces a higher-pitched (shriller) sound.",
+            "hi": "अधिक आवृत्ति से ऊँचे तारत्व (तीखी) की ध्वनि बनती है।"
+          }
+        }
+      ]
+    },
+    "c9_ch11": {
+      "big": {
+        "en": "Reproduction ensures continuity of species — through Asexual reproduction (one parent: budding, fission) or Sexual reproduction (two parents combining DNA for variation).",
+        "hi": "जनन प्रजातियों की निरंतरता सुनिश्चित करता है — अलैंगिक जनन (एक जनक: मुकुलन, विखंडन) या लैंगिक जनन (दो जनकों के DNA मिलन से विविधता) द्वारा।"
+      },
+      "pts": [
+        {
+          "en": "DNA copying passes traits from parents to offspring with tiny helpful variations.",
+          "hi": "DNA प्रतिकृति माता-पिता के गुण संतान में पहुँचाती है।"
+        },
+        {
+          "en": "Asexual methods: Binary fission (Amoeba), Budding (Hydra/Yeast), Vegetative propagation (rose/potato).",
+          "hi": "अलैंगिक विधियाँ: द्विखंडन (अमीबा), मुकुलन (हाइड्रा/यीस्ट), कायिक प्रवर्धन (गुलाब/आलू)।"
+        },
+        {
+          "en": "Sexual reproduction creates genetic diversity that helps species survive changing climates.",
+          "hi": "लैंगिक जनन आनुवंशिक विविधता लाता है जो बदलते पर्यावरण में जीवित रहने में मदद करती है।"
+        }
+      ],
+      "india": {
+        "en": "Growing a new rose bush from a stem cutting or watching potato 'eyes' sprout in the kitchen is Vegetative Propagation in action!",
+        "hi": "गुलाब की कलम लगाना या रसोई में आलू की 'आँख' से नया पौधा उगना कायिक प्रवर्धन (Vegetative Propagation) है!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "How does Amoeba reproduce asexually?",
+            "hi": "अमीबा अलैंगिक रूप से कैसे जनन करता है?"
+          },
+          "opts": [
+            {
+              "en": "Binary Fission (splits into two)",
+              "hi": "द्विखंडन (दो भागों में बँटकर)"
+            },
+            {
+              "en": "Seeds",
+              "hi": "बीजों से"
+            },
+            {
+              "en": "Eggs",
+              "hi": "अंडों से"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "One Amoeba divides its nucleus and body into two identical daughter cells.",
+            "hi": "एक अमीबा दो समान संतति कोशिकाओं में विभाजित हो जाता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Why is genetic variation from sexual reproduction helpful for a species?",
+            "hi": "लैंगिक जनन से आने वाली विविधता किसी प्रजाति के लिए क्यों उपयोगी है?"
+          },
+          "opts": [
+            {
+              "en": "Helps populations adapt and survive environmental changes",
+              "hi": "बदलते पर्यावरण में अनुकूलन और जीवित रहने में मदद करती है"
+            },
+            {
+              "en": "Stops growth",
+              "hi": "वृद्धि रोकती है"
+            },
+            {
+              "en": "Removes DNA",
+              "hi": "DNA हटाती है"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Variations give some individuals better survival traits when conditions shift.",
+            "hi": "विविधताएँ बदलती परिस्थितियों में जीवित रहने की क्षमता बढ़ाती हैं।"
+          }
+        }
+      ]
+    },
+    "c10_ch1": {
+      "big": {
+        "en": "Chemical reactions rearrange atoms to form new substances — always obeying Conservation of Mass so every balanced equation has equal atoms on both sides!",
+        "hi": "रासायनिक अभिक्रियाओं में परमाणु नए पदार्थ बनाते हैं — और द्रव्यमान संरक्षण के नियम से संतुलित समीकरण के दोनों ओर परमाणु बराबर होते हैं!"
+      },
+      "pts": [
+        {
+          "en": "5 Core Types: Combination (A+B→AB), Decomposition (AB→A+B), Displacement, Double Displacement, and Redox (Oxidation + Reduction).",
+          "hi": "5 मुख्य प्रकार: संयोजन, वियोजन, विस्थापन, द्विविस्थापन और रेडॉक्स अभिक्रिया।"
+        },
+        {
+          "en": "Exothermic reactions release heat (burning, respiration); Endothermic absorb heat.",
+          "hi": "ऊष्माक्षेपी अभिक्रियाएँ ऊष्मा छोड़ती हैं (श्वसन); ऊष्माशोषी ऊष्मा सोखती हैं।"
+        },
+        {
+          "en": "Always balance atoms by changing coefficients in front — NEVER change chemical subscripts!",
+          "hi": "समीकरण संतुलित करते समय केवल आगे गुणांक बदलें — सूत्र के अंक कभी न बदलें!"
+        }
+      ],
+      "india": {
+        "en": "Whitewashing walls with slaked lime Ca(OH)₂ reacts with CO₂ in air over 2–3 days to form a shiny white layer of Calcium Carbonate (CaCO₃)!",
+        "hi": "दीवारों पर सफ़ेदी (बुझा चूना) हवा की CO₂ से अभिक्रिया करके 2-3 दिन में चमकदार कैल्शियम कार्बोनेट बनाती है!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "In 2H₂ + O₂ → 2H₂O, what type of chemical reaction is this?",
+            "hi": "2H₂ + O₂ → 2H₂O किस प्रकार की रासायनिक अभिक्रिया है?"
+          },
+          "opts": [
+            {
+              "en": "Combination reaction",
+              "hi": "संयोजन अभिक्रिया"
+            },
+            {
+              "en": "Decomposition reaction",
+              "hi": "वियोजन अभिक्रिया"
+            },
+            {
+              "en": "Displacement reaction",
+              "hi": "विस्थापन अभिक्रिया"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Two reactants (H₂ and O₂) combine to form a single product (H₂O).",
+            "hi": "दो अभिकारक मिलकर एकल उत्पाद बनाते हैं — यह संयोजन अभिक्रिया है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Why must every chemical equation be balanced?",
+            "hi": "हर रासायनिक समीकरण को संतुलित करना क्यों ज़रूरी है?"
+          },
+          "opts": [
+            {
+              "en": "Law of Conservation of Mass — atoms are neither created nor destroyed",
+              "hi": "द्रव्यमान संरक्षण का नियम — परमाणु न तो बनते हैं न नष्ट होते हैं"
+            },
+            {
+              "en": "To make it look longer",
+              "hi": "लंबा दिखाने के लिए"
+            },
+            {
+              "en": "Only for exams",
+              "hi": "केवल परीक्षा के लिए"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Total mass and atom count of reactants must equal products.",
+            "hi": "अभिकारकों और उत्पादों के परमाणुओं की संख्या बराबर होनी चाहिए।"
+          }
+        }
+      ]
+    },
+    "c10_ch3": {
+      "big": {
+        "en": "The Reactivity Series (K > Na > Ca > Mg > Al > Zn > Fe > Cu > Ag > Au) predicts which metals react vigorously with water/acids, how ores are extracted, and how ionic bonds form!",
+        "hi": "सक्रियता श्रेणी (K > Na > Ca > Mg > Al > Zn > Fe > Cu > Ag > Au) बताती है कि कौन-सी धातु तेज़ी से अभिक्रिया करती है और अयस्कों से धातु कैसे निकाली जाती है!"
+      },
+      "pts": [
+        {
+          "en": "Sodium & Potassium are so reactive they are stored under kerosene oil.",
+          "hi": "सोडियम और पोटैशियम इतने अभिक्रियाशील हैं कि उन्हें केरोसिन में रखा जाता है।"
+        },
+        {
+          "en": "Metals lose electrons → positive cations (Na⁺); Non-metals gain electrons → negative anions (Cl⁻) forming strong Ionic Compounds (NaCl).",
+          "hi": "धातु इलेक्ट्रॉन त्यागकर धनायन और अधातु ग्रहण कर ऋणायन (आयनिक यौगिक NaCl) बनाते हैं।"
+        },
+        {
+          "en": "Alloys (Steel, Brass, Bronze) mix metals to prevent rusting and boost strength.",
+          "hi": "मिश्रधातुएँ (स्टील, पीतल, काँसा) जंग रोकती हैं और मज़बूती बढ़ाती हैं।"
+        }
+      ],
+      "india": {
+        "en": "Brass (Copper + Zinc) temple bells and Stainless Steel (Iron + Chromium + Nickel) Indian kitchen utensils are everyday triumphs of alloying!",
+        "hi": "पीतल की मंदिर की घंटियाँ और स्टेनलेस स्टील के रसोई बर्तन मिश्रधातु विज्ञान के रोज़मर्रा के उदाहरण हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Why are Sodium and Potassium stored immersed in kerosene oil?",
+            "hi": "सोडियम और पोटैशियम को केरोसिन तेल में डुबोकर क्यों रखा जाता है?"
+          },
+          "opts": [
+            {
+              "en": "They react violently with air and moisture and can catch fire",
+              "hi": "वे हवा और नमी से तेज़ अभिक्रिया कर आग पकड़ सकते हैं"
+            },
+            {
+              "en": "To make them heavier",
+              "hi": "भारी बनाने के लिए"
+            },
+            {
+              "en": "To change their colour",
+              "hi": "रंग बदलने के लिए"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Kerosene blocks oxygen and water vapour from touching these highly reactive metals.",
+            "hi": "केरोसिन हवा और पानी को इन अति-सक्रिय धातुओं से दूर रखता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Which metal sits at the bottom of the Reactivity Series and is found free in nature?",
+            "hi": "कौन-सी धातु सक्रियता श्रेणी में सबसे नीचे है और प्रकृति में मुक्त अवस्था में मिलती है?"
+          },
+          "opts": [
+            {
+              "en": "Gold (Au)",
+              "hi": "सोना (Au)"
+            },
+            {
+              "en": "Potassium (K)",
+              "hi": "पोटैशियम (K)"
+            },
+            {
+              "en": "Sodium (Na)",
+              "hi": "सोडियम (Na)"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Gold is least reactive and does not corrode easily.",
+            "hi": "सोना सबसे कम अभिक्रियाशील है और आसानी से संक्षारित नहीं होता।"
+          }
+        }
+      ]
+    },
+    "c10_ch6": {
+      "big": {
+        "en": "Our Nervous System (Brain, Spinal Cord, Neurons) sends lightning-fast electrical impulses, while Hormones (Adrenaline, Insulin, Auxin in plants) coordinate slower chemical control!",
+        "hi": "हमारा तंत्रिका तंत्र (मस्तिष्क, मेरुरज्जु, न्यूरॉन) तेज़ विद्युत आवेग भेजता है, जबकि हार्मोन (एड्रीनैलिन, इंसुलिन, पौधों में ऑक्सिन) रासायनिक नियंत्रण करते हैं!"
+      },
+      "pts": [
+        {
+          "en": "Reflex Arc: Receptor → Sensory Neuron → Spinal Cord → Motor Neuron → Muscle pulls hand away from hot pan BEFORE the brain even thinks!",
+          "hi": "प्रतिवर्ती चाप: गर्म तवे से हाथ मेरुरज्जु के संकेत से तुरंत हट जाता है!"
+        },
+        {
+          "en": "Brain parts: Cerebrum (thinking/memory), Cerebellum (balance/posture), Medulla (breathing/heartbeat).",
+          "hi": "मस्तिष्क के भाग: प्रमस्तिष्क (सोचना), अनुमस्तिष्क (संतुलन), मेडुला (हृदय गति/श्वसन)।"
+        },
+        {
+          "en": "Plants bend toward sunlight (Phototropism) via Auxin hormone; Insulin controls blood sugar.",
+          "hi": "ऑक्सिन हार्मोन पौधे को धूप की ओर मोड़ता है; इंसुलिन रक्त शर्करा नियंत्रित करता है।"
+        }
+      ],
+      "india": {
+        "en": "Touch a Chhui-Mui (Mimosa pudica / touch-me-not) plant leaf — its leaflets fold instantly through rapid water-pressure changes without any nerves!",
+        "hi": "छुई-मुई (लाजवंती) की पत्ती छूते ही जल-दाब में बदलाव से तुरंत सिकुड़ जाती है — बिना किसी तंत्रिका के!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "Which part of the brain maintains body posture and balance while riding a bicycle?",
+            "hi": "साइकिल चलाते समय शरीर का संतुलन मस्तिष्क का कौन-सा भाग बनाए रखता है?"
+          },
+          "opts": [
+            {
+              "en": "Cerebellum",
+              "hi": "अनुमस्तिष्क (Cerebellum)"
+            },
+            {
+              "en": "Spinal cord only",
+              "hi": "केवल मेरुरज्जु"
+            },
+            {
+              "en": "Stomach",
+              "hi": "आमाशय"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "The cerebellum coordinates precise voluntary movement and balance.",
+            "hi": "अनुमस्तिष्क शरीर के संतुलन और सटीक गति का नियंत्रण करता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Which hormone regulates blood sugar levels in the human body?",
+            "hi": "मानव शरीर में रक्त शर्करा (Blood Sugar) का स्तर कौन-सा हार्मोन नियंत्रित करता है?"
+          },
+          "opts": [
+            {
+              "en": "Insulin (from Pancreas)",
+              "hi": "इंसुलिन (अग्न्याशय से)"
+            },
+            {
+              "en": "Auxin",
+              "hi": "ऑक्सिन"
+            },
+            {
+              "en": "Chlorophyll",
+              "hi": "क्लोरोफिल"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Insulin secreted by the pancreas keeps blood glucose in a healthy range.",
+            "hi": "अग्न्याशय से स्रावित इंसुलिन रक्त में शर्करा का स्तर नियंत्रित रखता है।"
+          }
+        }
+      ]
+    },
+    "c10_ch7": {
+      "big": {
+        "en": "Organisms reproduce via Fission, Fragmentation, Regeneration, Budding, Spore Formation, or Sexual Reproduction (Pollination & Fertilisation in flowers and humans).",
+        "hi": "जीव विखंडन, खंडन, पुनरुद्भवन, मुकुलन, बीजाणु या लैंगिक जनन (फूलों में परागण व निषेचन) द्वारा अपनी संतति उत्पन्न करते हैं।"
+      },
+      "pts": [
+        {
+          "en": "Planaria can regrow a whole body from cut pieces (Regeneration); Bread mould spreads via Spores.",
+          "hi": "प्लेनेरिया कटे टुकड़ों से पूरा शरीर बना सकता है (पुनरुद्भवन); ब्रेड फफूँद बीजाणुओं से फैलती है।"
+        },
+        {
+          "en": "In flowers: Pollination moves pollen from Anther → Stigma; Fertilisation forms a Zygote → Seed, and Ovary becomes Fruit!",
+          "hi": "फूलों में: परागकोष से वर्तिकाग्र तक परागण; निषेचन से बीज और अंडाशय से फल बनता है!"
+        },
+        {
+          "en": "Reproductive health & awareness keep families and youth healthy.",
+          "hi": "प्रजनन स्वास्थ्य और जागरूकता सुरक्षित जीवन के लिए आवश्यक हैं।"
+        }
+      ],
+      "india": {
+        "en": "Watch honeybees visiting yellow mustard (sarson) fields in winter — they carry pollen between flowers, making pollination and crop seeds possible!",
+        "hi": "सर्दियों में सरसों के पीले खेतों में मधुमक्खियाँ फूलों के बीच परागण कर फसल के बीज बनाने में मदद करती हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "After fertilisation in a flowering plant, what does the Ovary develop into?",
+            "hi": "पुष्पीय पौधे में निषेचन के बाद अंडाशय (Ovary) किसमें विकसित होता है?"
+          },
+          "opts": [
+            {
+              "en": "Fruit",
+              "hi": "फल (Fruit)"
+            },
+            {
+              "en": "Root",
+              "hi": "जड़"
+            },
+            {
+              "en": "Stem",
+              "hi": "तना"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "The ovules become seeds and the surrounding ovary ripens into the fruit.",
+            "hi": "बीजांड से बीज और अंडाशय से फल बनता है।"
+          }
+        },
+        {
+          "q": {
+            "en": "Which organism reproduces by Budding?",
+            "hi": "इनमें से कौन-सा जीव मुकुलन (Budding) द्वारा जनन करता है?"
+          },
+          "opts": [
+            {
+              "en": "Hydra & Yeast",
+              "hi": "हाइड्रा और यीस्ट"
+            },
+            {
+              "en": "Human",
+              "hi": "मानव"
+            },
+            {
+              "en": "Mango tree",
+              "hi": "आम का पेड़"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "A small bud grows on the parent Hydra/Yeast body and detaches as a new individual.",
+            "hi": "हाइड्रा और यीस्ट के शरीर पर कलिका (bud) उगकर नया जीव बनती है।"
+          }
+        }
+      ]
+    },
+    "c10_ch8": {
+      "big": {
+        "en": "Gregor Mendel's pea plant experiments revealed how traits pass from parents to children via Genes — with Dominant (T) & Recessive (t) alleles producing classic 3:1 and 9:3:3:1 ratios!",
+        "hi": "ग्रेगर मेंडल के मटर के प्रयोगों ने दिखाया कि लक्षण जीन द्वारा माता-पिता से संतान में जाते हैं — प्रभावी (T) और अप्रभावी (t) युग्मविकल्पी से 3:1 का अनुपात बनता है!"
+      },
+      "pts": [
+        {
+          "en": "Each trait is controlled by a pair of genes (one from mother, one from father).",
+          "hi": "प्रत्येक लक्षण दो जीनों के जोड़े से नियंत्रित होता है (एक माता से, एक पिता से)।"
+        },
+        {
+          "en": "Monohybrid cross (Tt × Tt) → Phenotype ratio 3 Tall : 1 Short (Genotype 1 TT : 2 Tt : 1 tt).",
+          "hi": "एकसंकर क्रॉस (Tt × Tt) → बाह्य रूप अनुपात 3 लंबा : 1 बौना (1 TT : 2 Tt : 1 tt)।"
+        },
+        {
+          "en": "Human sex determination: Mother gives X; Father gives X or Y → XX (girl) or XY (boy) with equal 50–50 chance!",
+          "hi": "लिंग निर्धारण: माता X देती हैं; पिता X या Y देते हैं → XX (बेटी) या XY (बेटा), 50-50 संभावना!"
+        }
+      ],
+      "india": {
+        "en": "Notice inherited traits in your own family — free vs attached earlobes or tongue-rolling ability follow Mendelian inheritance!",
+        "hi": "अपने परिवार में वंशागत लक्षण देखें — जुड़े या स्वतंत्र कान के लोब मेंडल के नियमों का पालन करते हैं!"
+      },
+      "quiz": [
+        {
+          "q": {
+            "en": "In Mendel's F2 generation of a Tt × Tt cross, what is the Tall : Short ratio?",
+            "hi": "मेंडल के Tt × Tt क्रॉस की F2 पीढ़ी में लंबे : बौने पौधों का अनुपात क्या होता है?"
+          },
+          "opts": [
+            {
+              "en": "3 : 1",
+              "hi": "3 : 1"
+            },
+            {
+              "en": "1 : 1",
+              "hi": "1 : 1"
+            },
+            {
+              "en": "4 : 0",
+              "hi": "4 : 0"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "TT, Tt, and Tt are all Tall (3), while only tt is Short (1) → 3 : 1!",
+            "hi": "TT, Tt, Tt तीनों लंबे (3) और केवल tt बौना (1) होता है → 3 : 1!"
+          }
+        },
+        {
+          "q": {
+            "en": "Which chromosome pair determines a baby girl vs a baby boy?",
+            "hi": "कौन-सा गुणसूत्र जोड़ा बेटी और बेटे का निर्धारण करता है?"
+          },
+          "opts": [
+            {
+              "en": "XX = Girl, XY = Boy",
+              "hi": "XX = बेटी, XY = बेटा"
+            },
+            {
+              "en": "YY = Girl, XX = Boy",
+              "hi": "YY = बेटी, XX = बेटा"
+            },
+            {
+              "en": "Both are XY",
+              "hi": "दोनों XY"
+            }
+          ],
+          "a": 0,
+          "why": {
+            "en": "Mothers always contribute X; fathers contribute X (girl) or Y (boy).",
+            "hi": "माता हमेशा X देती हैं और पिता X (बेटी) या Y (बेटा) देते हैं।"
+          }
+        }
+      ]
+    }
+  }
 }

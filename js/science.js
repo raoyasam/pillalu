@@ -868,18 +868,20 @@
     var chapters = meta.chapters || [];
     var pathItems = chapters.map(function (ch) {
       var labTp = ch.lab ? byId(ch.lab) : null;
+      var gid = 'c' + clsNum + '_ch' + ch.n;
       return {
-        id: 'c' + clsNum + '_ch' + ch.n,
+        id: gid,
         n: ch.n,
         e: ch.e,
         t: ch.t,
-        best: labTp ? bestOf(labTp.id) : 0,
+        best: labTp ? bestOf(labTp.id) : bestOf(gid),
         labTp: labTp,
-        pdf: ch.pdf || null
+        pdf: ch.pdf || null,
+        url: labTp ? topicUrl(labTp, clsNum) : ('/science/class' + clsNum + '/ch' + ch.n)
       };
     });
     var doneCount = pathItems.filter(function (x) { return x.best >= 2; }).length;
-    var nextItem = pathItems.filter(function (x) { return x.best < 2 && x.labTp; })[0] || pathItems.filter(function (x) { return x.labTp; })[0] || pathItems[0];
+    var nextItem = pathItems.filter(function (x) { return x.best < 2; })[0] || pathItems[0];
     var pct = pathItems.length ? Math.round((doneCount / pathItems.length) * 100) : 0;
 
     // Clean top breadcrumb for easy navigation
@@ -904,14 +906,14 @@
         meta.ncertUrl ? h('a', { class: 'btn sm mswitch', href: meta.ncertUrl, target: '_blank', rel: 'noopener' }, '📖 ' + T('NCERT Book ↗', 'NCERT किताब ↗')) : null,
         h('a', { class: 'btn sm mswitch', href: '/maths/class' + clsNum }, '📐 ' + T('Class ' + clsNum + ' Maths', 'कक्षा ' + clsNum + ' गणित')))));
 
-    // 2. Big Primary CTA Card (matches Maths .mcta)
-    if (nextItem && nextItem.labTp) {
+    // 2. Big Primary CTA Card (matches Maths .mcta — ALWAYS starts at first unmastered chapter, Ch 1 for new learners!)
+    if (nextItem) {
       el.appendChild(h('div', { class: 'card mcta' },
         h('span', { class: 'mcta-e', 'aria-hidden': 'true' }, nextItem.e),
         h('div', { class: 'grow' },
           h('b', null, T('Up next · Chapter ' + nextItem.n, 'अगला · अध्याय ' + nextItem.n)),
           h('div', { class: 'muted small' }, L(nextItem.t))),
-        h('a', { class: 'btn pri', href: topicUrl(nextItem.labTp, clsNum) }, (nextItem.best ? T('Continue', 'जारी रखें') : T('Start', 'शुरू')) + ' →')));
+        h('a', { class: 'btn pri', href: nextItem.url }, (nextItem.best ? T('Continue', 'जारी रखें') : T('Start', 'शुरू')) + ' →')));
     }
 
     // 3. Today's Science Progress Ring Card (matches Maths .today + .tring)
@@ -953,20 +955,16 @@
         fRow));
     }
 
-    // 5. Iconic Winding 3D Stepping-Stone Path (exact same MB.shell.path as Pillalu Maths!)
+    // 5. Iconic Winding 3D Stepping-Stone Path (every chapter opens its Pillalu explanation/lab page!)
     el.appendChild(h('h2', { class: 'mgroup' }, '🗺️ ' + T('Official NCERT Chapter Path — Tap a Stepping Stone', 'आधिकारिक NCERT अध्याय पथ — किसी भी पत्थर पर टैप करें')));
     if (MB.shell && MB.shell.path) {
       MB.shell.path(el, pathItems, nextItem ? nextItem.id : null, function (it) {
-        if (it.labTp) {
-          var st = A.st();
-          st.lastUsed = { subj: 'science', cls: clsNum, url: topicUrl(it.labTp, clsNum), title: L(it.labTp.title) };
-          if (!st.cls) st.cls = clsNum;
-          st.demo = false;
-          A.save();
-          A.go(topicUrl(it.labTp, clsNum));
-        } else if (it.pdf) {
-          window.open('https://ncert.nic.in/textbook/pdf/' + it.pdf + '.pdf', '_blank', 'noopener');
-        }
+        var st = A.st();
+        st.lastUsed = { subj: 'science', cls: clsNum, url: it.url, title: T('Ch ' + it.n + ': ', 'अध्याय ' + it.n + ': ') + L(it.t) };
+        if (!st.cls) st.cls = clsNum;
+        st.demo = false;
+        A.save();
+        A.go(it.url);
       }, 0, null);
     }
 
@@ -1121,6 +1119,109 @@
     el.appendChild(list);
   }
 
+  /* ===================== 3b. DEDICATED CHAPTER EXPLANATION & PREP PAGE (/science/class<N>/ch<K>) ===================== */
+  function renderChapterGuide(el, clsNum, chNum) {
+    var meta = classesMeta()[String(clsNum)];
+    if (!meta) { renderHub(el); return; }
+    var chs = meta.chapters || [];
+    var ch = chs.filter(function (x) { return x.n === chNum; })[0];
+    if (!ch) { renderClass(el, clsNum); return; }
+    if (ch.lab && byId(ch.lab)) { renderTopic(el, byId(ch.lab), clsNum); return; }
+
+    var gid = 'c' + clsNum + '_ch' + chNum;
+    var g = (sciData().guides && sciData().guides[gid]) || null;
+    var stObj = A.st();
+    if (stObj) {
+      stObj.lastUsed = { subj: 'science', cls: clsNum, url: '/science/class' + clsNum + '/ch' + chNum, title: T('Ch ' + chNum + ': ', 'अध्याय ' + chNum + ': ') + L(ch.t) };
+      stObj.demo = false;
+      A.save();
+    }
+
+    // Top Navigation Bar
+    el.appendChild(h('div', { class: 'cd-nav' },
+      h('a', { class: 'btn sm', href: '/science/class' + clsNum }, '← ' + T('Class ' + clsNum + ' Science', 'कक्षा ' + clsNum + ' विज्ञान')),
+      h('a', { class: 'btn sm', href: '/science/books' }, '📖 ' + T('NCERT Books', 'NCERT किताबें')),
+      h('a', { class: 'btn sm', href: '/' }, '🏠 ' + T('Home', 'होम'))));
+
+    // Hero with Explanation + Official Chapter PDF button
+    el.appendChild(h('div', { class: 'card sci-hero' },
+      h('span', { class: 'badge sci-badge' }, ch.e + ' ' + T('Class ' + clsNum + ' · Chapter ' + chNum, 'कक्षा ' + clsNum + ' · अध्याय ' + chNum) + ' · ' + L(meta.book)),
+      h('h1', null, L(ch.t)),
+      g ? h('p', { class: 'muted' }, L(g.big)) : null,
+      ch.pdf ? h('div', { class: 'row wrap', style: 'gap:8px;margin-top:10px' },
+        h('a', { class: 'btn sm sci-btn', href: 'https://ncert.nic.in/textbook/pdf/' + ch.pdf + '.pdf', target: '_blank', rel: 'noopener' }, '📄 ' + T('Read Official NCERT Ch ' + chNum + ' PDF ↗', 'आधिकारिक NCERT अध्याय ' + chNum + ' PDF पढ़ें ↗'))) : null));
+
+    // Key Concepts & Interactive Revision Checklist
+    if (g && Array.isArray(g.pts) && g.pts.length) {
+      var chkList = h('div', { style: 'display:flex;flex-direction:column;gap:8px;margin-top:10px' });
+      g.pts.forEach(function (pt, idx) {
+        var btn = h('button', {
+          class: 'item', type: 'button', style: 'text-align:left;align-items:flex-start',
+          onclick: function () {
+            var on = btn.classList.toggle('done');
+            btn.querySelector('.mchn').textContent = on ? '✓' : String(idx + 1);
+          }
+        },
+          h('span', { class: 'mchn', style: 'flex:none' }, String(idx + 1)),
+          h('div', { class: 'grow' }, h('div', { class: 't', style: 'font-weight:700' }, L(pt))));
+        chkList.appendChild(btn);
+      });
+      el.appendChild(h('div', { class: 'card', style: 'margin-top:14px' },
+        h('h2', { style: 'margin-top:0' }, '🎯 ' + T('Key Concepts & Exam Prep (Tap as you understand!)', 'मुख्य बातें और परीक्षा तैयारी (समझने पर टैप करें!)')),
+        chkList));
+    }
+
+    // Real-Life Indian Connection
+    if (g && g.india) {
+      el.appendChild(h('div', { class: 'card note', style: 'margin-top:14px' },
+        h('h3', { style: 'margin-top:0' }, '🇮🇳 ' + T('See It Around You in India', 'भारत में अपने आस-पास देखें')),
+        h('p', null, L(g.india))));
+    }
+
+    // Quick 2-Question Concept Check (saves 3 stars on full score so path lights up gold!)
+    if (g && Array.isArray(g.quiz) && g.quiz.length) {
+      var qCard = h('div', { class: 'card', style: 'margin-top:14px' },
+        h('div', { class: 'row', style: 'justify-content:space-between;align-items:center' },
+          h('h2', { style: 'margin:0' }, '⚡ ' + T('Quick Preparation Check', 'त्वरित तैयारी जाँच')),
+          starsEl(bestOf(gid))));
+      var qWrap = h('div', { style: 'margin-top:12px' });
+      var answered = {}, score = 0;
+      g.quiz.forEach(function (q, qi) {
+        var qBox = h('div', { class: 'sci-q' }, h('p', { class: 't' }, h('span', null, (qi + 1) + '. '), L(q.q)));
+        var opts = h('div', { class: 'opts' });
+        var fb = h('p', { class: 'muted small', style: 'margin:6px 0 0' });
+        q.opts.forEach(function (opt, oi) {
+          opts.appendChild(h('button', { class: 'jopt sci-jopt', type: 'button', onclick: function (e) {
+            if (answered[qi]) return;
+            answered[qi] = 1;
+            var ok = oi === q.a;
+            if (ok) score++;
+            e.currentTarget.classList.add(ok ? 'right' : 'wrong');
+            fb.textContent = (ok ? '✓ ' : '✗ ') + L(q.why);
+            fb.style.color = ok ? '#059669' : '#B45309';
+            if (Object.keys(answered).length === g.quiz.length) {
+              var stars = score === g.quiz.length ? 3 : score >= 1 ? 2 : 1;
+              var m = sciMap();
+              if ((m[gid] || 0) < stars) { m[gid] = stars; A.save(); }
+              qWrap.appendChild(h('div', { class: 'cd-step ans', style: 'margin-top:12px' },
+                '⭐ ' + T('Awesome! ' + score + ' / ' + g.quiz.length + ' correct (' + stars + ' stars saved on this device!)', 'शाबाश! ' + score + ' / ' + g.quiz.length + ' सही (' + stars + ' तारे सेव हो गए!)')));
+            }
+          } }, L(opt)));
+        });
+        qBox.appendChild(opts); qBox.appendChild(fb); qWrap.appendChild(qBox);
+      });
+      qCard.appendChild(qWrap);
+      el.appendChild(qCard);
+    }
+
+    // Bottom Navigation -> Next Chapter in order!
+    var nextCh = chs.filter(function (x) { return x.n === chNum + 1; })[0];
+    var nextUrl = nextCh ? (nextCh.lab && byId(nextCh.lab) ? topicUrl(byId(nextCh.lab), clsNum) : ('/science/class' + clsNum + '/ch' + nextCh.n)) : null;
+    el.appendChild(h('div', { class: 'row wrap', style: 'margin-top:14px;gap:8px;justify-content:space-between' },
+      h('a', { class: 'btn sm', href: '/science/class' + clsNum }, '← ' + T('Back to Class ' + clsNum, 'वापस कक्षा ' + clsNum)),
+      nextCh ? h('a', { class: 'btn sm pri', href: nextUrl }, T('Next: Ch ' + nextCh.n + ' · ', 'अगला: अध्याय ' + nextCh.n + ' · ') + L(nextCh.t) + ' →') : null));
+  }
+
   /* ===================== ROUTER ENTRY: VIEWS.science ===================== */
   V.science = function (el, args) {
     args = args || [];
@@ -1130,6 +1231,8 @@
     if (mCls) {
       var clsNum = parseInt(mCls[1], 10);
       if (a1) {
+        var mCh = /^ch(\d+)$/i.exec(a1);
+        if (mCh) { renderChapterGuide(el, clsNum, parseInt(mCh[1], 10)); return; }
         var tp1 = byId(a1);
         if (tp1) { renderTopic(el, tp1, clsNum); return; }
       }

@@ -32,27 +32,20 @@
         h('span', { class: 'badge' }, '🌐 ' + T('English + हिन्दी', 'English + हिन्दी'))));
     el.appendChild(hero);
 
-    // Returning learner quick-resume banner — ONLY shown if the child has actually used a chapter/lab (never on first visit!)
-    var hasActivity = !st.demo && (
-      (st.science && Object.keys(st.science).length > 0) ||
-      (st.mastery && Object.keys(st.mastery).length > 0) ||
-      (st.junior && st.junior.p && Object.keys(st.junior.p).length > 0) ||
-      (st.middle && st.middle.p && Object.keys(st.middle.p).length > 0) ||
-      (st.minutes && Object.keys(st.minutes).length > 0) ||
-      !!st.lastUsed
-    );
-    if (hasActivity && (cls || (st.lastUsed && st.lastUsed.url))) {
-      var lu = st.lastUsed;
-      el.appendChild(h('div', { class: 'card portal-resume' },
+    // Returning learner resume banner — ONLY shown when the learner actually opened a chapter/lab in a previous session (never on first visit!)
+    var lu = !st.demo && st.lastUsed && st.lastUsed.url && st.lastUsed.title ? st.lastUsed : null;
+    if (lu) {
+      var resCard = h('div', { class: 'card portal-resume' },
         h('div', { class: 'grow' },
-          h('b', null, '👋 ' + (st.name ? T('Welcome back, ' + st.name + '!', 'वापस स्वागत है, ' + st.name + '!') : T('Continue Learning', 'पढ़ाई जारी रखें')) + (cls ? (' · ' + T('Class ' + cls, 'कक्षा ' + cls)) : '')),
-          h('p', { class: 'muted small', style: 'margin:2px 0 0' }, lu && lu.title
-            ? T('Pick up right where you left off: ', 'जहाँ छोड़ा था वहाँ से जारी रखें: ') + lu.title
-            : T('Jump straight back into your lessons or Science Labs.', 'सीधे अपने पाठ या विज्ञान लैब्स में वापस जाएँ।'))),
-        h('div', { class: 'row wrap', style: 'gap:8px' },
-          lu && lu.url ? h('a', { class: 'btn sm pri', href: lu.url }, '▶ ' + T('Resume →', 'जारी रखें →')) : null,
-          cls ? h('a', { class: 'btn sm' + (lu ? '' : ' pri'), href: '/maths' }, '📐 ' + T('Class ' + cls + ' Maths', 'कक्षा ' + cls + ' गणित')) : null,
-          cls ? h('a', { class: 'btn sm sci-btn', href: '/science/class' + cls }, '🔬 ' + T('Class ' + cls + ' Science', 'कक्षा ' + cls + ' विज्ञान')) : null)));
+          h('b', null, '👋 ' + (st.name ? T('Welcome back, ' + st.name + '!', 'वापस स्वागत है, ' + st.name + '!') : T('Continue where you left off', 'जहाँ छोड़ा था वहाँ से जारी रखें'))),
+          h('p', { class: 'muted small', style: 'margin:2px 0 0' }, (lu.subj === 'science' ? '🔬 ' : '📐 ') + (lu.cls ? T('Class ' + lu.cls + ' · ', 'कक्षा ' + lu.cls + ' · ') : '') + lu.title)),
+        h('div', { class: 'row wrap', style: 'gap:8px;align-items:center' },
+          h('a', { class: 'btn sm ' + (lu.subj === 'science' ? 'sci-btn' : 'pri'), href: lu.url }, '▶ ' + T('Resume →', 'जारी रखें →')),
+          h('button', {
+            class: 'iconbtn', type: 'button', 'aria-label': T('Dismiss', 'हटाएँ'), title: T('Dismiss', 'हटाएँ'),
+            onclick: function () { delete st.lastUsed; A.save(); if (resCard.parentNode) resCard.parentNode.removeChild(resCard); }
+          }, '✕')));
+      el.appendChild(resCard);
     }
 
     // 4 Tactile 3D Subject Portals
@@ -180,7 +173,7 @@
       )),
       h('div', { class: 'row wrap', style: 'gap:8px;margin-top:10px' },
         h('button', { class: 'btn pri', type: 'button', onclick: function () {
-          A.st().cls = clsNum; A.save(); A.renderChrome(); A.go('home');
+          A.st().cls = clsNum; A.st().demo = false; A.save(); A.renderChrome(); A.go('home');
         } }, '▶ ' + T('Start Class ' + clsNum + ' Maths Studio', 'कक्षा ' + clsNum + ' गणित स्टूडियो शुरू करें')),
         clsNum >= 2 ? h('a', { class: 'btn', href: '#/challenge/' + (clsNum - 1) + '/start' }, '🧭 ' + T('Check Class ' + (clsNum - 1) + ' Foundations', 'कक्षा ' + (clsNum - 1) + ' की नींव जाँचें')) : null),
       strip));
