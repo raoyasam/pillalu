@@ -2359,3 +2359,22 @@ body[data-subject="science"] .sci-hero p { margin: 0 0 8px; line-height: 1.55; }
 body[data-subject="science"] .cd-ctrl > span { display: flex; justify-content: space-between; align-items: baseline; width: 100%; gap: 8px; }
 body[data-subject="science"] .cd-nav { flex-wrap: wrap; }
 body[data-subject="science"] .cd-nav .btn { white-space: nowrap; }
+
+/* v49: Maths-replica Science Class Hero (.mhero.sci-mhero) & 3D Ceramic Quiz Tiles */
+.mhero.sci-mhero {
+  background: linear-gradient(135deg, #059669, #0D9488 55%, #0284C7);
+  box-shadow: 0 10px 26px rgba(5, 150, 105, .24);
+  color: #fff;
+}
+.mhero.sci-mhero h1, .mhero.sci-mhero .mhero-sub { color: #fff; }
+.mhero.sci-mhero .mswitch { background: rgba(255, 255, 255, .94); color: #0F172A; }
+.sci-jopt { min-height: 50px !important; padding: 10px 16px; font-size: .96rem !important; flex: 1 1 140px; }
+
+/* Science home: all labs tucked in one closed list (2026-12-06, same calm layout as Maths) */
+.sci-all-labs { margin-top: 6px; padding: 12px 14px; }
+.sci-all-labs > summary { cursor: pointer; font-weight: 800; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.sci-all-labs > summary::-webkit-details-marker { display: none; }
+.sci-all-labs > summary::after { content: '›'; color: var(--muted); font-size: 1.3rem; transition: transform .15s; }
+.sci-all-labs[open] > summary::after { transform: rotate(90deg); }
+a.onb-clsbtn { color: var(--ink); display: flex; align-items: center; justify-content: center; }
+a.onb-clsbtn.on { color: #fff; }

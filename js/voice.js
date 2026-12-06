@@ -94,6 +94,7 @@
   ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, unlock, { capture: true, passive: true }); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
   window.addEventListener('hashchange', stop);
+  window.addEventListener('popstate', stop);
 
   function markPlaying(k) {
     [].forEach.call(document.querySelectorAll('.saybtn.playing'), function (b) { b.classList.remove('playing'); });

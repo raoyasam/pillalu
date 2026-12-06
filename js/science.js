@@ -783,132 +783,190 @@
     return grid;
   }
 
-  /* ===================== HELPER: TOPIC CARD ===================== */
-  function topicCard(tp, clsOverride) {
-    var st = bestOf(tp.id);
-    var br = BRANCH[tp.branch] || BRANCH.all;
-    return h('a', { class: 'cd-card sci-card', href: topicUrl(tp, clsOverride) },
-      h('div', { class: 'cd-top' },
-        h('span', { class: 'cd-ico', 'aria-hidden': 'true' }, tp.icon),
-        h('span', { class: 'badge cls' }, T('Class ' + tp.cls, 'कक्षा ' + tp.cls) + ' · ' + br.ico)),
-      h('h3', null, L(tp.title)),
-      h('p', { class: 'muted small' }, L(tp.sub)),
-      h('div', { class: 'cd-foot' },
-        starsEl(st),
-        h('span', { class: 'sci-open-lbl' }, T('Open Lab →', 'लैब खोलें →'))));
-  }
+  /* ===================== 1. SCIENCE HOME (/science/) =====================
+     Same two-step picker as Maths (2026-12-06): "Choose your stage" -> "Which class are you in?" -> class page.
+     All labs stay one tap away in a closed list at the bottom, so young kids see one clear choice at a time. */
+  var SCI_STAGES = [
+    { id: 'primary', e: '🌱', pico: 'c4', classes: [1, 2, 3, 4, 5], name: ['Primary', 'प्राथमिक'], range: ['Classes 1–5', 'कक्षा 1–5'], desc: ['EVS · Tap-and-discover labs', 'पर्यावरण · छूकर सीखने वाली लैब्स'] },
+    { id: 'middle', e: '🧭', pico: 'c1', classes: [6, 7, 8], name: ['Middle', 'माध्यमिक'], range: ['Classes 6–8', 'कक्षा 6–8'], desc: ['NCERT Curiosity · Chapters, labs & quizzes', 'NCERT जिज्ञासा · अध्याय, लैब्स और क्विज़'] },
+    { id: 'secondary', e: '🔬', pico: 'c5', classes: [9, 10], name: ['Secondary', 'सेकेंडरी'], range: ['Classes 9–10', 'कक्षा 9–10'], desc: ['NCERT Science · Chapters, labs & quizzes', 'NCERT विज्ञान · अध्याय, लैब्स और क्विज़'] }
+  ];
+  function TA(p) { return T(p[0], p[1]); }
 
-  /* ===================== 1. SCIENCE STUDIO HUB (/science/) ===================== */
   function renderHub(el) {
-    var all = topics();
-    var earned = all.reduce(function (sum, tp) { return sum + bestOf(tp.id); }, 0);
-    var maxStars = all.length * 3;
-    var activeBranch = 'all';
-
-    el.appendChild(h('div', { class: 'card sci-hero' },
-      h('div', { class: 'sci-crumb' },
-        h('a', { href: '/' }, '🏠 Pillalu'),
-        h('span', null, '›'),
-        h('span', null, T('Science Studio', 'विज्ञान स्टूडियो'))),
-      h('span', { class: 'badge sci-badge' }, '🔬 ' + T('Pillalu Science · Classes 1–10 · NCERT Aligned', 'पिल्ललु विज्ञान · कक्षा 1–10 · NCERT आधारित')),
-      h('h1', null, T('Interactive Science Labs & Concept Bridges', 'इंटरैक्टिव विज्ञान लैब्स और कॉन्सेप्ट पुल')),
-      h('p', { class: 'muted' }, T(
-        'Touch, experiment, and see how Class 1–5 EVS ideas connect directly to Class 6–10 Physics, Chemistry & Biology — 100% free, zero ads, works offline.',
-        'छूकर प्रयोग करें और देखें कि कक्षा 1–5 के पर्यावरण विचार कक्षा 6–10 की भौतिकी, रसायन और जीव विज्ञान से कैसे जुड़ते हैं — पूरी तरह मुफ़्त और ऑफ़लाइन।'
-      )),
-      h('div', { class: 'sci-stats' },
-        h('span', { class: 'badge' }, '⭐ ' + earned + ' / ' + maxStars + ' ' + T('Stars', 'तारे')),
-        h('span', { class: 'badge' }, '🧪 ' + all.length + ' ' + T('Live SVG Labs', 'लाइव SVG लैब्स')),
-        h('span', { class: 'badge' }, '🌉 ' + T('Classes 1–10 Bridges', 'कक्षा 1–10 पुल')))));
-
-    el.appendChild(h('div', { class: 'card' },
-      h('h2', { style: 'margin-top:0' }, '📚 ' + T('Browse Science by Class (1–10)', 'कक्षा के अनुसार विज्ञान चुनें (1–10)')),
-      h('p', { class: 'muted small' }, T('Every class has its own NCERT chapter map and live virtual experiments.', 'हर कक्षा का अपना NCERT अध्याय नक्शा और लाइव प्रयोग है।')),
-      classStrip(0)));
-
-    var filtRow = h('div', { class: 'seg', style: 'margin:14px 0 10px' });
-    var grid = h('div', { class: 'cd-grid' });
-    el.appendChild(filtRow);
-    el.appendChild(grid);
-
-    function drawList() {
-      filtRow.innerHTML = ''; grid.innerHTML = '';
-      Object.keys(BRANCH).forEach(function (k) {
-        var b = BRANCH[k];
-        filtRow.appendChild(h('button', {
-          class: 'chip' + (activeBranch === k ? ' on' : ''), type: 'button',
-          onclick: function () { activeBranch = k; drawList(); }
-        }, b.ico + ' ' + T(b.en, b.hi)));
-      });
-      all.filter(function (tp) { return activeBranch === 'all' || tp.branch === activeBranch; }).forEach(function (tp) {
-        grid.appendChild(topicCard(tp));
-      });
+    var st = A.st(), step = 0, pickStage = null;
+    var wrap = h('div', { class: 'onb-wrap' });
+    el.appendChild(wrap);
+    function draw() {
+      wrap.innerHTML = '';
+      var dots = h('div', { class: 'onb-dots', 'aria-hidden': 'true' });
+      for (var i = 0; i < 2; i++) dots.appendChild(h('i', { class: i < step ? 'done' : i === step ? 'on' : '' }));
+      wrap.appendChild(h('div', { class: 'onb-top' },
+        step > 0 ? h('button', { class: 'iconbtn', type: 'button', 'aria-label': T('Back', 'पीछे'), onclick: function () { step = 0; draw(); } }, '‹') : h('span', { style: 'width:44px;flex:none' }),
+        dots,
+        h('span', { style: 'width:44px;flex:none' })));
+      var cards = h('div', { class: 'mstage-cards' });
+      if (step === 0) {
+        wrap.appendChild(h('div', { class: 'onb-head' },
+          h('h1', null, T('Choose your stage', 'अपना स्तर चुनें')),
+          h('p', null, T('Tap your stage to pick your class.', 'अपनी कक्षा चुनने के लिए अपना स्तर दबाएँ।'))));
+        if (st.cls >= 1 && st.cls <= 10) {
+          cards.appendChild(h('a', { class: 'mstage-card on', href: '/science/class' + st.cls, style: 'text-decoration:none' },
+            h('span', { class: 'pico c2', 'aria-hidden': 'true' }, '▶'),
+            h('span', { class: 'grow' },
+              h('b', null, T('Continue Class ' + st.cls + ' Science', 'कक्षा ' + st.cls + ' विज्ञान जारी रखें')),
+              h('span', { class: 'd' }, T('Your class chapters and labs', 'तुम्हारी कक्षा के अध्याय और लैब्स'))),
+            h('span', { class: 'muted', 'aria-hidden': 'true' }, '›')));
+        }
+        SCI_STAGES.forEach(function (sg) {
+          cards.appendChild(h('button', { class: 'mstage-card', type: 'button', onclick: function () { pickStage = sg; step = 1; draw(); } },
+            h('span', { class: 'pico ' + sg.pico, 'aria-hidden': 'true' }, sg.e),
+            h('span', { class: 'grow' }, h('b', null, TA(sg.name) + ' · ' + TA(sg.range)), h('span', { class: 'd' }, TA(sg.desc))),
+            h('span', { class: 'muted', 'aria-hidden': 'true' }, '›')));
+        });
+        wrap.appendChild(cards);
+        wrap.appendChild(allLabs());
+      } else {
+        wrap.appendChild(h('div', { class: 'onb-head' },
+          h('h1', null, T('Which class are you in?', 'तुम किस कक्षा में हो?')),
+          h('p', null, pickStage.e + ' ' + TA(pickStage.name) + ' · ' + TA(pickStage.desc))));
+        var grid = h('div', { class: 'onb-clsgrid', role: 'group', 'aria-label': T('Class', 'कक्षा') });
+        pickStage.classes.forEach(function (n) {
+          grid.appendChild(h('a', { class: 'onb-clsbtn' + (st.cls === n ? ' on' : ''), href: '/science/class' + n, style: 'text-decoration:none' }, T('Class ' + n, 'कक्षा ' + n)));
+        });
+        wrap.appendChild(grid);
+      }
     }
-    drawList();
-
-    el.appendChild(h('div', { class: 'card note', style: 'margin-top:16px' },
-      h('b', null, '📐 ' + T('Looking for Maths?', 'गणित पढ़ना है?')),
-      h('p', { class: 'muted small' }, T('Switch to Pillalu Maths Studio for Classes 1–10 lessons, games, and 14 Maths Concept Sandboxes.', 'कक्षा 1–10 के गणित पाठ, खेल और 14 कॉन्सेप्ट सैंडबॉक्स के लिए पिल्ललु गणित स्टूडियो खोलें।')),
-      h('a', { class: 'btn sm', href: '/maths' }, '📐 ' + T('Open Pillalu Maths →', 'पिल्ललु गणित खोलें →'))));
+    draw();
   }
 
-  /* ===================== 2. DEDICATED CLASS PAGE (/science/class<N>/) ===================== */
+  /* All 16 labs in one closed list (for grown-ups / browsing), so they do not crowd the first screen. */
+  function allLabs() {
+    var all = topics();
+    var list = h('div', { class: 'list', style: 'margin-top:10px' }, all.map(function (tp) {
+      return h('a', { class: 'item', href: topicUrl(tp) },
+        h('span', { class: 'badge cls' }, T('Class ' + tp.cls, 'कक्षा ' + tp.cls)),
+        h('div', { class: 'grow' }, h('div', { class: 't' }, tp.icon + ' ' + L(tp.title))),
+        h('span', { class: 'muted', 'aria-hidden': 'true' }, '›'));
+    }));
+    return h('details', { class: 'card sci-all-labs' },
+      h('summary', null, '🧪 ' + T('See all ' + all.length + ' science labs', 'सभी ' + all.length + ' विज्ञान लैब्स देखें')),
+      list);
+  }
+
+  /* ===================== 2. CLASS PAGE (/science/class<N>/) =====================
+     Replicates Pillalu Maths' signature Home design in Science's Emerald/Teal palette:
+     - Bold Gradient Hero (.mhero.sci-mhero) + Change-class pill + NCERT PDF links
+     - Big Primary CTA Card (.mcta) for the next chapter
+     - Today's Science Progress Ring (.today + .tring)
+     - Earlier-class Foundations Bridge Card (.tfound + .tfnode)
+     - Iconic Duolingo/Pillalu Winding 3D Stepping-Stone Path (MB.shell.path)
+     - Next Class Progress Card (.tnext) */
   function renderClass(el, clsNum) {
     var meta = classesMeta()[String(clsNum)];
     if (!meta) { renderHub(el); return; }
-    var isJr = clsNum <= 5;
-    var matching = topics().filter(function (tp) {
-      return tp.cls === clsNum || (Array.isArray(tp.classes) && tp.classes.indexOf(clsNum) >= 0);
+    var chapters = meta.chapters || [];
+    var pathItems = chapters.map(function (ch) {
+      var labTp = ch.lab ? byId(ch.lab) : null;
+      return {
+        id: 'c' + clsNum + '_ch' + ch.n,
+        n: ch.n,
+        e: ch.e,
+        t: ch.t,
+        best: labTp ? bestOf(labTp.id) : 0,
+        labTp: labTp
+      };
     });
+    var doneCount = pathItems.filter(function (x) { return x.best >= 2; }).length;
+    var nextItem = pathItems.filter(function (x) { return x.best < 2 && x.labTp; })[0] || pathItems[0];
+    var pct = pathItems.length ? Math.round((doneCount / pathItems.length) * 100) : 0;
 
-    el.appendChild(h('div', { class: 'card sci-hero' + (isJr ? ' sci-jr' : '') },
-      h('div', { class: 'sci-crumb' },
-        h('a', { href: '/' }, '🏠 Pillalu'),
-        h('span', null, '›'),
-        h('a', { href: '/science' }, T('Science', 'विज्ञान')),
-        h('span', null, '›'),
-        h('span', null, T('Class ' + clsNum, 'कक्षा ' + clsNum))),
-      h('span', { class: 'badge sci-badge' }, (isJr ? '🌱 ' : '🔬 ') + L(meta.book)),
-      h('h1', null, T('Class ' + clsNum + ' Science & Bridges', 'कक्षा ' + clsNum + ' विज्ञान और कॉन्सेप्ट पुल')),
-      h('p', { class: 'muted' }, isJr
-        ? T('Playful tap-and-discover experiments for young explorers — no login, no ads, works offline!', 'नन्हे खोजकर्ताओं के लिए मज़ेदार प्रयोग — बिना लॉगिन, बिना विज्ञापन, ऑफ़लाइन भी!')
-        : T('Interactive virtual SVG labs, NCERT Curiosity/Science chapter maps, and cross-class prerequisite bridges.', 'इंटरैक्टिव वर्चुअल SVG लैब्स, NCERT अध्याय नक्शे और पिछली कक्षा के नींव पुल।')),
-      classStrip(clsNum)));
+    // 1. Bold Gradient Class Hero Banner (matches Maths .mhero)
+    el.appendChild(h('div', { class: 'card mhero sci-mhero' },
+      h('div', { class: 'mhero-top' },
+        h('div', { class: 'grow' },
+          h('span', { class: 'mbadge' }, '🔬 ' + L(meta.book)),
+          h('h1', null, T('Class ' + clsNum + ' Science', 'कक्षा ' + clsNum + ' विज्ञान')),
+          h('p', { class: 'mhero-sub' }, T(
+            doneCount + ' of ' + pathItems.length + ' chapters mastered · Touch, experiment & bridge NCERT ideas',
+            pathItems.length + ' में से ' + doneCount + ' अध्याय पूरे · छूकर प्रयोग करें और NCERT नींव जोड़ें'
+          ))),
+        h('a', { class: 'btn sm mswitch', href: '/science' }, T('Change class', 'कक्षा बदलें'))),
+      h('div', { class: 'row wrap', style: 'gap:8px;margin-top:12px' },
+        meta.ncertPdf ? h('a', { class: 'btn sm mswitch', href: meta.ncertPdf, target: '_blank', rel: 'noopener' }, '📄 ' + T('Ch 1 PDF ↗', 'अध्याय 1 PDF ↗')) : null,
+        meta.ncertUrl ? h('a', { class: 'btn sm mswitch', href: meta.ncertUrl, target: '_blank', rel: 'noopener' }, '📖 ' + T('NCERT Book ↗', 'NCERT किताब ↗')) : null,
+        h('a', { class: 'btn sm mswitch', href: '/maths/class' + clsNum }, '📐 ' + T('Class ' + clsNum + ' Maths', 'कक्षा ' + clsNum + ' गणित')))));
 
-    // Live interactive labs for this class
-    if (matching.length) {
-      el.appendChild(h('h2', { style: 'margin:16px 0 10px' }, '🧪 ' + T('Interactive Virtual Labs for Class ' + clsNum, 'कक्षा ' + clsNum + ' की लाइव वर्चुअल लैब्स')));
-      var grid = h('div', { class: 'cd-grid' });
-      matching.forEach(function (tp) { grid.appendChild(topicCard(tp, clsNum)); });
-      el.appendChild(grid);
+    // 2. Big Primary CTA Card (matches Maths .mcta)
+    if (nextItem && nextItem.labTp) {
+      el.appendChild(h('div', { class: 'card mcta' },
+        h('span', { class: 'mcta-e', 'aria-hidden': 'true' }, nextItem.e),
+        h('div', { class: 'grow' },
+          h('b', null, T('Up next · Chapter ' + nextItem.n, 'अगला · अध्याय ' + nextItem.n)),
+          h('div', { class: 'muted small' }, L(nextItem.t))),
+        h('a', { class: 'btn pri', href: topicUrl(nextItem.labTp, clsNum) }, (nextItem.best ? T('Continue', 'जारी रखें') : T('Start', 'शुरू')) + ' →')));
     }
 
-    // Chapter-by-chapter NCERT Roadmap + Verified Official NCERT Science Textbook PDF Links
-    var bookBtns = h('div', { class: 'sci-book-actions' });
-    if (meta.ncertPdf) bookBtns.appendChild(h('a', { class: 'btn sm sci-btn', href: meta.ncertPdf, target: '_blank', rel: 'noopener' }, '📄 ' + T('Ch 1 PDF ↗', 'अध्याय 1 PDF ↗')));
-    if (meta.ncertUrl) bookBtns.appendChild(h('a', { class: 'btn sm', href: meta.ncertUrl, target: '_blank', rel: 'noopener' }, '📖 ' + T('All NCERT Chapters ↗', 'सभी NCERT अध्याय ↗')));
-    el.appendChild(h('div', { class: 'card', style: 'margin-top:16px' },
-      h('div', { class: 'sci-road-head' },
+    // 3. Today's Science Progress Ring Card (matches Maths .today + .tring)
+    var ring = h('div', { class: 'tring', role: 'img', 'aria-label': pct + '%' },
+      s('svg', { viewBox: '0 0 36 36', 'aria-hidden': 'true' },
+        s('circle', { cx: 18, cy: 18, r: 15.5, fill: 'none', stroke: '#D1FAE5', 'stroke-width': 4 }),
+        pct ? s('circle', { cx: 18, cy: 18, r: 15.5, fill: 'none', stroke: '#10B981', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': ((pct / 100) * 97.4).toFixed(1) + ' 97.4', transform: 'rotate(-90 18 18)' }) : null),
+      h('b', null, String(doneCount)), h('small', null, '/' + pathItems.length));
+    el.appendChild(h('div', { class: 'card today' },
+      h('div', { class: 'today-top' },
         h('div', { class: 'grow' },
-          h('h2', { style: 'margin:0' }, '📖 ' + T('Class ' + clsNum + ' NCERT Science Book & Chapters', 'कक्षा ' + clsNum + ' NCERT विज्ञान किताब और अध्याय')),
-          h('p', { class: 'muted small', style: 'margin:4px 0 0' }, L(meta.book) + (meta.ncertNote ? ' · ' + L(meta.ncertNote) : ''))),
-        bookBtns.childNodes.length ? bookBtns : null),
-      h('div', { class: 'list', style: 'margin-top:12px' }, meta.chapters.map(function (ch) {
-        var labTp = ch.lab ? byId(ch.lab) : null;
-        return h('a', { class: 'item', href: labTp ? topicUrl(labTp, clsNum) : '/science' },
-          h('span', { class: 'cd-ico', style: 'font-size:1.5rem;width:38px;height:38px', 'aria-hidden': 'true' }, ch.e),
-          h('div', { class: 'grow' },
-            h('div', { class: 't' }, T('Ch ' + ch.n + ': ', 'अध्याय ' + ch.n + ': ') + L(ch.t)),
-            h('div', { class: 'sub' }, labTp ? ('🧪 ' + T('Interactive Diagram Lab + 3Q Quiz', 'इंटरैक्टिव डायग्राम लैब + 3 सवाल क्विज़')) : T('Overview', 'परिचय'))),
-          labTp ? starsEl(bestOf(labTp.id)) : null);
-      }))));
+          h('b', null, '🧪 ' + T('Class ' + clsNum + ' Science Journey', 'कक्षा ' + clsNum + ' विज्ञान यात्रा')),
+          h('span', { class: 'muted small' }, T('Earn 2+ stars in each lab to light up the golden path!', 'सुनहरा रास्ता रोशन करने के लिए हर लैब में 2+ तारे जीतें!'))),
+        ring)));
 
-    // Cross-class & Cross-subject Navigation
-    var navRow = h('div', { class: 'row wrap', style: 'margin-top:14px;gap:8px' });
-    if (clsNum > 1) navRow.appendChild(h('a', { class: 'btn sm', href: '/science/class' + (clsNum - 1) }, '← ' + T('Class ' + (clsNum - 1) + ' Foundations', 'कक्षा ' + (clsNum - 1) + ' की नींव')));
-    navRow.appendChild(h('a', { class: 'btn sm', href: '/maths/class' + clsNum }, '📐 ' + T('Class ' + clsNum + ' Maths', 'कक्षा ' + clsNum + ' गणित')));
-    if (clsNum < 10) navRow.appendChild(h('a', { class: 'btn sm pri', href: '/science/class' + (clsNum + 1) }, T('Next: Class ' + (clsNum + 1) + ' Science →', 'अगला: कक्षा ' + (clsNum + 1) + ' विज्ञान →')));
-    el.appendChild(navRow);
+    // 4. Foundations Bridge Card (earlier-class science prerequisites, matches Maths .tfound)
+    var seenF = {}, foundList = [];
+    pathItems.forEach(function (it) {
+      if (!it.labTp || !Array.isArray(it.labTp.bridge)) return;
+      it.labTp.bridge.forEach(function (b) {
+        if (b.cls < clsNum && b.linkId && !seenF[b.linkId]) {
+          var bt = byId(b.linkId);
+          if (bt) { seenF[b.linkId] = 1; foundList.push(bt); }
+        }
+      });
+    });
+    if (foundList.length) {
+      var fRow = h('div', { class: 'tfrow' });
+      foundList.slice(0, 4).forEach(function (bt) {
+        fRow.appendChild(h('a', { class: 'tfnode', href: topicUrl(bt, bt.cls) },
+          h('span', { class: 'e', 'aria-hidden': 'true' }, bt.icon),
+          h('span', { class: 't' }, L(bt.title)),
+          h('span', { class: 'muted small' }, T('Class ' + bt.cls, 'कक्षा ' + bt.cls)),
+          starsEl(bestOf(bt.id))));
+      });
+      el.appendChild(h('div', { class: 'card tfound' },
+        h('h2', null, '🧱 ' + T('Your Science Foundations', 'तुम्हारी विज्ञान नींव')),
+        h('p', { class: 'muted small' }, T('Earlier-class ideas that Class ' + clsNum + ' Science is built on. Strengthen them anytime.', 'पिछली कक्षाओं के विचार जिन पर कक्षा ' + clsNum + ' का विज्ञान टिका है।')),
+        fRow));
+    }
+
+    // 5. Iconic Winding 3D Stepping-Stone Path (exact same MB.shell.path as Pillalu Maths!)
+    el.appendChild(h('h2', { class: 'mgroup' }, '🗺️ ' + T('Chapter Path — Tap a Stepping Stone', 'अध्याय पथ — किसी भी पत्थर पर टैप करें')));
+    if (MB.shell && MB.shell.path) {
+      MB.shell.path(el, pathItems, nextItem ? nextItem.id : null, function (it) {
+        if (it.labTp) A.go(topicUrl(it.labTp, clsNum));
+      }, 0, null);
+    }
+
+    // 6. Next Class Card (matches Maths .tnext) + Class 1-10 Quick Jump
+    if (clsNum < 10) {
+      var openNext = pct >= 80;
+      el.appendChild(h('div', { class: 'card tnext' + (openNext ? ' open' : '') },
+        h('h2', null, (openNext ? '🔓 ' : '🚀 ') + T('Next up: Class ' + (clsNum + 1) + ' Science', 'आगे: कक्षा ' + (clsNum + 1) + ' विज्ञान')),
+        h('p', { class: 'muted small' }, T(doneCount + ' of ' + pathItems.length + ' chapters have 2+ stars so far — or peek ahead anytime!', 'अभी तक ' + pathItems.length + ' में से ' + doneCount + ' अध्यायों में 2+ तारे — या कभी भी आगे देखें!')),
+        h('div', { class: 'tbar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': pct }, h('i', { style: 'width:' + pct + '%' })),
+        h('a', { class: 'btn pri block', href: '/science/class' + (clsNum + 1) }, T('Explore Class ' + (clsNum + 1) + ' Science →', 'कक्षा ' + (clsNum + 1) + ' विज्ञान देखें →'))));
+    }
+
+    el.appendChild(h('div', { class: 'card', style: 'margin-top:14px' },
+      h('b', { class: 'small muted' }, '🎒 ' + T('Jump to any Science Class (1–10)', 'किसी भी विज्ञान कक्षा में जाएँ (1–10)')),
+      classStrip(clsNum)));
   }
 
   /* ===================== 3. DEDICATED TOPIC & VIRTUAL LAB PAGE (/science/class<N>/<slug>/) ===================== */
@@ -976,14 +1034,14 @@
       var opts = h('div', { class: 'opts' });
       var fb = h('p', { class: 'muted small', style: 'margin:6px 0 0' });
       q.opts.forEach(function (opt, oi) {
-        opts.appendChild(h('button', { class: 'opt', type: 'button', onclick: function (e) {
+        opts.appendChild(h('button', { class: 'jopt sci-jopt', type: 'button', onclick: function (e) {
           if (answered[qi]) return;
           answered[qi] = 1;
           var ok = oi === q.a;
           if (ok) score++;
-          e.currentTarget.classList.add(ok ? 'ok' : 'no');
+          e.currentTarget.classList.add(ok ? 'right' : 'wrong');
           fb.textContent = (ok ? '✓ ' : '✗ ') + L(q.why);
-          fb.style.color = ok ? '#059669' : '#DC2626';
+          fb.style.color = ok ? '#059669' : '#B45309';
           if (Object.keys(answered).length === tp.quiz.length) {
             var m = sciMap();
             if ((m[tp.id] || 0) < score) { m[tp.id] = score; A.save(); }
