@@ -1,3 +1,21 @@
 User-agent: *
 Allow: /
+
+# Search & AI Answer Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://pillalu.in/sitemap.xml
+# AI-readable curriculum & URL directory: https://pillalu.in/llms.txt

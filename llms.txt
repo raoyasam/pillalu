@@ -1,0 +1,82 @@
+# Pillalu — Free Offline NCERT Bridge Learning (Classes 1–10)
+
+> Pillalu (https://pillalu.in) is a 100% free, zero-ad, zero-tracker, offline-first NCERT learning platform for Indian students in Classes 1–10 in English and Hindi, covering NCERT Maths and Science with prerequisite gap bridging, interactive SVG virtual labs, and bilingual voice explanations. Built independently in Hyderabad, India by Yasam Rao (https://yasam.in).
+
+## Core Principles
+- **Free Forever:** No subscriptions, no paywalls, no login walls.
+- **Child-Safe & DPDP-Aligned:** Zero ads, zero third-party analytics, zero personal data collection.
+- **Offline-First PWA:** Works without internet after first load on phones, tablets, and desktops.
+- **Bilingual:** Full English and Hindi (हिन्दी) UI, chapter guides, and voice narration.
+- **NCERT 2026–27 Aligned:** Covers Joyful Mathematics, Maths Mela, Ganita Prakash (Maths) and Our Wondrous World, Curiosity, NCERT Science (Science).
+
+## Subject Hubs
+- [Portal Home](https://pillalu.in/): Subject picker for Pillalu Maths and Pillalu Science.
+- [Pillalu Maths (Classes 1–10)](https://pillalu.in/maths): Interactive games, prerequisite gap finder, 2-Minute Math Gym, and chapter paths.
+- [Maths Concept Deep-Dive Sandboxes](https://pillalu.in/concepts): 14 interactive visual maths sandboxes.
+- [Pillalu Science (Classes 1–10)](https://pillalu.in/science): 16 interactive SVG virtual labs and bilingual chapter guides across 105 NCERT Science chapters.
+- [NCERT Science Books Index](https://pillalu.in/science/books): Complete 2026–27 NCERT Science chapter directory for Classes 1–10.
+
+## NCERT Maths by Class
+- [Class 1 Maths (Joyful Mathematics)](https://pillalu.in/maths/class1)
+- [Class 2 Maths (Joyful Mathematics)](https://pillalu.in/maths/class2)
+- [Class 3 Maths (Maths Mela)](https://pillalu.in/maths/class3)
+- [Class 4 Maths (Maths Mela)](https://pillalu.in/maths/class4)
+- [Class 5 Maths (Maths Mela)](https://pillalu.in/maths/class5)
+- [Class 6 Maths (Ganita Prakash)](https://pillalu.in/maths/class6)
+- [Class 7 Maths (Ganita Prakash)](https://pillalu.in/maths/class7)
+- [Class 8 Maths (Ganita Prakash)](https://pillalu.in/maths/class8)
+- [Class 9 Maths (NCERT)](https://pillalu.in/maths/class9)
+- [Class 10 Maths (NCERT)](https://pillalu.in/maths/class10)
+
+## 14 Interactive Maths Concept Sandboxes
+- [Fractions](https://pillalu.in/concept/fractions)
+- [Integers](https://pillalu.in/concept/integers)
+- [Percentages](https://pillalu.in/concept/percentages)
+- [Linear Equations](https://pillalu.in/concept/linear-equations)
+- [Angles & Triangles](https://pillalu.in/concept/angles-triangles)
+- [Perimeter & Area](https://pillalu.in/concept/perimeter-area)
+- [Pythagoras Theorem](https://pillalu.in/concept/pythagoras)
+- [Quadratic Equations](https://pillalu.in/concept/quadratic-equations)
+- [Decimals](https://pillalu.in/concept/decimals)
+- [Exponents & Powers](https://pillalu.in/concept/exponents-powers)
+- [Ratios & Proportions](https://pillalu.in/concept/ratios-proportions)
+- [Trigonometry](https://pillalu.in/concept/trigonometry)
+- [Probability](https://pillalu.in/concept/probability)
+- [Coordinate Geometry](https://pillalu.in/concept/coordinate-geometry)
+
+## NCERT Science by Class
+- [Class 1 Science / EVS](https://pillalu.in/science/class1)
+- [Class 2 Science / EVS](https://pillalu.in/science/class2)
+- [Class 3 Science (Our Wondrous World)](https://pillalu.in/science/class3)
+- [Class 4 Science (Our Wondrous World)](https://pillalu.in/science/class4)
+- [Class 5 Science (Our Wondrous World)](https://pillalu.in/science/class5)
+- [Class 6 Science (Curiosity)](https://pillalu.in/science/class6)
+- [Class 7 Science (Curiosity)](https://pillalu.in/science/class7)
+- [Class 8 Science (Curiosity)](https://pillalu.in/science/class8)
+- [Class 9 Science (NCERT)](https://pillalu.in/science/class9)
+- [Class 10 Science (NCERT)](https://pillalu.in/science/class10)
+
+## 16 Interactive Science Virtual SVG Labs
+- [Plant Parts — Class 1](https://pillalu.in/science/class1/plant-parts)
+- [Animal Habitats — Class 2](https://pillalu.in/science/class2/animal-habitats)
+- [Day, Night & Seasons — Class 3](https://pillalu.in/science/class3/day-night-seasons)
+- [Water Cycle — Class 3](https://pillalu.in/science/class3/water-cycle)
+- [Balanced Thali — Class 4](https://pillalu.in/science/class4/balanced-thali)
+- [Magnets & Poles — Class 4](https://pillalu.in/science/class4/magnets-poles)
+- [Simple Machines — Class 5](https://pillalu.in/science/class5/simple-machines)
+- [Solar System — Class 5](https://pillalu.in/science/class5/solar-system)
+- [States of Matter — Class 6](https://pillalu.in/science/class6/states-of-matter)
+- [Light Reflection — Class 7](https://pillalu.in/science/class7/light-reflection)
+- [Photosynthesis — Class 7](https://pillalu.in/science/class7/photosynthesis)
+- [Acids, Bases & pH — Class 7](https://pillalu.in/science/class7/acids-bases-ph)
+- [Human Digestion — Class 7](https://pillalu.in/science/class7/human-digestion)
+- [Electric Circuits — Class 8](https://pillalu.in/science/class8/electric-circuits)
+- [Force & Motion — Class 8](https://pillalu.in/science/class8/force-motion)
+- [Atoms & Molecules — Class 9](https://pillalu.in/science/class9/atoms-molecules)
+
+## Policies & Machine-Readable Discovery
+- [About Pillalu](https://pillalu.in/about)
+- [Child-Safe Privacy Policy (DPDP-Aligned)](https://pillalu.in/privacy)
+- [Disclaimer](https://pillalu.in/disclaimer)
+- [XML Sitemap (58 URLs)](https://pillalu.in/sitemap.xml)
+- [Robots.txt](https://pillalu.in/robots.txt)
