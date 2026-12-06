@@ -460,20 +460,112 @@
   var VIEWS = {};
   var TITLES = { home: 'tab.home', stuck: 'tab.stuck', book: 'tab.book', map: 'tab.map', parent: 'tab.week', pchild: 'tab.child', phelp: 'tab.help',
     account: 'tab.account', stickers: 'tab.stickers', play: 'tab.play', practice: 'tab.practice', family: 'tab.family', me: 'tab.me', learn: 'tab.learn', bridges: 'tab.bridges', mlearn: 'tab.chapters', mplay: 'tab.chapters', tclass: 'tab.class', tsyl: 'tab.syllabus', tteach: 'tab.teach', signup: 'signup.title', login: 'login.title' };
+  function _setMeta(sel, attr, val) {
+    var el = document.querySelector(sel);
+    if (el && val) el.setAttribute(attr, val);
+  }
+  function _setBreadcrumbLD(items) {
+    var id = 'ld-breadcrumb';
+    var el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement('script');
+      el.id = id;
+      el.type = 'application/ld+json';
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: items.map(function (it, i) {
+        return { '@type': 'ListItem', position: i + 1, name: it[0], item: 'https://pillalu.in' + it[1] };
+      })
+    });
+  }
   function setTitle(name, args) {
     var part = '';
-    if (name === 'portal') part = MB.lang === 'hi' ? 'मुफ़्त NCERT ब्रिज लर्निंग (गणित व विज्ञान)' : 'Free NCERT Bridge Learning (Maths & Science)';
-    else if (name === 'mathsclass' && args[0]) part = (MB.lang === 'hi' ? 'कक्षा ' + args[0] + ' गणित' : 'Class ' + args[0] + ' Maths');
-    else if (name === 'lesson' && args[0] && hasLesson(args[0])) part = L(D.lessons[args[0]].title);
-    else if (name === 'concepts') part = MB.lang === 'hi' ? 'गणित कॉन्सेप्ट गाइड' : 'Maths Concept Guides';
-    else if (name === 'concept' && args[0]) part = args[0].replace(/-/g, ' ') + ' · Maths';
-    else if (name === 'science') {
+    var desc = 'Pillalu — Free, calm, offline-first NCERT bridge-mapping learning platform for Indian kids (Classes 1–10) in English and Hindi across Maths & Science. Zero ads.';
+    var canonPath = '/';
+    var crumbs = [['Pillalu', '/']];
+
+    if (name === 'portal') {
+      part = MB.lang === 'hi' ? 'मुफ़्त NCERT ब्रिज लर्निंग (गणित व विज्ञान)' : 'Free Offline NCERT Bridge Learning (Maths & Science, Classes 1–10)';
+      canonPath = '/';
+    } else if (name === 'mathsclass' && args[0]) {
+      var mc = String(args[0]);
+      part = MB.lang === 'hi' ? 'कक्षा ' + mc + ' NCERT गणित — अभ्यास व ब्रिज मैप' : 'Class ' + mc + ' NCERT Maths — Interactive Chapters, Concept Bridges & Practice';
+      desc = 'Free offline NCERT Class ' + mc + ' Maths on Pillalu: interactive chapters, prerequisite gap bridges, concept sandboxes, and practice in English & Hindi. Zero ads.';
+      canonPath = '/maths/class' + mc;
+      crumbs.push(['Maths', '/maths'], ['Class ' + mc + ' Maths', canonPath]);
+    } else if (name === 'home' || name === 'mlearn' || name === 'mplay' || name === 'play' || name === 'learn') {
+      part = MB.lang === 'hi' ? 'NCERT गणित (कक्षा 1–10)' : 'NCERT Maths (Classes 1–10) — Free Interactive Practice & Bridges';
+      desc = 'Free offline NCERT Maths for Classes 1–10 (Joyful Mathematics, Maths Mela, Ganita Prakash) with interactive games, 14 concept sandboxes, and gap finder.';
+      canonPath = '/maths';
+      crumbs.push(['Maths', '/maths']);
+    } else if (name === 'lesson' && args[0] && hasLesson(args[0])) {
+      part = L(D.lessons[args[0]].title) + ' — NCERT Maths Lesson';
+      desc = 'Interactive NCERT Maths bridge lesson on ' + L(D.lessons[args[0]].title) + ' with visual models, 3 methods, and practice on Pillalu.';
+      canonPath = '/maths';
+      crumbs.push(['Maths', '/maths'], [L(D.lessons[args[0]].title), canonPath]);
+    } else if (name === 'concepts') {
+      part = MB.lang === 'hi' ? 'गणित कॉन्सेप्ट गाइड (14 इंटरैक्टिव लैब्स)' : 'NCERT Maths Concept Guides — 14 Interactive Visual Sandboxes';
+      desc = 'Explore 14 interactive NCERT Maths concept sandboxes (Fractions, Integers, Percentages, Linear Equations, Trigonometry, Probability & more) free & offline on Pillalu.';
+      canonPath = '/concepts';
+      crumbs.push(['Maths', '/maths'], ['Concepts', '/concepts']);
+    } else if (name === 'concept' && args[0]) {
+      var slug = String(args[0]);
+      var nice = slug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      part = nice + ' — Interactive NCERT Maths Guide & Sandbox';
+      desc = 'Learn ' + nice + ' visually with an interactive NCERT Maths sandbox, prerequisite bridges, worked examples, and practice on Pillalu (English & Hindi).';
+      canonPath = '/concept/' + slug;
+      crumbs.push(['Maths', '/maths'], ['Concepts', '/concepts'], [nice, canonPath]);
+    } else if (name === 'science') {
       var mCls = args[0] && /^class([1-9]|10)$/i.exec(args[0]);
-      part = mCls ? (MB.lang === 'hi' ? 'कक्षा ' + mCls[1] + ' विज्ञान' : 'Class ' + mCls[1] + ' Science')
-        : (MB.lang === 'hi' ? 'विज्ञान लैब्स (कक्षा 1–10)' : 'Science Labs (Classes 1–10)');
+      if (args[0] === 'books') {
+        part = 'NCERT Science Textbooks (Classes 1–10) — Curiosity & Our Wondrous World';
+        desc = 'Complete 2026–27 NCERT Science chapter list and study guides for Classes 1–10 (Our Wondrous World, Curiosity, NCERT Science) in English & Hindi.';
+        canonPath = '/science/books';
+        crumbs.push(['Science', '/science'], ['NCERT Science Books', '/science/books']);
+      } else if (mCls && args[1]) {
+        var scSlug = String(args[1]);
+        var scNice = scSlug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        part = scNice + ' — Class ' + mCls[1] + ' NCERT Science Interactive Lab';
+        desc = 'Hands-on Class ' + mCls[1] + ' NCERT Science virtual lab & bilingual guide for ' + scNice + ' with audio explanations and practice on Pillalu.';
+        canonPath = '/science/class' + mCls[1] + '/' + scSlug;
+        crumbs.push(['Science', '/science'], ['Class ' + mCls[1] + ' Science', '/science/class' + mCls[1]], [scNice, canonPath]);
+      } else if (mCls) {
+        part = MB.lang === 'hi' ? 'कक्षा ' + mCls[1] + ' NCERT विज्ञान — इंटरैक्टिव लैब्स व गाइड' : 'Class ' + mCls[1] + ' NCERT Science — Interactive Virtual Labs & Chapter Guides';
+        desc = 'Free offline NCERT Class ' + mCls[1] + ' Science on Pillalu: interactive SVG virtual labs, bilingual chapter guides, audio explanations, and quizzes. Zero ads.';
+        canonPath = '/science/class' + mCls[1];
+        crumbs.push(['Science', '/science'], ['Class ' + mCls[1] + ' Science', canonPath]);
+      } else {
+        part = MB.lang === 'hi' ? 'NCERT विज्ञान लैब्स (कक्षा 1–10)' : 'NCERT Science (Classes 1–10) — 16 Interactive Virtual Labs & Guides';
+        desc = 'Free offline NCERT Science for Classes 1–10 (Our Wondrous World, Curiosity, NCERT Science) featuring 16 interactive SVG virtual labs and bilingual voice.';
+        canonPath = '/science';
+        crumbs.push(['Science', '/science']);
+      }
+    } else if (name === 'about' || name === 'privacy' || name === 'disclaimer') {
+      var lbl = name === 'about' ? 'About Pillalu' : (name === 'privacy' ? 'Child-Safe Privacy Policy (DPDP)' : 'Disclaimer');
+      part = lbl;
+      desc = name === 'privacy'
+        ? 'Pillalu child-safe, zero-ad, zero-tracker privacy policy aligned with India DPDP Act — no personal accounts or third-party tracking.'
+        : (name === 'about' ? 'About Pillalu — an independent, free forever NCERT Maths & Science bridge-mapping learning platform built in Hyderabad, India.' : 'Independent educational disclaimer for Pillalu (pillalu.in).');
+      canonPath = '/' + name;
+      crumbs.push([lbl, canonPath]);
+    } else if (own(TITLES, name)) {
+      part = t(TITLES[name]);
     }
-    else if (own(TITLES, name)) part = t(TITLES[name]);
-    document.title = part ? part + ' · Pillalu' : 'Pillalu — NCERT Bridge Learning';
+
+    var fullTitle = part ? (part.indexOf('Pillalu') >= 0 ? part : part + ' | Pillalu') : 'Pillalu — Free Offline NCERT Bridge Learning';
+    var fullUrl = 'https://pillalu.in' + canonPath;
+    document.title = fullTitle;
+    _setMeta('meta[name="description"]', 'content', desc);
+    _setMeta('link[rel="canonical"]', 'href', fullUrl);
+    _setMeta('meta[property="og:title"]', 'content', fullTitle);
+    _setMeta('meta[property="og:description"]', 'content', desc);
+    _setMeta('meta[property="og:url"]', 'content', fullUrl);
+    _setMeta('meta[name="twitter:title"]', 'content', fullTitle);
+    _setMeta('meta[name="twitter:description"]', 'content', desc);
+    _setBreadcrumbLD(crumbs);
   }
   /* A crash on one screen must never leave a blank page or a wrong "needs a web server" message. */
   function showProblem() {

@@ -1,8 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://pillalu.in/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <!-- Portal Home -->
+  <url><loc>https://pillalu.in/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+
+  <!-- Subject Hubs -->
+  <url><loc>https://pillalu.in/maths</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://pillalu.in/science</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://pillalu.in/concepts</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pillalu.in/science/books</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- NCERT Maths Classes 1–10 -->
+  <url><loc>https://pillalu.in/maths/class1</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/maths/class2</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/maths/class3</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/maths/class4</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/maths/class5</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/maths/class6</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pillalu.in/maths/class7</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pillalu.in/maths/class8</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pillalu.in/maths/class9</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pillalu.in/maths/class10</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+
+  <!-- Interactive Maths Concept Sandboxes (14) -->
+  <url><loc>https://pillalu.in/concept/fractions</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/integers</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/percentages</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/linear-equations</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/angles-triangles</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/perimeter-area</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/pythagoras</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/quadratic-equations</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/decimals</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/exponents-powers</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/ratios-proportions</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/trigonometry</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/probability</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/concept/coordinate-geometry</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- NCERT Science Classes 1–10 -->
+  <url><loc>https://pillalu.in/science/class1</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class2</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class3</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class4</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class5</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class6</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pillalu.in/science/class7</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pillalu.in/science/class8</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pillalu.in/science/class9</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pillalu.in/science/class10</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+
+  <!-- Interactive Science Virtual SVG Labs (16) -->
+  <url><loc>https://pillalu.in/science/class1/plant-parts</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://pillalu.in/science/class2/animal-habitats</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://pillalu.in/science/class3/day-night-seasons</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://pillalu.in/science/class3/water-cycle</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://pillalu.in/science/class4/balanced-thali</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://pillalu.in/science/class4/magnets-poles</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://pillalu.in/science/class5/simple-machines</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://pillalu.in/science/class5/solar-system</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://pillalu.in/science/class6/states-of-matter</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class7/light-reflection</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class7/photosynthesis</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class7/acids-bases-ph</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class7/human-digestion</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class8/electric-circuits</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class8/force-motion</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://pillalu.in/science/class9/atoms-molecules</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+
+  <!-- Info & Legal -->
+  <url><loc>https://pillalu.in/about</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://pillalu.in/privacy</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://pillalu.in/disclaimer</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>
