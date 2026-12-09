@@ -127,7 +127,11 @@
       return true;
     } catch (e) { return false; }
   }
-  function toggle(key) { if (cur && curKey === key) { stop(); return; } play(key); }
+  function toggle(key) {
+    if (cur && curKey === key) { stop(); return; }
+    if (MB.track) MB.track('voice_play', { language: MB.lang || 'en', subject: document.body.getAttribute('data-subject') || 'maths', audio_mode: has(key) ? 'mp3' : 'tts' });
+    play(key);
+  }
   function load(url) {
     if (bufs[url]) return bufs[url];
     var c = ctx();

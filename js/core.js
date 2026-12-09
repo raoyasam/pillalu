@@ -89,6 +89,21 @@
     } catch (x) {}
   };
 
+  /* Structured GA4 feature-usage events (No PII; routed through GTM-MFW3JCD8 -> GA4 G-MMKFF26KMK). */
+  MB.track = function (eventName, params) {
+    try {
+      if (typeof window.gtag !== 'function' || !eventName) return;
+      var clean = { app_language: MB.lang || 'en' };
+      if (params && typeof params === 'object') {
+        Object.keys(params).forEach(function (k) {
+          var v = params[k];
+          if (v != null && v !== '') clean[k] = (typeof v === 'number' || typeof v === 'boolean') ? v : String(v).slice(0, 80);
+        });
+      }
+      window.gtag('event', eventName, clean);
+    } catch (x) {}
+  };
+
   /* Visitor counts without an id (Dec 2026, replaces Umami). The phone keeps only the date of its last visit
      (localStorage 'mathbridge.seen.v1'; it never leaves the phone). Once a day it sends one 'day' ping saying whether this is a
      first visit or how long since the last one (a range, not a date), and whether it is the first visit this week and month.

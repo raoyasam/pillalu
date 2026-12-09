@@ -316,8 +316,10 @@
   function esc(str) { return String(str).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chip(label, on, fn) { return h('button', { class: 'chip' + (on ? ' on' : ''), type: 'button', onclick: fn }, label); }
   function setLang(l) {
+    var prev = MB.lang || 'en';
     MB.lang = l; state.lang = l; save();
     document.documentElement.lang = l;
+    if (MB.track && prev !== l) MB.track('language_change', { language: l, previous_language: prev });
     renderChrome(); route();
   }
 
@@ -700,6 +702,21 @@
     if (MB.count && name !== lastCounted) { lastCounted = name; MB.count('v', { p: name, c: state.cls, l: MB.lang }); }   // screen name only, not the address or anything typed
     if (MB.afterRoute) { try { MB.afterRoute(name, main); } catch (e) {} }   // e.g. the install banner (js/install.js), whatever drew the screen
     setTitle(name, p.slice(1));
+    if (MB.track) {
+      if (name === 'mathsclass' && p[1]) MB.track('class_select', { subject: 'maths', class_num: p[1] });
+      else if (name === 'science') {
+        var sm = p[1] && /^class([1-9]|10)$/i.exec(p[1]);
+        if (sm && p[2]) MB.track('lab_open', { subject: 'science', class_num: sm[1], content_id: p[2] });
+        else if (sm) MB.track('class_select', { subject: 'science', class_num: sm[1] });
+        else if (p[1] === 'books') MB.track('feature_use', { feature_name: 'ncert_science_books', subject: 'science' });
+        else MB.track('subject_select', { subject: 'science' });
+      } else if (name === 'home') MB.track('subject_select', { subject: 'maths', class_num: state.cls || '' });
+      else if (name === 'concept' && p[1]) MB.track('lab_open', { subject: 'maths', content_id: p[1] });
+      else if (name === 'lesson' || name === 'mlearn' || name === 'mplay' || name === 'play') MB.track('lesson_open', { subject: 'maths', class_num: state.cls || '', content_id: p[1] || name });
+      else if (['concepts', 'gym', 'stuck', 'challenge', 'mistake', 'print', 'playground', 'careers', 'family'].indexOf(name) >= 0) {
+        MB.track('feature_use', { feature_name: name, subject: 'maths', class_num: state.cls || '' });
+      }
+    }
     var tabs = tabsEl.querySelectorAll('a');
     for (var i = 0; i < tabs.length; i++) {
       var on = tabs[i].getAttribute('data-tab') === (own(UNDER, name) ? UNDER[name] : name);
@@ -1462,6 +1479,7 @@
   function setTheme(mode) {
     try { localStorage.setItem('mb.theme', mode); } catch (e) {}
     applyTheme(mode);
+    if (MB.track) MB.track('theme_toggle', { theme: mode });
   }
   applyTheme(getTheme());
 
