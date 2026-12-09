@@ -101,7 +101,32 @@
     [].forEach.call(document.querySelectorAll('.saybtn.playing'), function (b) { b.classList.remove('playing'); });
     if (k) [].forEach.call(document.querySelectorAll('.saybtn[data-key="' + k + '"]'), function (b) { b.classList.add('playing'); });
   }
-  function stop() { gen++; curKey = null; if (cur) { try { cur.stop(); } catch (e) {} cur = null; } document.documentElement.classList.remove('saying'); markPlaying(null); }
+  function stop() {
+    gen++; curKey = null;
+    if (cur) { try { cur.stop(); } catch (e) {} cur = null; }
+    try { if (window.speechSynthesis && window.speechSynthesis.speaking) window.speechSynthesis.cancel(); } catch (e) {}
+    document.documentElement.classList.remove('saying'); markPlaying(null);
+  }
+  function bcpForLang() {
+    var list = MB.LANGS || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === MB.lang && list[i].bcp) return list[i].bcp;
+    return MB.lang === 'hi' ? 'hi-IN' : 'en-IN';
+  }
+  function speakTTS(text, key) {
+    try {
+      if (!window.speechSynthesis || !text) return false;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text));
+      u.lang = bcpForLang();
+      u.rate = 0.96;
+      u.onend = u.onerror = function () { document.documentElement.classList.remove('saying'); markPlaying(null); curKey = null; };
+      curKey = key || 'tts';
+      document.documentElement.classList.add('saying');
+      if (key) markPlaying(key);
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
   function toggle(key) { if (cur && curKey === key) { stop(); return; } play(key); }
   function load(url) {
     if (bufs[url]) return bufs[url];
@@ -127,6 +152,11 @@
   /* say a sentence by its text, if it has a recording (used by the games and stories) */
   function say(str, delay, kind) {
     if (!str || !auto(kind)) return;
+    if (MB.lang && MB.lang !== 'en' && MB.lang !== 'hi') {
+      var myTts = gen;
+      if (delay) setTimeout(function () { if (myTts === gen) speakTTS(str); }, delay); else speakTTS(str);
+      return;
+    }
     var key = MB.hash(String(str)), v = vid(), my = gen;
     function go() { if (my !== gen || !has(key)) return; if (delay) setTimeout(function () { if (my === gen) play(key); }, delay); else play(key); }
     if (HAVE[v]) go(); else want(v, true).then(go);   // the list was not here yet: fetch it now, then speak

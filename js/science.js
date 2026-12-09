@@ -8,7 +8,7 @@
   var h = MB.h, s = MB.s, L = MB.L, V = A.VIEWS;
 
   function hi() { return MB.lang === 'hi'; }
-  function T(en, hText) { return hi() ? hText : en; }
+  function T(en, hText) { return MB.T ? MB.T(en, hText) : (hi() ? hText : en); }
   function sciData() { return (A.D && A.D.science) || {}; }
   function topics() { return sciData().topics || []; }
   function classesMeta() { return sciData().classes || {}; }

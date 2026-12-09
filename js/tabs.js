@@ -57,7 +57,7 @@
     fWeak: T('🧱 {n} ideas to strengthen', '🧱 {n} विचार मज़बूत करने हैं'),
     fAcc: T('👪 Parent account: coming soon', '👪 अभिभावक खाता: जल्द आ रहा है'),
     fAccSub: T('Soon a parent can sign in with Google or email to keep progress safe across phones and add more children. Today everything stays only on this phone.', 'जल्द ही अभिभावक Google या ईमेल से साइन इन करके प्रगति हर फ़ोन पर सुरक्षित रख सकेंगे और और बच्चे जोड़ सकेंगे। अभी सब कुछ सिर्फ़ इसी फ़ोन पर रहता है।'),
-    fPriv: T('No ads, no Google trackers, no ranks. Progress stays on this phone. We never sell a child’s data.', 'कोई विज्ञापन नहीं, कोई Google ट्रैकर नहीं, कोई रैंक नहीं। प्रगति इसी फ़ोन पर रहती है। हम बच्चे का डेटा कभी नहीं बेचते।'),
+    fPriv: T('No ads, no personal data (PII), no ranks. Progress stays on this phone. We never sell a child’s data.', 'कोई विज्ञापन नहीं, कोई व्यक्तिगत डेटा नहीं, कोई रैंक नहीं। प्रगति इसी फ़ोन पर रहती है। हम बच्चे का डेटा कभी नहीं बेचते।'),
     meName: T('My name (optional)', 'मेरा नाम (वैकल्पिक)'),
     meAvatar: T('Pick your buddy', 'अपना साथी चुनो'),
     meClass: T('Change class', 'कक्षा बदलो'),
@@ -978,29 +978,28 @@
       h('h2', null, hi ? '1. संक्षेप में (माता-पिता के लिए)' : '1. Plain-Language Summary for Parents'),
       h('ul', { class: 'print-list' },
         h('li', null, hi ? 'बच्चे की सारी प्रगति (तारे, अध्याय, उपनाम, कक्षा) केवल आपके अपने फ़ोन या कंप्यूटर के ब्राउज़र (localStorage) में रहती है।' : 'All learning progress (stars, chapters, optional nickname, class) stays strictly on your own phone or computer in browser localStorage.'),
-        h('li', null, hi ? 'कोई विज्ञापन नहीं, कोई Google/Meta एनालिटिक्स नहीं, कोई ट्रैकिंग कुकी नहीं, कोई बाहरी विज्ञापन स्क्रिप्ट नहीं।' : 'Zero ads, zero Google/Meta analytics, zero tracking cookies, and zero third-party ad scripts.'),
-        h('li', null, hi ? 'केवल गुमनाम गिनती (/c): क्या हुआ, कौन नहीं। फ़ोन दिन में एक बार "आज आया" भेजता है, बिना किसी ID के, ताकि हम कुल आगंतुक गिन सकें। Do Not Track चालू हो तो कुछ नहीं भेजा जाता।' : 'Anonymous counts only (/c): what happened, never who. Once a day the phone sends one id-free "here today" ping so we can count visitors in total. Nothing is sent when Do Not Track / Global Privacy Control is on.'),
-        h('li', null, hi ? 'कुकी सहमति पॉपअप नहीं: हम एनालिटिक्स कुकी नहीं लगाते। प्रगति localStorage में रहती है ताकि ऐप उसी फ़ोन पर चले।' : 'No cookie-consent popup: we do not set analytics cookies. Progress stays in localStorage so the app can work on that phone offline.'),
+        h('li', null, hi ? 'कोई विज्ञापन नहीं, कोई विज्ञापन नेटवर्क या रीमार्केटिंग नहीं, और कोई व्यक्तिगत डेटा (PII) एकत्र नहीं किया जाता।' : 'Zero ads, zero ad networks or remarketing, and zero personally identifiable information (PII) collected.'),
+        h('li', null, hi ? 'केवल समग्र उपयोग विश्लेषण (GA4 / GTM के माध्यम से): हम केवल यह समझने के लिए कि कौन से अध्याय और लैब्स सबसे उपयोगी हैं, Google Analytics 4 का उपयोग करते हैं — Google Signals और विज्ञापन वैयक्तिकरण पूरी तरह बंद हैं, और कोई नाम, ईमेल या खाता डेटा नहीं भेजा जाता।' : 'Aggregate usage analytics only (GA4 via GTM): we use Google Analytics 4 (with Google Signals OFF, Ads Personalization OFF, and Restricted Data Processing ON) solely to see which NCERT chapters and labs help students most. No student names, emails, or PII are ever sent.'),
         h('li', null, hi ? 'हम किसी भी बच्चे का ईमेल, फ़ोन नंबर, फ़ोटो, पता या लोकेशन नहीं माँगते और न ही सर्वर पर स्टोर करते हैं।' : 'We do not collect, transmit, or store any child’s email, phone number, photo, address, or location on our servers.')),
 
       h('h2', null, hi ? '2. डेटा डिवाइस से कब बाहर जाता है?' : '2. When Information Leaves Your Device'),
       h('p', null, hi
-        ? 'सीखने की प्रगति सर्वर पर नहीं जाती। स्वतः: केवल गुमनाम /c पिंग हमारे अपने सर्वर पर। आपकी क्रिया से: (क) WhatsApp पर साझा, (ख) बैकअप कोड कॉपी, (ग) ncert.nic.in PDF, (घ) Exam Prep Karo।'
-        : 'Learning progress does not go to our servers. Automatically: anonymous /c pings only, to our own server. By your action: (a) WhatsApp share, (b) copy backup code, (c) ncert.nic.in PDF, (d) Exam Prep Karo.'),
+        ? 'सीखने की प्रगति सर्वर पर नहीं जाती। स्वतः: केवल गैर-व्यक्तिगत पृष्ठ/क्लिक आँकड़े (GA4) और गुमनाम /c गिनती। आपकी क्रिया से: (क) WhatsApp पर साझा, (ख) बैकअप कोड कॉपी, (ग) ncert.nic.in PDF, (घ) Exam Prep Karo।'
+        : 'Learning progress does not go to our servers. Automatically: non-PII aggregate page/click metrics (GA4 with ads/signals disabled) and anonymous /c counts. By your action: (a) WhatsApp share, (b) copy backup code, (c) ncert.nic.in PDF, (d) Exam Prep Karo.'),
 
       h('h2', null, hi ? '3. बाल डेटा सुरक्षा (भारत का DPDP अधिनियम)' : '3. Children’s Privacy (India DPDP Act Aligned)'),
       h('p', null, hi
-        ? 'भारत में 18 वर्ष से कम आयु के सभी उपयोगकर्ता बच्चे माने जाते हैं। प्रगति डिवाइस पर रहती है; माप में कोई नाम, खाता या ID नहीं है, इसलिए किसी बच्चे को ट्रैक नहीं किया जा सकता। भविष्य के क्लाउड अभिभावक खातों से पहले स्पष्ट अभिभावक सहमति ली जाएगी।'
-        : 'Under India’s DPDP framework, everyone under 18 is a child. Progress stays on-device; measurements carry no name, account or id, so no child can be tracked. If cloud parent accounts arrive later, verifiable parental consent will come first.'),
+        ? 'भारत में 18 वर्ष से कम आयु के सभी उपयोगकर्ता बच्चे माने जाते हैं। प्रगति डिवाइस पर रहती है; विश्लेषण में कोई नाम, खाता, ईमेल या व्यक्तिगत पहचान (PII) नहीं भेजी जाती और सभी विज्ञापन/सिग्नल सुविधाएँ बंद हैं।'
+        : 'Under India’s DPDP framework, everyone under 18 is a child. Progress stays on-device; analytics never receive a child’s name, account, email, or PII, and all advertising and Google Signals features are disabled.'),
 
       h('h2', null, hi ? '4. अपना डेटा कभी भी हटाएँ' : '4. Full Control & One-Tap Deletion'),
       h('p', null, hi
         ? 'आप 👪 परिवार (Family) टैब में जाकर एक क्लिक में इस डिवाइस पर सहेजी गई सारी प्रगति और प्रोफ़ाइल हमेशा के लिए मिटा सकते हैं, या अपने ब्राउज़र की साइट-डेटा सेटिंग्स से pillalu.in का डेटा साफ़ कर सकते हैं।'
         : 'You can erase all saved progress and profiles from this device in one tap inside the 👪 Family tab, or clear site data for pillalu.in in your browser settings at any time.'),
 
-      h('h2', null, hi ? '5. कुकी सहमति' : '5. Cookie Consent'),
+      h('h2', null, hi ? '5. ब्राउज़र नियंत्रण' : '5. Browser Controls'),
       h('p', { style: 'margin:0' }, hi
-        ? 'हम एनालिटिक्स/विज्ञापन कुकी नहीं लगाते, इसलिए कुकी सहमति पॉपअप नहीं दिखाते। ब्राउज़र में Do Not Track या Global Privacy Control चालू करने पर /c गिनती बंद रहेगी।'
-        : 'We do not set analytics or advertising cookies, so we do not show a cookie-consent popup. Turn on Do Not Track or Global Privacy Control in the browser to keep /c counts silent.')));
+        ? 'हम कोई विज्ञापन कुकी नहीं लगाते। आप किसी भी समय अपने ब्राउज़र सेटिंग्स से pillalu.in की कुकीज़ या साइट-डेटा साफ़ कर सकते हैं।'
+        : 'We never set advertising or cross-site remarketing cookies. You can clear cookies or site data for pillalu.in anytime in your browser settings.')));
   };
 })();

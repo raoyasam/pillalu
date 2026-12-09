@@ -225,7 +225,7 @@
 "account.logout":{"en":"Switch profile","hi":"प्रोफ़ाइल बदलें"},
 "account.switch":{"en":"Using as","hi":"इस रूप में इस्तेमाल करें"},
 "account.privTitle":{"en":"Your data","hi":"आपका डेटा"},
-"account.priv":{"en":"Your progress is saved only on this phone. No tracking, no ads, nothing is sold. It leaves the phone only if you share a message (for example on WhatsApp) or open an NCERT link.","hi":"आपकी प्रगति सिर्फ़ इसी फ़ोन में सहेजी जाती है। न कोई ट्रैकिंग, न विज्ञापन, और डेटा बेचा भी नहीं जाता। वह फ़ोन से तभी बाहर जाता है जब आप कोई संदेश शेयर करें (जैसे WhatsApp पर) या NCERT लिंक खोलें।"},
+"account.priv":{"en":"Your progress is saved only on this phone. No ads, no personal data (PII), nothing is sold. It leaves the phone only if you share a message (for example on WhatsApp) or open an NCERT link.","hi":"आपकी प्रगति सिर्फ़ इसी फ़ोन में सहेजी जाती है। न कोई विज्ञापन, न व्यक्तिगत डेटा, और कुछ भी बेचा नहीं जाता। वह फ़ोन से तभी बाहर जाता है जब आप कोई संदेश शेयर करें (जैसे WhatsApp पर) या NCERT लिंक खोलें।"},
 "account.erase":{"en":"Delete my saved progress","hi":"मेरी सहेजी प्रगति मिटाएँ"},
 "account.eraseSure":{"en":"Delete all saved progress and profiles on this phone? This cannot be undone.","hi":"इस फ़ोन से सारी सहेजी प्रगति और प्रोफ़ाइल मिटाएँ? यह वापस नहीं लाया जा सकता।"},
 "account.profiles":{"en":"Profiles on this phone","hi":"इस फ़ोन की प्रोफ़ाइल"},

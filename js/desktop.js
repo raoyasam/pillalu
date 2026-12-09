@@ -58,8 +58,9 @@
     var hdr = document.getElementById('hdr');
     if (!hdr) return;
     var existing = hdr.querySelector('.desk-brand');
+    var T = MB.T || function (en, hText) { return hi() ? hText : en; };
     var rt = curRoute(), onSci = rt === 'science', onPortal = rt === 'portal';
-    var mLbl = hi() ? 'गणित' : 'Maths', sLbl = hi() ? 'विज्ञान' : 'Science';
+    var mLbl = T('Maths', 'गणित'), sLbl = T('Science', 'विज्ञान');
     if (!existing) {
       var brand = h('div', { class: 'desk-brand' },
         h('a', { class: 'desk-brand-home', href: '/' },
@@ -104,22 +105,23 @@
     if (routeName === 'portal') { leftEl.style.display = 'none'; return; }
 
     /* Dedicated 100% Science Studio Sidebar — zero Maths clutter! */
+    var T = MB.T || function (en, hText) { return hi() ? hText : en; };
     if (routeName === 'science') {
       leftEl.style.display = '';
       var path = (location.pathname || '').replace(/\/+$/, '');
       var snav = h('nav', { class: 'dl-nav' });
       [
-        ['/', '🏛️', hi() ? 'सभी विषय (होम)' : 'All Subjects'],
-        ['/science', '🔬', hi() ? 'विज्ञान लैब्स हब' : 'Science Labs Hub'],
-        ['/science/books', '📖', hi() ? 'NCERT विज्ञान किताबें' : 'NCERT Science Books'],
-        ['/maths', '📐', hi() ? 'गणित स्टूडियो बदलें' : 'Switch to Maths']
+        ['/', '🏛️', T('Subjects', 'सभी विषय (होम)')],
+        ['/science', '🔬', T('Interactive Labs', 'विज्ञान लैब्स हब')],
+        ['/science/books', '📖', T('NCERT Science Books', 'NCERT विज्ञान किताबें')],
+        ['/maths', '📐', T('Maths', 'गणित स्टूडियो बदलें')]
       ].forEach(function (it) {
         var on = (it[0] === '/science' && path === '/science') || (it[0] === '/science/books' && path === '/science/books');
         snav.appendChild(h('a', { class: 'dl-link' + (on ? ' on' : ''), href: it[0] },
           h('span', { class: 'ico', 'aria-hidden': 'true' }, it[1]), h('span', null, it[2])));
       });
       leftEl.appendChild(snav);
-      leftEl.appendChild(h('div', { class: 'dl-head' }, hi() ? '🔬 विज्ञान — कक्षा 1 से 10' : '🔬 Science · Classes 1–10'));
+      leftEl.appendChild(h('div', { class: 'dl-head' }, '🔬 ' + T('Science', 'विज्ञान') + ' · 1–10'));
       var clist = h('div', { class: 'dl-chapters' });
       var stageE = ['', '🌱','🦁','🌍','💧','🪐','🧊','🌿','⚡','⚛️','🔬'];
       for (var sc = 1; sc <= 10; sc++) {
@@ -127,15 +129,15 @@
         var cOn = path === cUrl || path.indexOf(cUrl + '/') === 0;
         clist.appendChild(h('a', { class: 'dl-ch' + (cOn ? ' on' : ''), href: cUrl },
           h('span', { class: 'ch-e', 'aria-hidden': 'true' }, stageE[sc]),
-          h('span', { class: 'ch-t' }, (hi() ? 'कक्षा ' + sc + ' विज्ञान' : 'Class ' + sc + ' Science') + (sc <= 5 ? ' (EVS)' : ''))));
+          h('span', { class: 'ch-t' }, T('Class ' + sc + ' Science', 'कक्षा ' + sc + ' विज्ञान') + (sc <= 5 ? ' (EVS)' : ''))));
       }
       leftEl.appendChild(clist);
       leftEl.appendChild(h('footer', { class: 'dl-foot' },
-        h('a', { href: '/about' }, hi() ? 'हमारे बारे में' : 'About'),
+        h('a', { href: '/about' }, T('About', 'हमारे बारे में')),
         h('span', { 'aria-hidden': 'true' }, '·'),
-        h('a', { href: '/privacy' }, hi() ? 'गोपनीयता' : 'Privacy'),
+        h('a', { href: '/privacy' }, T('Privacy', 'गोपनीयता')),
         h('span', { 'aria-hidden': 'true' }, '·'),
-        h('a', { href: '/disclaimer' }, hi() ? 'अस्वीकरण' : 'Disclaimer')));
+        h('a', { href: '/disclaimer' }, T('Disclaimer', 'अस्वीकरण'))));
       return;
     }
 
@@ -367,17 +369,22 @@
 
   function sync(routeName) {
     var on = isDesktop(), hasCls = !!(A.st() && A.st().cls);
+    var route = routeName || curRoute();
     document.documentElement.classList.toggle('is-desktop', on);
     document.documentElement.classList.toggle('desk-onb', on && !hasCls);
     if (!on) {
+      document.documentElement.removeAttribute('data-desk-sidebars');
       if (leftEl) leftEl.style.display = 'none';
       if (rightEl) rightEl.style.display = 'none';
       return;
     }
     ensureShell();
     injectBrand();
-    renderLeft(routeName || curRoute());
-    renderRight(routeName || curRoute());
+    renderLeft(route);
+    renderRight(route);
+    var sidebarsOn = !!(leftEl && leftEl.style.display !== 'none') || !!(rightEl && rightEl.style.display !== 'none');
+    if (sidebarsOn) document.documentElement.setAttribute('data-desk-sidebars', '1');
+    else document.documentElement.removeAttribute('data-desk-sidebars');
   }
 
   /* Hook cleanly into BOTH renderChrome (prevents header flicker!) and afterRoute */

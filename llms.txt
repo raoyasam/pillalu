@@ -1,10 +1,10 @@
 # Pillalu — Free Offline NCERT Bridge Learning (Classes 1–10)
 
-> Pillalu (https://pillalu.in) is a 100% free, zero-ad, zero-tracker, offline-first NCERT learning platform for Indian students in Classes 1–10 in English and Hindi, covering NCERT Maths and Science with prerequisite gap bridging, interactive SVG virtual labs, and bilingual voice explanations. Built independently in Hyderabad, India by Yasam Rao (https://yasam.in).
+> Pillalu (https://pillalu.in) is a 100% free, zero-ad, no-PII, offline-first NCERT learning platform for Indian students in Classes 1–10 in English and Hindi, covering NCERT Maths and Science with prerequisite gap bridging, interactive SVG virtual labs, and bilingual voice explanations. Built independently in Hyderabad, India by Yasam Rao (https://yasam.in).
 
 ## Core Principles
 - **Free Forever:** No subscriptions, no paywalls, no login walls.
-- **Child-Safe & DPDP-Aligned:** Zero ads, zero third-party analytics, zero personal data collection.
+- **Child-Safe & DPDP-Aligned:** Zero ads, zero personal data (PII) collection, and aggregate-only analytics with Ads & Google Signals disabled.
 - **Offline-First PWA:** Works without internet after first load on phones, tablets, and desktops.
 - **Bilingual:** Full English and Hindi (हिन्दी) UI, chapter guides, and voice narration.
 - **NCERT 2026–27 Aligned:** Covers Joyful Mathematics, Maths Mela, Ganita Prakash (Maths) and Our Wondrous World, Curiosity, NCERT Science (Science).

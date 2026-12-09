@@ -7,7 +7,7 @@
   var h = MB.h, L = MB.L, V = A.VIEWS;
 
   function hi() { return MB.lang === 'hi'; }
-  function T(en, hText) { return hi() ? hText : en; }
+  function T(en, hText) { return MB.T ? MB.T(en, hText) : (hi() ? hText : en); }
 
   /* ===================== 1. MULTI-SUBJECT PORTAL HOME (/) ===================== */
   V.portal = function (el) {
@@ -27,9 +27,9 @@
       )),
       h('div', { class: 'portal-trust' },
         h('span', { class: 'badge' }, '✨ ' + T('100% Free Forever', 'हमेशा मुफ़्त')),
-        h('span', { class: 'badge' }, '🛡️ ' + T('Zero Ads · Zero Tracking', 'बिना विज्ञापन · सुरक्षित')),
+        h('span', { class: 'badge' }, '🛡️ ' + T('Zero Ads · No PII', 'बिना विज्ञापन · कोई व्यक्तिगत डेटा नहीं')),
         h('span', { class: 'badge' }, '📶 ' + T('Works Offline (PWA)', 'ऑफ़लाइन भी चले')),
-        h('span', { class: 'badge' }, '🌐 ' + T('English + हिन्दी', 'English + हिन्दी'))));
+        h('span', { class: 'badge' }, '🌐 ' + T('7 Indian Languages', '7 भारतीय भाषाएँ'))));
     el.appendChild(hero);
 
     // Returning learner resume banner — ONLY shown when the learner actually opened a chapter/lab in a previous session (never on first visit!)

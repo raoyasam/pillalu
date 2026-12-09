@@ -379,7 +379,7 @@
   function renderChrome() {
     var hdr = document.getElementById('hdr');
     hdr.innerHTML = '';
-    var other = MB.lang === 'en' ? MB.LANGS[1] : MB.LANGS[0];
+    var T = MB.T || function (en, hi) { return MB.lang === 'hi' ? hi : en; };
     var stage = MB.stages ? MB.stages.of(state.cls) : null;
     if (stage) document.body.setAttribute('data-stage', stage); else document.body.removeAttribute('data-stage');
     var curP = parseRoute(), onSci = curP[0] === 'science', onPortal = curP[0] === 'portal';
@@ -390,9 +390,9 @@
         'aria-label': clsText(state.cls),
         onclick: function () { if (MB.stages && MB.stages.openSheet) MB.stages.openSheet(); else openSettings(); }
       }, h('span', { class: 'emo', 'aria-hidden': 'true' }, sg ? sg.e : '🎓'), h('span', null, clsText(state.cls)), h('span', { class: 'caret', 'aria-hidden': 'true' }, '▾')));
-      hdr.appendChild(h('div', { class: 'mob-subj', role: 'navigation', 'aria-label': MB.lang === 'hi' ? 'विषय' : 'Subject' },
-        h('a', { class: 'msub' + (!onSci ? ' on' : ''), href: '/maths', title: MB.lang === 'hi' ? 'गणित' : 'Maths' }, '📐'),
-        h('a', { class: 'msub' + (onSci ? ' on' : ''), href: '/science', title: MB.lang === 'hi' ? 'विज्ञान' : 'Science' }, '🔬')));
+      hdr.appendChild(h('div', { class: 'mob-subj', role: 'navigation', 'aria-label': T('Subject', 'विषय') },
+        h('a', { class: 'msub' + (!onSci ? ' on' : ''), href: '/maths', title: T('Maths', 'गणित') }, '📐'),
+        h('a', { class: 'msub' + (onSci ? ' on' : ''), href: '/science', title: T('Science', 'विज्ञान') }, '🔬')));
       hdr.appendChild(h('div', { class: 'stat-pills' },
         h('span', { class: 'stat-pill fire' }, '🔥 ', h('b', null, String(weekDays()))),
         h('span', { class: 'stat-pill star' }, '⭐ ', h('b', null, String(totalStars())))));
@@ -400,9 +400,17 @@
       hdr.appendChild(h('a', { class: 'logo', href: '/' },
         h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }),
         'Pillalu',
-        h('span', { class: 'subj-pill' }, onSci ? (MB.lang === 'hi' ? 'विज्ञान' : 'Science') : onPortal ? 'NCERT' : (MB.lang === 'hi' ? 'गणित' : 'Maths'))));
+        h('span', { class: 'subj-pill' }, onSci ? T('Science', 'विज्ञान') : onPortal ? 'NCERT' : T('Maths', 'गणित'))));
     }
-    hdr.appendChild(h('button', { class: 'langbtn', type: 'button', 'aria-label': other.name, onclick: function () { setLang(other.id); } }, other.label));
+    var langSel = h('select', {
+      class: 'langsel',
+      'aria-label': T('Language', 'भाषा'),
+      title: T('Language', 'भाषा'),
+      onchange: function (e) { setLang(e.target.value); }
+    }, (MB.LANGS || []).map(function (lg) {
+      return h('option', { value: lg.id, selected: lg.id === MB.lang }, lg.label);
+    }));
+    hdr.appendChild(langSel);
     if (state.role === 'student' && state.cls) hdr.appendChild(h('a', { class: 'iconbtn grownup', href: '#/family', 'aria-label': t('tab.family') }, '👪'));
     hdr.appendChild(h('button', { class: 'iconbtn', type: 'button', 'aria-label': t('settings'), onclick: openSettings }, icon('gear')));
     tabsEl.innerHTML = '';
@@ -415,15 +423,15 @@
       sInner.appendChild(h('div', { class: 'nav-brand', 'aria-hidden': 'true' },
         h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '' }),
         'Pillalu',
-        h('span', { class: 'subj-pill' }, MB.lang === 'hi' ? 'विज्ञान' : 'Science')));
+        h('span', { class: 'subj-pill' }, T('Science', 'विज्ञान'))));
       var pm = /^\/science\/class([1-9]|10)(\/|$)/.exec(location.pathname);   // the class being viewed, else the child's class
       var sCls = pm ? parseInt(pm[1], 10) : (state.cls && state.cls <= 10 ? state.cls : 0);
       [
-        ['/science', '🔬', MB.lang === 'hi' ? 'विज्ञान' : 'Science', 'sci-hub'],
-        sCls ? ['/science/class' + sCls, '🎒', MB.lang === 'hi' ? 'कक्षा ' + sCls : 'Class ' + sCls, 'sci-cls'] : null,
-        ['/science/books', '📖', MB.lang === 'hi' ? 'किताबें' : 'Books', 'sci-books'],
-        ['/', '🏛️', MB.lang === 'hi' ? 'विषय' : 'Subjects', 'portal'],
-        ['/maths', '📐', MB.lang === 'hi' ? 'गणित' : 'Maths', 'maths']
+        ['/science', '🔬', T('Science', 'विज्ञान'), 'sci-hub'],
+        sCls ? ['/science/class' + sCls, '🎒', T('Class ' + sCls, 'कक्षा ' + sCls), 'sci-cls'] : null,
+        ['/science/books', '📖', T('Books', 'किताबें'), 'sci-books'],
+        ['/', '🏛️', T('Subjects', 'विषय'), 'portal'],
+        ['/maths', '📐', T('Maths', 'गणित'), 'maths']
       ].forEach(function (x) {
         if (!x) return;
         var on = (location.pathname === x[0]);
@@ -444,7 +452,7 @@
         inner.appendChild(h('div', { class: 'nav-brand', 'aria-hidden': 'true' },
           h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '' }),
           'Pillalu',
-          h('span', { class: 'subj-pill' }, MB.lang === 'hi' ? 'गणित' : 'Maths')));
+          h('span', { class: 'subj-pill' }, T('Maths', 'गणित'))));
         tabs.forEach(function (x) {
           var em = TAB_EMO[x[0]];
           inner.appendChild(h('a', { href: '#/' + x[0], 'data-tab': x[0] },
@@ -547,7 +555,7 @@
       var lbl = name === 'about' ? 'About Pillalu' : (name === 'privacy' ? 'Child-Safe Privacy Policy (DPDP)' : 'Disclaimer');
       part = lbl;
       desc = name === 'privacy'
-        ? 'Pillalu child-safe, zero-ad, zero-tracker privacy policy aligned with India DPDP Act — no personal accounts or third-party tracking.'
+        ? 'Pillalu child-safe, zero-ad, no-PII privacy policy aligned with India DPDP Act — no personal accounts, no ads, and aggregate-only analytics.'
         : (name === 'about' ? 'About Pillalu — an independent, free forever NCERT Maths & Science bridge-mapping learning platform built in Hyderabad, India.' : 'Independent educational disclaimer for Pillalu (pillalu.in).');
       canonPath = '/' + name;
       crumbs.push([lbl, canonPath]);
