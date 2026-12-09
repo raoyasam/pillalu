@@ -30,7 +30,7 @@
   }
   /* may this be spoken without a tap? kind: 'panel' (a story panel), 'praise' (game feedback), else other text */
   function auto(kind) { var m = V().mode, c = A.st().cls; return m === 'all' || (m === 'auto' && kind === 'panel' && c >= 1 && c <= 2); }
-  function vid() { return 'f-' + (MB.lang === 'hi' ? 'hi' : 'en'); }
+  function vid() { return 'f-' + (MB.lang || 'en'); }
 
   /* ---------- which sentences have recordings ---------- */
   // one small list per voice (data/voice/<voice>.json), fetched only for the voice in use
@@ -152,13 +152,15 @@
   /* say a sentence by its text, if it has a recording (used by the games and stories) */
   function say(str, delay, kind) {
     if (!str || !auto(kind)) return;
-    if (MB.lang && MB.lang !== 'en' && MB.lang !== 'hi') {
-      var myTts = gen;
-      if (delay) setTimeout(function () { if (myTts === gen) speakTTS(str); }, delay); else speakTTS(str);
-      return;
-    }
     var key = MB.hash(String(str)), v = vid(), my = gen;
-    function go() { if (my !== gen || !has(key)) return; if (delay) setTimeout(function () { if (my === gen) play(key); }, delay); else play(key); }
+    function go() {
+      if (my !== gen) return;
+      if (has(key)) {
+        if (delay) setTimeout(function () { if (my === gen) play(key); }, delay); else play(key);
+      } else if (MB.lang && MB.lang !== 'en' && MB.lang !== 'hi') {
+        if (delay) setTimeout(function () { if (my === gen) speakTTS(str); }, delay); else speakTTS(str);
+      }
+    }
     if (HAVE[v]) go(); else want(v, true).then(go);   // the list was not here yet: fetch it now, then speak
   }
 
