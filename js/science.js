@@ -1080,6 +1080,17 @@
     var nextTp = all[(idx + 1) % all.length];
     el.appendChild(h('div', { class: 'row wrap', style: 'margin-top:14px;gap:8px;justify-content:space-between' },
       h('a', { class: 'btn sm', href: '/science/class' + cNum }, '← ' + T('Back to Class ' + cNum, 'वापस कक्षा ' + cNum)),
+      h('button', {
+        class: 'btn sm', type: 'button',
+        onclick: function () {
+          if (MB.delight) MB.delight.openCertificate({
+            achievement: 'Class ' + cNum + ' Science Lab: ' + L(tp.title),
+            detail: 'Completed interactive virtual lab on Pillalu Science',
+            stars: Math.max(1, bestOf(tp.id) || 3),
+            subject: 'science'
+          });
+        }
+      }, '🏆 ' + T('Certificate of Merit', 'प्रमाण-पत्र')),
       nextTp ? h('a', { class: 'btn sm pri', href: topicUrl(nextTp) }, T('Next Lab: ', 'अगली लैब: ') + nextTp.icon + ' ' + L(nextTp.title) + ' →') : null));
   }
 

@@ -102,7 +102,7 @@
     if (!leftEl) return;
     var s = A.st(), c = s.cls || 0;
     leftEl.innerHTML = '';
-    if (routeName === 'portal') { leftEl.style.display = 'none'; return; }
+    if (routeName === 'portal' || routeName === 'lifeskills' || routeName === 'english') { leftEl.style.display = 'none'; return; }
 
     /* Dedicated 100% Science Studio Sidebar — zero Maths clutter! */
     var T = MB.T || function (en, hText) { return hi() ? hText : en; };

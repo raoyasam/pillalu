@@ -31,6 +31,7 @@
         h('span', { class: 'badge' }, '📶 ' + T('Works Offline (PWA)', 'ऑफ़लाइन भी चले')),
         h('span', { class: 'badge' }, '🌐 ' + T('7 Indian Languages', '7 भारतीय भाषाएँ'))));
     el.appendChild(hero);
+    if (MB.delight && MB.delight.motivationCard) el.appendChild(MB.delight.motivationCard());
 
     // Returning learner resume banner — ONLY shown when the learner actually opened a chapter/lab in a previous session (never on first visit!)
     var lu = !st.demo && st.lastUsed && st.lastUsed.url && st.lastUsed.title ? st.lastUsed : null;
@@ -73,21 +74,27 @@
           h('span', null, 'pillalu.in/science/'),
           h('b', null, T('Open Science →', 'विज्ञान खोलें →')))),
 
-      // English (Upcoming)
-      h('div', { class: 'card portal-subj-card p-soon' },
+      // English (LIVE!)
+      h('a', { class: 'card portal-subj-card p-eng', href: '/english' },
         h('div', { class: 'portal-subj-top' },
           h('span', { class: 'portal-subj-ico', 'aria-hidden': 'true' }, '📖'),
-          h('span', { class: 'badge' }, T('Coming Soon', 'जल्द आ रहा है'))),
+          h('span', { class: 'badge live-pill' }, '● ' + T('LIVE · Stories & Writing', 'लाइव · कहानियाँ व लेखन'))),
         h('h3', null, T('Pillalu English', 'पिल्ललु अंग्रेज़ी')),
-        h('p', { class: 'muted small' }, T('Phonics-to-grammar bridges, interactive sentence builders & NCERT reading comprehension.', 'फ़ोनिक्स से ग्रामर पुल, वाक्य निर्माण और NCERT पठन अभ्यास।'))),
+        h('p', { class: 'muted small' }, T('6 illustrated Indian short stories, 5-Step Story Builder, Passage Writing, Comprehension & free SCERT/StoryWeaver books.', '6 चित्रित कहानियाँ, 5-कदम कहानी निर्माता, अनुच्छेद लेखन, पठन अभ्यास और मुफ़्त SCERT व StoryWeaver किताबें।')),
+        h('div', { class: 'portal-subj-foot' },
+          h('span', null, 'pillalu.in/english'),
+          h('b', null, T('Open English →', 'अंग्रेज़ी खोलें →')))),
 
-      // Social Science (Upcoming)
-      h('div', { class: 'card portal-subj-card p-soon' },
+      // Life Skills & Calm Corner (LIVE!)
+      h('a', { class: 'card portal-subj-card p-life', href: '/lifeskills' },
         h('div', { class: 'portal-subj-top' },
-          h('span', { class: 'portal-subj-ico', 'aria-hidden': 'true' }, '🌍'),
-          h('span', { class: 'badge' }, T('Coming Soon', 'जल्द आ रहा है'))),
-        h('h3', null, T('Pillalu Social Science', 'पिल्ललु सामाजिक विज्ञान')),
-        h('p', { class: 'muted small' }, T('Interactive India & World maps, history timelines & civics concept bridges.', 'इंटरैक्टिव भारत व विश्व नक्शे, इतिहास टाइमलाइन और नागरिक शास्त्र पुल।'))));
+          h('span', { class: 'portal-subj-ico', 'aria-hidden': 'true' }, '💛'),
+          h('span', { class: 'badge live-pill sci' }, '● ' + T('LIVE · Classes 1–10', 'लाइव · कक्षा 1–10'))),
+        h('h3', null, T('Life Skills & Calm Corner', 'जीवन कौशल और शांत कोना')),
+        h('p', { class: 'muted small' }, T('Warm 3-step guides for low marks, friendships, school habits, Good Touch / Bad Touch safety & 24×7 helpline support.', 'कम नंबर, दोस्ती, स्कूल की आदतें, अच्छा/बुरा स्पर्श सुरक्षा और 24×7 सहायता के लिए 3-कदम गाइड।')),
+        h('div', { class: 'portal-subj-foot' },
+          h('span', null, 'pillalu.in/lifeskills'),
+          h('b', null, T('Open Calm Corner →', 'शांत कोना खोलें →')))));
     el.appendChild(subjGrid);
 
     // Quick Class 1-10 Jump Card

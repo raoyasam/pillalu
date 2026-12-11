@@ -2,14 +2,14 @@
    Strategy:
    - Audio clips (/audio/*): cache-first in a persistent cache that survives app updates (capped at 250 clips).
    - App shell & data: network with a 3-second timeout, falling back immediately to cache (fast on flaky 2G/3G). */
-var CACHE = 'mathbridge-v58';
+var CACHE = 'mathbridge-v59';
 var AUDIO_CACHE = 'mathbridge-audio-v2';   /* bumped Dec 2026: energetic female rate; male clips retired */
 var MAX_AUDIO = 250;
 /* Precache the shell only. Stage JS/JSON (junior/middle/secondary/learn) and voice clips load on demand
    and are cached by the fetch handler — a Class 2 install must not pull Class 9 chapters or male audio. */
 var FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/core.js', 'js/i18n.js', 'js/graph.js', 'js/app.js', 'js/portal.js', 'js/roles.js', 'js/stages.js', 'js/shell.js', 'js/voice.js', 'js/install.js',
+  'js/core.js', 'js/i18n.js', 'js/graph.js', 'js/app.js', 'js/portal.js', 'js/roles.js', 'js/stages.js', 'js/shell.js', 'js/voice.js', 'js/install.js', 'js/delight.js',
   'data/graph.json', 'data/probes.json', 'data/ui.json', 'data/ncert.json', 'data/bites.json',
   'data/voice/f-en.json', 'data/voice/f-hi.json',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'

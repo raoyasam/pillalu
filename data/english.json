@@ -1,0 +1,174 @@
+{
+  "_note": "Pillalu English & Reading — original illustrated Indian-context storybooks, Story Builder prompts, Passage Writing scaffolds, Reading Comprehension, and official free open/SCERT book links.",
+  "stories": [
+    {
+      "id": "mango-tree-secret",
+      "cls": "Classes 1–3",
+      "icon": "🥭",
+      "title": { "en": "The Mango Tree’s Secret", "hi": "आम के पेड़ का राज़" },
+      "theme": { "en": "Kindness & Sharing", "hi": "दयालुता और बाँटना" },
+      "pages": [
+        { "art": "🌳☀️", "en": "In a small lane in Hyderabad stood a tall mango tree. Every summer, sweet yellow mangoes hung from its branches like tiny suns.", "hi": "हैदराबाद की एक छोटी गली में एक ऊँचा आम का पेड़ था। हर गर्मी में उस पर मीठे पीले आम छोटे सूरज की तरह लटकते थे।" },
+        { "art": "👦👧🥭", "en": "Little Aarav collected a whole basket of fallen mangoes. He saw his neighbour Diya looking up with an empty bowl, and a tiny squirrel nibbling on dry twigs.", "hi": "नन्हे आरव ने गिरे हुए आमों की पूरी टोकरी भर ली। उसने देखा कि पड़ोसन दीया खाली कटोरा लिए देख रही है और एक गिलहरी सूखी टहनी कुतर रही है।" },
+        { "art": "🤝💛", "en": "Aarav smiled and shared half his basket with Diya, and placed two ripe slices on the wall for the squirrel. That evening, the mangoes tasted twice as sweet!", "hi": "आरव मुस्कुराया और आधी टोकरी दीया को दे दी, और दो मीठे टुकड़े दीवार पर गिलहरी के लिए रख दिए। उस शाम आम दोगुने मीठे लगे!" }
+      ],
+      "moral": { "en": "Joy grows bigger every time you share it.", "hi": "खुशी बाँटने से हमेशा दोगुनी हो जाती है।" },
+      "q": {
+        "en": "Why did the mangoes taste twice as sweet to Aarav?",
+        "opts": ["Because he shared them kindly", "Because he hid them all", "Because they were green"],
+        "ans": 0
+      }
+    },
+    {
+      "id": "rajus-broken-kite",
+      "cls": "Classes 2–4",
+      "icon": "🪁",
+      "title": { "en": "Raju’s Broken Kite", "hi": "राजू की फटी पतंग" },
+      "theme": { "en": "Honesty & Courage", "hi": "ईमानदारी और हिम्मत" },
+      "pages": [
+        { "art": "🪁💨", "en": "On Sankranti morning, Raju borrowed his elder sister Ananya’s favourite blue kite without asking. A sudden gust of wind tangled it in a neem branch — rip!", "hi": "संक्रांति की सुबह राजू ने बिना पूछे बड़ी बहन अनन्या की पसंदीदा नीली पतंग ले ली। तेज़ हवा से वह नीम की डाल में उलझकर फट गई!" },
+        { "art": "😟💭", "en": "Raju thought of hiding the torn kite behind the cupboard. His stomach felt heavy. Then he remembered: hiding a mistake makes it heavier.", "hi": "राजू ने सोचा कि पतंग अलमारी के पीछे छुपा दे। उसका मन भारी हो गया। फिर उसे याद आया: ग़लती छुपाने से डर और बढ़ता है।" },
+        { "art": "✂️🩹😊", "en": "He walked straight to Ananya, told the truth, and brought tape and coloured paper. Together they patched the kite — and it flew higher than ever!", "hi": "वह सीधे अनन्या के पास गया, सच बताया और टेप व रंगीन कागज़ ले आया। दोनों ने मिलकर पतंग जोड़ी — और वह पहले से भी ऊँची उड़ी!" }
+      ],
+      "moral": { "en": "Telling the truth takes courage and repairs trust.", "hi": "सच बोलने में हिम्मत लगती है और इससे भरोसा और मज़बूत होता है।" },
+      "q": {
+        "en": "What did Raju choose to do after the kite tore?",
+        "opts": ["Hide it behind the cupboard", "Tell Ananya the truth and help fix it", "Blame the wind"],
+        "ans": 1
+      }
+    },
+    {
+      "id": "meera-and-raindrop",
+      "cls": "Classes 3–5",
+      "icon": "💧",
+      "title": { "en": "Meera and the Travelling Raindrop", "hi": "मीरा और घूमने वाली बूँद" },
+      "theme": { "en": "Curiosity & Nature", "hi": "जिज्ञासा और प्रकृति" },
+      "pages": [
+        { "art": "🌧️🪟", "en": "A bright raindrop tapped on Meera’s window. 'Where did you travel from?' Meera whispered.", "hi": "एक चमकती बारिश की बूँद ने मीरा की खिड़की खटखटाई। 'तुम कहाँ से आई हो?' मीरा ने धीरे से पूछा।" },
+        { "art": "🌊☀️☁️", "en": "She imagined the drop’s journey: warmed by the sun in the Bay of Bengal, rising into a fluffy grey cloud, and sailing over hills and fields to reach her garden.", "hi": "उसने बूँद की यात्रा की कल्पना की: बंगाल की खाड़ी में धूप से भाप बनकर बादल बनी और पहाड़ों व खेतों के ऊपर उड़ती हुई उसके बगीचे तक पहुँची।" },
+        { "art": "🌱📖", "en": "Next morning, Meera opened her Science notebook and drew the whole Water Cycle from memory — curiosity had turned a rainy day into her favourite lesson!", "hi": "अगली सुबह मीरा ने अपनी विज्ञान की कॉपी में पूरा जल-चक्र बना दिया — जिज्ञासा ने बारिश के दिन को उसका पसंदीदा पाठ बना दिया!" }
+      ],
+      "moral": { "en": "Every ordinary moment hides a science story if you ask 'How?'", "hi": "अगर आप 'कैसे?' पूछें, तो हर साधारण पल में विज्ञान की कहानी छुपी है।" },
+      "q": {
+        "en": "What helped the ocean water rise into the sky as a cloud?",
+        "opts": ["Heat from the Sun (Evaporation)", "Moonlight", "Heavy stones"],
+        "ans": 0
+      }
+    },
+    {
+      "id": "sparrows-bridge",
+      "cls": "Classes 1–4",
+      "icon": "🐦",
+      "title": { "en": "The Little Sparrow’s Bridge", "hi": "नन्ही गौरैया का पुल" },
+      "theme": { "en": "Perseverance & Teamwork", "hi": "मेहनत और मिलजुलकर काम" },
+      "pages": [
+        { "art": "🐦🌧️", "en": "After a storm, a tiny stream separated the sparrows’ nest from the grain field. One twig wasn’t long enough to cross.", "hi": "तूफ़ान के बाद एक छोटी धारा ने गौरैयों के घोंसले को अनाज के खेत से अलग कर दिया। एक तिनका पार करने के लिए काफ़ी नहीं था।" },
+        { "art": "🐦🐦🪵", "en": "Instead of giving up, five sparrows each carried one sturdy twig and laid them side by side across the stones.", "hi": "हार मानने के बजाय, पाँच गौरैयों ने एक-एक मज़बूत टहनी उठाई और पत्थरों पर साथ-साथ बिछा दी।" },
+        { "art": "🌾✨", "en": "By noon, they had built a tiny bridge strong enough for every bird and ant in the park!", "hi": "दोपहर तक उन्होंने एक छोटा पुल बना लिया जिस पर पार्क के सभी पक्षी और चींटियाँ पार जा सकें!" }
+      ],
+      "moral": { "en": "Small efforts joined together can build big bridges.", "hi": "छोटे प्रयास जब जुड़ते हैं तो बड़े पुल बन जाते हैं।" },
+      "q": {
+        "en": "How did the sparrows solve the problem?",
+        "opts": ["They worked together placing twigs side by side", "They waited all year", "They flew away forever"],
+        "ans": 0
+      }
+    },
+    {
+      "id": "grandmas-measuring-cup",
+      "cls": "Classes 3–5",
+      "icon": "🥣",
+      "title": { "en": "Grandma’s Measuring Cup", "hi": "दादी का मापने वाला कप" },
+      "theme": { "en": "Everyday Maths", "hi": "रोज़मर्रा का गणित" },
+      "pages": [
+        { "art": "👵🥣", "en": "Kavya was scared of fractions until Sunday morning in Grandma’s kitchen. 'Pass me half a cup of jaggery and two quarter cups of ghee,' Grandma smiled.", "hi": "काव्या को भिन्न (fractions) से डर लगता था, जब तक रविवार सुबह दादी की रसोई में नहीं गई। 'आधा कप गुड़ और दो चौथाई कप घी दो,' दादी मुस्कुराईं।" },
+        { "art": "⚖️💡", "en": "Kavya poured two quarter cups into the half cup — it filled to the exact brim! 'Wait… 1/4 + 1/4 really equals 1/2!' she laughed.", "hi": "काव्या ने दो चौथाई कप को आधे कप में डाला — वह ठीक ऊपर तक भर गया! 'अरे, 1/4 + 1/4 सच में 1/2 होता है!' वह हँस पड़ी।" },
+        { "art": "🍬🏆", "en": "The laddoos turned out delicious, and fractions were never scary again.", "hi": "लड्डू बहुत स्वादिष्ट बने, और काव्या का भिन्न का डर हमेशा के लिए गायब हो गया।" }
+      ],
+      "moral": { "en": "Maths is not just in textbooks — it lives in kitchens, shops, and playgrounds!", "hi": "गणित सिर्फ़ किताबों में नहीं — रसोई, बाज़ार और खेल के मैदान में भी है!" },
+      "q": {
+        "en": "What did Kavya discover using the quarter cup?",
+        "opts": ["Two quarter cups equal one half cup (1/4 + 1/4 = 1/2)", "Half is smaller than a quarter", "Fractions don't exist in cooking"],
+        "ans": 0
+      }
+    },
+    {
+      "id": "quiet-library-cat",
+      "cls": "Classes 4–6",
+      "icon": "🐱",
+      "title": { "en": "The Quiet Library Cat", "hi": "पुस्तकालय की शांत बिल्ली" },
+      "theme": { "en": "Joy of Reading", "hi": "पढ़ने का आनंद" },
+      "pages": [
+        { "art": "📚🐱", "en": "In the corner of the town library slept a ginger cat named Chintu. Nobody knew why Chintu always sat next to the slowest readers.", "hi": "शहर के पुस्तकालय के कोने में चिंटू नाम की एक बिल्ली सोती थी। कोई नहीं जानता था कि चिंटू हमेशा धीरे पढ़ने वाले बच्चों के पास ही क्यों बैठती है।" },
+        { "art": "📖👧", "en": "One day, shy Rohan stumbled over a hard word and whispered, 'Sorry, Chintu.' The cat simply purred softly and never laughed or rushed him.", "hi": "एक दिन शर्मीला रोहन एक कठिन शब्द पर अटक गया और बोला, 'सॉरी चिंटू।' बिल्ली बस धीरे से म्याऊँ की — न हँसी, न जल्दी मचाई।" },
+        { "art": "🌟📚", "en": "By the end of the month, Rohan had finished three whole books aloud — because every reader grows faster when they feel safe and unhurried.", "hi": "महीने के अंत तक रोहन ने तीन पूरी किताबें पढ़ लीं — क्योंकि शांत और सुरक्षित माहौल में हर बच्चा तेज़ी से सीखता है।" }
+      ],
+      "moral": { "en": "Reading is not a race. Read calmly at your own pace.", "hi": "पढ़ना कोई दौड़ नहीं है। अपनी गति से शांत होकर पढ़ो।" },
+      "q": {
+        "en": "Why did reading next to Chintu help Rohan?",
+        "opts": ["He felt safe and unhurried to practice aloud", "Chintu read the book for him", "The book had no words"],
+        "ans": 0
+      }
+    }
+  ],
+  "storyPrompts": {
+    "heroes": ["A curious 10-year-old inventor", "A brave little sparrow", "A talking Banyan tree", "A clever stray puppy", "A young space explorer from India"],
+    "settings": ["in a bustling Hyderabad street", "inside an old school library", "on a rainy monsoon afternoon", "in a tiny village near a river", "aboard a cardboard rocket"],
+    "problems": ["finds a mysterious locked box", "loses their best friend’s precious notebook", "sees the village pond drying up", "forgets their lines before the school play", "discovers a kitten stuck on a high wall"],
+    "solutions": ["asks friends to team up and share ideas", "uses a clever science experiment", "tells the truth bravely and makes a plan", "listens carefully and tries a second method"],
+    "morals": ["Kindness always finds a way back.", "Honesty is braver than hiding.", "Teamwork turns hard problems into fun.", "Curiosity opens every closed door."]
+  },
+  "passageTopics": [
+    "My Favourite Season",
+    "Why Trees Are Our Best Friends",
+    "Save Water, Save Tomorrow",
+    "A Rainy Day at School",
+    "My Best Friend",
+    "Healthy Habits for Kids",
+    "What I Want to Build When I Grow Up",
+    "My Favourite Festival"
+  ],
+  "comprehensions": [
+    {
+      "id": "comp-junior",
+      "level": "Classes 3–5",
+      "title": "The Honeybee’s Dance",
+      "text": "Honeybees live together in busy hives. When a scout bee discovers a garden full of sweet flowers, she flies back to the hive and performs a special 'waggle dance'. The direction and speed of her dance tell the other bees exactly how far and in which direction to fly to find the nectar. Bees not only make honey — by carrying pollen from flower to flower, they help fruits, vegetables, and crops grow across our farms!",
+      "questions": [
+        { "q": "Why does a scout honeybee perform a 'waggle dance'?", "opts": ["To tell other bees where to find flowers", "To scare away rain", "To go to sleep"], "ans": 0 },
+        { "q": "How do honeybees help farmers?", "opts": ["By carrying pollen from flower to flower so crops grow", "By watering the fields", "By eating all the leaves"], "ans": 0 }
+      ]
+    },
+    {
+      "id": "comp-middle",
+      "level": "Classes 6–8",
+      "title": "India’s Stepwells (Baolis)",
+      "text": "Long before electric pumps existed, engineers across Gujarat, Rajasthan, and Telangana built magnificent stepwells called baolis or vavs. Hundreds of carved stone steps descended deep underground to reach cool groundwater. Because the water stayed shaded from the harsh summer sun, very little evaporated. Stepwells were not just smart water-conservation structures — they were also cool resting places where travellers and villagers met during hot afternoons.",
+      "questions": [
+        { "q": "Why did very little water evaporate from ancient stepwells?", "opts": ["The deep stone structure kept the water shaded and cool", "They were filled with ice", "They were covered in plastic"], "ans": 0 },
+        { "q": "Besides storing water, what role did stepwells play?", "opts": ["Cool community resting places for travellers and villagers", "Train stations", "Cricket stadiums"], "ans": 0 }
+      ]
+    },
+    {
+      "id": "comp-senior",
+      "level": "Classes 9–10",
+      "title": "Why Sleep Strengthens Memory",
+      "text": "Many students stay awake all night before an exam believing extra hours of cramming will raise their marks. Neuroscience shows the opposite: while you sleep, your brain replays the day’s lessons and transfers fragile short-term notes from the hippocampus into stable long-term memory. Students who study calmly for two hours and sleep eight hours consistently recall more formulas and make fewer silly errors than sleep-deprived crammers.",
+      "questions": [
+        { "q": "What does the brain do with lessons while you sleep?", "opts": ["Transfers short-term learning into stable long-term memory", "Erases everything you studied", "Stops working completely"], "ans": 0 },
+        { "q": "According to the passage, which habit leads to better exam recall?", "opts": ["Calm daily study followed by 8 hours of sleep", "Staying awake all night cramming", "Skipping revision altogether"], "ans": 0 }
+      ]
+    }
+  ],
+  "openBooks": [
+    { "name": "StoryWeaver (Pratham Books)", "tag": "Free Storybooks · All 7 Languages", "url": "https://storyweaver.org.in/", "desc": "Thousands of free, open-licensed (CC-BY) illustrated Indian children’s storybooks in English, Hindi, Telugu, Tamil, Kannada, Malayalam & Marathi." },
+    { "name": "NCERT Official Textbooks", "tag": "Classes 1–12 · Free PDFs", "url": "https://ncert.nic.in/textbook.php", "desc": "Official 2026–27 NCERT textbooks across Maths, Science, English & Social Science." },
+    { "name": "DIKSHA (Govt. of India)", "tag": "NCERT + State Boards", "url": "https://diksha.gov.in/", "desc": "Free official national portal with interactive textbooks & QR lessons for CBSE and all Indian State Boards." },
+    { "name": "ePathshala (NCERT)", "tag": "eBooks & Audio", "url": "https://epathshala.nic.in/", "desc": "Official NCERT digital textbooks, periodicals, and supplementary readers." },
+    { "name": "SCERT Telangana Textbooks", "tag": "తెలుగు · English · Urdu", "url": "https://scert.telangana.gov.in/", "desc": "Official free Telangana State Board textbooks for Classes 1–10." },
+    { "name": "SCERT Andhra Pradesh", "tag": "తెలుగు · English", "url": "https://scert.ap.gov.in/", "desc": "Official free Andhra Pradesh State Board textbooks for Classes 1–10." },
+    { "name": "Tamil Nadu Textbooks (TNSCERT)", "tag": "தமிழ் · English", "url": "https://textbookcorp.tn.gov.in/", "desc": "Official free Samacheer Kalvi Tamil Nadu textbooks for Classes 1–10." },
+    { "name": "Karnataka KTBS (DSERT)", "tag": "ಕನ್ನಡ · English", "url": "https://ktbs.kar.nic.in/", "desc": "Official free Karnataka State Board textbooks for Classes 1–10." },
+    { "name": "SCERT Kerala (Samagra)", "tag": "മലയാളം · English", "url": "https://samagra.kite.kerala.gov.in/", "desc": "Official free Kerala State Board textbooks and digital resources." },
+    { "name": "Maharashtra Balbharati (eBalbharati)", "tag": "मराठी · English", "url": "https://books.ebalbharati.in/", "desc": "Official free Maharashtra State Board Balbharati textbooks for Classes 1–10." }
+  ]
+}

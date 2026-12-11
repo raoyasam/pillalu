@@ -1,0 +1,247 @@
+{
+  "_note": "Pillalu Life Skills & Calm Corner — age-appropriate practical guidance for Indian students (Classes 1-5 & Classes 6-10). Not medical/therapy advice; includes verified 24x7 Indian helplines.",
+  "helplines": [
+    {
+      "name": "Tele-MANAS (Govt. of India 24×7 Mental Health)",
+      "number": "14416",
+      "alt": "1-800-891-4416",
+      "desc": { "en": "Free, confidential 24×7 support in 20+ Indian languages.", "hi": "20+ भारतीय भाषाओं में 24×7 मुफ़्त और गोपनीय सहायता।" }
+    },
+    {
+      "name": "CHILDLINE India (24×7 Child Safety Helpline)",
+      "number": "1098",
+      "alt": "",
+      "desc": { "en": "Free 24×7 national helpline for any child who feels unsafe or needs help.", "hi": "किसी भी बच्चे की सुरक्षा या मदद के लिए 24×7 मुफ़्त राष्ट्रीय हेल्पलाइन।" }
+    },
+    {
+      "name": "KIRAN Mental Health Helpline",
+      "number": "1800-599-0019",
+      "alt": "",
+      "desc": { "en": "24×7 Government of India mental health support.", "hi": "भारत सरकार की 24×7 मानसिक स्वास्थ्य सहायता।" }
+    }
+  ],
+  "topics": [
+    {
+      "id": "good-touch-bad-touch",
+      "age": "junior",
+      "badge": { "en": "Body Safety · All Kids", "hi": "शरीर की सुरक्षा · सभी बच्चे" },
+      "icon": "🛡️",
+      "title": { "en": "Good Touch & Bad Touch (Body Safety)", "hi": "अच्छा स्पर्श और बुरा स्पर्श (सुरक्षा)" },
+      "short": { "en": "Your body belongs to YOU. Learn the 3-step No · Go · Tell rule.", "hi": "आपका शरीर सिर्फ़ आपका है। ना बोलो · दूर जाओ · बताओ नियम सीखो।" },
+      "breathe": {
+        "en": "Your body is special and belongs only to you. Nobody — not even someone you know — is allowed to touch your private parts (the areas covered by a swimsuit) or make you feel uncomfortable, confused, or scared.",
+        "hi": "आपका शरीर ख़ास है और सिर्फ़ आपका है। किसी को भी — चाहे वह जान-पहचान का ही क्यों न हो — आपके निजी अंगों (जो स्विमसूट से ढके होते हैं) को छूने या आपको डराने/असहज करने का हक़ नहीं है।"
+      },
+      "steps": [
+        { "en": "1. SAY NO loudly and firmly — even if it is an older person. You do NOT have to be polite when you feel unsafe.", "hi": "1. ज़ोर से 'ना' (NO) बोलो — चाहे सामने बड़ा व्यक्ति ही क्यों न हो। असुरक्षित लगने पर चुप रहना ज़रूरी नहीं।" },
+        { "en": "2. GO AWAY right away to a safe room, a crowd, or near your parents/teachers.", "hi": "2. तुरंत दूर जाओ — किसी सुरक्षित कमरे, भीड़ या माता-पिता/टीचर के पास।" },
+        { "en": "3. TELL a trusted adult in your Safe Circle (Mom, Dad, Grandparent, School Teacher). Never keep an unsafe secret — if someone says 'don't tell anyone', that is a BIG warning sign to tell immediately.", "hi": "3. अपने सेफ़ सर्कल के भरोसेमंद बड़े (माँ, पापा, दादा-दादी, टीचर) को तुरंत बताओ। कोई असुरक्षित राज़ कभी मत छुपाओ।" }
+      ],
+      "script": {
+        "en": "Amma / Papa, someone touched me in a way that made me feel uncomfortable and asked me not to tell. I am telling you right now.",
+        "hi": "मम्मी / पापा, किसी ने मुझे ऐसे छुआ जिससे मुझे अच्छा नहीं लगा और किसी को न बताने को कहा। मैं आपको अभी बता रहा/रही हूँ।"
+      },
+      "reminder": { "en": "It is NEVER your fault. Keep telling trusted adults until someone listens and helps. You can also call CHILDLINE 1098 anytime.", "hi": "इसमें आपकी कोई ग़लती नहीं है। जब तक कोई सुनकर मदद न करे, भरोसेमंद बड़े को बताओ। CHILDLINE 1098 पर भी कॉल कर सकते हैं।" },
+      "showHelplines": true
+    },
+    {
+      "id": "low-marks",
+      "age": "all",
+      "badge": { "en": "Exams & Confidence", "hi": "परीक्षा और आत्मविश्वास" },
+      "icon": "📊",
+      "title": { "en": "Scored Less Marks Than Expected", "hi": "उम्मीद से कम नंबर आए" },
+      "short": { "en": "Low marks are a map showing what to practice next — not a label on you.", "hi": "कम नंबर एक नक्शा हैं जो बताते हैं आगे क्या अभ्यास करना है — वे आपकी पहचान नहीं।" },
+      "breathe": {
+        "en": "It hurts when you see a lower score than you hoped for. Take three slow breaths. Marks measure only what you practiced before one test — they do NOT measure how smart or valuable you are.",
+        "hi": "उम्मीद से कम नंबर देखकर बुरा लगना स्वाभाविक है। तीन गहरी साँसें लो। नंबर सिर्फ़ एक टेस्ट की तैयारी दिखाते हैं — वे यह नहीं बताते कि आप कितने बुद्धिमान या कीमती हो।"
+      },
+      "steps": [
+        { "en": "1. Show the paper honestly to your parents without hiding it. Hiding makes the worry grow bigger every hour.", "hi": "1. पेपर छुपाए बिना ईमानदारी से माता-पिता को दिखाओ। छुपाने से डर और बढ़ता है।" },
+        { "en": "2. Circle ONLY the 2 or 3 mistakes you made — was it a silly calculation error, a skipped step, or a concept you didn't understand?", "hi": "2. केवल 2–3 ग़लतियों पर गोला लगाओ — क्या वह जल्दबाज़ी थी या कोई कॉन्सेप्ट समझ नहीं आया?" },
+        { "en": "3. Fix one weak chapter this week (15 minutes a day on Pillalu!). Watching a weak topic turn easy builds real confidence.", "hi": "3. इस हफ़्ते एक कमज़ोर अध्याय रोज़ 15 मिनट अभ्यास करके पक्का करो।" }
+      ],
+      "script": {
+        "en": "I scored less than I hoped in this test. I checked my mistakes — I got stuck on fractions/chapter 3, and I have a plan to practice 15 minutes daily before the next test.",
+        "hi": "इस टेस्ट में मेरे नंबर उम्मीद से कम आए। मैंने अपनी ग़लतियाँ देख ली हैं और अगले टेस्ट से पहले रोज़ 15 मिनट अभ्यास करने की योजना बनाई है।"
+      },
+      "reminder": { "en": "Even Dr. APJ Abdul Kalam and Albert Einstein faced setbacks before succeeding. One test never decides your future.", "hi": "डॉ. ए.पी.जे. अब्दुल कलाम जैसे महान लोगों ने भी असफलताएँ देखीं। एक टेस्ट आपका भविष्य तय नहीं करता।" }
+    },
+    {
+      "id": "failed-test",
+      "age": "teen",
+      "badge": { "en": "Resilience · Cl 6–10", "hi": "हिम्मत · कक्षा 6–10" },
+      "icon": "🌅",
+      "title": { "en": "When You Fail a Test or Exam", "hi": "जब किसी टेस्ट या परीक्षा में फ़ेल हो जाओ" },
+      "short": { "en": "Failing a test is a pause, never the end. Here is how to bounce back calmly.", "hi": "टेस्ट में फ़ेल होना एक रुकावट है, अंत नहीं। शांत होकर वापसी कैसे करें।" },
+      "breathe": {
+        "en": "Your chest might feel tight and you might feel afraid of what parents or friends will say. Remember: millions of successful doctors, engineers, and leaders failed an exam at least once. You are still the same wonderful person.",
+        "hi": "मन भारी लग सकता है और माता-पिता या दोस्तों की प्रतिक्रिया का डर हो सकता है। याद रखो: लाखों सफल लोगों ने कभी न कभी परीक्षा में असफलता देखी है। आप अब भी वही अनमोल इंसान हो।"
+      },
+      "steps": [
+        { "en": "1. Do NOT stay alone with the fear. Talk to a parent, older sibling, or kind teacher today — honesty feels scary for 5 minutes, then brings huge relief.", "hi": "1. डर के साथ अकेले मत रहो। आज ही माता-पिता, बड़े भाई-बहन या अच्छे टीचर से बात करो।" },
+        { "en": "2. Remember why most students fail: an earlier-class foundation gap, NOT lack of talent. Trace back 1–2 classes and rebuild the base.", "hi": "2. ज़्यादातर छात्र प्रतिभा की कमी से नहीं, बल्कि पिछली कक्षा की नींव छूटने से अटकते हैं। नींव दोबारा बनाओ।" },
+        { "en": "3. Ask your teacher for the 3 highest-weightage chapters first so your next score jumps quickly.", "hi": "3. अपने टीचर से सबसे ज़रूरी 3 अध्याय पूछो ताकि अगले टेस्ट में तेज़ी से सुधार हो।" }
+      ],
+      "script": {
+        "en": "I failed this exam and I feel really bad about it. I don't want to give up — can you please help me make a simple daily study plan so I pass next time?",
+        "hi": "मैं इस परीक्षा में फ़ेल हो गया/गई और मुझे बहुत बुरा लग रहा है। मैं हार नहीं मानना चाहता/चाहती — क्या आप मुझे रोज़ की आसान पढ़ाई योजना बनाने में मदद करेंगे?"
+      },
+      "reminder": { "en": "FAIL simply means 'First Attempt In Learning'. Tomorrow is a fresh page.", "hi": "असफलता सिर्फ़ सीखने का पहला कदम है। कल एक नया पन्ना है।" }
+    },
+    {
+      "id": "overwhelmed-dark-thoughts",
+      "age": "teen",
+      "badge": { "en": "Mental Health · Cl 6–10", "hi": "मानसिक स्वास्थ्य · कक्षा 6–10" },
+      "icon": "💛",
+      "title": { "en": "Feeling Hopeless or Having Dark / Suicidal Thoughts", "hi": "बहुत निराश महसूस करना या आत्मघाती विचार आना" },
+      "short": { "en": "You are NOT alone. Heavy feelings pass — please pause and talk to a caring person right now.", "hi": "आप अकेले नहीं हैं। भारी भावनाएँ गुज़र जाती हैं — कृपया अभी किसी भरोसेमंद व्यक्ति से बात करें।" },
+      "breathe": {
+        "en": "If school pressure, marks, loneliness, or bullying feels too heavy right now and you are having thoughts of hurting yourself — STOP and breathe. Your pain is real, you are NOT weak, and your life is infinitely more valuable than any exam or score. Please do not carry this alone for even one more hour.",
+        "hi": "अगर पढ़ाई का दबाव, नंबर, अकेलापन या चिढ़ाना बहुत भारी लग रहा है और ख़ुद को नुकसान पहुँचाने के विचार आ रहे हैं — तो रुकें और गहरी साँस लें। आपका दर्द असली है, आप कमज़ोर नहीं हैं, और आपका जीवन किसी भी परीक्षा या नंबर से कहीं ज़्यादा अनमोल है।"
+      },
+      "steps": [
+        { "en": "1. TELL A TRUSTED ADULT RIGHT NOW — walk into the room with your parent, aunt/uncle, older sibling, or school counselor and say you need help.", "hi": "1. अभी किसी भरोसेमंद बड़े को बताओ — माता-पिता, बड़े भाई-बहन या स्कूल काउंसलर के पास जाकर कहो कि आपको मदद चाहिए।" },
+        { "en": "2. CALL A FREE 24×7 HELPLINE BELOW (Tele-MANAS 14416 or CHILDLINE 1098). Trained, kind counselors listen without judging or scolding you.", "hi": "2. नीचे दिए मुफ़्त 24×7 हेल्पलाइन (Tele-MANAS 14416 या CHILDLINE 1098) पर कॉल करो। वे बिना डाँटे आपकी बात सुनते हैं।" },
+        { "en": "3. GROUND YOURSELF FOR 60 SECONDS: Drink a glass of cold water, name 5 things you can see, 4 things you can touch, and take 4 slow deep breaths while waiting to talk to someone.", "hi": "3. 60 सेकंड शांत हों: एक गिलास ठंडा पानी पिएँ, अपने आसपास की 5 चीज़ें देखें, 4 चीज़ें छुएँ और 4 धीमी गहरी साँसें लें।" }
+      ],
+      "script": {
+        "en": "I am feeling really overwhelmed and having scary/hopeless thoughts right now. I don't want to be alone — please sit with me and help me talk to a counselor.",
+        "hi": "मैं अभी बहुत भारी और निराश महसूस कर रहा/रही हूँ और मुझे डरावने विचार आ रहे हैं। कृपया मेरे पास बैठो और काउंसलर से बात करने में मदद करो।"
+      },
+      "reminder": { "en": "No exam, mark, or mistake is worth your life. Reaching out for help is the bravest thing you can ever do.", "hi": "कोई भी परीक्षा या ग़लती आपके जीवन से बड़ी नहीं है। मदद माँगना सबसे बड़ी बहादुरी है।" },
+      "showHelplines": true
+    },
+    {
+      "id": "fight-with-friend",
+      "age": "junior",
+      "badge": { "en": "Friendship · Cl 1–10", "hi": "दोस्ती · कक्षा 1–10" },
+      "icon": "🤝",
+      "title": { "en": "Had a Fight with a Friend", "hi": "दोस्त से झगड़ा हो गया" },
+      "short": { "en": "Even best friends disagree. Cool down first, then fix the friendship.", "hi": "पक्के दोस्तों में भी झगड़ा होता है। पहले शांत हो, फिर दोस्ती ठीक करो।" },
+      "breathe": {
+        "en": "When you fight with a friend, your face gets hot and you want to shout back or stop talking forever. That's just anger talking — give your brain 10 minutes to cool down first.",
+        "hi": "दोस्त से झगड़ा होने पर गुस्सा आना और बात बंद करने का मन करना आम बात है। पहले 10 मिनट शांत हो जाओ।"
+      },
+      "steps": [
+        { "en": "1. Cool down first — don't send angry messages or spread gossip to other classmates.", "hi": "1. पहले शांत हों — गुस्से में मैसेज न भेजें और दूसरों से बुराई न करें।" },
+        { "en": "2. Use 'I felt...' instead of 'You always...'. Say what hurt you calmly.", "hi": "2. 'तुम हमेशा ऐसा करते हो' के बजाय 'मुझे बुरा लगा जब...' कहें।" },
+        { "en": "3. Own your small part too. Saying 'Sorry for shouting' takes real strength and usually melts the fight instantly.", "hi": "3. अपनी छोटी ग़लती भी मान लो। 'चिल्लाने के लिए सॉरी' कहने से झगड़ा तुरंत सुलझ जाता है।" }
+      ],
+      "script": {
+        "en": "I value our friendship and I'm sorry I got angry earlier. I felt hurt when that happened — can we talk and sort it out?",
+        "hi": "मुझे हमारी दोस्ती बहुत पसंद है और गुस्सा होने के लिए सॉरी। उस बात से मुझे बुरा लगा — क्या हम बात करके सुलझा सकते हैं?"
+      },
+      "reminder": { "en": "Strong friendships aren't fights-free — they are good at making up kindly.", "hi": "अच्छी दोस्ती में झगड़े न होना नहीं, बल्कि प्यार से सुलझाना ज़रूरी है।" }
+    },
+    {
+      "id": "teacher-scolds",
+      "age": "all",
+      "badge": { "en": "School Life · Cl 1–10", "hi": "स्कूल · कक्षा 1–10" },
+      "icon": "🏫",
+      "title": { "en": "When a Teacher Scolds You", "hi": "जब टीचर डाँट दें" },
+      "short": { "en": "Being scolded in front of class feels embarrassing, but it passes fast.", "hi": "क्लास के सामने डाँट पड़ने पर शर्मिंदगी लगती है, पर यह जल्दी बीत जाती है।" },
+      "breathe": {
+        "en": "Getting scolded in front of classmates can make you feel small or want to cry. Take a deep breath — remember everyone in class forgets it by lunch break!",
+        "hi": "क्लास के सामने डाँट सुनकर रोना या बुरा लगना स्वाभाविक है। गहरी साँस लो — लंच ब्रेक तक सब भूल जाते हैं!"
+      },
+      "steps": [
+        { "en": "1. Stay calm and don't argue back in anger while the teacher is speaking.", "hi": "1. जब टीचर बोल रहे हों तो शांत रहो और गुस्से में बहस मत करो।" },
+        { "en": "2. Ask yourself honestly: 'What can I fix next time?' (talking in class, incomplete work, etc.)", "hi": "2. ख़ुद से ईमानदारी से पूछो: 'अगली बार मैं क्या सुधार सकता/सकती हूँ?'" },
+        { "en": "3. If there was a genuine misunderstanding — or if a teacher ever hits or humiliates you unfairly — calmly tell your parents at home.", "hi": "3. अगर कोई ग़लतफ़हमी थी — या कोई अनुचित व्यवहार हुआ — तो घर पर शांत होकर माता-पिता को बताओ।" }
+      ],
+      "script": {
+        "en": "Ma'am / Sir, I'm sorry for the mistake today. I will make sure it doesn't happen again tomorrow.",
+        "hi": "मैम / सर, आज की ग़लती के लिए सॉरी। मैं ध्यान रखूँगा/रखूँगी कि कल से ऐसा न हो।"
+      },
+      "reminder": { "en": "One scolding does not mean the teacher hates you — most teachers want to see you do well.", "hi": "एक बार डाँटने का मतलब यह नहीं कि टीचर आपको पसंद नहीं करते — वे आपकी भलाई चाहते हैं।" }
+    },
+    {
+      "id": "forgot-books",
+      "age": "junior",
+      "badge": { "en": "School Habits · Cl 1–8", "hi": "स्कूल की आदतें · कक्षा 1–8" },
+      "icon": "🎒",
+      "title": { "en": "Forgot to Bring Books to School", "hi": "स्कूल में किताब लाना भूल गए" },
+      "short": { "en": "Don't panic or hide — handle it politely today and pack at night tomorrow.", "hi": "घबराओ मत — आज विनम्रता से संभालो और कल से रात को बैग पैक करो।" },
+      "breathe": {
+        "en": "Realizing your notebook or textbook is still on your desk at home feels scary! Take a deep breath — every student forgets a book at least once.",
+        "hi": "स्कूल पहुँचकर याद आना कि किताब घर पर छूट गई, थोड़ा डरावना लगता है! गहरी साँस लो — हर बच्चे के साथ कभी न कभी ऐसा होता है।"
+      },
+      "steps": [
+        { "en": "1. Tell your teacher BEFORE the period starts rather than waiting to be caught.", "hi": "1. पकड़े जाने का इंतज़ार करने के बजाय पीरियड शुरू होने से पहले ही टीचर को बता दो।" },
+        { "en": "2. Politely ask your bench partner to share their textbook and take neat notes on a spare sheet.", "hi": "2. अपने बेंच पार्टनर से विनम्रता से किताब साझा करने को कहो और रफ़ पेज पर नोट्स लिखो।" },
+        { "en": "3. Tonight's 2-minute habit: pack your bag using your timetable BEFORE dinner so mornings are stress-free!", "hi": "3. आज रात की 2-मिनट की आदत: डिनर से पहले टाइमटेबल देखकर बैग पैक कर लो!" }
+      ],
+      "script": {
+        "en": "Ma'am / Sir, I accidentally left my Maths textbook at home today. May I please share with my partner and copy the notes neatly?",
+        "hi": "मैम / सर, आज मेरी किताब गलती से घर पर छूट गई। क्या मैं अपने साथी के साथ पढ़कर नोट्स लिख सकता/सकती हूँ?"
+      },
+      "reminder": { "en": "Packing your school bag the night before saves 100% of morning panic!", "hi": "रात को बैग पैक करने से सुबह की सारी टेंशन ख़त्म हो जाती है!" }
+    },
+    {
+      "id": "forgot-homework",
+      "age": "junior",
+      "badge": { "en": "School Habits · Cl 1–8", "hi": "स्कूल की आदतें · कक्षा 1–8" },
+      "icon": "📝",
+      "title": { "en": "Forgot to Finish Homework", "hi": "होमवर्क पूरा करना भूल गए" },
+      "short": { "en": "Tell the truth instead of making up excuses, and finish it first thing today.", "hi": "बहाने बनाने के बजाय सच बोलो और आज सबसे पहले पूरा करो।" },
+      "breathe": {
+        "en": "You forgot your homework and now you're tempted to make up an excuse ('my dog ate it', 'I had a fever'). Pause — telling the truth is always braver and earns respect.",
+        "hi": "होमवर्क छूट गया और बहाना बनाने का मन कर रहा है? रुको — सच बोलना हमेशा ज़्यादा बहादुर और सम्मानजनक होता है।"
+      },
+      "steps": [
+        { "en": "1. Be honest with your teacher right at the start of class — no fake excuses.", "hi": "1. क्लास शुरू होते ही टीचर को सच बता दो — कोई झूठा बहाना नहीं।" },
+        { "en": "2. Promise a clear time: 'I will complete it today and submit it tomorrow morning.'", "hi": "2. साफ़ वादा करो: 'मैं आज पूरा करके कल सुबह जमा कर दूँगा/दूँगी।'" },
+        { "en": "3. Keep a tiny HW checklist in your diary and tick off each subject right after school.", "hi": "3. डायरी में होमवर्क की छोटी चेकलिस्ट रखो और स्कूल के बाद हर विषय पर टिक लगाओ।" }
+      ],
+      "script": {
+        "en": "Ma'am / Sir, I'm sorry — I forgot to finish yesterday's homework. I will complete it carefully today and show it to you first thing tomorrow.",
+        "hi": "मैम / सर, सॉरी — मैं कल का होमवर्क पूरा करना भूल गया/गई। मैं आज इसे अच्छे से पूरा करके कल सुबह सबसे पहले दिखा दूँगा/दूँगी।"
+      },
+      "reminder": { "en": "A small honest mistake is forgiven in a day; a lie breaks trust for weeks.", "hi": "छोटी ग़लती एक दिन में माफ़ हो जाती है; झूठ हफ़्तों तक भरोसा तोड़ता है।" }
+    },
+    {
+      "id": "telling-lies",
+      "age": "junior",
+      "badge": { "en": "Honesty · Cl 1–10", "hi": "ईमानदारी · कक्षा 1–10" },
+      "icon": "🌿",
+      "title": { "en": "Telling a Lie to Parents", "hi": "माता-पिता से झूठ बोलना" },
+      "short": { "en": "One lie needs ten more lies to cover it. Come clean gently — trust heals fast.", "hi": "एक झूठ छुपाने के लिए दस और झूठ बोलने पड़ते हैं। सच कह दो — भरोसा जल्दी जुड़ता है।" },
+      "breathe": {
+        "en": "Kids usually lie not because they are 'bad', but because they are scared of getting scolded! Notice that heavy knot in your stomach — telling the truth unties it.",
+        "hi": "बच्चे बुरे होने की वजह से नहीं, बल्कि डाँट के डर से झूठ बोलते हैं! पेट में जो भारीपन लगता है, वह सच बोलने से तुरंत हल्का हो जाता है।"
+      },
+      "steps": [
+        { "en": "1. Stop adding new lies. The sooner you tell the truth, the smaller the problem stays.", "hi": "1. नए झूठ जोड़ना बंद करो। जितनी जल्दी सच बताओगे, बात उतनी छोटी रहेगी।" },
+        { "en": "2. Pick a calm moment (not when parents are rushing) and tell the whole truth in one go.", "hi": "2. शांत समय चुनकर एक बार में पूरा सच बता दो।" },
+        { "en": "3. Say what you will do to fix it — parents respect honesty + responsibility more than perfection!", "hi": "3. यह भी बताओ कि आप इसे कैसे सुधारोगे — माता-पिता ईमानदारी की बहुत कद्र करते हैं!" }
+      ],
+      "script": {
+        "en": "Amma / Papa, I was scared of getting scolded so I didn't tell the truth earlier. I want to be honest with you now — here is what really happened.",
+        "hi": "मम्मी / पापा, मुझे डाँट का डर था इसलिए मैंने पहले सच नहीं बताया। अब मैं ईमानदारी से बताना चाहता/चाहती हूँ कि असल में क्या हुआ।"
+      },
+      "reminder": { "en": "Courage is telling the truth even when your voice shakes.", "hi": "हिम्मत का मतलब है आवाज़ काँपते हुए भी सच बोलना।" }
+    },
+    {
+      "id": "hitting-siblings",
+      "age": "junior",
+      "badge": { "en": "Anger & Family · Cl 1–8", "hi": "गुस्सा और परिवार · कक्षा 1–8" },
+      "icon": "🫶",
+      "title": { "en": "Feeling Angry / Hitting Brother or Sister", "hi": "भाई या बहन पर गुस्सा आना / हाथ उठाना" },
+      "short": { "en": "It's okay to feel angry — it's never okay to hurt. Use the 5-Second Freeze!", "hi": "गुस्सा आना ठीक है — पर चोट पहुँचाना नहीं। 5-सेकंड फ्रीज़ नियम अपनाओ!" },
+      "breathe": {
+        "en": "When your brother or sister breaks your toy, teases you, or grabs the remote, your hands want to hit before your brain catches up! Your anger is normal, and you CAN be the boss of your hands.",
+        "hi": "जब भाई या बहन आपका खिलौना तोड़ दे या चिढ़ाए, तो दिमाग़ के सोचने से पहले हाथ उठने का मन करता है! गुस्सा आना सामान्य है, पर आप अपने हाथों के बॉस बन सकते हो।"
+      },
+      "steps": [
+        { "en": "1. 5-SECOND FREEZE: Put both hands behind your back or in your pockets and count 1-2-3-4-5 slowly.", "hi": "1. 5-सेकंड फ्रीज़: दोनों हाथ पीठ के पीछे या जेब में रखो और धीरे से 1-2-3-4-5 गिनो।" },
+        { "en": "2. USE STRONG WORDS, NOT HANDS: Say firmly 'Stop! I don't like that!' and walk to another room.", "hi": "2. हाथ नहीं, शब्दों का इस्तेमाल करो: साफ़ बोलो 'रुको! मुझे यह पसंद नहीं!' और दूसरे कमरे में चले जाओ।" },
+        { "en": "3. If you already hit them, check if they are okay and apologize warmly — real heroes protect their siblings.", "hi": "3. अगर पहले ही मार दिया है, तो जाकर पूछो कि वे ठीक हैं या नहीं और प्यार से सॉरी बोलो।" }
+      ],
+      "script": {
+        "en": "I got really angry when you took my things, and I'm sorry I hit you. Next time please ask me first, and I will use my words instead of my hands.",
+        "hi": "मेरी चीज़ लेने पर मुझे बहुत गुस्सा आ गया था, हाथ उठाने के लिए सॉरी। अगली बार कृपया पूछ लेना, और मैं हाथ नहीं शब्दों से बात करूँगा/करूँगी।"
+      },
+      "reminder": { "en": "Being strong means controlling your anger, not hurting someone smaller or closer to you.", "hi": "असली ताक़त गुस्से पर काबू पाने में है, किसी को चोट पहुँचाने में नहीं।" }
+    }
+  ]
+}
