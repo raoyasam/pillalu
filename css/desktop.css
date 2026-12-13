@@ -90,20 +90,18 @@
     box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07);
   }
 
-  /* Keep all studio links visible; chapters (.dl-chapters) scroll in the leftover space.
-     Only short laptop heights fall back to a scrollable nav. */
+  /* Nav can shrink+scroll when the viewport is short; chapters take remaining space.
+     Foot always stays pinned so About/Privacy never cover Class 9–10 (or Parent & Report). */
   .dl-nav {
     padding: 8px 10px 6px; display: flex; flex-direction: column; gap: 1px;
     border-bottom: 1px solid rgba(148, 163, 184, .18);
-    flex: 0 0 auto;
-  }
-  @media (max-height: 700px) {
-    .dl-nav {
-      flex: 0 1 auto;
-      max-height: calc(100% - 140px);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 46%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
   .dl-link {
     display: flex; align-items: center; gap: 10px; padding: 10px 12px;
@@ -126,19 +124,21 @@
     flex: none;
   }
   .dl-chapters {
-    flex: 1; min-height: 0; overflow-y: auto; padding: 4px 10px 12px;
+    flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; padding: 4px 10px 16px;
     display: flex; flex-direction: column; gap: 2px;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
   }
   .dl-ch {
-    display: flex; align-items: center; gap: 8px; padding: 10px;
-    min-height: 44px; box-sizing: border-box;
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+    min-height: 44px; box-sizing: border-box; flex: none;
     border-radius: 12px; text-decoration: none; color: var(--ink);
     font-size: .83rem; font-weight: 600; line-height: 1.25;
     transition: background .12s ease, transform .12s ease;
   }
   .dl-ch:hover { background: rgba(148, 163, 184, .14); transform: translateX(2px); }
-  .dl-ch .ch-e { flex: none; font-size: .95rem; }
+  .dl-ch .ch-e { flex: none; width: 1.4em; text-align: center; font-size: .95rem; line-height: 1; }
   .dl-ch .ch-t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dl-ch .ch-s { flex: none; font-size: .74rem; color: #F59E0B; letter-spacing: 1px; }
 
@@ -157,7 +157,9 @@
     html.is-desktop #app { margin-right: 334px !important; }
   }
   html.is-desktop #app > * { max-width: 780px; margin-left: auto; margin-right: auto; }
-  html.is-desktop.desk-onb #app { margin-left: 0 !important; margin-right: 0 !important; }
+  /* Onboarding without a class: keep side margins only when sidebars are hidden (portal / first visit).
+     Science always shows its studio sidebars, so zeroing margins would slide content under them. */
+  html.is-desktop.desk-onb:not([data-desk-sidebars]) #app { margin-left: 0 !important; margin-right: 0 !important; }
 
   /* Calm Focus Mode (F key) */
   html.is-desktop.desk-focus #desk-left { transform: translateX(-115%); opacity: 0; pointer-events: none; }
@@ -255,9 +257,10 @@
   }
 
   .dl-foot {
-    padding: 10px 14px; border-top: 1px solid rgba(148, 163, 184, .18);
-    display: flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 8px 12px; border-top: 1px solid rgba(148, 163, 184, .18);
+    display: flex; align-items: center; justify-content: center; gap: 4px;
     font-size: .76rem; font-weight: 700; color: var(--muted); flex: none;
+    background: inherit; position: relative; z-index: 1;
   }
   .dl-foot a {
     color: var(--muted); text-decoration: none;
@@ -317,7 +320,9 @@
   }
 
   /* Portal (/): hide sidebars -> center main canvas cleanly with zero offset */
-  html.is-desktop body[data-subject="portal"] #app {
+  html.is-desktop:not([data-desk-sidebars]) body[data-subject="portal"] #app,
+  html.is-desktop:not([data-desk-sidebars]) body[data-subject="english"] #app,
+  html.is-desktop:not([data-desk-sidebars]) body[data-subject="lifeskills"] #app {
     margin-left: auto !important;
     margin-right: auto !important;
     max-width: 920px !important;

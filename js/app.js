@@ -276,7 +276,7 @@
     r = String(r || '').replace(/^#?\/+/, '').replace(/\/+$/, '');
     if (!r || r === 'portal') return '/';
     if (r === 'home') return '/maths';
-    if (r === 'maths' || r.indexOf('maths/') === 0 || r === 'science' || r.indexOf('science/') === 0 || r === 'about' || r === 'privacy' || r === 'disclaimer') return '/' + r;
+    if (/^(english|lifeskills)(\/|$)/.test(r) || r === 'maths' || r.indexOf('maths/') === 0 || r === 'science' || r.indexOf('science/') === 0 || r === 'about' || r === 'privacy' || r === 'disclaimer') return '/' + r;
     if (r === 'concepts') return '/maths/concepts';
     if (r.indexOf('concept/') === 0) return '/maths/concepts/' + r.slice(8);
     return '/maths/' + r;
@@ -392,9 +392,8 @@
         'aria-label': clsText(state.cls),
         onclick: function () { if (MB.stages && MB.stages.openSheet) MB.stages.openSheet(); else openSettings(); }
       }, h('span', { class: 'emo', 'aria-hidden': 'true' }, sg ? sg.e : '🎓'), h('span', null, clsText(state.cls)), h('span', { class: 'caret', 'aria-hidden': 'true' }, '▾')));
-      hdr.appendChild(h('div', { class: 'mob-subj', role: 'navigation', 'aria-label': T('Subject', 'विषय') },
-        h('a', { class: 'msub' + (!onSci ? ' on' : ''), href: '/maths', title: T('Maths', 'गणित') }, '📐'),
-        h('a', { class: 'msub' + (onSci ? ' on' : ''), href: '/science', title: T('Science', 'विज्ञान') }, '🔬')));
+      hdr.appendChild(h('a', { class: 'iconbtn mob-subj', href: '/',
+        'aria-label': T('All subjects', 'सभी विषय'), title: T('All subjects', 'सभी विषय') }, icon('home')));
       hdr.appendChild(h('div', { class: 'stat-pills' },
         h('span', { class: 'stat-pill fire' }, '🔥 ', h('b', null, String(weekDays()))),
         h('span', { class: 'stat-pill star' }, '⭐ ', h('b', null, String(totalStars())))));
@@ -414,7 +413,7 @@
     }));
     hdr.appendChild(langSel);
     hdr.appendChild(h('button', {
-      class: 'iconbtn', type: 'button',
+      class: 'iconbtn hdr-feedback', type: 'button',
       'aria-label': T('Send Feedback', 'सुझाव भेजें'),
       title: T('Send Feedback', 'सुझाव भेजें'),
       onclick: function () { if (MB.delight) MB.delight.openFeedback(); }
@@ -1407,7 +1406,10 @@
     bg.appendChild(sheet);
     sheet.appendChild(h('button', { class: 'iconbtn x', type: 'button', 'aria-label': t('close'), onclick: closeSheet }, '✕'));
     sheet.appendChild(h('h2', null, t('settings')));
-    var langSeg = h('div', { class: 'seg' });
+    if (MB.delight) sheet.appendChild(h('button', {
+      class: 'btn sm', type: 'button', onclick: function () { closeSheet(); MB.delight.openFeedback(); }
+    }, MB.T('Send Feedback', 'सुझाव भेजें')));
+    var langSeg = h('div', { class: 'seg wrap' });
     MB.LANGS.forEach(function (l) { langSeg.appendChild(chip(l.name, MB.lang === l.id, function () { closeSheet(false); setLang(l.id); })); });
     sheet.appendChild(h('div', { class: 'sec' }, h('h3', null, t('set.lang')), langSeg, h('p', { class: 'muted small' }, t('set.langNote'))));
     /* Calm Evening Dark Mode (Brilliant.org style) */

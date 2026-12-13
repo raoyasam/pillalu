@@ -249,8 +249,12 @@
           redraw();
           var w = window.open('', '_blank');
           if (!w) return;
-          w.document.write('<html><head><title>Pillalu Certificate</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:100%;height:auto}</style></head><body><img src="' + canvas.toDataURL('image/png') + '"><script>setTimeout(function(){window.print();},250);</script></body></html>');
-          w.document.close();
+          w.document.title = 'Pillalu Certificate';
+          var img = w.document.createElement('img');
+          img.style.width = '100%';
+          img.onload = function () { w.print(); };
+          w.document.body.appendChild(img);
+          img.src = canvas.toDataURL('image/png');
         }
       }, '🖨️ ' + T('Print', 'प्रिंट करें'))));
 

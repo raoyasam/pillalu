@@ -59,22 +59,25 @@
     if (!hdr) return;
     var existing = hdr.querySelector('.desk-brand');
     var T = MB.T || function (en, hText) { return hi() ? hText : en; };
-    var rt = curRoute(), onSci = rt === 'science', onPortal = rt === 'portal';
-    var mLbl = T('Maths', 'गणित'), sLbl = T('Science', 'विज्ञान');
+    var rt = curRoute();
     if (!existing) {
-      var brand = h('div', { class: 'desk-brand' },
+      existing = h('div', { class: 'desk-brand' },
         h('a', { class: 'desk-brand-home', href: '/' },
           h('img', { src: 'icons/icon.svg', class: 'brand-mark', alt: '', 'aria-hidden': 'true' }),
           h('span', { class: 'desk-prod' }, 'Pillalu')),
-        h('div', { class: 'subj-switch', role: 'navigation', 'aria-label': hi() ? 'विषय चुनें' : 'Switch subject' },
-          h('a', { class: 'subj-tab' + (!onSci && !onPortal ? ' on' : ''), href: '/maths', 'data-subj': 'maths' }, '📐 ' + mLbl),
-          h('a', { class: 'subj-tab' + (onSci ? ' on' : ''), href: '/science', 'data-subj': 'science' }, '🔬 ' + sLbl)));
-      hdr.insertBefore(brand, hdr.firstChild);
-    } else {
-      var mEl = existing.querySelector('[data-subj="maths"]'), sEl = existing.querySelector('[data-subj="science"]');
-      if (mEl) { mEl.textContent = '📐 ' + mLbl; mEl.classList.toggle('on', !onSci && !onPortal); }
-      if (sEl) { sEl.textContent = '🔬 ' + sLbl; sEl.classList.toggle('on', onSci); }
+        h('div', { class: 'subj-switch', role: 'navigation', 'aria-label': T('Switch subject', 'विषय चुनें') }));
+      hdr.insertBefore(existing, hdr.firstChild);
     }
+    var nav = existing.querySelector('.subj-switch');
+    nav.textContent = '';
+    function tab(path, label, current) {
+      nav.appendChild(h('a', { class: 'subj-tab' + (current ? ' on' : ''), href: '/' + path,
+        'data-subj': path, 'aria-current': current ? 'true' : null }, label));
+    }
+    tab('maths', T('Maths', 'गणित'), ['portal', 'science', 'english', 'lifeskills', 'privacy', 'about', 'disclaimer'].indexOf(rt) < 0);
+    tab('science', T('Science', 'विज्ञान'), rt === 'science');
+    tab('english', T('English', 'अंग्रेज़ी'), rt === 'english');
+    tab('lifeskills', T('Life Skills', 'जीवन कौशल'), rt === 'lifeskills');
     var gear = hdr.lastElementChild;
     if (!hdr.querySelector('.desk-focus-btn') && A.st().cls) {
       var fb = h('button', {
@@ -249,7 +252,7 @@
     if (!rightEl) return;
     var s = A.st(), c = s.cls || 0;
     rightEl.innerHTML = '';
-    if (routeName === 'portal') { rightEl.style.display = 'none'; return; }
+    if (routeName === 'portal' || routeName === 'english' || routeName === 'lifeskills') { rightEl.style.display = 'none'; return; }
 
     /* Dedicated 100% Science Lab Dock — zero Maths missions or tools! */
     if (routeName === 'science') {
@@ -373,6 +376,7 @@
     document.documentElement.classList.toggle('is-desktop', on);
     document.documentElement.classList.toggle('desk-onb', on && !hasCls);
     if (!on) {
+      document.querySelectorAll('#hdr .desk-brand, #hdr .desk-theme-btn, #hdr .desk-focus-btn').forEach(function (node) { node.remove(); });
       document.documentElement.removeAttribute('data-desk-sidebars');
       if (leftEl) leftEl.style.display = 'none';
       if (rightEl) rightEl.style.display = 'none';

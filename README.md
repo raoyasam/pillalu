@@ -1,11 +1,15 @@
-# MathBridge prototype (fractions chain)
+# Pillalu
 
-Clickable, mobile-first PWA. Plain HTML/JS + inline SVG. No backend, no dependencies. Live at https://maths.yasam.in. Sign-up and login screens exist, but accounts are saved on the phone only (prototype).
+Free, offline-first NCERT learning for Indian children (Classes 1–10): Maths, Science, English, and life skills. Plain HTML, JavaScript, and inline SVG. No ads, no accounts required. Live at [pillalu.in](https://pillalu.in/).
 
-    sh serve.sh            # then open the printed address (phones on the same Wi-Fi work too)
-    node tools/check.js    # validates the data and simulates the diagnosis
+Source is MIT licensed. Progress stays on the device. Audio clips are downloaded on demand and are not in this repository.
 
-(It must be served over http, not opened by double-click, because it loads JSON. After one visit it works offline.)
+```sh
+sh serve.sh            # then open the printed address (phones on the same Wi-Fi work too)
+node tools/check.js    # validates the data and simulates the diagnosis
+```
+
+It must be served over http, not opened by double-click, because it loads JSON. After one visit it works offline.
 
 ## Where things live
 - `data/graph.json`   concepts, prerequisites (`requires`), class, star-map position, per-edition NCERT refs, home tip

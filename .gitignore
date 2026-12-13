@@ -3,6 +3,7 @@ audio/
 voice-samples/
 tour/
 tools/__pycache__/
+tools/.gemini_done.json
 *.pyc
 
 # Server-only secrets (never commit): the /admin login hash, any .env
